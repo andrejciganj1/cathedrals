@@ -13,12 +13,11 @@ weakest part is what a visitor sees first: the outside.
 
 ## 1. Outside: the first impression
 Seen in every `*_outside_*` view: chalk-white or evenly tinted facades, bare grey ground between the grass,
-box houses with one flat wall pattern, a hard dark-blue sky. In order of effort:
-1. Done without a bake (2026-12-22): worn earth, softer sky with haze and
+box houses with one flat wall pattern, a hard dark-blue sky.
+- Done without a bake (2026-12-22): worn earth, softer sky with haze and
    clouds, weathered walls and roofs in every period, light streaks on church stone, and gabled houses
    with three framings in the Gothic town; houses with real windows, doors and roofs, varied by recipe,
    in every other period (`sim/houses.js`). Left: the Gothic houses are still textured boxes.
-2. Facade stone with stronger tone and weathering, streaks under ledges: done with the bake of 2026-12-24.
 
 Ideas: `docs/superpowers/2026-12-12-realism-tsl-sky-learnings.md`, `2026-12-13-tokyo-vivarium-cloudlab-learnings.md`.
 
@@ -66,5 +65,5 @@ review. [Translation terms; Smaller items]
 - `tools/look_check.cjs`: most views at 9, 13 and 17 h show the same baked light; keep one hour each.
 
 ## The owner decides
-- A real church (Hagia Sophia in 562 is the candidate) against more depth in the eight. Recommendation:
+- A real church (Hagia Sophia in 562 is the candidate) against more depth in the eleven. Recommendation:
   items 1 to 5 first. [A real church]
