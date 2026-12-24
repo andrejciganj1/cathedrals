@@ -33,7 +33,7 @@ This file is loaded into every session (`CLAUDE.md` imports it): keep it short, 
 - One view: `node tools/page_check.cjs "http://localhost:8200/?debug&period=gothic&view=x,y,z,tx,ty,tz" shots/<name>.png --disk` (`--disk`: this folder's files, no server; `--walk` with `&walktest`; `NODE_PATH` as in `docs/commands.md`)
 - Named views: `tools/gpu-run "cathedrals:look check" node tools/look_check.cjs http://localhost:8200/ shots/look '<view regex>'`
 - Build a church: `tools/gpu-run "cathedrals:<id> full-light" blender -b --factory-startup --python-exit-code 1 --python tools/blender/build_church.py -- <id> models/<id> --full-light` (`--quick` to iterate, never committed)
-- Period ids: `early_christian`, `byzantine`, `pre_romanesque`, `romanesque`, `gothic`, `renaissance`, `baroque`, `protestant`, `neoclassical`, `russian_orthodox`, `modern` (`protestant`, `neoclassical` and `modern`: quick builds only, no committed model yet)
+- Period ids: `early_christian`, `byzantine`, `pre_romanesque`, `romanesque`, `gothic`, `renaissance`, `baroque`, `protestant`, `neoclassical`, `russian_orthodox`, `modern` (all eleven have a committed full-light model, day and night)
 
 ## Constraints
 - Browser from a link (desktop mouse/keyboard or touch screen), static web host, plain ES modules, no bundler, no npm deps in the page.
