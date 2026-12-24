@@ -65,6 +65,7 @@ AISLE_WIN = (1.4, 3.6, 7.0)
 C_SPRING, C_RISE = 2.7, 2.3
 C_SHAFT = 0.34
 C_WIN = (1.0, 1.9, 1.9)
+ARM_Y = [9.0, 14.9, 18.95, Y_T]  # bays of a crypt arm: the first takes the whole stair opening
 
 SCALE = HALF / abbey.APSE_R  # 1.4: the abbey apse's wall of 1.8 m becomes 2.52 m
 WEST_TOWER = (0.0, 8.5, 9.5, 18.0)
@@ -151,25 +152,43 @@ def groin_vault(*args, **kw):
     return underside(kit.cross_vault(*args, **kw)[0])
 
 
-def crypt_hall(part, x0, x1, nx, y0, y1, ny):
-    """Groin vaults on nx by ny bays with free columns between and transverse arches along both ways."""
-    dx, dy = (x1 - x0) / nx, (y1 - y0) / ny
-    for i in range(nx):
-        for j in range(ny):
-            shell = groin_vault(dy, dx, C_RISE, "round", PLASTER, n=10)
-            part.add(translate(shell, x0 + i * dx, y0 + (j + 0.5) * dy, C_SPRING), collide=False)
+def crypt_hall(part, x0, x1, nx, ys):
+    """Groin vaults on nx bays by the bays between `ys`, free columns between them, transverse arches along
+    both ways, each on a column or on a pilaster against the wall."""
+    dx = (x1 - x0) / nx
+    xs = [x0 + i * dx for i in range(nx + 1)]
     w, d = 0.42, 0.16
-    for i in range(1, nx):
-        for j in range(ny):
-            for m in arch_band(dy, C_RISE, w, d):
-                part.add(translate(m, x0 + i * dx - w / 2, y0 + (j + 0.5) * dy, C_SPRING), collide=False)
-    for j in range(1, ny):
+    for ya, yb in zip(ys, ys[1:]):
+        for i in range(nx):
+            part.add(translate(groin_vault(yb - ya, dx, C_RISE, "round", PLASTER, n=10), xs[i], (ya + yb) / 2, C_SPRING), collide=False)
+            if i:
+                for m in arch_band(yb - ya, C_RISE, w, d):
+                    part.add(translate(m, xs[i] - w / 2, (ya + yb) / 2, C_SPRING), collide=False)
+    for y in ys[1:-1]:
         for i in range(nx):
             for m in arch_band(dx, C_RISE, w, d):
-                part.add(place(translate(m, -w / 2, 0, 0), 90, (x0 + (i + 0.5) * dx, y0 + j * dy, C_SPRING)), collide=False)
-    for i in range(1, nx):
-        for j in range(1, ny):
-            crypt_column(part, x0 + i * dx, y0 + j * dy)
+                part.add(place(translate(m, -w / 2, 0, 0), 90, (xs[i] + dx / 2, y, C_SPRING)), collide=False)
+        for x in xs[1:-1]:
+            crypt_column(part, x, y)
+        for x, s in ((x0, 1), (x1, -1)):
+            crypt_respond(part, x, y, s, 0)
+    for x in xs[1:-1]:
+        for y, s in ((ys[0], 1), (ys[-1], -1)):
+            crypt_respond(part, x, y, 0, s)
+
+
+def even(a, b, n):
+    return [a + (b - a) * k / n for k in range(n + 1)]
+
+
+def crypt_respond(part, x, y, sx, sy):
+    """A pilaster against a crypt wall at (x, y); (sx, sy) points into the room."""
+    for half, out, za, zb in ((0.33, 0.3, 0.0, 0.18), (0.25, 0.22, 0.18, C_SPRING - 0.17), (0.33, 0.3, C_SPRING - 0.17, C_SPRING + 0.03)):
+        xa, xb = sorted((x - 0.05 * sx, x + out * sx)) if sx else (x - half, x + half)
+        ya, yb = sorted((y - 0.05 * sy, y + out * sy)) if sy else (y - half, y + half)
+        part.add(kit.box(xa, xb, ya, yb, za, zb, PIER), collide=False)
+        if za == 0.0:
+            part.colliders.append((xa, xb, ya, yb, OVER))
 
 
 def crypt_column(part, x, y):
@@ -179,6 +198,7 @@ def crypt_column(part, x, y):
                        16, PIER, center=(x, y)), collide=False)
     part.add(abbey._cushion(x, y, r, 0.44, 0.44, C_SPRING - 0.7, C_SPRING - 0.16), collide=False)
     part.add(kit.box(x - 0.5, x + 0.5, y - 0.5, y + 0.5, C_SPRING - 0.17, C_SPRING + 0.03, PIER), collide=False)
+    part.add(kit.box(x - 0.22, x + 0.22, y - 0.22, y + 0.22, C_SPRING, C_SPRING + 0.75, PLASTER), collide=False)  # the arches' common foot
     part.colliders.append((x - 0.45, x + 0.45, y - 0.45, y + 0.45, OVER))
 
 
@@ -275,8 +295,10 @@ def _nave(p):
     mids = [(i + 0.5) * BAY for i in range(BAYS)]
     # arcade wall: the piers are what the openings leave; the last bay, beside the stairs, is closed
     ops = [Opening(u - ARCADE_W / 2, ARCADE_W, 0, ARCADE_SPRING - NAVE_Z, "round") for u in mids[:-1]]
-    m = _wall(p, length, NAVE_Z, GIANT_TOP, Y_W - HALF - 0.4, ops, 0, (X_NAVE, HALF + 0.4))
+    split = AISLE_CROWN + 0.3  # two pieces: under the aisle vault the outer face is indoors, over it outdoors
+    m = _wall(p, length, NAVE_Z, split, Y_W - HALF - 0.4, ops, 0, (X_NAVE, HALF + 0.4))
     m.tag = "round-arch"
+    _wall(p, length, split, GIANT_TOP, Y_W - HALF - 0.4, [], 0, (X_NAVE, HALF + 0.4), bottom=split)
     for u in mids[:-1]:
         for s in (-1, 1):
             x = X_NAVE + u + s * ARCADE_W / 2
@@ -374,7 +396,7 @@ def _transept(p):
         ops += _windows(p, "transept-n-n", (w, hh, sill), 0, [5.9, 13.1], WALL, 0, o)
     _wall(p, X_TE - X_TW, 0, WALL_TOP, WALL, ops, 0, (X_TW, Y_T))
     o = (X_CHOIR, Y_T, 0.0)
-    ops = _windows(p, "transept-n-crypt", C_WIN, 0, [7 / 3], WALL, -90, o)
+    ops = _windows(p, "transept-n-crypt", C_WIN, 0, [(Y_T - ARM_Y[-2]) / 2], WALL, -90, o)
     ops += _windows(p, "transept-n-e", (1.6, 4.4, 9.8), 0, [2.4], WALL, -90, o)
     ops += _windows(p, "transept-n-e", (1.6, 4.6, 24.4), 0, [2.4], WALL, -90, o)
     _wall(p, Y_T - Y_W, 0, WALL_TOP, WALL, ops, -90, (X_CHOIR, Y_T))
@@ -416,14 +438,14 @@ def _choir(p):
 
 def _crypt_half(p):
     x0, x1 = X_CROSS + PODIUM, X_CHOIR
-    crypt_hall(p, x0, x1, 3, 9.0, Y_T, 3)
+    crypt_hall(p, x0, x1, 3, ARM_Y)
     dx = (x1 - x0) / 3
     doors = [Opening((i + 0.5) * dx - 1.3, 2.6, 0, 2.4, "round") for i in range(3)]
     m, fps = placed_wall(x1 - x0, OVER, 1.5, doors, STONE, 0, (x0, 7.5, 0.0))
     p.add(m, collide=False)
     p.colliders.extend((*f, OVER) for f in fps)
-    for k in range(3):  # three altars against the arm's east wall
-        y = 9.0 + (k + 0.5) * 14 / 3
+    for ya, yb in zip(ARM_Y, ARM_Y[1:]):  # three altars against the arm's east wall
+        y = (ya + yb) / 2
         for m in furnish.altar("block", X_CHOIR - 1.0, X_CHOIR - 0.1, y - 0.7, y + 0.7, 1.0, against="x1"):
             p.solid(m)
     p.up(kit.box(X_CROSS, X_CHOIR, 0.0, Y_T, OVER, CHOIR_Z, FLAG))
@@ -498,8 +520,8 @@ def _middle(c):
     p.add(gable_roof(mid + 8.8, X_APSE, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE), collide=False)
 
     # crypt: under the crossing, the wall to the choir crypt, the choir crypt, the wall to its apse
-    crypt_hall(p, X_CROSS + PODIUM, X_CHOIR, 3, -7.5, 7.5, 3)
-    crypt_hall(p, X_CHOIR + 1.5, X_APSE - 1.0, 3, -HALF, HALF, 3)
+    crypt_hall(p, X_CROSS + PODIUM, X_CHOIR, 3, even(-7.5, 7.5, 3))
+    crypt_hall(p, X_CHOIR + 1.5, X_APSE - 1.0, 3, even(-HALF, HALF, 3))
     for x, half in ((X_CHOIR + 1.48, 7.5), (X_APSE, HALF)):
         t = 1.5 if half > HALF else 1.0
         pitch = 2 * half / 3
