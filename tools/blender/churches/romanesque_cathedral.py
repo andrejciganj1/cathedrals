@@ -200,9 +200,9 @@ def crypt_respond(part, x, y, sx, sy):
 def crypt_column(part, x, y):
     r = C_SHAFT
     part.add(kit.box(x - 0.48, x + 0.48, y - 0.48, y + 0.48, 0, 0.18, PIER), collide=False)
-    part.add(kit.lathe([(0, 0.18), (0.46, 0.18), (0.46, 0.28), (r, 0.42), (r, C_SPRING - 0.68), (0, C_SPRING - 0.68)],
+    part.add(kit.lathe([(0, 0.18), (0.46, 0.18), (0.46, 0.28), (r, 0.42), (r, C_SPRING - 0.6), (0, C_SPRING - 0.6)],
                        16, PIER, center=(x, y)), collide=False)
-    part.add(abbey._cushion(x, y, r, 0.44, 0.44, C_SPRING - 0.7, C_SPRING - 0.16), collide=False)
+    part.add(abbey._cushion(x, y, r + 0.02, 0.44, 0.44, C_SPRING - 0.7, C_SPRING - 0.16), collide=False)
     part.add(kit.box(x - 0.5, x + 0.5, y - 0.5, y + 0.5, C_SPRING - 0.17, C_SPRING + 0.03, PIER), collide=False)
     part.add(kit.box(x - 0.22, x + 0.22, y - 0.22, y + 0.22, C_SPRING, C_SPRING + 0.75, PLASTER), collide=False)  # the arches' common foot
     part.colliders.append((x - 0.45, x + 0.45, y - 0.45, y + 0.45, OVER))
@@ -268,13 +268,13 @@ def tower(part, box, levels, open_from, cap_z, tag, inner):
     part.add(cap, collide=False)
 
 
-def side_relief(x0, x1, y, z0, z1, band_z, pitch):
-    """Pilaster strips and a Lombard band on a wall face looking to +y between x0 and x1."""
+def side_relief(x0, x1, y, z0, z1, band_z, pitch, at=None):
+    """Pilaster strips and a Lombard band on a wall face looking to +y between x0 and x1, every
+    `pitch` or at the positions `at`."""
     n = max(1, round((x1 - x0) / pitch))
     # built for a -x face along y, turned so that local -x faces +y: (x, y) -> (y, -x)
     parts = [lombard(x0, x1, band_z, -y)]
-    for k in range(n + 1):
-        c = x0 + k * (x1 - x0) / n
+    for c in at or even(x0, x1, n):
         a, b = max(x0, c - 0.4), min(x1, c + 0.4)
         parts.append(rr.pilaster_strip(a, b, z0, z1, -y, PIER, proud=0.2))
     return rotate_z(merge(parts, PIER), -90)
@@ -394,6 +394,9 @@ def _transept(p):
     ops += _windows(p, "transept-n-w", (w, h, 24.4), NAVE_Z, [6.75], WALL, 90, o)
     ops += _windows(p, "transept-n-w", (1.6, 4.2, 10.0), NAVE_Z, [11.3], WALL, 90, o)
     _wall(p, Y_T - Y_W, NAVE_Z, WALL_TOP, WALL, ops, 90, (X_CROSS, Y_W))
+    # the wall's west face is indoors under the aisle vault and outdoors over it: plaster on a skin of its own
+    m, _ = placed_wall(Y_AI - Y_W, AISLE_CROWN - NAVE_Z, 0.04, [Opening(0.5, 6.4, 0, 10.8 - NAVE_Z, "round")], STONE, 90, (X_TW, *o[1:]))
+    p.add(m, collide=False)
     p.solid(kit.box(X_TW, X_CROSS, Y_AI, Y_T, 0, NAVE_Z, STONE))
     # end wall and east wall, down to the crypt
     o = (X_TW, Y_T, 0.0)
@@ -422,7 +425,7 @@ def _transept(p):
     roof = gable_roof(8.8, Y_T + WALL, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE)
     p.add(place(roof, 90, (mid, 0, 0)), collide=False)
     p.add(gallery_relief(X_TW, X_TE, Y_T + WALL, WALL_TOP - 3.2), collide=False)
-    p.add(side_relief(X_TW, X_TE, Y_T + WALL, 0.0, WALL_TOP - 3.2, WALL_TOP - 3.25, 6.33), collide=False)
+    p.add(side_relief(X_TW, X_TE, Y_T + WALL, 0.0, WALL_TOP - 3.2, WALL_TOP - 3.25, 6.33, at=(X_TW, 99.3, 102.7, X_TE)), collide=False)
     # side altar against the east wall of the arm
     for m in furnish.altar("block", X_CHOIR - 1.1, X_CHOIR - 0.1, 11.2, 13.2, 1.05, against="x1"):
         p.up(translate(m, 0, 0, CHOIR_Z))
@@ -476,7 +479,7 @@ def _middle(c):
         p.solid(kit.box(X_STAIR, X_PIT, ya, yb, 0, NAVE_Z, FLAG))
     for k in range(1, 18):
         x = X_STAIR + (k - 1) * 0.3
-        p.solid(kit.box(x, x + 0.3, -STAIR_HALF, STAIR_HALF, 0, NAVE_Z + k * RISER, FLAG))
+        p.solid(kit.box(x, x + 0.3, -STAIR_HALF, STAIR_HALF, 0, NAVE_Z + k * RISER, "altar"))
 
     # west wall with door and window; the wall between vestibule and nave, open below and above
     o = (WALL, -Y_W, NAVE_Z)
@@ -557,6 +560,13 @@ def _middle(c):
                 p.add(translate(lamp, x, y, 0), collide=False)
                 c.lamps.append((x, y, q[2]))
                 c.day_lamps.append((x, y, q[2] + 0.09, 3.0))  # three wicks, over the bowl's own shadow
+    for y in (13.0, -13.0):  # over each crypt stair, from the vault of the last aisle bay
+        lamp, q = furnish.hanging_lamp(5.4, AISLE_CROWN, radius=0.12)
+        p.add(translate(lamp, 89.75, y, 0), collide=False)
+        c.lamps.append((89.75, y, q[2]))
+        c.day_lamps.append((89.75, y, q[2] + 0.14, 8.0))
+    for x in (111.5, 119.4):  # the towers leave the choir without windows
+        crown_of_light(c, p, x, 0.0, CHOIR_Z + 6.6, CROWN)
     furnishing(c, p)
     for m, collide in p.meshes:
         c.add(m, collide)
@@ -669,6 +679,25 @@ def _apse(c):
     c.windows.extend(p.windows)
 
 
+def crown_of_light(c, p, x, y, z, z_top, r=1.4, n=12):
+    """A brass hoop with n oil lights on three stays and a rod. (An assumption of the trial: needs a cited fact
+    before it goes live.)"""
+    ring = [(r - 0.03, z), (r + 0.03, z), (r + 0.03, z + 0.22), (r - 0.03, z + 0.22), (r - 0.03, z)]
+    parts = [kit.lathe(ring, 24, furnish.METAL)]
+    hub = z + 2.2
+    for i in range(n):
+        a = 2 * math.pi * (i + 0.5) / n
+        q = (r * math.cos(a), r * math.sin(a))
+        if i % 4 == 0:
+            parts.append(kit.arc_beam((*q, z + 0.2), (0.0, 0.0, hub), 0.0, 0.025, 0.025, furnish.METAL, n=1))
+        parts.append(kit.lathe([(0.0, z + 0.2), (0.03, z + 0.2), (0.06, z + 0.28), (0.06, z + 0.31), (0.0, z + 0.31)], 8, furnish.METAL, center=q))
+        c.lamps.append((x + q[0], y + q[1], z + 0.33))
+        if i % 3 == 0:  # the bake takes three lights as one
+            c.day_lamps.append((x + q[0], y + q[1], z + 0.45, 9.0))
+    parts.append(kit.box(-0.02, 0.02, -0.02, 0.02, hub - 0.03, z_top, furnish.METAL))
+    p.add(translate(merge(parts, material=furnish.METAL), x, y, 0), collide=False)
+
+
 def furnishing(c, p):
     def up(ms, x=0.0, y=0.0):
         for m in ms:
@@ -771,8 +800,21 @@ def compose():
     return c
 
 
+def indoors(p):
+    """Is the face with centroid p indoors? The interior boxes, less what they reach through a round or thin wall."""
+    x, y, z = p
+    if abs(x - X_TW) < 0.02 and z > NAVE_Z:  # the transept's west face (its skin under the aisle vault is separate)
+        return False
+    if z > WALL_TOP and max(abs((x - (X_CROSS + X_CHOIR) / 2) * math.cos(k * math.pi / 4) + y * math.sin(k * math.pi / 4))
+                            for k in range(4)) > 8.1:  # the drum's outer faces
+        return False
+    if x > X_APSE and z > CHOIR_Z + abbey.APSE_WALL_TOP * SCALE - 0.1 and math.hypot(x - X_APSE, y) > 7.8:  # the dwarf gallery
+        return False
+    return any(all(lo[k] - 0.05 <= p[k] <= hi[k] + 0.05 for k in range(3)) for lo, hi in _BOXES)
+
+
 def build():
     c = compose()
     meshes = [m if m.uvs is not None else box_uv(m, 2.0) for m in c.meshes]
-    c.meshes = interior_split(meshes, c.interiors, {STONE: PLASTER, PIER: LIMEWASH})
+    c.meshes = interior_split(meshes, c.interiors, {STONE: PLASTER, PIER: LIMEWASH}, inside=indoors)
     return c
