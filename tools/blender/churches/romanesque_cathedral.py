@@ -265,7 +265,7 @@ def gallery_relief(x0, x1, y, z):
 def _west(p):
     """North half of the west block: tower, vestibule wall and what stands behind the tower."""
     tower(p, WEST_TOWER, (0.0, 12.0, 24.0, 36.0, 44.5, 53.0), 3, TOWER_WEST_TOP, "west-towers", (90, 180))
-    _wall(p, X_NAVE, 0, WALL_TOP, WALL, [], 0, (0.0, HALF))
+    _wall(p, X_NAVE - WALL, 0, WALL_TOP, WALL, [], 0, (WALL, HALF))  # the west wall owns the corner
     sec = [(Y_W, 0.0), (Y_AO, 0.0), (Y_AO, aisle_roof(Y_AO) - 0.15), (Y_W, aisle_roof(Y_W) - 0.15)]
     p.solid(extrude(sec, "x", WEST_TOWER[1], X_NAVE, STONE), top=math.inf)
 
@@ -500,7 +500,7 @@ def _middle(c):
     # crypt: under the crossing, the wall to the choir crypt, the choir crypt, the wall to its apse
     crypt_hall(p, X_CROSS + PODIUM, X_CHOIR, 3, -7.5, 7.5, 3)
     crypt_hall(p, X_CHOIR + 1.5, X_APSE - 1.0, 3, -HALF, HALF, 3)
-    for x, half in ((X_CHOIR + 1.5, 7.5), (X_APSE, HALF)):
+    for x, half in ((X_CHOIR + 1.48, 7.5), (X_APSE, HALF)):
         t = 1.5 if half > HALF else 1.0
         pitch = 2 * half / 3
         doors = [Opening((i + 0.5) * pitch - 1.4, 2.8, 0, 2.4, "round") for i in range(3)]
@@ -517,6 +517,15 @@ def _middle(c):
         m, q = furnish.placed(furnish.candlestick(1.3), 0, (X_APSE + 2.4, y, 0.0))
         p.solid(m)
         c.candles.append(q)
+    # oil lamps in the bays no window reaches: the towers shut the choir crypt in on both sides
+    for x0, x1, half in ((X_CROSS + PODIUM, X_CHOIR, 7.5), (X_CHOIR + 1.5, X_APSE - 1.0, HALF)):
+        for i in (0, 2):
+            for s in (-1, 1):
+                x, y = x0 + (i + 0.5) * (x1 - x0) / 3, s * 2 * half / 3
+                lamp, q = furnish.hanging_lamp(2.7, C_SPRING + C_RISE, radius=0.08)
+                p.add(translate(lamp, x, y, 0), collide=False)
+                c.lamps.append((x, y, q[2]))
+                c.day_lamps.append((x, y, q[2] + 0.09, 3.0))  # three wicks, over the bowl's own shadow
     furnishing(c, p)
     for m, collide in p.meshes:
         c.add(m, collide)
@@ -527,7 +536,7 @@ def _middle(c):
 def crossing_tower(p):
     mid = (X_CROSS + X_CHOIR) / 2
     a, t, z0, z1 = 6.6, 1.6, 35.95, 51.0  # drum: inner apothem, wall, foot, top
-    for z, zt, reach in ((33.6, 34.9, 12.4), (34.8, 36.1, 10.8), (36.0, 42.7, a * math.sqrt(2))):  # corbelled squinches; the
+    for z, zt, reach in ((33.6, 34.9, 12.4), (34.8, 36.1, 10.8), (36.0, 42.7, (a + 0.3) * math.sqrt(2))):  # corbelled squinches; the
             # last also makes the square foot of the tower that the four roofs run against
         for sx in (-1, 1):
             for sy in (-1, 1):
@@ -653,7 +662,7 @@ def furnishing(c, p):
     beam, rood, cups, flames = furnish.rood_beam(2 * HALF, 14.0, furnish.painted_cross(abbey.ROOD, "rood"), width=0.4, depth=0.45, lights=3)
     for m in (beam, rood, cups):
         p.add(place(m, -90, (84.25, HALF, 0.0)), collide=False)
-    c.lamps = [abbey.place_point(q, -90, (84.25, HALF, 0.0)) for q in flames]
+    c.lamps += [abbey.place_point(q, -90, (84.25, HALF, 0.0)) for q in flames]
     stone, lid = furnish.font("tub", 0.8, 0.95)
     p.solid(translate(stone, 22.0, -4.4, NAVE_Z))
     p.add(translate(lid, 22.0, -4.4, NAVE_Z), collide=False)

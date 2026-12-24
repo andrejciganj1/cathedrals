@@ -1317,7 +1317,7 @@ def bake_geometry(objs, images, timings):
     return out
 
 
-def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron, info, wctx=None, night=None, rooms=(), quality=0):
+def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron, info, wctx=None, night=None, rooms=(), quality=0, day_lamps=()):
     """bake_lightmaps for full light: three passes, log encoding, and the apron. Same splitting, smoothing
     and interiorAmbient as bake_lightmaps. wctx: weather.factor's context (weather_context); the
     weathering multiplies each church texel's irradiance after the ambient is measured (the page shows
@@ -1325,7 +1325,8 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     ambient). night: {"church", "cid"} to bake the night light sets too (bake_night), on the same
     unwrap and after the day's passes, which it leaves untouched; filled with "sets" (manifest
     lightSets) and "apron" (the night apron's info). rooms: Church.rooms; each one's own day ambient goes
-    to info["rooms"] and its faces take no part in the church's. quality: WebP quality of the maps."""
+    to info["rooms"] and its faces take no part in the church's. quality: WebP quality of the maps.
+    day_lamps: Church.day_lamps."""
     quality = quality or LOG_WEBP_QUALITY
     room_boxes = [b for _, boxes, _ in rooms for b in boxes]
     room_samples = {name: [] for name, _, _ in rooms}
@@ -1371,14 +1372,33 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     if not quick and SUN_SAMPLE_SCALE != 1.0:
         s_sun = max(1, round(s_sun * SUN_SAMPLE_SCALE))
         log(f"sun samples scaled by {SUN_SAMPLE_SCALE}: sun direct {s_sun}")
+    sky_strength = bg.inputs["Strength"].default_value
+    lamps = []
+    if day_lamps:  # lit in the indirect pass and in a direct pass of their own (with the sun in it they come out in flecks)
+        sun.hide_render = True
+        bg.inputs["Strength"].default_value = 0.0
+        per_watt = point_probe(16 if quick else PROBE_SAMPLES)
+        lamps = [add_fire(f"bake_day_lamp_{i}", (x, y, z + LAMP_FLAME), cd * fulllight.CANDELA / per_watt, fulllight.NIGHT_FIRE_COLOR)
+                 for i, (x, y, z, cd) in enumerate(day_lamps)]
+        sun.hide_render = False
+        bg.inputs["Strength"].default_value = sky_strength
+        log(f"{len(lamps)} lamps lit by day")
     indirect = bake_pass(every, images, {"INDIRECT"}, s_ind, timings, label="indirect")
-    sun.hide_render = True
+    for ob in (sun, *lamps):
+        ob.hide_render = True
     sky_direct = bake_pass(every, images, {"DIRECT"}, s_dir, timings, label="sky direct")
     sun.hide_render = False
-    sky_strength = bg.inputs["Strength"].default_value
     bg.inputs["Strength"].default_value = 0.0
     sun_direct = bake_pass(every, images, {"DIRECT"}, s_sun, timings, label="sun direct")
+    if lamps:
+        sun.hide_render = True
+        for ob in lamps:
+            ob.hide_render = False
+        for name, px in bake_pass(every, images, {"DIRECT"}, s_dir, timings, label="day lamps direct").items():
+            sun_direct[name][..., :3] += px[..., :3]
+        sun.hide_render = False
     bg.inputs["Strength"].default_value = sky_strength
+    remove_fires(lamps)
     nb = bake_night(objs, images, target, apron, quick, sun, night, timings, (s_ind, s_dir, s_sun)) if night else None
     if nb:
         night["sets"] = {fulllight.night_set(look): {"look": look, "lightmaps": {}, "ambient": []} for look in fulllight.NIGHT_LOOKS}
@@ -1570,6 +1590,25 @@ FIRE_RADIUS = 0.01  # m: a flame as a light source
 FIRE_SMOOTH_STEPS = 2  # masked diffusion on the fires' direct pass, as the sun's
 
 
+def add_fire(name, p, watts, color):
+    """A flame as a point light at p."""
+    ld = bpy.data.lights.new(name, "POINT")
+    ld.energy = watts
+    ld.color = color
+    ld.shadow_soft_size = FIRE_RADIUS
+    lamp = bpy.data.objects.new(name, ld)
+    lamp.location = p
+    bpy.context.scene.collection.objects.link(lamp)
+    return lamp
+
+
+def remove_fires(lamps):
+    for lamp in lamps:
+        ld = lamp.data
+        bpy.data.objects.remove(lamp, do_unlink=True)
+        bpy.data.lights.remove(ld)
+
+
 def point_probe(samples):
     """Irradiance (luminance) one metre under a white point light of 1 W, on a small level plane
     facing it, far above everything (DIRECT bake; the caller has switched every other light off)."""
@@ -1674,16 +1713,7 @@ def bake_night(objs, images, target, day_apron, quick, sun, night, timings, samp
     t0 = time.time()
     sun.hide_render = True
     per_watt = point_probe(16 if quick else PROBE_SAMPLES)
-    lamps = []
-    for i, (p, cd, color) in enumerate(fire_points(c)):
-        ld = bpy.data.lights.new(f"bake_fire_{i}", "POINT")
-        ld.energy = cd / per_watt
-        ld.color = color
-        ld.shadow_soft_size = FIRE_RADIUS
-        lamp = bpy.data.objects.new(f"bake_fire_{i}", ld)
-        lamp.location = p
-        sc.collection.objects.link(lamp)
-        lamps.append(lamp)
+    lamps = [add_fire(f"bake_fire_{i}", p, cd / per_watt, color) for i, (p, cd, color) in enumerate(fire_points(c))]
     log(f"night: {len(lamps)} fires; a 1 W point light gives {per_watt:.6g} at 1 m")
     # an electric lamp shines through its glass: the glass casts no shadow in these passes
     glass = [ob for ob in objs if c.electric and ob.data.materials[0].name == c.electric_glass]
@@ -1706,10 +1736,7 @@ def bake_night(objs, images, target, day_apron, quick, sun, night, timings, samp
         ob.visible_shadow = True
 
     # back to the day's scene (nothing bakes after this, but the export must find it as it was)
-    for lamp in lamps:
-        ld = lamp.data
-        bpy.data.objects.remove(lamp, do_unlink=True)
-        bpy.data.lights.remove(ld)
+    remove_fires(lamps)
     gm = ground.data.materials[0]
     bpy.data.objects.remove(ground, do_unlink=True)
     bpy.data.materials.remove(gm)
@@ -2004,7 +2031,7 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
         night = {"church": c, "cid": cid} if c.night else None
         lightmaps, bake_stats, lit, ambient = bake_lightmaps_full(lit, out_dir, quick, sun, bg, hidden, c.interiors,
                                                                   apron, full_info, weather_context(c), night,
-                                                                  c.rooms, c.light_quality)
+                                                                  c.rooms, c.light_quality, c.day_lamps)
     else:
         lightmaps, bake_stats, lit, ambient = bake_lightmaps(lit, out_dir, quick, sun, hidden, c.interiors)
     log(f"lightmaps total {time.time() - t_bake:.0f} s")

@@ -57,6 +57,8 @@ class Church:
     panel: tuple = (0.0, 0.0, 0.0)
     candles: list = field(default_factory=list)  # (x, y, z): wax candle and PointLight in the page
     lamps: list = field(default_factory=list)  # (x, y, z): flame and halo only, no PointLight
+    day_lamps: list = field(default_factory=list)  # (x, y, z, candelas): lamps whose light is baked by day too
+    #                                                (a room no window reaches); each also stands in `lamps`
     lanterns: list = field(default_factory=list)  # (x, y, z, (wx, wy)): a lantern's flame by a portal and
     #                                               the unit plan direction from it to the wall it hangs
     #                                               on; lit at night only (baked), drawn by the page
