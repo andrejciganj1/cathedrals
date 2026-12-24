@@ -64,7 +64,7 @@ AISLE_WIN = (1.4, 3.6, 7.0)
 # --- crypt ---
 C_SPRING, C_RISE = 2.7, 2.3
 C_SHAFT = 0.34
-C_WIN = (0.7, 1.3, 2.3)
+C_WIN = (1.0, 1.9, 1.9)
 
 SCALE = HALF / abbey.APSE_R  # 1.4: the abbey apse's wall of 1.8 m becomes 2.52 m
 WEST_TOWER = (0.0, 8.5, 9.5, 18.0)
@@ -203,9 +203,10 @@ def _around(relief, box, deg):
     return rr._around_center(relief, (x0 + x1) / 2, (y0 + y1) / 2, deg)
 
 
-def tower(part, box, levels, open_from, cap_z, tag, faces):
+def tower(part, box, levels, open_from, cap_z, tag, inner):
     """Square tower: storeys between `levels`, solid below levels[open_from], hollow with paired openings
-    above it; pilasters, Lombard bands and string courses on the free `faces` (degrees from west)."""
+    above it; pilasters, Lombard bands and string courses, on the faces `inner` (degrees from
+    west: 90 is the south face) only above the solid part."""
     x0, x1, y0, y1 = box
     side, t = x1 - x0, 1.1
     solid = levels[open_from]
@@ -221,17 +222,20 @@ def tower(part, box, levels, open_from, cap_z, tag, faces):
             m.tag = tag
             part.add(m, collide=False)
         part.add(kit.box(x0 + 0.5, x1 - 0.5, y0 + 0.5, y1 - 0.5, a - 0.2, a + 0.1, STONE), collide=False)
-    for deg in faces:
+    for deg in (0, 90, 180, 270):
         dz = 0.01 if deg in (90, 270) else 0.0
         parts = []
         for k, (a, b) in enumerate(zip(levels, levels[1:])):
+            if deg in inner and k < open_from:
+                continue  # built against the church
             for ya, yb in ((y0 + 0.05, y0 + 0.75), (y1 - 0.75, y1 - 0.05)):
                 parts.append(rr.pilaster_strip(ya, yb, a + 0.02, b - 0.2, x0, PIER, proud=0.18))
             parts.append(lombard(y0 + 0.7, y1 - 0.7, b - 0.05 + dz, x0))
             parts.append(rr.gr.string_course(y0 - 0.05, y1 + 0.05, b - 0.06 + dz, x0, PIER, proud=0.26, height=0.4))
             if k < open_from and k:
                 parts.append(arches(y0 + 0.7, y1 - 0.7, 3, a + 0.4, b - 2.6, b - 0.8, x0, 1.7, 0.14, n=12))
-        parts.append(rr.gr.plinth(y0 - 0.05, y1 + 0.05, x0, PIER, proud=0.3, height=0.9 + dz))
+        if deg not in inner:
+            parts.append(rr.gr.plinth(y0 - 0.05, y1 + 0.05, x0, PIER, proud=0.3, height=0.9 + dz))
         part.add(_around(merge(parts, PIER), box, deg), collide=False)
     cap = translate(kit.spire(side / 2 + 0.35, cap_z - levels[-1], TILE, sides=4), (x0 + x1) / 2, (y0 + y1) / 2, levels[-1])
     cap.tag = tag
@@ -260,7 +264,7 @@ def gallery_relief(x0, x1, y, z):
 
 def _west(p):
     """North half of the west block: tower, vestibule wall and what stands behind the tower."""
-    tower(p, WEST_TOWER, (0.0, 12.0, 24.0, 36.0, 44.5, 53.0), 3, TOWER_WEST_TOP, "west-towers", (0, 90, 270, 180))
+    tower(p, WEST_TOWER, (0.0, 12.0, 24.0, 36.0, 44.5, 53.0), 3, TOWER_WEST_TOP, "west-towers", (90, 180))
     _wall(p, X_NAVE, 0, WALL_TOP, WALL, [], 0, (0.0, HALF))
     sec = [(Y_W, 0.0), (Y_AO, 0.0), (Y_AO, aisle_roof(Y_AO) - 0.15), (Y_W, aisle_roof(Y_W) - 0.15)]
     p.solid(extrude(sec, "x", WEST_TOWER[1], X_NAVE, STONE), top=math.inf)
@@ -398,7 +402,7 @@ def _transept(p):
 
 def _choir(p):
     _wall(p, X_APSE - X_CHOIR, 0, WALL_TOP, WALL, [], 0, (X_CHOIR, HALF))
-    tower(p, EAST_TOWER, (0.0, 12.0, 24.0, 36.0, 47.0, 57.5), 3, TOWER_EAST_TOP, "east-towers", (0, 90, 270, 180))
+    tower(p, EAST_TOWER, (0.0, 12.0, 24.0, 36.0, 47.0, 57.5), 3, TOWER_EAST_TOP, "east-towers", (0, 90))
     for x0, x1 in ((X_CROSS - 2.0, X_CROSS), (X_CHOIR, X_CHOIR + 2.0), (X_APSE - 2.0, X_APSE)):  # responds
         m = kit.box(x0, x1, HALF - 0.6, HALF + 0.05, NAVE_Z if x1 <= X_CROSS else CHOIR_Z, SPRING - 0.9 if x0 < 115 else 17.6, PIER)
         p.solid(m) if x1 <= X_CROSS else p.up(m)
@@ -509,6 +513,10 @@ def _middle(c):
     p.add(kit.box(X_CHOIR, X_APSE + 7.0, -HALF, HALF, -0.3, 0.02, FLAG), collide=False)
     for m in furnish.altar("block", X_APSE + 2.6, X_APSE + 3.7, -1.1, 1.1, 1.05):  # the crypt's main altar
         p.solid(m)
+    for y in (1.6, -1.6):
+        m, q = furnish.placed(furnish.candlestick(1.3), 0, (X_APSE + 2.4, y, 0.0))
+        p.solid(m)
+        c.candles.append(q)
     furnishing(c, p)
     for m, collide in p.meshes:
         c.add(m, collide)
@@ -588,7 +596,7 @@ def _apse(c):
         (ax, ay), (bx, by) = V[i + 1], V[i]
         length, deg = math.hypot(bx - ax, by - ay), math.degrees(math.atan2(by - ay, bx - ax))
         o = (X_APSE + ax, ay)
-        ops = _windows(p, "crypt-apse", C_WIN, 0, [length / 2], t, deg, (*o, 0.0)) if i in abbey.APSE_WINDOW_FACETS else []
+        ops = _windows(p, "crypt-apse", C_WIN, 0, [length / 2], t, deg, (*o, 0.0)) if i % 2 == 0 else []
         m, _ = placed_wall(length, CHOIR_Z, t, ops, STONE, deg, (*o, 0.0))
         p.add(m, collide=False)
         # gallery: back wall, a floor ring is the wall's own top, colonnettes with small arches in front

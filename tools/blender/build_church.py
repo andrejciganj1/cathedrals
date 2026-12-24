@@ -1331,12 +1331,16 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     room_samples = {name: [] for name, _, _ in rooms}
     os.makedirs(os.path.join(out_dir, "lightmaps"), exist_ok=True)
     images, timings, stats = {}, {}, {}
+    shared = {}  # light zones share a material, but each bakes into its own image: a copy each for the bake
 
     def target(ob, w, h):
         img = bpy.data.images.new(f"lm_{ob.name}", w, h, alpha=True, float_buffer=True)
         img.colorspace_settings.name = "Linear Rec.709"
         images[ob.name] = img
         mat = ob.data.materials[0]
+        if ob.name in ZONE_DENSITY:
+            shared[ob.name] = mat
+            mat = ob.data.materials[0] = mat.copy()
         node = mat.node_tree.nodes.new("ShaderNodeTexImage")
         node.name = "bake_target"
         node.image = img
@@ -1379,6 +1383,12 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     if nb:
         night["sets"] = {fulllight.night_set(look): {"look": look, "lightmaps": {}, "ambient": []} for look in fulllight.NIGHT_LOOKS}
         stats[nb["apron"].name] = {"size": list(nb["px"])}
+
+    for ob in objs:
+        if ob.name in shared:
+            copy = ob.data.materials[0]
+            ob.data.materials[0] = shared[ob.name]
+            bpy.data.materials.remove(copy)
 
     def passes(name):
         ind, sdir, sund = indirect[name], sky_direct[name], sun_direct[name]
@@ -1425,7 +1435,8 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
             stats[ob.name]["weatherMin"] = round(float(mult[m].min()), 3) if m.any() else None
             stats[ob.name]["weatherMean"] = round(float(mult[m].mean()), 4) if m.any() else None
         mat = ob.data.materials[0]
-        mat.node_tree.nodes.remove(mat.node_tree.nodes["bake_target"])
+        if ob.name not in shared:
+            mat.node_tree.nodes.remove(mat.node_tree.nodes["bake_target"])
         bpy.data.images.remove(images[ob.name])
 
         # brightness split as in bake_lightmaps (faces at most 1/DIM_SPLIT of the p99 go to `_dim`)
