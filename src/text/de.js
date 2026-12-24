@@ -176,7 +176,7 @@ export const TEXT = {
     assetCredit: "Bilder, Scans und Modelle",
     assetChanged: "Für das Spiel wurden sie beschnitten, verkleinert oder in die Texturen der Kirche eingerechnet.",
     assetShareAlike: "Was aus den Werken unter CC BY-SA entstanden ist, wird unter derselben Lizenz weitergegeben.",
-    churchLoadFailed: "Eine Kirche konnte nicht geladen werden. Ohne Verbindung öffnen sich nur die Epochen vollständig, die in den Einstellungen offline gespeichert wurden.",
+    churchLoadFailed: "Eine Kirche konnte nicht geladen werden. Ohne Verbindung lassen sich nur Epochen öffnen, die du auf diesem Gerät schon besucht hast.",
     close: "E oder Esc  Schließen",
     score: "Quiz {correct}/{total}",
     menuTitle: "Epochen",

@@ -168,7 +168,7 @@ export const TEXT = {
     assetCredit: "Slike, skenovi i modeli",
     assetChanged: "Za igru su izrezani, smanjeni ili zapečeni u teksture crkve.",
     assetShareAlike: "Ono što je izrađeno od djela pod licencom CC BY-SA dijeli se pod istom licencom.",
-    churchLoadFailed: "Crkva se nije mogla učitati. Bez internetske veze potpuno se otvaraju samo razdoblja spremljena za rad bez interneta u Postavkama.",
+    churchLoadFailed: "Crkva se nije mogla učitati. Bez internetske veze mogu se otvoriti samo razdoblja koja su već posjećena na ovom uređaju.",
     close: "E ili Esc  Zatvori",
     score: "Kviz {correct}/{total}",
     menuTitle: "Razdoblja",
