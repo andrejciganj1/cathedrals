@@ -141,11 +141,17 @@ def roof_skin(m):
 
 
 def gable_roof(x0, x1, y0, y1, z_eave, z_ridge, overhang, material):
-    """kit.gable_roof as a skin, with the undersides of its eaves, which are seen from the ground."""
+    """kit.gable_roof as a skin, with the undersides of its overhangs, which are seen from the ground."""
     roof = roof_skin(kit.gable_roof(x0, x1, y0, y1, z_eave, z_ridge, overhang, material))
     zo = z_eave - overhang * (z_ridge - z_eave) / ((y1 - y0) / 2)
-    return merge([roof] + [extrude([(y, z_eave - ROOF_T), (y + s * overhang, zo - ROOF_T), (y + s * overhang, zo - ROOF_T + 0.05),
-                                    (y, z_eave - ROOF_T + 0.05)], "x", x0, x1, material) for y, s in ((y0, -1), (y1, 1))])
+    lo, ym = z_eave - ROOF_T, (y0 + y1) / 2
+    parts = [roof]
+    for y, s in ((y0, -1), (y1, 1)):
+        yo, zl = y + s * overhang, zo - ROOF_T
+        parts.append(extrude([(y, lo), (yo, zl), (yo, zl + 0.05), (y, lo + 0.05)], "x", x0, x1, material))
+        verge = [(yo, zl), (ym, z_ridge - ROOF_T), (ym, z_ridge - ROOF_T + 0.05), (yo, zl + 0.05)]  # over the gable ends
+        parts += [extrude(verge, "x", xa, xb, material) for xa, xb in ((x0 - overhang, x0), (x1, x1 + overhang))]
+    return merge(parts)
 
 
 def groin_vault(*args, **kw):
