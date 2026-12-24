@@ -178,7 +178,7 @@ export const TEXT = {
     assetCredit: "Images, scans et modèles",
     assetChanged: "Pour le jeu, ils ont été recadrés, redimensionnés ou intégrés aux textures de l'église.",
     assetShareAlike: "Ce qui est tiré des œuvres sous CC BY-SA est partagé sous la même licence.",
-    churchLoadFailed: "Une église n'a pas pu être chargée. Sans connexion, seules les périodes enregistrées pour le hors-ligne dans les Réglages s'ouvrent entièrement.",
+    churchLoadFailed: "Une église n'a pas pu être chargée. Sans connexion, seules les périodes déjà visitées sur cet appareil peuvent s'ouvrir.",
     close: "E ou Échap  Fermer",
     score: "Quiz {correct}/{total}",
     menuTitle: "Périodes",
