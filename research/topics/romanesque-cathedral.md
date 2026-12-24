@@ -52,6 +52,9 @@ What a cathedral of about 1100 had that the game's present Romanesque church, an
 ### Plan, size and towers
 - F34: Speyer Cathedral is 134 m long, from the entrance steps to the outside of the east apse. [S15]
 - F35: The nave of Speyer is 14 m wide inside and 33 m high to the top of its vaults. [S15]
+- F63: The spires of Speyer are 71.2 m high in the east and 65.6 m in the west; the western ones belong to the west block of the 1850s. [S15, S13]
+- F64: At Speyer a dwarf gallery runs round the building just below the roofline. [S15]
+- F65: The nave of Speyer has six large vaults. [S25]
 - F36: Durham Cathedral is 143 m long today, with its 13th-century east end. [S16, S17]
 - F59: The nave of Durham is 22 m high. [S16]
 - F37: The nave of Durham is 32 ft 4 in (about 9.9 m) wide between the arcades, and 81 ft 1 in (about 24.7 m) with the aisles. [S17]
@@ -104,6 +107,7 @@ All opened on 2026-12-24 with a web reader that returns excerpts and paraphrases
 - S22: Wikipedia, "Zadar Cathedral", https://en.wikipedia.org/wiki/Zadar_Cathedral, accessed 2026-12-24.
 - S23: J. Barrow, "Vita Communis or separate houses? Where did canons live in the 10th and 11th centuries?", in Kloster und ihre Ressourcen (RessourcenKulturen 7), Tübingen, 2018, pp. 89 to 98, https://eprints.whiterose.ac.uk/135347/3/J%20Barrow%20VOR.pdf, accessed 2026-12-24 (specialist study).
 - S24: Wikipedia, "Canonical quarter", https://en.wikipedia.org/wiki/Canonical_quarter, accessed 2026-12-24.
+- S25: Speyer Cathedral, guide leaflet (German, 2016), about pp. 6 to 7, archived by edoweb, https://wayback.edoweb-rlp.de/weltweit/20241029mp_/http:/www.dom-zu-speyer.de/fileadmin/user_upload/1-0-4/Download/124-domfuehrer_20s_D-web-170120.pdf, accessed 2026-12-24 (official).
 
 ## Open questions
 - Where the bishop sat about 1100: the apse is attested at Norwich and Vic, the west choir at Augsburg, and a place behind the high altar at Canterbury (F2 to F9). Wikipedia (S2) says a place at the side of the choir became standard in the Middle Ages, marked there as needing a citation. When this changed, and how it differed by region, was not settled.
@@ -144,3 +148,4 @@ Buildings to draw on: Speyer first (crypt, transept, towers, surroundings, alrea
 | Date | Reviewer | Result | Changes |
 |------|----------|--------|---------|
 | 2026-12-24 | Claude Opus 5.6, low effort (separate session, chosen by the owner; same model as the author) | changes requested, applied | All 24 sources opened, long ones in part; no date or measurement found wrong. Reworded F2, F4, F14, F19, F36, F39, F47; split F14, F26, F36, F43, F48; added F55 to F62; five Open questions added; pilot table corrected (towers, size, throne, map limits). Still open: full citation of S7, page numbers of S6 |
+| 2026-12-24 | Claude Opus 5.6 (author) | facts added after the review | F63 to F65 and S25, for the pilot design; not yet reviewed |
