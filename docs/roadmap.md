@@ -18,9 +18,7 @@ box houses with one flat wall pattern, a hard dark-blue sky. In order of effort:
    clouds, weathered walls and roofs in every period, light streaks on church stone, and gabled houses
    with three framings in the Gothic town; houses with real windows, doors and roofs, varied by recipe,
    in every other period (`sim/houses.js`). Left: the Gothic houses are still textured boxes.
-2. In the scripts since 2026-12-23, seen when the bake of item 2 is done: facade stone with stronger tone and
-   weathering, streaks under ledges.
-   Changing `textures.py` or `weather.py` makes all eleven churches stale, so it belongs in the same batch.
+2. Facade stone with stronger tone and weathering, streaks under ledges: done with the bake of 2026-12-24.
 
 Ideas: `docs/superpowers/2026-12-12-realism-tsl-sky-learnings.md`, `2026-12-13-tokyo-vivarium-cloudlab-learnings.md`.
 
@@ -70,4 +68,3 @@ review. [Translation terms; Smaller items]
 ## The owner decides
 - A real church (Hagia Sophia in 562 is the candidate) against more depth in the eight. Recommendation:
   items 1 to 5 first. [A real church]
-- Opening the repository: on hold (2026-12-14).
