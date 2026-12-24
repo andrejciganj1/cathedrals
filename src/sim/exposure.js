@@ -106,6 +106,7 @@ export function adapt(current, target, dt, tau) {
 // its own axis-aligned `inward` [x, 0, z]), in church-local coordinates. `passage` is the box through
 // the wall, from the door threshold to the face of the nearest interior box it opens into (one that
 // spans the door's width, on the inward side); it counts as inside, since you are under the arch.
+// door.y: the threshold's height, when steps lead up to the door.
 // `threshold` is the door's outer face, the opening that exposure depth is measured from; it carries
 // the door's `inward` direction (approachWeight).
 export function doorway(door, interiors) {
@@ -115,7 +116,7 @@ export function doorway(door, interiors) {
   const s = Math.sign(inward[a]) || 1;
   const pos = [door.x, 0, door.z];
   const half = door.width / 2;
-  const into = interiors.filter((b) => b.min[1] <= 0.5 && b.min[c] <= pos[c] - half && b.max[c] >= pos[c] + half &&
+  const into = interiors.filter((b) => b.min[1] <= (door.y ?? 0) + 0.5 && b.min[c] <= pos[c] - half && b.max[c] >= pos[c] + half &&
     (s > 0 ? b.min[a] >= pos[a] : b.max[a] <= pos[a]));
   const far = into.length ? (s > 0 ? Math.min(...into.map((b) => b.min[a])) : Math.max(...into.map((b) => b.max[a]))) : pos[a];
   const y1 = into.length ? Math.min(...into.map((b) => b.max[1])) : 0;
@@ -173,11 +174,31 @@ export function exposureZones(churches, E = null) {
       openings: ds.map((d) => aabbToWorld(c.placement, d.threshold)),
       inside: E ? insideExposure(c.ambient, E, c.manifest.lighting === "full") : undefined,
     };
+    // Parts with a brightness of their own (a crypt; manifest.rooms), each measured by the build.
+    if (c.manifest.rooms && E) {
+      zone.rooms = c.manifest.rooms.map((r) => ({
+        id: r.id,
+        interiors: r.interiors.map((b) => aabbToWorld(c.placement, b)),
+        openings: r.openings.map((o) => ({ ...aabbToWorld(c.placement, o), inward: o.inward })),
+        inside: insideExposure(r.ambient, E, c.manifest.lighting === "full"),
+      }));
+    }
     interiors.push(...zone.interiors);
     openings.push(...zone.openings);
     zones.push(zone);
   }
   return { key: zonesKey(churches), interiors, openings, zones };
+}
+
+// The church's inside exposure at eye p, blended into that of a room it opens into (zone.rooms). A room
+// counts only below its own ceiling: the choir above a crypt keeps the church's exposure.
+export function roomTarget(p, zone, blend, approach = 0) {
+  let v = zone.inside;
+  for (const r of zone.rooms || []) {
+    if (p[1] > Math.max(...r.interiors.map((b) => b.max[1]))) continue;
+    v = exposureTarget(p, r.interiors, v, r.inside, blend, r.openings, approach);
+  }
+  return v;
 }
 
 // Exposure target over every church zone: the eye is in at most one church (they stand far apart),
@@ -186,7 +207,7 @@ export function exposureZones(churches, E = null) {
 export function zonesTarget(p, zones, outside, blend, approach = 0, shape = null) {
   let best = outside;
   for (const z of zones) {
-    const v = exposureTarget(p, z.interiors, outside, z.inside, blend, z.openings, approach, shape);
+    const v = exposureTarget(p, z.interiors, outside, roomTarget(p, z, blend, approach), blend, z.openings, approach, shape);
     if (Math.abs(Math.log(v / outside)) > Math.abs(Math.log(best / outside))) best = v;
   }
   return best;

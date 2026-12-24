@@ -102,6 +102,8 @@ DIFFUSE_BOUNCES = 4
 TEXELS_PER_M = 30.0  # lightmap density target (about 3 cm) before clamping to MIN..MAX size
 MIN_SIZE, MAX_SIZE = 1024, 2048
 QUICK_MAX = 1024
+ZONE_MIN_SIZE = 256  # smallest map of a church with light zones (Church.light_zone)
+ZONE_DENSITY = {}  # object name -> texels per metre, filled by build() for such a church
 HIDDEN_RAYS = 64  # hemisphere rays per face for the never-visible test
 HIDDEN_OFFSET = 0.02  # m: rays start this far off the face
 GROUND_CELL = 0.25  # m: the never-visible test asks once per cell whether the ground there is open to the sky
@@ -174,7 +176,11 @@ def use_cycles(samples, allow_cpu=False):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "METAL"
+    try:
+        prefs.compute_device_type = "METAL"
+    except TypeError:  # not a Mac: no such device type
+        if not allow_cpu:
+            raise
     prefs.get_devices()
     metal = [d for d in prefs.devices if d.type == "METAL"]
     for d in prefs.devices:
@@ -453,9 +459,10 @@ def make_bake_pane_textured_material(name, image_path, mean):
 
 # --- lightmaps ---
 
-def lightmap_size(area_m2, quick):
-    side = math.sqrt(max(area_m2, 1e-6)) * TEXELS_PER_M * 1.3  # 1.3: packing and margin overhead
-    size = MIN_SIZE
+def lightmap_size(area_m2, quick, density=None):
+    """density: texels per metre of a light zone (Church.light_density), whose maps may be smaller than MIN_SIZE."""
+    side = math.sqrt(max(area_m2, 1e-6)) * (density or TEXELS_PER_M) * 1.3  # 1.3: packing and margin overhead
+    size = ZONE_MIN_SIZE if density else MIN_SIZE
     while size < side and size < MAX_SIZE:
         size *= 2
     return min(size, QUICK_MAX) if quick else size
@@ -844,10 +851,10 @@ def fit_lightmap(ob, area, hidden, quick):
     two bake margins, so an object of many small pieces (railings, grilles, chains, carving) shrinks to
     dots or to nothing at 4 px margins and bakes black: it gets narrower margins and a larger map until
     its islands fill FIT_SHARE of the map, or else the fullest map tried (2026-12-22)."""
-    first = lightmap_size(area, quick)
+    first = lightmap_size(area, quick, ZONE_DENSITY.get(ob.name))
     tries = [(first, BAKE_MARGIN)]
     if not quick:
-        tries += [(size, 2) for size in (1024, 2048) if first <= size <= MAX_SIZE] + [(MAX_SIZE, 1)]
+        tries += [(size, 2) for size in (256, 512, 1024, 2048) if max(first, 1024 if ob.name not in ZONE_DENSITY else 0) <= size <= MAX_SIZE] + [(MAX_SIZE, 1)]
     results = []
 
     def attempt(size, margin):
@@ -942,10 +949,10 @@ def encode_lightmap(irr, covered, name="", all_hidden=False):
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
 
-def interior_face_samples(ob, irr, covered, hidden, interiors):
+def interior_face_samples(ob, irr, covered, hidden, interiors, without=()):
     """(irradiance, area) for each visible face whose centre, HIDDEN_OFFSET in front of it, lies in an
     interior box: the luminance of the smoothed irradiance, bilinear at the face's lightmap uv centroid
-    over covered texels only."""
+    over covered texels only. Faces in a box of `without` (a room with a brightness of its own) are left out."""
     h, w = covered.shape
     lum = irr @ LUMA
     me = ob.data
@@ -958,6 +965,8 @@ def interior_face_samples(ob, irr, covered, hidden, interiors):
             continue
         o = p.center + p.normal * HIDDEN_OFFSET
         if not any(lo[0] <= o.x <= hi[0] and lo[1] <= o.y <= hi[1] and lo[2] <= o.z <= hi[2] for lo, hi in interiors):
+            continue
+        if any(lo[0] <= o.x <= hi[0] and lo[1] <= o.y <= hi[1] and lo[2] <= o.z <= hi[2] for lo, hi in without):
             continue
         u, v = uv[list(p.loop_indices)].mean(axis=0) * np.array([w, h], np.float32) - 0.5
         x0, y0 = int(math.floor(u)), int(math.floor(v))
@@ -1308,14 +1317,18 @@ def bake_geometry(objs, images, timings):
     return out
 
 
-def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron, info, wctx=None, night=None):
+def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron, info, wctx=None, night=None, rooms=(), quality=0):
     """bake_lightmaps for full light: three passes, log encoding, and the apron. Same splitting, smoothing
     and interiorAmbient as bake_lightmaps. wctx: weather.factor's context (weather_context); the
     weathering multiplies each church texel's irradiance after the ambient is measured (the page shows
     albedo x lightmap, so it darkens the surface). Returns (lightmaps, stats, objects after splitting,
     ambient). night: {"church", "cid"} to bake the night light sets too (bake_night), on the same
     unwrap and after the day's passes, which it leaves untouched; filled with "sets" (manifest
-    lightSets) and "apron" (the night apron's info)."""
+    lightSets) and "apron" (the night apron's info). rooms: Church.rooms; each one's own day ambient goes
+    to info["rooms"] and its faces take no part in the church's. quality: WebP quality of the maps."""
+    quality = quality or LOG_WEBP_QUALITY
+    room_boxes = [b for _, boxes, _ in rooms for b in boxes]
+    room_samples = {name: [] for name, _, _ in rooms}
     os.makedirs(os.path.join(out_dir, "lightmaps"), exist_ok=True)
     images, timings, stats = {}, {}, {}
 
@@ -1385,7 +1398,9 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
         irr = soft + sharp
         measures = furnish.measures_ambient(ob.data.materials[0].name)  # R24: furniture is excluded
         if measures:
-            ambient_samples.extend(interior_face_samples(ob, irr, covered, hidden[ob.name], interiors))
+            ambient_samples.extend(interior_face_samples(ob, irr, covered, hidden[ob.name], interiors, room_boxes))
+            for name, boxes, _ in rooms:
+                room_samples[name].extend(interior_face_samples(ob, irr, covered, hidden[ob.name], boxes))
         # the night's light on the same texels, per look (before weathering, as the day's)
         nirr = {}
         if nb:
@@ -1440,7 +1455,7 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
         for piece, emax, part in pieces:
             t, stops = log_encode_piece(grown, emax, floor)
             rel = f"lightmaps/{piece.name}.webp"
-            save_webp(f"lmw_{piece.name}", t, os.path.join(out_dir, rel), colorspace="Non-Color", quality=LOG_WEBP_QUALITY)
+            save_webp(f"lmw_{piece.name}", t, os.path.join(out_dir, rel), colorspace="Non-Color", quality=quality)
             out[piece.name] = {"file": rel, "intensity": float(f"{emax:.6g}"), "stops": round(stops, 3),
                                "material": piece.data.materials[0].name, "part": part}
             final.append(piece)
@@ -1464,7 +1479,7 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
                     e = min(e, cap)
                 t, stops = log_encode_piece(ngrown, e, nfloor)
                 rel = f"lightmaps/{name}/{piece.name}.webp"
-                save_webp(f"lmw_{piece.name}", t, os.path.join(out_dir, rel), colorspace="Non-Color", quality=LOG_WEBP_QUALITY)
+                save_webp(f"lmw_{piece.name}", t, os.path.join(out_dir, rel), colorspace="Non-Color", quality=quality)
                 night["sets"][name]["lightmaps"][piece.name] = {
                     "file": rel, "intensity": float(f"{e:.6g}"), "stops": round(stops, 3),
                     "material": piece.data.materials[0].name, "part": part}
@@ -1519,6 +1534,10 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     if not ambient_samples:
         raise RuntimeError("no visible lightmapped face inside an interior box: cannot measure interiorAmbient")
     ambient = geom.weighted_median([v for v, _ in ambient_samples], [a for _, a in ambient_samples])
+    info["rooms"] = {name: float(f"{geom.weighted_median([v for v, _ in st], [a for _, a in st]):.6g}")
+                     for name, st in room_samples.items() if st}
+    if info["rooms"]:
+        log(f"room ambients {info['rooms']}")
     log(f"interior ambient {ambient:.6g} over {len(ambient_samples)} faces, "
         f"{sum(a for _, a in ambient_samples):.0f} m2")
     return out, stats, final, ambient
@@ -1902,12 +1921,18 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
     materials = {name: make_artwork_material(name, os.path.join(ROOT, c.artwork[name])) if name in c.artwork
                  else make_material(name, tex_dir) for name in sorted(opaque)}
     lit, removed = [], 0
-    for name in sorted(opaque):
-        ob, st = blender_mesh(f"{cid}_{name}", opaque[name])
+    zoned = [(f"{cid}_{name}", name, opaque[name], None) for name in sorted(opaque)]
+    if c.light_zone:
+        zoned = [(f"{full_name}_{zone}", name, part, c.light_density[zone]) for full_name, name, meshes, _ in zoned
+                 for zone, part in sorted(church_mod.split_zones(meshes, c.light_zone).items())]
+    for ob_name, name, meshes, density in zoned:
+        ob, st = blender_mesh(ob_name, meshes)
+        if density:
+            ZONE_DENSITY[ob.name] = density
         ob.data.materials.append(materials[name])
         lit.append(ob)
         removed += st["removed"]
-        log(f"object {ob.name}: {len(opaque[name])} meshes, {st['tris']} tris, removed {st['removed']} "
+        log(f"object {ob.name}: {len(meshes)} meshes, {st['tris']} tris, removed {st['removed']} "
             f"zero-area ({st['degenerate']} degenerate), boundary edges {st['boundary_before']} -> "
             f"{st['boundary_after']}, area {st['area_before']:.2f} -> {st['area_after']:.2f}")
 
@@ -1916,7 +1941,7 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
         if probs:
             raise RuntimeError(f"window {w.id}: {'; '.join(probs)}")
     order = glass_pattern.match_panes([_centre(w.corners) for w in c.windows],
-                                      [_centre(list(geom.bounds(p))) for p in panes])
+                                      [_centre(list(geom.bounds(p))) for p in panes], max_dist=3.0)  # walls up to 2.5 m thick
     glass_objs, glass_mats = [], {}
     for w, k in zip(c.windows, order):
         pane = panes[k]
@@ -1967,7 +1992,8 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
     if full:
         night = {"church": c, "cid": cid} if c.night else None
         lightmaps, bake_stats, lit, ambient = bake_lightmaps_full(lit, out_dir, quick, sun, bg, hidden, c.interiors,
-                                                                  apron, full_info, weather_context(c), night)
+                                                                  apron, full_info, weather_context(c), night,
+                                                                  c.rooms, c.light_quality)
     else:
         lightmaps, bake_stats, lit, ambient = bake_lightmaps(lit, out_dir, quick, sun, hidden, c.interiors)
     log(f"lightmaps total {time.time() - t_bake:.0f} s")
@@ -1995,6 +2021,8 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
     out["interiorAmbient"] = float(f"{ambient:.6g}")
     if full:
         out["lighting"] = "full"
+        for room in out.get("rooms", []):
+            room["ambient"] = full_info["rooms"].get(room["id"])
         out["bakeSun"] = full_sun_record(full_info)
         out["apron"] = apron_record(cid, full_info)
         out["lightmapEncoding"] = LIGHTMAP_ENCODING_FULL

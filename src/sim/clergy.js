@@ -26,18 +26,25 @@ export function blocked(x, z, r, colliders, maxFloor, headroom = Infinity) {
     x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1);
 }
 
-// World placement of a church's cleric from its spot {at: [x, z] church-local, yaw}: position on the
+// The `top` and `bottom` of a thing `height` tall standing at floor height y on an upper floor (its spot
+// names its own maxFloor), so that people can walk under that floor; none on the ground floor (a wall).
+export function onUpperFloor(y, spot, height) {
+  return spot.maxFloor === undefined ? {} : { top: y + height, bottom: y - 0.2 };
+}
+
+// World placement of a church's cleric from its spot {at: [x, z] church-local, yaw, maxFloor?
+// (instead of C.maxFloor, for a high choir over a crypt)}: position on the
 // floor under it, yaw (0 faces -z, positive turns left, as the player's), walking collider (a square
 // of half-width C.radius, no top: a wall) and the aim box for labels and the quiz.
 export function clericPlacement(spot, placement, colliders, C) {
   const [x, , z] = toWorld(placement, [spot.at[0], 0, spot.at[1]]);
-  const y = floorAt(x, z, colliders, C.maxFloor);
+  const y = floorAt(x, z, colliders, spot.maxFloor ?? C.maxFloor);
   const r = C.radius;
   const a = C.aimHalfWidth;
   return {
     pos: [x, y, z],
     yaw: spot.yaw,
-    collider: { x0: x - r, x1: x + r, z0: z - r, z1: z + r },
+    collider: { x0: x - r, x1: x + r, z0: z - r, z1: z + r, ...onUpperFloor(y, spot, C.aimHeight) },
     box: { min: [x - a, y, z - a], max: [x + a, y + C.aimHeight, z + a] },
   };
 }

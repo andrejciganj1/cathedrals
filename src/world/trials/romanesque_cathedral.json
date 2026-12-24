@@ -1,0 +1,14 @@
+{
+  "id": "romanesque_cathedral",
+  "like": "romanesque",
+  "ground": { "size": 2000 },
+  "road": { "width": 5, "points": [[-100, 1.5], [-76, -1.2], [-48, 1.0], [-20, 0], [-3.6, 0]] },
+  "churches": [
+    { "id": "romanesque_cathedral", "era": 3, "pos": [0, 0] }
+  ],
+  "spots": {
+    "clergy": { "at": [112.6, -2.6], "yaw": 1.5708, "maxFloor": 5.8 },
+    "lectern": { "at": [102, 0], "yaw": 0, "maxFloor": 5.8 }
+  },
+  "start": { "pos": [-90, 0], "yaw": -1.5708 }
+}

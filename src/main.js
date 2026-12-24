@@ -100,13 +100,15 @@ let periods = null; // the index, src/world/periods.json: [{id, era, stream, lay
 let built = null; // the periods that can be loaded (not planned)
 try {
   periods = (await fetchJson("./world/periods.json")).periods;
-  built = builtPeriods(periods);
+  // ?debug&trial=<id>: a church on trial, src/world/trials/<id>.json, not in the menu or any list of periods.
+  const trial = debug && /^[a-z_]+$/.test(params.get("trial") ?? "") ? params.get("trial") : null;
+  built = [...builtPeriods(periods), ...(trial ? [{ id: trial, layout: `trials/${trial}.json` }] : [])];
 } catch (e) {
   console.error("periods.json failed to load:", e.message);
   showError(TEXT.ui.loadError);
 }
 const periodId = periods ? pickPeriod({
-  url: params.get("period"),
+  url: (debug && params.get("trial")) || params.get("period"),
   stored: (() => { try { return localStorage.getItem(PERIOD_KEY); } catch { return null; } })(),
 }, built.map((p) => p.id)) : null;
 // The visit's light (sim/light.js): day, or with ?light=night the baked night of a period that has
@@ -130,12 +132,16 @@ if (periodId) {
   const file = built.find((p) => p.id === periodId).layout;
   try {
     layout = await fetchJson(`./world/${file}`);
-    try { localStorage.setItem(PERIOD_KEY, periodId); } catch { /* no storage: ?period= still works */ }
+    try { if (periods.some((p) => p.id === periodId)) localStorage.setItem(PERIOD_KEY, periodId); } catch { /* no storage: ?period= still works */ }
   } catch (e) {
     console.error(`${file} failed to load:`, e.message);
     showError(TEXT.ui.loadError);
   }
 }
+
+// A church on trial borrows a built period's book, lectern and cleric (its layout's `like`).
+const styleId = layout?.like ?? periodId;
+for (const [kind, spot] of Object.entries(layout?.spots ?? {})) TUNING[kind].spots[periodId] = spot;
 
 const canvas = document.getElementById("game");
 // WebGPURenderer: WebGPU where the browser has it, else its own WebGL2 backend (?debug&webgl forces
@@ -365,13 +371,13 @@ const overlay = createOverlay(document.getElementById("overlay"), {
 // question is in the book too while the camera leans over it. Opened away from a lectern (T, O, the
 // touch menu button) the same book opens without the lean.
 const BOOK_KINDS = new Set(["panel", "menu", "settings", "credits", "start"]);
-const bookLook = bookStyle(periodId);
-const bookFaces = [LETTERING[periodId]?.display, LETTERING[periodId]?.body].filter(Boolean);
+const bookLook = bookStyle(styleId);
+const bookFaces = [LETTERING[styleId]?.display, LETTERING[styleId]?.body].filter(Boolean);
 // all of the book in the period's text face (sim/lettering.js), labels and hints too (index.html)
-const bookText = bookLettering(periodId);
+const bookText = bookLettering(styleId);
 const bookFont = bookText ? { "--body-font": bookText.family, "--body-scale": String(bookText.size) } : {};
 let lastLectern = null; // the lectern last read at: its era is the book's first part
-const bookEra = () => [reading, lastLectern, periodId, ...lecterns.keys()].find((id) => id && TEXT.eras[id]) ?? null;
+const bookEra = () => [reading, lastLectern, styleId, ...lecterns.keys()].find((id) => id && TEXT.eras[id]) ?? null;
 function bookTabs(kind) {
   const ui = TEXT.ui;
   const settingsTab = { label: ui.settingsTitle, active: kind === "settings" || kind === "credits", onClick: () => openSettings() };
@@ -396,7 +402,7 @@ function openOverlay(kind, node, focus = null, opts = {}) {
 }
 // The book's pages on each lectern (world/book.js): the era's text in the current language.
 function bookContent(id) {
-  const era = TEXT.eras[id] ?? TEXT.eras[periodId];
+  const era = TEXT.eras[id] ?? TEXT.eras[styleId];
   if (!era) return null;
   return {
     title: era.name,
@@ -644,7 +650,7 @@ function updateClergy(t) {
   for (const c of churches ? churches.all() : []) {
     const spot = TUNING.clergy.spots[c.id];
     if (!spot || !c.manifest || clerics.has(c.id)) continue;
-    const cl = createCleric(scene, periodId, c.id, clericPlacement(spot, c.placement, c.colliders, TUNING.clergy),
+    const cl = createCleric(scene, styleId, c.id, clericPlacement(spot, c.placement, c.colliders, TUNING.clergy),
       { procedural: params.has("debug") && params.get("cleric") === "procedural" });
     if (cl) clerics.set(c.id, cl);
   }
@@ -680,8 +686,8 @@ const hasLectern = (c) => !!(c.manifest && TUNING.lectern.spots[c.id]);
 function updateLecterns() {
   for (const c of churches ? churches.all() : []) {
     // placed only once the period's model has arrived (or failed), so it never pops in
-    if (hasLectern(c) && !lecterns.has(c.id) && lecternReady(periodId)) {
-      const l = createLectern(scene, c.id, c.placement, c.colliders, periodId);
+    if (hasLectern(c) && !lecterns.has(c.id) && lecternReady(styleId)) {
+      const l = createLectern(scene, c.id, c.placement, c.colliders, styleId);
       lecterns.set(c.id, l);
       const content = bookContent(c.id);
       if (content) l.book.setContent(content);

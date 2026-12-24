@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass, field
 
 import kit
-from geom import Mesh, bounds, box_to_three, face_normal, footprint_to_three, rotate_z, signed_volume, to_three, translate
+from geom import Mesh, area, bounds, box_to_three, face_normal, footprint_to_three, rotate_z, signed_volume, to_three, translate
 
 LANTERN_OFF = 0.45  # a portal lantern's flame stands this far off the wall it hangs on
 COLLIDE_BELOW = 2.0  # add(): meshes starting below this height get their footprint as a collider
@@ -44,6 +44,14 @@ class Church:
     door: tuple = (0.0, 0.0, 0.0)  # (x, y, width): the main (west) door, its way in is +x
     side_doors: list = field(default_factory=list)  # (x, y, width, (ix, iy)): other doorways, each with
     #                                                 the unit plan direction into the church (axis-aligned)
+    door_z: float = 0.0  # height of the main door's threshold, when steps lead up to it
+    light_zone: object = None  # (centroid, normal) of a face -> the name of its light zone: every material is baked
+    #                            as one object per zone, each with its own sharpness (None: one object, as ever)
+    light_density: dict = field(default_factory=dict)  # zone -> lightmap texels per metre
+    light_quality: int = 0  # WebP quality of the lightmaps (0: build_church's)
+    rooms: list = field(default_factory=list)  # parts with their own brightness (a crypt), for the eye's adaptation:
+    #                                            (name, [(min, max)], [(min, max, (ix, iy))]): boxes, and the
+    #                                            openings into them with the plan direction in
     panel: tuple = (0.0, 0.0, 0.0)
     candles: list = field(default_factory=list)  # (x, y, z): wax candle and PointLight in the page
     lamps: list = field(default_factory=list)  # (x, y, z): flame and halo only, no PointLight
@@ -162,6 +170,12 @@ def manifest(church):
         "panel": _pt(church.panel),
         "candles": [_pt(p) for p in church.candles],
     }
+    if church.door_z:
+        out["door"]["y"] = _r(church.door_z)
+    if church.rooms:
+        out["rooms"] = [{"id": name, "interiors": [_box(*b) for b in boxes],
+                         "openings": [{**_box(lo, hi), "inward": _pt((ix, iy, 0.0))} for lo, hi, (ix, iy) in openings]}
+                        for name, boxes, openings in church.rooms]
     if church.lamps:
         out["lamps"] = [_pt(p) for p in church.lamps]
     if church.artwork:
@@ -253,6 +267,23 @@ def interior_split(meshes, interiors, mapping, tol=0.05, inside=None):
         else:
             out.append(_subset(m, outs, m.material))
             out.append(_subset(m, ins, new))
+    return out
+
+
+def split_zones(meshes, zone, min_area=60.0):
+    """zone name -> meshes: the faces of `meshes` by zone(centroid, normal). Tags and uvs carry over."""
+    out = {}
+    for m in meshes:
+        groups = {}
+        for i, f in enumerate(m.faces):
+            groups.setdefault(zone(_face_centroid(m, f), face_normal(m, i)), []).append(i)
+        for name, idx in groups.items():
+            out.setdefault(name, []).append(m if len(groups) == 1 else _subset(m, idx, m.material))
+    # a zone of a few square metres is not worth a map of its own: it joins the material's largest
+    size = {name: sum(area(m) for m in ms) for name, ms in out.items()}
+    main = max(sorted(size), key=size.get)
+    for name in [n for n in size if n != main and size[n] < min_area]:
+        out[main].extend(out.pop(name))
     return out
 
 

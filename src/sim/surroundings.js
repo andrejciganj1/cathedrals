@@ -45,6 +45,7 @@ const KEEP_OUT = {
   pre_romanesque: [-16, 52, -19, 19],
   byzantine: [-14, 38, -17, 17],
   romanesque: [-16, 56, -18, 18],
+  romanesque_cathedral: [-16, 135, -28, 28], // on trial
   gothic: [-28, 86, -24, 24],
   renaissance: [-18, 62, -22, 22],
   baroque: [-18, 64, -22, 22],
@@ -427,9 +428,12 @@ function preRomanesque(layout) {
 
 // Romanesque: Benedictine abbey monastery complex (cloister to the south, chapter house, refectory,
 // dormitory, gatehouse, green countryside & oak trees).
-function romanesque(layout) {
+// cathedral: the same precinct round the 134 m church on trial, its walls moved out, a bishop's hall north
+// of it in place of the barn and the guest house.
+function romanesque(layout, cathedral = false) {
   const rand = mulberry32(301);
-  const keepOut = KEEP_OUT.romanesque;
+  const keepOut = KEEP_OUT[cathedral ? "romanesque_cathedral" : "romanesque"];
+  const west = cathedral ? -100 : -57, east = cathedral ? 150 : 71; // gatehouse and the precinct's east wall
   const buildings = [];
   const walls = [];
 
@@ -450,18 +454,22 @@ function romanesque(layout) {
   addWall(walls, 34.5, 37, 22, 43.25, 4.6, "cloister");
 
   // Guest house, abbey barn, infirmary & west gatehouse towers
-  addBuilding(buildings, { x: -24, z: -26, w: 16, d: 8.5, h: 6.8, roofH: 3.2, style: "abbey" });
-  addBuilding(buildings, { x: 16, z: -32, w: 18, d: 9.0, h: 6.5, roofH: 3.4, style: "abbey", kind: "barn" });
+  if (cathedral) {
+    addBuilding(buildings, { x: 40, z: -37, w: 34, d: 11, h: 10.5, roofH: 5.0, style: "abbey" });
+  } else {
+    addBuilding(buildings, { x: -24, z: -26, w: 16, d: 8.5, h: 6.8, roofH: 3.2, style: "abbey" });
+    addBuilding(buildings, { x: 16, z: -32, w: 18, d: 9.0, h: 6.5, roofH: 3.4, style: "abbey", kind: "barn" });
+  }
   addBuilding(buildings, { x: 58, z: 34, w: 14, d: 8.5, h: 6.5, roofH: 3.0, style: "abbey" });
-  addBuilding(buildings, { x: -57, z: -11, w: 7, d: 7, h: 7.2, roofH: 3.0, style: "abbey", kind: "gate" });
-  addBuilding(buildings, { x: -57, z: 11, w: 7, d: 7, h: 7.2, roofH: 3.0, style: "abbey", kind: "gate" });
+  addBuilding(buildings, { x: west, z: -11, w: 7, d: 7, h: 7.2, roofH: 3.0, style: "abbey", kind: "gate" });
+  addBuilding(buildings, { x: west, z: 11, w: 7, d: 7, h: 7.2, roofH: 3.0, style: "abbey", kind: "gate" });
 
   // Abbey precinct boundary wall; the west wall stops at the gatehouse towers (z +-7.5..14.5)
-  addWall(walls, -58, 72, -46, -45, 2.8, "stone");
-  addWall(walls, -58, 72, 62, 63, 2.8, "stone");
-  addWall(walls, 71, 72, -46, 63, 2.8, "stone");
-  addWall(walls, -58, -57, -46, -14.5, 2.8, "stone");
-  addWall(walls, -58, -57, 14.5, 63, 2.8, "stone");
+  addWall(walls, west - 1, east + 1, -46, -45, 2.8, "stone");
+  addWall(walls, west - 1, east + 1, 62, 63, 2.8, "stone");
+  addWall(walls, east, east + 1, -46, 63, 2.8, "stone");
+  addWall(walls, west - 1, west, -46, -14.5, 2.8, "stone");
+  addWall(walls, west - 1, west, 14.5, 63, 2.8, "stone");
   // The washing basin in the garth's grass (H#F28)
   const pieces = [{ kind: "basin", x: 22.75, z: 32.6, r: 1.5, h: 0.92, x0: 20.95, x1: 24.55, z0: 30.8, z1: 34.4 }];
   for (const w of walls) {
@@ -1019,7 +1027,8 @@ function protestant(layout) {
   };
 }
 
-const BUILDERS = { early_christian: earlyChristian, byzantine, pre_romanesque: preRomanesque, romanesque, gothic, renaissance, baroque, russian_orthodox: russianOrthodox, protestant, neoclassical, modern };
+const BUILDERS = { early_christian: earlyChristian, byzantine, pre_romanesque: preRomanesque, romanesque,
+  romanesque_cathedral: (layout) => romanesque(layout, true), gothic, renaissance, baroque, russian_orthodox: russianOrthodox, protestant, neoclassical, modern };
 
 export function surroundingsFor(periodId, layout) {
   const fn = BUILDERS[periodId];

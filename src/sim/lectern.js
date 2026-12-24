@@ -1,7 +1,7 @@
 // Where each church's lectern stands (TUNING.lectern.spots, world/lectern.js): inside the church, as
 // every historical model did (research/topics/lecterns.md; owner, 2026-12-17). Pure: no three.js, no DOM.
 import { toWorld } from "./place.js";
-import { floorAt } from "./clergy.js";
+import { floorAt, onUpperFloor } from "./clergy.js";
 
 // A model-frame footprint {x0, x1, z0, z1} turned by yaw (radians about +y, as three.js turns a
 // group: +x goes toward -z for a positive yaw): the bounds of its turned corners, exact for quarter
@@ -26,8 +26,8 @@ export function turnFootprint(f, yaw) {
 // walking collider (the turned footprint, no top: the player walks round it, never onto it).
 export function lecternPlacement(spot, placement, colliders, footprint, maxFloor) {
   const [x, , z] = toWorld(placement, [spot.at[0], 0, spot.at[1]]);
-  const y = floorAt(x, z, colliders, maxFloor);
+  const y = floorAt(x, z, colliders, spot.maxFloor ?? maxFloor);
   const yaw = spot.yaw ?? 0;
   const f = turnFootprint(footprint, yaw);
-  return { pos: [x, y, z], yaw, collider: { x0: x + f.x0, x1: x + f.x1, z0: z + f.z0, z1: z + f.z1 } };
+  return { pos: [x, y, z], yaw, collider: { x0: x + f.x0, x1: x + f.x1, z0: z + f.z0, z1: z + f.z1, ...onUpperFloor(y, spot, 1.8) } };
 }
