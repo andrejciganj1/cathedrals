@@ -539,11 +539,14 @@ def _middle(c):
         m, q = furnish.placed(furnish.candlestick(1.3), 0, (X_APSE + 2.4, y, 0.0))
         p.solid(m)
         c.candles.append(q)
-    # oil lamps in the bays no window reaches: the towers shut the choir crypt in on both sides
-    for x0, x1, half in ((X_CROSS + PODIUM, X_CHOIR, 7.5), (X_CHOIR + 1.5, X_APSE - 1.0, HALF)):
+    # oil lamps in the corner bays: the towers shut the choir crypt in on both sides, no window reaches it,
+    # and the arms would look black beside the lamplit middle
+    halls = [(X_CROSS + PODIUM, X_CHOIR, even(-7.5, 7.5, 3)), (X_CHOIR + 1.5, X_APSE - 1.0, even(-HALF, HALF, 3)),
+             (X_CROSS + PODIUM, X_CHOIR, ARM_Y), (X_CROSS + PODIUM, X_CHOIR, [-y for y in ARM_Y])]
+    for x0, x1, ys in halls:
         for i in (0, 2):
-            for s in (-1, 1):
-                x, y = x0 + (i + 0.5) * (x1 - x0) / 3, s * 2 * half / 3
+            for j in (0, 2):
+                x, y = x0 + (i + 0.5) * (x1 - x0) / 3, (ys[j] + ys[j + 1]) / 2
                 lamp, q = furnish.hanging_lamp(2.7, C_SPRING + C_RISE, radius=0.08)
                 p.add(translate(lamp, x, y, 0), collide=False)
                 c.lamps.append((x, y, q[2]))
@@ -592,6 +595,9 @@ def crossing_tower(p):
     roof = Mesh(roof.verts, [q for i, q in enumerate(roof.faces) if face_normal(roof, i)[2] > -0.5], TILE)
     roof.tag = "crossing-tower"
     p.add(roof, collide=False)
+    ra, rb = a + 0.6, a + t + 0.38  # the eaves' soffit, clear of the dome
+    ring = [(q / math.cos(math.pi / 8), z) for q, z in ((ra, z1 - 0.04), (rb, z1 - 0.04), (rb, z1 + 0.02), (ra, z1 + 0.02))]
+    p.add(translate(rotate_z(kit.lathe(ring + ring[:1], 8, STONE), 22.5), mid, 0, 0), collide=False)
 
 
 def _apse(c):
