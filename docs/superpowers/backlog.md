@@ -7,12 +7,8 @@ design document (`docs/superpowers/specs/2026-11-27-cathedrals-design.md`, Revis
 (`docs/superpowers/2026-11-28-milestone-1-followups.md`). Finished work is removed from this list; its
 record is the git history (merge commits name the branch) and `docs/architecture.md`.
 
-## Modern period (`modern`): before it can go live (2026-12-23)
-Built with `--quick` only (design: `docs/superpowers/specs/2026-12-23-modern-design.md`). Open:
-- `research/periods/modern.md` is reviewed (2026-12-23); it still needs `approved`.
-- First full bake into `models/modern/`; with it `NIGHT = True` in `churches/modern.py` and `"night": true` in
-  `src/world/periods.json`. Until then `tests/check.test.mjs` misses its manifest.
-- The ambo: `build_lectern.py -- modern models/lecterns` (without it a plain stone stand is drawn).
+## Modern period (`modern`): follow-ups (2026-12-23)
+Live with day and night (design: `docs/superpowers/specs/2026-12-23-modern-design.md`). Open:
 - Music of its own (the priest is done, 2026-12-23): the playlist
   holds one Gregorian chant shared with the Pre-Romanesque.
 - Lettering: a sans serif face would suit it better than the roman capitals it borrows.
@@ -304,17 +300,11 @@ without new boxes, but `tools/blender/reach.py` (reachability flood) and the col
 boxes, and the ray tests need a triangle BVH in the page (frame budget).
 
 ## Three new periods (2026-12-23)
-Protestant (about 1670), Neoclassical (about 1825) and Modern (about 1965) on `claude/new-periods`; chosen from what
-`2026-12-22-periods-review.md` says the eight leave out. Quick builds only. Open:
-- first full bake; then `"night": true` in `periods.json` for all three (their night light is in the scripts and seen on
-  quick builds, 2026-12-23; Modern's is electric), the three ids in `test_models_fresh.py` `IDS`, and the
-  "eight periods" counts in `AGENTS.md`, `README.md` and `docs/`
+Protestant (about 1670), Neoclassical (about 1825) and Modern (about 1965), live with day and night; chosen from what
+`2026-12-22-periods-review.md` says the eight before them leave out. Open:
 - music: Protestant plays Sweelinck's organ variations on "Mein junges Leben hat ein End" (2026-12-23, owner's
   go-ahead), a secular tune about 50 years older than the church. Still wanted: a Dutch organ psalm; no free recording
   of one was found on Commons or the Internet Archive; Modern borrows the Romanesque chant, Neoclassical the Baroque Allegri
-- done 2026-12-23 (second round, quick builds): own lecterns for Protestant and Neoclassical, lighter oak and open
-  bench backs under the organ gallery, the canal runs out of sight, windows under the Neoclassical gallery, larger
-  stair windows, paved streets along its flanks
 - frame time, 2026-12-23, quick builds at 1920x1080: Protestant and Neoclassical 16.7 ms median at the start and inside
   (the screen's own rate, so the real cost is at most that). Modern measured the same day only on battery with the GPU
   shared (everything read 50 ms then, Protestant too): against Protestant in the same run its GPU time is equal
@@ -325,12 +315,6 @@ Protestant (about 1670), Neoclassical (about 1825) and Modern (about 1965) on `c
 ## The next bake: one run, rarely (2026-12-22)
 Owner, 2026-12-22: bake as rarely as possible and collect many changes first. Nothing is baked without the
 owner's go-ahead. Add to this list whatever needs a bake:
-- in the scripts since 2026-12-23: facade stone with stronger weathering (`weather.py`: ledge streaks, tone patches) and
-  blocks of different beds (`textures.ashlar` `varied`: Romanesque 0.85, limestone 0.5, carved parts 0.3; at more, the
-  2 m tile shows on long walls and the limestone reads as a checkerboard).
-- in the scripts on `claude/church-changes` since 2026-12-23: `fix/indoor-zones` (with `fix/gothic-upper-levels`) and
-  `fix/ambo-steps` merged; the second Gothic choir desk dropped; marble walls in the Baroque chapels; labels for the new
-  furnishings (`content_check.mjs` lists them as "no manifest quiz target" until the bake)
 - after the bake, look again at (quick builds of 2026-12-23): Pre-Romanesque, a black corner triangle of the ambulatory vault
   (`?view=22,1.65,1,31,1.5,0`, face near 32.8, 6.2, 2.2; its mirror twin is lit, nothing covers it); Rus', the south side
   apse (`?view=22.8,1.65,-7.2,27,1.2,-7.2`) is gloomy under its dark blue frescoes; Renaissance, how dark the pietra serena reads
@@ -430,21 +414,9 @@ Baroque 6.3, Rus' and Muscovy 9.3), built clerics 18.7 MB (seven), audio 25.0 MB
   several churches on one map.
 - **Texture memory**: the Gothic holds about 98 megapixels of textures (about 520 MB on the GPU with
   mipmaps), mostly 2048 px lightmaps and their `_dim` twins; fine on an M1, heavy for weaker GPUs.
-- **Indoor zones and the Gothic turret threshold: fixes wait for a rebake** (2026-12-13, owner: fix in
-  the scripts, rebake later). The exposure reads `manifest.interiors`; a walkable roofed spot in no box
-  is lit as out of doors. Branch `fix/indoor-zones` (pushed; it contains `fix/gothic-upper-levels`)
-  covers: the Pre-Romanesque round plan (wedges between four boxes), its wall passages and stair
-  turrets; the Byzantine and Rus' side apses and doorways; the Baroque chapel arches; the Gothic
-  tower-bay passages (reported at `view=2.30,18.25,7.40,11.82,18.94,4.40`) and turret doorway. It also
-  removes the Gothic slab that lay coplanar on the turret doorway's sill (flickers and is black at
-  `view=6.91,17.65,-18.50,13.28,9.96,-19.05`), and adds `tools/blender/indoors_scan.py`, which lists such
-  gaps. To land: merge the branch and rebuild `pre_romanesque`, `byzantine`, `russian_orthodox`, `baroque`
-  and `gothic` with `--full-light` (the freshness test fails for those five until then); then check the two
-  views and walk the Gothic west gallery. Left as they are: the Gothic belfry (daylight on purpose), the
-  Early Christian atrium walks (open colonnades; owner's call), strips 0.2 m wide at the Romanesque
-  and Early Christian apse chords. A `--quick` Gothic build cannot show exposure (its interior light
-  level comes out near zero); the passage zones are covered by unit tests only.
-- **Early Christian ambo flickers and bakes black: fix waits for a rebake** (owner, 2026-12-13: no full bake for this alone; do it with the next Early Christian rebuild). Seen at `?period=early_christian&view=37.52,1.65,-7.09,38.25,-2.18,2.12`. Cause (browser raycast): `furnish.ambo_parts` made each step a block from the floor running under the steps above, so two to four side faces lie on each other in the planes y = front and y = back of the ambo (z-fighting and black lightmap texels). Fix on branch `fix/ambo-steps` (commit d5619cf, not on main because the church would be stale): the steps are stacked slabs one rise thick; same colliders and tops. Checked on a `--quick` build: one face per ray, no black blocks. To land it: merge the branch, rebuild `early_christian` with `--full-light`, look at the view above (one step's side read dark on the quick build; judge it on the full bake).
+- **Spots under a roof lit as out of doors** (`tools/blender/indoors_scan.py` lists them), left as they are: the Gothic
+  belfry (daylight on purpose), the Early Christian atrium walks (open colonnades; owner's call), strips 0.2 m wide at
+  the Romanesque and Early Christian apse chords.
 - **WebGPU measurements** (2026-12-13, M1 Pro, GPU queue, page loop stopped; eight churches, day and
   night, west front and nave, 1920x1080 at pixel ratio 1 and 2; 64 views, no page errors):
   - Frame time is not a problem: GPU timer 2.4 to 5.3 ms at pixel ratio 1 and 4.8 to 11.7 ms at 2
