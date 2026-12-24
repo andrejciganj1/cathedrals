@@ -14,7 +14,7 @@ The churches are idealised and represent their era; real buildings appear only a
 python3 -I tools/serve.py 8200
 ```
 
-Then open http://localhost:8200/ in a desktop or touch-screen browser (it loads three.js from a CDN, so you need a network connection). Any static web host works; there is no build step. `node tools/publish.mjs` runs every check and writes the shipped files to `dist/`; `--deploy` uploads them to Cloudflare (Workers static assets). A push to `main` does the same through GitHub Actions. The published site can be installed as an app, and a period you have visited opens again without a connection.
+Then open http://localhost:8200/ in a desktop or touch-screen browser (it loads three.js from a CDN, so you need a network connection). Any static web host works; there is no build step. `node tools/publish.mjs` runs every check and writes the shipped files to `dist/`; `--deploy` uploads them to Cloudflare (Workers static assets). A push to `main` does the same through GitHub Actions. The published site can be installed as an app, and a period you have visited opens again without a connection (in the light, day or night, you saw it in).
 
 The first visit asks you to choose a period and Day or Night (click/tap, or use the arrow keys and Enter); you start on the path west of its church, facing the door. The game remembers the last period you played. To start a period directly, add `?period=<id>` to the address (`early_christian`, `byzantine`, `pre_romanesque`, `romanesque`, `gothic`, `renaissance`, `baroque`, `protestant`, `neoclassical`, `russian_orthodox`, `modern`), and `&light=night` for the night. Press `T` (or tap **Periods** on touch screens) to switch period.
 
@@ -52,7 +52,7 @@ With the server running in another terminal, open http://localhost:8200/?preview
 - Left thumb walks: put it down on the left of the screen and push, the further the faster.
 - Right thumb (any other finger) looks around.
 - Tap to read a lectern or (with the quiz on) answer a quiz question at the crosshair; the **Jump** button jumps.
-- The **Periods** button at the top right opens the period menu (it turns into **✕** while the book is open); the settings are behind a ribbon in the same book.
+- The **Periods** button at the top right opens the period menu (it turns into **✕** while the book or a quiz question is open); the settings are behind a ribbon in the same book.
 
 ## How the facts are researched and approved
 
