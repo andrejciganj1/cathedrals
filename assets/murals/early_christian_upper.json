@@ -1,0 +1,18 @@
+{
+  "image": "assets/murals/early_christian_upper.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "8e257de78e3355904dade0c0407ec2ad6724e374e49b568ef02c6dc3eea1e251",
+  "sources": {
+    "ravenna_nuovo_01": "b6e0179e34e98ba6cb85d379771aa68efe78996321c3e77a507e239c8e396db1",
+    "ravenna_nuovo_03": "f44e9f75947d2760f2c68f3c9d34b977bfe44ab29aba9c8a4c095da076726027",
+    "ravenna_nuovo_05": "7b207b3d278874ad681766e533ff25fa94c2828e072882390210d5fe92d74dc0",
+    "ravenna_nuovo_06": "0ada58dfc9b306ebf6f895df9d1501afaff64bc2c2ce2baad0e0b7ee59bbd6a7",
+    "ravenna_nuovo_08": "fddb36eb28d8cfadd4641f07c94cbf6e0cfdd92e208246cc693f482d5b610155",
+    "ravenna_nuovo_10": "83373c2585ce6f37277f96e480b95b2d10d2aaf3cc8fa2ea1a2ea65c0947a712"
+  },
+  "layout": "9fe3608c2fb5c73fabc0d6bfb2bbe9fd355dfdbe8a37633169a7fad66445f14e",
+  "made_by": "tools/murals.py draw, early_christian_upper v1, WebP quality 90"
+}

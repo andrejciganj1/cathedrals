@@ -1,0 +1,11 @@
+{
+  "image": "assets/murals/protestant_board.webp",
+  "px": [
+    1024,
+    1024
+  ],
+  "sha256": "2d5d3c6b5f02bb2c3204a00b2ed11210ccc45a2e22491a8ed4377678d13836ca",
+  "sources": {},
+  "layout": "5a6cd671ce358173599714bc0c855728eb9d114ac56272e7415d92abd89e9ef6",
+  "made_by": "tools/murals.py draw, protestant_board v1, WebP quality 90"
+}

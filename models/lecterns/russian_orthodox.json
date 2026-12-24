@@ -1,0 +1,24 @@
+{
+  "blender": "5.3.1",
+  "desk": {
+    "center": [
+      0.0,
+      1.124,
+      -0.0
+    ],
+    "size": [
+      0.5,
+      0.56
+    ],
+    "tilt": 0.384
+  },
+  "footprint": {
+    "x0": -0.225,
+    "x1": 0.225,
+    "z0": -0.255,
+    "z1": 0.255
+  },
+  "height": 1.227,
+  "period": "russian_orthodox",
+  "source": "82f53dcb0b5ea27b"
+}

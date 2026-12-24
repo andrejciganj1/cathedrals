@@ -1,0 +1,36 @@
+{
+  "image": "assets/murals/early_christian.webp",
+  "px": [
+    4104,
+    4104
+  ],
+  "sha256": "d539e77856892a58fb231f3ed797738b46f16704b45a3c6aa14979afdeacc9f4",
+  "sources": {
+    "north": "assets/cc0/mosaic_san_apollinare_north/color.webp",
+    "south": "assets/cc0/mosaic_san_apollinare_south/color.webp"
+  },
+  "source_sha256": {
+    "north": "60b0ff94a0922d305be08dde002f254505b0ecc25ab3c4ee1ff3e71fcbbbf9c9",
+    "south": "6f7ddf5f30894231716dcac0cc91eb8c59c3c9ea73ca61b8c0a5a5c15cc8a188"
+  },
+  "layout": "8f36f45e5e5000ccc13800f861978151a6a38fb279ecf75ff9fd66e1dfd3d18d",
+  "bands": {
+    "north": {
+      "photo_m": 36.04,
+      "gold": [
+        175.1,
+        143.6,
+        96.6
+      ]
+    },
+    "south": {
+      "photo_m": 37.64,
+      "gold": [
+        203.1,
+        170.5,
+        112.8
+      ]
+    }
+  },
+  "made_by": "tools/murals.py draw early_christian v1: each panorama's band straightened between measured edges (bilinear), its light evened over 2.0 m (strength 0.7), laid from the east end on drawn gold tesserae with drawn borders, cut into 16 cells a wall with 6 px gutters, WebP quality 90"
+}

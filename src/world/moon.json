@@ -1,0 +1,8 @@
+{
+  "file": "moon.webp",
+  "made": "tools/sky.py moon",
+  "px": 256,
+  "sha256": "7948fb3ad799fefa99d388008781e3f84425e8f4d9e886b233991d880877958b",
+  "source": "assets/cc0/moon_lroc/color.webp",
+  "sourceSha256": "7fe582b7db5ea321837e32e447f38d81252ff619758fe4d18c4a9c5edba3f17a"
+}

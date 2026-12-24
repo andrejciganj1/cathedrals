@@ -1,0 +1,15 @@
+{
+  "image": "assets/murals/carolingian_dome.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "de7d92f23888c7e0ef02ecbbd5c42f1c938f4ce2b14a725424ca601a42db716d",
+  "sources": {
+    "godescalc_christ": "25086c8527b18a1e9d72ec55c706fb3658f63222779ca22814cb69cd210ae1c8",
+    "prassede_arch_left": "5a24ac0b3d7ed8977f4ae8ea451049891d9a1c6c1d97fca3a1d4fa2ab7c1bfed",
+    "prassede_arch_right": "d9d3115548d87c137c5f1875bded0e8617d1f993e429039992241db7eadc5ffd"
+  },
+  "layout": "ea95ec54578a0814fc777e5b4b45844f2fd28517477d1ef083d32b9a5493c1e7",
+  "made_by": "tools/murals.py draw, carolingian_dome v1, WebP quality 90"
+}

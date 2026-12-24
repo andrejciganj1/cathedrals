@@ -1,0 +1,4391 @@
+{
+  "assets": {
+    "altar_botticelli_bardi": {
+      "authors": [
+        "Sandro Botticelli"
+      ],
+      "credit": "Google Arts & Culture  \u2014 oQGX0kbVHnZ-lA",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "from 1484 until 1485",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2881,
+            3000
+          ],
+          "sha256": "71a9167f141df7ccf8945660b20fa40df8a03a797cfa1e46c8f8d7c5cca1636b"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "German:  Thronende Maria mit dem Kind und den beiden Johannes\u00a0Madonna Bardititle QS:P1476,de:\"Thronende Maria mit dem Kind und den beiden Johannes\u00a0\"label QS:Lde,\"Thronende Maria mit dem Kind und den beiden Johannes\u00a0\"label QS:Ltr,\"Bardi Madonnas\u0131\"label QS:Lja,\"\u30d0\u30eb\u30c7\u30a3\u5bb6\u306e\u8056\u6bcd\"label QS:Lfr,\"La Madone Bardi\"label QS:Les,\"Madonna Bardi\"label QS:Larz,\"\u0645\u0627\u062f\u0648\u0646\u0627 \u0628\u0627\u0631\u062f\u0649\"label QS:Lfa,\"\u0628\u0631\u062f\u06cc \u0645\u062f\u0648\u0646\u0627 (\u062a\u0627\u0628\u0644\u0648 \u0646\u0642\u0627\u0634\u06cc)\"label QS:Lml,\"\u0d2c\u0d3e\u0d7c\u0d21\u0d3f \u0d2e\u0d21\u0d4b\u0d23\"label QS:Lnl,\"Madonna Bardi\"label QS:Lit,\"Madonna Bardi\"label QS:Lpt,\"Madona de Bardi\"label QS:Len,\"Madonna Bardi\"label QS:Lhy,\"\u0532\u0561\u0580\u0564\u056b\u056b \u0566\u0578\u0570\u0561\u057d\u0565\u0572\u0561\u0576\u0568\"label QS:Lru,\"\u0410\u043b\u0442\u0430\u0440\u044c \u0411\u0430\u0440\u0434\u0438\"",
+      "originals": {
+        "color": {
+          "bytes": 11644615,
+          "file": "Sandro_Botticelli_-_Madonna_with_Saints_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "8056500491771c3b4efa99a12992f483afdd135623f8c899086317de38e8a9fc",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Sandro_Botticelli_-_Madonna_with_Saints_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_with_Saints_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1484 to 1485; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Bardi Altarpiece",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "1484 to 1485"
+    },
+    "altar_caravaggio_entombment": {
+      "authors": [
+        "Caravaggio"
+      ],
+      "credit": "Self-scanned",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between 1603 and 1604",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2020,
+            3000
+          ],
+          "sha256": "3f63b9efd18127143f0094a4f1283e47ed275c2c1705cbd7ebe3e4148e8e361e"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "The Entombment of Christ\u00a0title QS:P1476,en:\"The Entombment of Christ\u00a0\"label QS:Len,\"The Entombment of Christ\u00a0\"label QS:Lit,\"Deposizione\"label QS:Lfr,\"La Mise au tombeau\"label QS:Lhr,\"Polaganje Krista u grob\"label QS:Lsl,\"Polaganje Kristusa v grob (Caravaggio)\"label QS:Lca,\"Sant Enterrament\"label QS:Lmk,\"\u0417\u0430\u043a\u043e\u043f\u043e\u0442 \u043d\u0430 \u0425\u0440\u0438\u0441\u0442\u043e\u0441 (\u041a\u0430\u0440\u0430\u0432\u0430\u045f\u043e)\"label QS:Lde,\"Die Grablegung Christi\"label QS:Lpt,\"O Sepultamento de Cristo\"label QS:Llt,\"Nu\u0117mimas nuo kry\u017eiaus (Caravaggio)\"label QS:Lsv,\"Kristi gravl\u00e4ggning\"label QS:Lzh,\"\u57fa\u7763\u4e0b\u846c\"label QS:Lda,\"Gravl\u00e6ggelsen\"label QS:Lro,\"Punerea \u00een morm\u00e2nt\"label QS:Lja,\"\u30ad\u30ea\u30b9\u30c8\u306e\u57cb\u846c\"label QS:Les,\"Santo Entierro\"label QS:Lnl,\"graflegging van Christus\"label QS:Larz,\"\u0642\u0628\u0631 \u0627\u0644\u0645\u0633\u064a\u062d (\u0644\u0648\u062d\u0647)\"label QS:Lpl,\"Z\u0142o\u017cenie do grobu\"label QS:Lnb,\"Begravelsen av Kristus\"label QS:Lsh,\"Polaganje Krista u grob\"label QS:Ltr,\"\u0130sa'n\u0131n Mezara Konmas\u0131\"label QS:Lavk,\"Daykara va Krist (trutca ke Caravaggio)\"label QS:Luk,\"\u041f\u043e\u043a\u043b\u0430\u0434\u0435\u043d\u043d\u044f \u0425\u0440\u0438\u0441\u0442\u0430 \u0432 \u043c\u043e\u0433\u0438\u043b\u0443\"label QS:Lru,\"\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0432\u043e \u0433\u0440\u043e\u0431\"label QS:Leo,\"La Entombigo de Kristo\"",
+      "originals": {
+        "color": {
+          "bytes": 18796015,
+          "file": "The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "bdc3b9ca0be1a9176e2c390b6f91a75a79a9601c9cac557f79fb145423e87d8c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/The_Entombment_of_Christ-Caravaggio_%28c.1602-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1603 to 1604; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "The Entombment of Christ",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1600 to 1604"
+    },
+    "altar_caravaggio_loreto": {
+      "authors": [
+        "Caravaggio"
+      ],
+      "credit": "Self-scanned",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1604-1606",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1754,
+            3000
+          ],
+          "sha256": "9fdd53ca38b58510f81e79305f98868d3d663a420d42df93a326dd0a106e4a1f"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Madonna di Loreto",
+      "originals": {
+        "color": {
+          "bytes": 14889949,
+          "file": "Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "538a788277cfa9f9492aafed56c9f16f322c18694578af4c8e2d1cf310562a34",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Madonna_di_Loreto-Caravaggio_%28c.1604-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1604 to 1606; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Madonna di Loreto (Madonna of the Pilgrims)",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1604 to 1606"
+    },
+    "altar_david_roch": {
+      "authors": [
+        "Finoskov"
+      ],
+      "credit": "Self-photographed",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2018-01-28 14:32:52",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1786,
+            2400
+          ],
+          "sha256": "fca98742899fe8de6c8b40b404aa1c49cb7f5e8aab92a4943ffdab146c9d8c48"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2400 px, RGB WebP quality 90",
+      "downloaded": "2026-12-23",
+      "exif_upright": true,
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2400,
+      "object": "Longchamp117 David St Roch 1780",
+      "originals": {
+        "color": {
+          "bytes": 4546354,
+          "file": "Longchamp117_David_St_Roch_1780.jpg",
+          "sha256": "45268da13ebc67fb4c0eb1c88c0ac0f6171807cfd165c7075143af0488d5d17c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Longchamp117_David_St_Roch_1780.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Longchamp117_David_St_Roch_1780.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1780; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art).",
+      "source": "Wikimedia Commons",
+      "title": "Saint Roch Interceding with the Virgin for the Plague-Stricken",
+      "used_by": [
+        "neoclassical"
+      ],
+      "webp_quality": 90,
+      "work_date": "1780"
+    },
+    "altar_domenichino_jerome": {
+      "authors": [
+        "Domenichino"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1614",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            780,
+            1280
+          ],
+          "sha256": "99c461b95f1b8e98abac42446a3c51a9b0ac87e24a91a78b0776d5fb432befd8"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Communion of Saint Jerome",
+      "originals": {
+        "color": {
+          "bytes": 354813,
+          "file": "LastCommunion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "585a620ed38c23f2d0b46089656bf9f98b8396f1cbaaa73a9b4f9ae2b49c76c3",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LastCommunion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:LastCommunion.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1614; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "The Last Communion of St Jerome",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "1614"
+    },
+    "altar_ghirlandaio_shepherds": {
+      "authors": [
+        "Domenico Ghirlandaio"
+      ],
+      "credit": "The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202.",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between 1483 and 1485",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2024,
+            1998
+          ],
+          "sha256": "8770615a5b4d05c6edff3a542a65b9adbff7be6ab282ed30c2efe18f215c6e3b"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Adoration of the Shepherdslabel QS:Lro,\"Adora\u0163ia p\u0103storilor\"label QS:Ltr,\"\u00c7obanlar\u0131n Tap\u0131nmas\u0131\"label QS:Lfr,\"Adoration des bergers\"label QS:Lmk,\"\u041f\u043e\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043d\u0430 \u043e\u0432\u0447\u0430\u0440\u0438\u0442\u0435\"label QS:Les,\"La Adoraci\u00f3n de los pastores\"label QS:Lpl,\"Adoracja pasterzy\"label QS:Lru,\"\u041f\u043e\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043f\u0430\u0441\u0442\u0443\u0445\u043e\u0432\"label QS:Lnl,\"Adorazione dei pastori\"label QS:Lcy,\"Addoliad y Bugeiliaid\"label QS:Lde,\"Anbetung der Hirten\"label QS:Lpt,\"A Adora\u00e7\u00e3o dos Pastores\"label QS:Len,\"Adoration of the Shepherds\"label QS:Lit,\"Adorazione dei pastori\"label QS:Lbg,\"\u041f\u043e\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435\u0442\u043e \u043d\u0430 \u043f\u0430\u0441\u0442\u0438\u0440\u0438\u0442\u0435\"label QS:Lsl,\"Poklon pastirjev\"",
+      "originals": {
+        "color": {
+          "bytes": 487298,
+          "file": "Domenico_Ghirlandaio_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "c78fac75a78f4e2cb283b8233d1b575908212e8de75e5ab534f951422e682d5a",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Domenico_Ghirlandaio_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_001.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1485; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Adoration of the Shepherds",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "1485"
+    },
+    "altar_guercino_petronilla": {
+      "authors": [
+        "Guercino"
+      ],
+      "credit": "aQG1AoRPbLvRew at Google Cultural Institute maximum zoom level",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1623",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1625,
+            2835
+          ],
+          "sha256": "a8604e512bd091da1eb66baac74fa07fb961b3e6045a5de0ea538d5832a3efbf"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Burial of Saint Petronillatitle QS:P1476,en:\"Burial of Saint Petronilla\"label QS:Len,\"Burial of Saint Petronilla\"",
+      "originals": {
+        "color": {
+          "bytes": 2433246,
+          "file": "Guercino_-_Burial_of_Saint_Petronilla_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "62c6471fb19ce72a237c512854476480e1ab7e7c5cddde47f4f7361d59200fa8",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Guercino_-_Burial_of_Saint_Petronilla_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Guercino_-_Burial_of_Saint_Petronilla_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1623; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Burial of St Petronilla",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "1621 to 1623"
+    },
+    "altar_ingres_vow": {
+      "authors": [
+        "Didier Descouens"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "Taken on\u00a012 August 2026",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1493,
+            2400
+          ],
+          "sha256": "ccb1fbf5c3fa8035c2a44da9345e57e5a45c104e0a800ffc608c075485ee2256"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2400 px, RGB WebP quality 90",
+      "downloaded": "2026-12-23",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2400,
+      "object": "(Montauban) 'Le v\u0153u de Louis XIII', par Ingres",
+      "originals": {
+        "color": {
+          "bytes": 15994392,
+          "file": "(Montauban)_'Le_v\u0153u_de_Louis_XIII',_par_Ingres.jpg",
+          "sha256": "22ee453d22f4757ee8b8235adb0ba0ee8534c5af764184f8f20cf338c7a90061",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/%28Montauban%29_%27Le_v%C5%93u_de_Louis_XIII%27%2C_par_Ingres.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:(Montauban)_%27Le_v%C5%93u_de_Louis_XIII%27,_par_Ingres.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1824; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art).",
+      "source": "Wikimedia Commons",
+      "title": "The Vow of Louis XIII",
+      "used_by": [
+        "neoclassical"
+      ],
+      "webp_quality": 90,
+      "work_date": "1820 to 1824"
+    },
+    "altar_lippi_annunciation": {
+      "authors": [
+        "Filippo Lippi"
+      ],
+      "credit": "www.aiwaz.net",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1440",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3000,
+            2927
+          ],
+          "sha256": "e786d760c942ff90b3526132eec2bfc92839b02744ea06991b68643ef6264642"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Martelli Annunciationlabel QS:Lit,\"Annunciazione Martelli\"label QS:Len,\"Martelli Annunciation\"",
+      "originals": {
+        "color": {
+          "bytes": 2321862,
+          "file": "Lippi,_annunciazione_Martelli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "9f22bebc5de8fd990f3e50572399c65f46678ed784806cfdbe3321bc56c47f5c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Lippi%2C_annunciazione_Martelli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Lippi,_annunciazione_Martelli.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1440; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Annunciation",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1440"
+    },
+    "altar_prudhon_crucifixion": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.126,
+        0.0925,
+        0.878,
+        0.914
+      ],
+      "date": "2016-06-16 16:16:19",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1405,
+            2287
+          ],
+          "sha256": "9a3ba79c15d8cc03b19226688c8ccdcb61cd2dd7e055fbbf1636a46075f70046"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.126, 0.0925, 0.878, 0.914], Lanczos to at most 2400 px, RGB WebP quality 90",
+      "downloaded": "2026-12-23",
+      "kind": "image",
+      "licence": "CC-BY-3.0",
+      "max_px": 2400,
+      "object": "Pierre-paul prud'hon, cristo sulla croce, la maddalena e la vergine ai suoi piedi, 1822, 01",
+      "originals": {
+        "color": {
+          "bytes": 2594825,
+          "file": "Pierre-paul_prud'hon,_cristo_sulla_croce,_la_maddalena_e_la_vergine_ai_suoi_piedi,_1822,_01.jpg",
+          "sha256": "a4fa11b470ab4afb35c82883b236960b4dc76b853eb35b6f1b68eb4abac573a7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Pierre-paul_prud%27hon%2C_cristo_sulla_croce%2C_la_maddalena_e_la_vergine_ai_suoi_piedi%2C_1822%2C_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Pierre-paul_prud%27hon,_cristo_sulla_croce,_la_maddalena_e_la_vergine_ai_suoi_piedi,_1822,_01.jpg",
+      "source": "Wikimedia Commons",
+      "title": "Christ on the Cross",
+      "used_by": [
+        "neoclassical"
+      ],
+      "webp_quality": 90,
+      "work_date": "1822"
+    },
+    "altar_raphael_baldacchino": {
+      "authors": [
+        "Raphael"
+      ],
+      "credit": "uffizi.it",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between circa 1506 and circa 1508",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2001,
+            2481
+          ],
+          "sha256": "ab63ee2dbe7e32f1b1714fce588296828823c255f31184c5dcc9442aa138a80f"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Italian:  Madonna del Baldacchino\u00a0Madonna of the Baldacchinotitle QS:P1476,it:\"Madonna del Baldacchino\u00a0\"label QS:Lit,\"Madonna del Baldacchino\u00a0\"label QS:Ltr,\"Baldacchino Meryemi\"label QS:Lja,\"\u5929\u84cb\u306e\u8056\u6bcd\"label QS:Lfr,\"La Madone au baldaquin\"label QS:Larz,\"\u0645\u0627\u062f\u0648\u0646\u0627 \u062f\u064a\u0644 \u0628\u0627\u0644\u062f\u0627\u062a\u0634\u064a\u0646\u0648\"label QS:Lpl,\"Madonna pod baldachimem\"label QS:Lml,\"\u0d2e\u0d21\u0d4b\u0d23 \u0d13\u0d2b\u0d4d \u0d26 \u0d2c\u0d3e\u0d7d\u0d21\u0d3e\u0d15\u0d4d\u0d1a\u0d3f\u0d28\u0d4b\"label QS:Lnl,\"Madonna del Baldacchino\"label QS:Len,\"Madonna of the Baldacchino\"label QS:Len-gb,\"Madonna del Baldacchino\"label QS:Lde,\"Baldachin Madonna\"",
+      "originals": {
+        "color": {
+          "bytes": 1010732,
+          "file": "Raffaello_(Urbino_1483_\u2013_Roma_1520)_-_Madonna_con_Bambino_in_trono_e_i_santi_Pietro,_Bernardo,_Agostino_e_Ranieri,_detta_Madonna_del_Baldacchino_-_165_-_Galleria_Palatina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "48ea57880ae703fbe30c7e247765bc682016075c182d68b5f35885e2a06da8d0",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Raffaello_%28Urbino_1483_%E2%80%93_Roma_1520%29_-_Madonna_con_Bambino_in_trono_e_i_santi_Pietro%2C_Bernardo%2C_Agostino_e_Ranieri%2C_detta_Madonna_del_Baldacchino_-_165_-_Galleria_Palatina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Raffaello_(Urbino_1483_%E2%80%93_Roma_1520)_-_Madonna_con_Bambino_in_trono_e_i_santi_Pietro,_Bernardo,_Agostino_e_Ranieri,_detta_Madonna_del_Baldacchino_-_165_-_Galleria_Palatina.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1506 to 1508; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Madonna del Baldacchino",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1506 to 1508"
+    },
+    "altar_reni_peter": {
+      "authors": [
+        "Guido Reni"
+      ],
+      "credit": "The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202.",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1604-1605",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1576,
+            2887
+          ],
+          "sha256": "3921ff5af98fec557b08090e756d8869492c926ab22a3976559d30681831ad87"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Kreuzigung des Hl. Petrus",
+      "originals": {
+        "color": {
+          "bytes": 257907,
+          "file": "Guido_Reni_047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "2b60875daded6dcfb6f7a7a6214d2235fcead3e277d911b12dbf2104fda0e1f6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Guido_Reni_047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Guido_Reni_047.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1604 to 1605; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Crucifixion of St Peter",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "1604 to 1605"
+    },
+    "altar_rubens_ignatius": {
+      "authors": [
+        "Peter Paul Rubens"
+      ],
+      "credit": "Kunsthistorisches Museum",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1618",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1139,
+            1539
+          ],
+          "sha256": "ec8881a46d97b5b4495f758d6b2f88ff23a9c8b7a029f9b56e5e347829d58764"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "German:  Wunder des Hl. Ignatius von Loyola\u00a0Miracle of Saint Ignatius of Loyolatitle QS:P1476,de:\"Wunder des Hl. Ignatius von Loyola\u00a0\"label QS:Lde,\"Wunder des Hl. Ignatius von Loyola\u00a0\"label QS:Lit,\"I miracoli di sant'Ignazio di Loyola\"label QS:Lfr,\"Les Miracles de saint Ignace de Loyola\"label QS:Len,\"Miracle of Saint Ignatius of Loyola\"label QS:Leu,\"San Ignazio Loiolakoaren mirakuluak\"label QS:Lnl,\"De wonderen van de Heilige Ignatius van Loyola\"",
+      "originals": {
+        "color": {
+          "bytes": 628470,
+          "file": "Peter_Paul_Rubens,_,_Kunsthistorisches_Museum_Wien,_Gem\u00e4ldegalerie_-_Wunder_des_Hl._Ignatius_von_Loyola_-_GG_517_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "2f4a667512623c9b4aa71b8b3c6495668a7e0b37a435980eb2227c91e5b18a39",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Peter_Paul_Rubens%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Wunder_des_Hl._Ignatius_von_Loyola_-_GG_517_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Wunder_des_Hl._Ignatius_von_Loyola_-_GG_517_-_Kunsthistorisches_Museum.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1617 to 1618; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "The Miracles of St Ignatius of Loyola",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1617 to 1618"
+    },
+    "altar_rubens_xavier": {
+      "authors": [
+        "Peter Paul Rubens"
+      ],
+      "credit": "mAG-VIH-g-_RNA at Google Cultural Institute maximum zoom level",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between 1617 and 1618",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2236,
+            3000
+          ],
+          "sha256": "cdc4f4383caeb8c4c95ec1442cbb342a258616ad8a16a7b8d1a841efbfeeb677"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "The miracles of St. Francis Xaviertitle QS:P1476,en:\"The miracles of St. Francis Xavier\"label QS:Len,\"The miracles of St. Francis Xavier\"",
+      "originals": {
+        "color": {
+          "bytes": 6328358,
+          "file": "Peter_Paul_Rubens_-_The_miracles_of_St._Francis_Xavier_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "b2d561176887c8723e5ce3aa495eee78dbd559ba1d332fe8dc1ada048ffe87ff",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Peter_Paul_Rubens_-_The_miracles_of_St._Francis_Xavier_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_miracles_of_St._Francis_Xavier_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1617 to 1618; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "The Miracles of St Francis Xavier",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1617 to 1618"
+    },
+    "altar_sacchi_romuald": {
+      "authors": [
+        "Andrea Sacchi"
+      ],
+      "credit": "Web Gallery of Art: \u00a0 Image\u00a0 Info about artworkwga QS:P11807,\"s/sacchi/romuald\"",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1631",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            650,
+            1142
+          ],
+          "sha256": "283c6c044a3e340b92045afc3eaa54c2d26e12856ee199927ec368fe11d946e6"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "The Vision of St Romuald",
+      "originals": {
+        "color": {
+          "bytes": 112824,
+          "file": "RomualdSacchi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "b912e4bcc84150b9e83f26acd5792eb546a38c8f751d0ce359eab713b75a34bd",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/RomualdSacchi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:RomualdSacchi.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1631; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "The Vision of St Romuald",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1631"
+    },
+    "altar_sarto_harpies": {
+      "authors": [
+        "Andrea del Sarto"
+      ],
+      "credit": "Google Arts & Culture  \u2014 qgHex-koQ4IzRw",
+      "crop": [
+        0.012,
+        0.008,
+        0.988,
+        0.995
+      ],
+      "date": "1517",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2472,
+            2969
+          ],
+          "sha256": "6836e97f24e2107426c382768b47a1ec8ccde719938d7c1045537e828b0c6d59"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.012, 0.008, 0.988, 0.995], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Italian:  Madonna delle Arpie\u00a0Madonna of the Harpiestitle QS:P1476,it:\"Madonna delle Arpie\u00a0\"label QS:Lit,\"Madonna delle Arpie\u00a0\"label QS:Les,\"Virgen de las arp\u00edas\"label QS:Lfr,\"La Madone des Harpies\"label QS:Lde,\"Harpyienmadonna\"label QS:Lvi,\"Madonna c\u1ee7a Harpies\"label QS:Lzh,\"\u7f8e\u4eba\u8207\u8056\u6bcd\"label QS:Lda,\"Vor frue med harpyer\"label QS:Ltr,\"Madonna delle Arpie\"label QS:Lja,\"\u30cf\u30eb\u30d4\u30e5\u30a4\u30a2\u306e\u8056\u6bcd\"label QS:Lpt-br,\"Madona das H\u00e1rpias\"label QS:Lpl,\"Madonna z harpiami\"label QS:Lml,\"\u0d2e\u0d21\u0d4b\u0d23 \u0d13\u0d2b\u0d4d \u0d26 \u0d39\u0d3e\u0d7c\u0d2a\u0d40\u0d38\u0d4d\"label QS:Lnl,\"Madonna van de harpijen\"label QS:Lko,\"\ud558\ud53c\uc758 \ub9c8\ub3c8\ub098\"label QS:Len,\"Madonna of the Harpies\"label QS:Lla,\"Virgo Harpyiarum\"",
+      "originals": {
+        "color": {
+          "bytes": 5398432,
+          "file": "Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "5575923c0e17a56772f70b37206ff2060fed9a15ffb291154409c9e8fad53280",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1517; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Madonna of the Harpies",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "1517"
+    },
+    "altar_valentin_processus": {
+      "authors": [
+        "Valentin de Boulogne"
+      ],
+      "credit": "Web Gallery of Art: \u00a0 Image\u00a0 Info about artworkwga QS:P11807,\"/v/valentin/stprocess\"",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1629",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1516,
+            2400
+          ],
+          "sha256": "34abf299b3471458dae9f6dd75d2d6171d05fb650f11a41b4e55ef0c3139ac2f"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Martyrdom of St Processus and St Martinianlabel QS:Lfr,\"tableau de Valentin de Boulogne montrant le martyre de Saint Proc\u00e8s et Saint Martinien.\"label QS:Len,\"Martyrdom of St Processus and St Martinian\"label QS:Lde,\"Das Martyrium der St. Processus und St. Martinian\"",
+      "originals": {
+        "color": {
+          "bytes": 1707111,
+          "file": "Martyrdom_of_St_Processo_and_St_Martiniano,_by_Valentin_de_Boulogne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "23124dfde7616610f2d1f91ec72eaedb1bd9aaa8ec8bc4b2f62072566edc6da7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Martyrdom_of_St_Processo_and_St_Martiniano%2C_by_Valentin_de_Boulogne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Martyrdom_of_St_Processo_and_St_Martiniano,_by_Valentin_de_Boulogne.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, 1629 to 1630; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Martyrdom of Sts Processus and Martinian",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 90,
+      "work_date": "1629"
+    },
+    "altar_veneziano_lucy": {
+      "authors": [
+        "Domenico Veneziano"
+      ],
+      "credit": "Google Arts & Culture  \u2014 6QGQerjXR1l0ng",
+      "crop": [
+        0.008,
+        0.008,
+        0.992,
+        0.992
+      ],
+      "date": "1445-Around 1447",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2146,
+            2133
+          ],
+          "sha256": "8f5207ca8d8f042e05dded37e5a4f8fccafe3cd7dd4b0f1a0e9791f5db3af597"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.008, 0.008, 0.992, 0.992], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Italian:  Pala di Santa Lucia dei MagnoliAltarpiece of St Lucia de' Magnolititle QS:P1476,it:\"Pala di Santa Lucia dei Magnoli\"label QS:Lit,\"Pala di Santa Lucia dei Magnoli\"label QS:Len,\"Altarpiece of St Lucia de' Magnoli\"",
+      "originals": {
+        "color": {
+          "bytes": 3499006,
+          "file": "Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "94f39a895b30e0e3517138c5f1ad0a77eff01315ec79cd26b42799f4a7dc457b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (painting, c. 1445; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "St Lucy Altarpiece",
+      "used_by": [
+        "renaissance"
+      ],
+      "webp_quality": 90,
+      "work_date": "c. 1445"
+    },
+    "apse_hagia_sophia_virgin": {
+      "authors": [
+        "Myrabella"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2012-11-08",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1444,
+            2048
+          ],
+          "sha256": "655ae1de5054f43d889842ca60aebf4502f0ef0dd7a89dc3efd4589a907d18c5"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Apse mosaic Hagia Sophia Virgin and Child",
+      "originals": {
+        "color": {
+          "bytes": 5227985,
+          "file": "Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "61831c9074208367d48086e1cee41a0bdc11b80b0064570ee252f82a9d452513",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg",
+      "pd_basis": "Wall mosaic of the 9th century (apse of Hagia Sophia, Istanbul; inaugurated 867), public domain by age; the photographer released the photograph under CC0 (Commons Licensed-PD-Art, PD-old-100-expired and CC-zero)",
+      "source": "Wikimedia Commons",
+      "title": "Virgin and Child, apse mosaic of Hagia Sophia, Constantinople, 9th century",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 90,
+      "work_date": "9th century (inaugurated 867)"
+    },
+    "apse_taull_apostles": {
+      "authors": [
+        "David Monniaux"
+      ],
+      "credit": "Self-photographed",
+      "crop": [
+        0.0,
+        0.43,
+        1.0,
+        0.88
+      ],
+      "date": "2011-09-28",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3000,
+            1800
+          ],
+          "sha256": "231a2fc5cdfa93e2978d8e1e1a22ca42a41d6423e11fa62e38e9b15fac0eb73f"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.43, 1.0, 0.88], Lanczos to at most 3000 px, RGB WebP quality 90, channels scaled so that sRGB [239, 223, 201] becomes 237 grey",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "Barcelona MNAC P1290661",
+      "originals": {
+        "color": {
+          "bytes": 2473369,
+          "file": "Barcelona_MNAC_P1290661.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "513dc8b90f47d9c9791764a025a209583dfa6728147c16eb81f1d9b539b38107",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Barcelona_MNAC_P1290661.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+      "pd_basis": "Wall painting of about 1123 (apse of Sant Climent de Ta\u00fcll, now MNAC Barcelona), public domain by age; the photographer released the photograph into the public domain on Wikimedia Commons",
+      "source": "Wikimedia Commons",
+      "title": "Mary and the apostles, apse wall of Sant Climent de Ta\u00fcll, about 1123 (MNAC, Barcelona)",
+      "used_by": [
+        "romanesque"
+      ],
+      "webp_quality": 90,
+      "white_point": [
+        239,
+        223,
+        201
+      ],
+      "work_date": "about 1123"
+    },
+    "apse_taull_majesty": {
+      "authors": [
+        "David Monniaux"
+      ],
+      "credit": "Self-photographed",
+      "crop": [
+        0.0,
+        0.05,
+        1.0,
+        0.56
+      ],
+      "date": "2011-09-28",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            696
+          ],
+          "sha256": "3a9666bda2fbdaf698e9ff2fdad3f22678a721aee3e0df85bc5b0e38035c7bf6"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.05, 1.0, 0.56], Lanczos to at most 1024 px, lossless RGB WebP, channels scaled so that sRGB [239, 223, 201] becomes 237 grey",
+      "downloaded": "2026-12-08",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Barcelona MNAC P1290661",
+      "originals": {
+        "color": {
+          "bytes": 2473369,
+          "file": "Barcelona_MNAC_P1290661.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "513dc8b90f47d9c9791764a025a209583dfa6728147c16eb81f1d9b539b38107",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Barcelona_MNAC_P1290661.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+      "pd_basis": "Wall painting of about 1123 (apse of Sant Climent de Ta\u00fcll, now MNAC Barcelona), public domain by age; the photographer released the photograph into the public domain on Wikimedia Commons",
+      "source": "Wikimedia Commons",
+      "title": "Christ in Majesty, apse of Sant Climent de Ta\u00fcll, about 1123 (MNAC, Barcelona)",
+      "used_by": [
+        "romanesque"
+      ],
+      "white_point": [
+        239,
+        223,
+        201
+      ]
+    },
+    "church_bricks_02": {
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "4f9b46193cfbaed250424b9a96ad8346b296b94b7eda35417c2c9f98f4ab9c09"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "b8390fdb3b7699236b88232dea24ae98a0cd33de292e82687a77b376ad808a27"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "a5d908698b89eaa62a0b53738262217f6883568e1b2fe914aa68e9c437b0dd1f"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "7a05234851c2ef1cd18e7f8226dfe36ca103bd86d68c9168ad85d24e121f8713"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "4800d41d98039c649a6c07fc76fc9317a928893ff22658dee175e0c75a2fcc74"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1883609,
+          "file": "church_bricks_02_ao_2k.jpg",
+          "sha256": "e65ce70e4491fa3b60bd266520518945b90ed8b12052deb6297e6915385e1325",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/church_bricks_02/church_bricks_02_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 2772609,
+          "file": "church_bricks_02_diff_png_2k.jpg",
+          "sha256": "f049e0a23f229100449ac7874b73bb5bd4d68c8c5f40d5348e616673ed7861ea",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/church_bricks_02/church_bricks_02_diff_png_2k.jpg"
+        },
+        "height": {
+          "bytes": 7448081,
+          "file": "church_bricks_02_disp_2k.png",
+          "sha256": "4e866808808b33973f202ab97f10f2204197a9f45823fe51f9f020ec8fccdb19",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/church_bricks_02/church_bricks_02_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 3391297,
+          "file": "church_bricks_02_nor_gl_2k.jpg",
+          "sha256": "c36268017a13c3b16c9ea330f3aafd60aa0a8bbffc902d6ffd7fe061561c3d55",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/church_bricks_02/church_bricks_02_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 1358826,
+          "file": "church_bricks_02_rough_2k.jpg",
+          "sha256": "cf23c05ffe9d3d888f0518cc898b542454af94e30ea926b8946e8e5e5d6dae51",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/church_bricks_02/church_bricks_02_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/church_bricks_02",
+      "sizeM": [
+        2.0,
+        2.0
+      ],
+      "source": "Poly Haven"
+    },
+    "clay_roof_tiles_02": {
+      "authors": [
+        "Amal Kumar"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "9102520e3ee88bf64e3c7667f2a4cc3aa0e6491a8387022396f208b4817ac286"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "24d997c10aac96306151da21cf0418d7bfa8fb17809b6fae844b623c6e0e19e0"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "02a0476e420d47a8312c9a3e78881e158f058c94d05a860288f1de34e19171e6"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "e42c1a0b878a03882fae7880f2d8f1bd4b600b7a47e14ffc648e645c20a5b9e2"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "c5c9caabbc388460503fefb99710fe4cc08919cf22868c904e3ef11e46d62ff2"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 2053038,
+          "file": "clay_roof_tiles_02_ao_2k.jpg",
+          "sha256": "c49e8cc0175ed764ca3e25c4bfeb71184acb80049570959be8def17e271e943e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 3459427,
+          "file": "clay_roof_tiles_02_diff_2k.jpg",
+          "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 6201530,
+          "file": "clay_roof_tiles_02_disp_2k.png",
+          "sha256": "09f49ee7be65bce1d54c1d75eed6c418d27e28d00cd8a4b56a195e8d88306e02",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/clay_roof_tiles_02/clay_roof_tiles_02_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 3526539,
+          "file": "clay_roof_tiles_02_nor_gl_2k.jpg",
+          "sha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 1392056,
+          "file": "clay_roof_tiles_02_rough_2k.jpg",
+          "sha256": "a70d571203b80f763a6bcd4463330d8e2a5480ee6e29b559d1a05f1a61d5a81e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "sizeM": [
+        2.5,
+        2.5
+      ],
+      "source": "Poly Haven"
+    },
+    "daphni_archangel": {
+      "authors": [
+        "Ktiv"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-07-04 10:57:52",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "1c47c64b8af4db2711d76791e16740b8622849165627d587aafb9636841fab0d"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Dafni Erzengel",
+      "originals": {
+        "color": {
+          "bytes": 2973184,
+          "file": "Dafni_Erzengel.jpg",
+          "sha256": "421311150bc46c49f781e6d018d040bf3ac365f6dbcc21172388a99e18d0202d",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dafni_Erzengel.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Dafni_Erzengel.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Daphni, about 1080)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Daphni: Archangel",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "daphni_nativity": {
+      "authors": [
+        "Meister von Daphni"
+      ],
+      "credit": "The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202.",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1100",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            920
+          ],
+          "sha256": "8cc15097936bbccd0ccf4ccc7695ef599ff7eb5a2983aa6230646cf2f35f8583"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Mosaiken der Kirche von Daphni, Szene: Christi Geburt",
+      "originals": {
+        "color": {
+          "bytes": 449152,
+          "file": "Meister_von_Daphni_001.jpg",
+          "sha256": "edf288eb290e5b5e7dccc4968aeb99878d40634841617e08e175be202b0b39f5",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Meister_von_Daphni_001.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Meister_von_Daphni_001.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Daphni, about 1080)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Daphni: Nativity",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "fer_archangel": {
+      "authors": [
+        "Mortier.Daniel"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-29 10:22:55",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            768,
+            1024
+          ],
+          "sha256": "23ccad6ca3e501989fd22f9d050c1c8555fcb1323b850e36a4e6be4acf1cca76"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Archange au monast\u00e8re de Feraponotv",
+      "originals": {
+        "color": {
+          "bytes": 6537023,
+          "file": "Archange_au_monast\u00e8re_de_Feraponotv.jpg",
+          "sha256": "0b334f31b7e1af45d37b7b40bb17af4ef846ffc7535cc0fbe4dd92020f82f30a",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Archange_au_monast%C3%A8re_de_Feraponotv.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Archange_au_monast%C3%A8re_de_Feraponotv.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "Archangel, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_banquet": {
+      "authors": [
+        "Mortier.Daniel"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-29 10:22:00",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "1a2fe0237155a51c5392ba19516147430c6065f8f7277bbde37ac7939ccfb2c3"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Fresque de Dionisius \u00e0 Ferapontov La parabole des invit\u00e9s qui se d\u00e9robent",
+      "originals": {
+        "color": {
+          "bytes": 9181228,
+          "file": "Fresque_de_Dionisius_\u00e0_Ferapontov_La_parabole_des_invit\u00e9s_qui_se_d\u00e9robent.jpg",
+          "sha256": "41199ac6c87baa2b676426b455aedbc4ccf106301955723f54673a0823a0c63b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Fresque_de_Dionisius_%C3%A0_Ferapontov_La_parabole_des_invit%C3%A9s_qui_se_d%C3%A9robent.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_La_parabole_des_invit%C3%A9s_qui_se_d%C3%A9robent.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The parable of the wedding feast, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_bishop": {
+      "authors": [
+        "Trasprd"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-08-01 13:55:22",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1572,
+            2048
+          ],
+          "sha256": "771122fce07d59855f21cb16340940160cfee7f24af3b8bfddf1c550af408953"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 2048,
+      "object": "Dionisiovy fresky 1",
+      "originals": {
+        "color": {
+          "bytes": 7448652,
+          "file": "Dionisiovy_fresky_1.jpg",
+          "sha256": "9b4559ae3081dab40e2b58dfc663b20586b979bf21a10979e6b2147b296e3f96",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Dionisiovy_fresky_1.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_1.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "A bishop saint, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_boris_gleb": {
+      "authors": [
+        "Dionisius"
+      ],
+      "credit": "http://www.pravenc.ru/text/153171.html",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between 1502 and 1503",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            400,
+            259
+          ],
+          "sha256": "ba97f96e762f406be90516c17ddca0cb7071d719c53fd714624ae72c9ff97079"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Boris and Gleb (Dionisius, 1502\u20131503)",
+      "originals": {
+        "color": {
+          "bytes": 72736,
+          "file": "Boris_and_Gleb_(Dionisius,_1502\u20131503).jpg",
+          "sha256": "566331def6859e798728ed2f4f7dd434cc130f3447e43db748f06b36ee91cfde",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Boris_and_Gleb_%28Dionisius%2C_1502%E2%80%931503%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Boris_and_Gleb_(Dionisius,_1502%E2%80%931503).jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "Saints Boris and Gleb, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_cana": {
+      "authors": [
+        "Mortier.Daniel"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-29 12:02:06",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "b5180e7818a86cbaceac50f4bd9b09c79d1946e202cbc48c53e884363a9c6b8d"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Les Noces de Cana , fresque de l'\u00e9glise de la Nativit\u00e9-de-la-Vierge par Dionisius \u00e0 Ferapontov",
+      "originals": {
+        "color": {
+          "bytes": 8982746,
+          "file": "Les_Noces_de_Cana_,_fresque_de_l'\u00e9glise_de_la_Nativit\u00e9-de-la-Vierge_par_Dionisius_\u00e0_Ferapontov.jpg",
+          "sha256": "51bba01a25a862413a13f3500aeb0371a5c8206276939dd554c80d34e2c55cc2",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Les_Noces_de_Cana_%2C_fresque_de_l%27%C3%A9glise_de_la_Nativit%C3%A9-de-la-Vierge_par_Dionisius_%C3%A0_Ferapontov.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_,_fresque_de_l%27%C3%A9glise_de_la_Nativit%C3%A9-de-la-Vierge_par_Dionisius_%C3%A0_Ferapontov.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The marriage at Cana, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_council_fifth": {
+      "authors": [
+        "Dionisius"
+      ],
+      "credit": "http://www.uspensk.ru/pyatyj-vselenskij-sobor/",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1502",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            800,
+            754
+          ],
+          "sha256": "4f8908c701a9260193c58183c6902fe96f9345506d51a9698dba34cb498d6f86"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "\u041f\u044f\u0442\u044b\u0439 \u0412\u0441\u0435\u043b\u0435\u043d\u0441\u043a\u0438\u0439 \u0421\u043e\u0431\u043e\u0440",
+      "originals": {
+        "color": {
+          "bytes": 134972,
+          "file": "\u041f\u044f\u0442\u044b\u0439_\u0412\u0441\u0435\u043b\u0435\u043d\u0441\u043a\u0438\u0439_\u0421\u043e\u0431\u043e\u0440.jpg",
+          "sha256": "f4378d7603604d55cdaa18c37e6acc9cb5661c23b77db4bf22e3c0308fd4da71",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/%D0%9F%D1%8F%D1%82%D1%8B%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%8F%D1%82%D1%8B%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The Fifth Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_council_nestorius": {
+      "authors": [
+        "Dionisius"
+      ],
+      "credit": "http://www.pravoslavie.ru/sas/image/101084/108495.b.jpg",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-11-09 14:56:08",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            800,
+            952
+          ],
+          "sha256": "f3c2bdcb807c21e51ec728f6513da2ff7ca636770fb1b21795aa1e225144ec53"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "DionisiusNestorius",
+      "originals": {
+        "color": {
+          "bytes": 287267,
+          "file": "DionisiusNestorius.jpg",
+          "sha256": "b42e988cee833dbc7e6df64d68337488b27a983de5b34da109e6d6e5481711ff",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/DionisiusNestorius.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:DionisiusNestorius.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The condemnation of Nestorius, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_council_third": {
+      "authors": [
+        "Dionisius"
+      ],
+      "credit": "http://www.dionisy.com/rus/museum/117/306/index.shtml",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1502",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            580,
+            800
+          ],
+          "sha256": "3e70dee4bf4c2ee633f6feb122ba30e2e29769fd9b0f39646e9c6bd3fba32e9b"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "\u0422\u0440\u0435\u0442\u0438\u0439 \u0412\u0441\u0435\u043b\u0435\u043d\u0441\u043a\u0438\u0439 \u0421\u043e\u0431\u043e\u0440",
+      "originals": {
+        "color": {
+          "bytes": 94976,
+          "file": "\u0422\u0440\u0435\u0442\u0438\u0439_\u0412\u0441\u0435\u043b\u0435\u043d\u0441\u043a\u0438\u0439_\u0421\u043e\u0431\u043e\u0440.jpg",
+          "sha256": "0ff79dca06456e39c17448e47d9018fa1633f32b92d72535afe331ff07bf2c16",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/%D0%A2%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The Third Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_jairus": {
+      "authors": [
+        "Mortier.Daniel"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-29 12:02:18",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "dbc3540d7b96cd893054c43d83b5c376129cd21fc6c9ce85c032f3bcad4d25cc"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "R\u00e9surrection de la fille de Ja\u00efre , monast\u00e8re de Ferapontov",
+      "originals": {
+        "color": {
+          "bytes": 6988515,
+          "file": "R\u00e9surrection_de_la_fille_de_Ja\u00efre_,_monast\u00e8re_de_Ferapontov.jpg",
+          "sha256": "4298dfc23fa719f417b20c9af86e8bb46a2244448b4a6dc572e1954f7ff02296",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/R%C3%A9surrection_de_la_fille_de_Ja%C3%AFre_%2C_monast%C3%A8re_de_Ferapontov.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:R%C3%A9surrection_de_la_fille_de_Ja%C3%AFre_,_monast%C3%A8re_de_Ferapontov.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The raising of Jairus' daughter, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_lepta": {
+      "authors": [
+        "Mortier.Daniel"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-29 10:22:19",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "ea0511dc339273da23cd0d207278746a3ba1dcd8a83e0ca252c965f20e84246f"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Fresque de Dionisius \u00e0 Ferapontov , la parabole de l'obole",
+      "originals": {
+        "color": {
+          "bytes": 7392322,
+          "file": "Fresque_de_Dionisius_\u00e0_Ferapontov_,_la_parabole_de_l'obole.jpg",
+          "sha256": "6ee541bba6f6952f07c0ba5505e04ad2663166c8470184f48e3eadf1f8d50408",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Fresque_de_Dionisius_%C3%A0_Ferapontov_%2C_la_parabole_de_l%27obole.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_,_la_parabole_de_l%27obole.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The widow's mite, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_nicholas": {
+      "authors": [
+        "Dionisius"
+      ],
+      "credit": "from web",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "15th century",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1000,
+            507
+          ],
+          "sha256": "8cf45df86d3cad47fe4f601a65dd33f80ef51410fe67165ebeb2bf6e8e329031"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Dionisius 004",
+      "originals": {
+        "color": {
+          "bytes": 76931,
+          "file": "Dionisius_004.jpg",
+          "sha256": "ce24f333ad8965677a3962dbc510943476b0e18441bf4e18b2acfb6326290cdc",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Dionisius_004.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Dionisius_004.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "Saint Nicholas, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "fer_portal": {
+      "authors": [
+        "Trasprd"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2017-08-01 13:58:45",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2500,
+            3400
+          ],
+          "sha256": "47702f8936f061b34642d3392927ae104e480de015052a375b35b98e47339874"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 3400,
+      "object": "Dionisiovy fresky 4",
+      "originals": {
+        "color": {
+          "bytes": 8794532,
+          "file": "Dionisiovy_fresky_4.jpg",
+          "sha256": "040590d7c8d64f606124882164cb555496a2cf94164668defd1865e8c08a1a76",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Dionisiovy_fresky_4.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_4.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall paintings by Dionisy, 1502",
+      "source": "Wikimedia Commons",
+      "title": "The west portal, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "gaulli_dome": {
+      "authors": [
+        "Giovanni Battista Gaulli"
+      ],
+      "credit": "Photo: Diego Delso",
+      "crop": [
+        0.17,
+        0.17,
+        0.83,
+        0.83
+      ],
+      "date": "Contract of 1672",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2400,
+            2400
+          ],
+          "sha256": "769a58753225e9a42cd717bc5aff478a8a3899fc2c491788fbca95b07b5dbe0d"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.17, 0.17, 0.83, 0.83], Lanczos to at most 2400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-23",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 2400,
+      "object": "Dome of the Church of the Ges\u00f9, Rome",
+      "originals": {
+        "color": {
+          "bytes": 9998477,
+          "file": "Iglesia_del_Ges\u00f9,_Roma,_Italia,_2022-09-16,_DD_109-111_HDR.jpg",
+          "sha256": "0df9a2bc914791e11ad13037667339ef7f5c5156b8e2912fa531f4a6ff1877aa",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Iglesia_del_Ges%C3%B9%2C_Roma%2C_Italia%2C_2022-09-16%2C_DD_109-111_HDR.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Ges%C3%B9,_Roma,_Italia,_2022-09-16,_DD_109-111_HDR.jpg",
+      "pd_basis": "Photograph under its own free licence of a public-domain painting: Giovanni Battista Gaulli, contract of 1672",
+      "source": "Wikimedia Commons",
+      "title": "Giovanni Battista Gaulli: Paradise, dome of Il Ges\u00f9, Rome (contract of 1672)",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 93
+    },
+    "gaulli_pendentives": {
+      "authors": [
+        "Giovanni Battista Gaulli"
+      ],
+      "credit": "Photo: Monica Rondoni",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "Contract of 1672",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3400,
+            2266
+          ],
+          "sha256": "3551ca8a7a41c4d66ce979c7b317459bcc0d32b53051a81c0171ca14320e2fb1"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-23",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 3400,
+      "object": "Crossing of the Church of the Ges\u00f9, Rome",
+      "originals": {
+        "color": {
+          "bytes": 4877537,
+          "file": "Roma_-_chiesa_del_Ges\u00f9_-_La_cupola.JPG",
+          "sha256": "7dd0d242aec01827c37c7cfd1f9f14a4979cacaa7c19b0aec24de4246f22ddc7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Roma_-_chiesa_del_Ges%C3%B9_-_La_cupola.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Roma_-_chiesa_del_Ges%C3%B9_-_La_cupola.JPG",
+      "pd_basis": "Photograph under its own free licence of a public-domain painting: Giovanni Battista Gaulli, contract of 1672",
+      "source": "Wikimedia Commons",
+      "title": "Giovanni Battista Gaulli: pendentives of Il Ges\u00f9, Rome (contract of 1672)",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 93
+    },
+    "gaulli_vault": {
+      "authors": [
+        "Giovanni Battista Gaulli"
+      ],
+      "credit": "Photo: LivioAndronico",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "Started in 1672 and Completed in 1677",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1887,
+            3400
+          ],
+          "sha256": "482a5e3e4f9a86d88a4ee382a01edf2dc6a465044461b1e5367d02dda2172df7"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 3400,
+      "object": "Ceiling of Church of the Ges\u00f9 (Rome)",
+      "originals": {
+        "color": {
+          "bytes": 16389804,
+          "file": "G.B.Gaulli-Triumph_of_the_Name_of_Jesus.jpg",
+          "sha256": "3ee2c581658e93ac5fef40afadec2fc6f7ff8a85d4703fedcba71dc73e8a9072",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/G.B.Gaulli-Triumph_of_the_Name_of_Jesus.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:G.B.Gaulli-Triumph_of_the_Name_of_Jesus.jpg",
+      "pd_basis": "Faithful photograph of a public-domain painting: Giovanni Battista Gaulli, 1676 to 1679",
+      "source": "Wikimedia Commons",
+      "title": "Giovanni Battista Gaulli: Triumph of the Name of Jesus, Il Ges\u00f9, Rome (1676 to 1679)",
+      "used_by": [
+        "baroque"
+      ],
+      "webp_quality": 93
+    },
+    "glass_angel_annunciation": {
+      "authors": [
+        "anonymous"
+      ],
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+      "crop": [
+        0.095,
+        0.065,
+        0.9,
+        0.95
+      ],
+      "date": "circa 1290",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            537,
+            1024
+          ],
+          "sha256": "3cdd77afb8b54d9197cbf81d75b249fb8d331a857a922faf0480c9691c903074"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.095, 0.065, 0.9, 0.95], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-05",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "object": "Angel of the Annunciation",
+      "originals": {
+        "color": {
+          "bytes": 2570264,
+          "file": "Angel_of_the_Annunciation_MET_DP369309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "d5e02d6856a918a7e1a79259ead788cfbb69ffa645312c74927051c23a714c3c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Angel_of_the_Annunciation_MET_DP369309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Angel_of_the_Annunciation_MET_DP369309.jpg",
+      "source": "Wikimedia Commons"
+    },
+    "glass_prophet_jesse": {
+      "authors": [],
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+      "crop": [
+        0.02,
+        0.01,
+        0.965,
+        0.99
+      ],
+      "date": "circa 1245",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            626,
+            1024
+          ],
+          "sha256": "02ac518d88346fcd6568c2b0e5b6509590954ce51ef3ee656d6ae63765c28728"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.02, 0.01, 0.965, 0.99], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-05",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "object": "Panel of a Prophet from a Jesse Tree Window",
+      "originals": {
+        "color": {
+          "bytes": 738626,
+          "file": "Panel_of_a_Prophet_from_a_Jesse_Tree_Window_MET_sf26-218-2s1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "81071477ab1e0efae3c2122b22726c3813524edf766a2f701c10530745e41377",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Panel_of_a_Prophet_from_a_Jesse_Tree_Window_MET_sf26-218-2s1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Panel_of_a_Prophet_from_a_Jesse_Tree_Window_MET_sf26-218-2s1.jpg",
+      "source": "Wikimedia Commons"
+    },
+    "glass_saint_figure": {
+      "authors": [],
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+      "crop": [
+        0.155,
+        0.065,
+        0.875,
+        0.915
+      ],
+      "date": "circa 1245",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            690,
+            1024
+          ],
+          "sha256": "9eca7a495116426ef2c53149b7d2b837dd1a7735676d142fa6a8354b2027793a"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.155, 0.065, 0.875, 0.915], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-05",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "object": "Figure of Saint",
+      "originals": {
+        "color": {
+          "bytes": 577237,
+          "file": "Figure_of_Saint_MET_MED686.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "3990fb57b265b6cfdc2d3cd55e682ae716e5cd12458d59bc082f81b1cafc45ca",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Figure_of_Saint_MET_MED686.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Figure_of_Saint_MET_MED686.jpg",
+      "source": "Wikimedia Commons"
+    },
+    "glass_saint_vincent": {
+      "authors": [],
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+      "crop": [
+        0.14,
+        0.27,
+        0.86,
+        0.952
+      ],
+      "date": "circa 1245",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            389,
+            1024
+          ],
+          "sha256": "07b0659a2782448c2f0b82f4f6eb442d35e52ec75338d3ed19ff0b713cdb63c3"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.14, 0.27, 0.86, 0.952], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-05",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "object": "Scenes from the Legend of Saint Vincent of Saragossa and the History of His Relics",
+      "originals": {
+        "color": {
+          "bytes": 1469774,
+          "file": "Scenes_from_the_Legend_of_Saint_Vincent_of_Saragossa_and_the_History_of_His_Relics_MET_DT130.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "de5515263dfc22e010c44b7c536b5215029de52dd5e5a6ac426c874b5c5e9505",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Scenes_from_the_Legend_of_Saint_Vincent_of_Saragossa_and_the_History_of_His_Relics_MET_DT130.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Scenes_from_the_Legend_of_Saint_Vincent_of_Saragossa_and_the_History_of_His_Relics_MET_DT130.jpg",
+      "source": "Wikimedia Commons"
+    },
+    "glass_virgin_annunciation": {
+      "authors": [
+        "anonymous"
+      ],
+      "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+      "crop": [
+        0.09,
+        0.065,
+        0.905,
+        0.94
+      ],
+      "date": "circa 1290",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            542,
+            1024
+          ],
+          "sha256": "a3d4d1386b4c79390c70572d3aeb29f3f3641f930f33433b2a6c68323c41683b"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.09, 0.065, 0.905, 0.94], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-05",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "object": "Virgin of the Annunciation",
+      "originals": {
+        "color": {
+          "bytes": 2327953,
+          "file": "Virgin_of_the_Annunciation_MET_DP369310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "f8e41734f9ec424755ed972020a32ed3cd908fd6f0890ce10c741c3f893cbd2d",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Virgin_of_the_Annunciation_MET_DP369310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Virgin_of_the_Annunciation_MET_DP369310.jpg",
+      "source": "Wikimedia Commons"
+    },
+    "godescalc_christ": {
+      "authors": [
+        "Meister der Hofschule Karls des Gro\u00dfen"
+      ],
+      "credit": "The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202.",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "781-783",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            672,
+            1024
+          ],
+          "sha256": "25086c8527b18a1e9d72ec55c706fb3658f63222779ca22814cb69cd210ae1c8"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Godescalc-Evangeliar, Manuskript des Godescalc, Hofschreiber Karl des Gro\u00dfen, Szene: Christus",
+      "originals": {
+        "color": {
+          "bytes": 996075,
+          "file": "Meister_der_Hofschule_Karls_des_Gro\u00dfen_001.jpg",
+          "sha256": "cff3b00445e4925e79191bb9ffc9642ca746ce4b357b1858236ab4c36ed2f6a4",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Meister_der_Hofschule_Karls_des_Gro%C3%9Fen_001.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Meister_der_Hofschule_Karls_des_Gro%C3%9Fen_001.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: miniature of 781 to 783",
+      "source": "Wikimedia Commons",
+      "title": "Godescalc Evangelistary: Christ enthroned (781 to 783)",
+      "used_by": [
+        "pre_romanesque"
+      ],
+      "webp_quality": 93
+    },
+    "grey_plaster_03": {
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "9070a2e6c9e28d1797bdb59f927c3b2c93350306e8d1a052115e2f9e69a57787"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "c69289727689cf46a85964bbeb57422bdb80e3ad7b6346492d7d1f1b9390b77b"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "dabfb8cdd1b0fb492c9aa26793ef267a6aa50ceb452550e000de6faff4052cf9"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "d572fc6d84580317806d43aed53697e06c4d6f4653b2b4ae03717fae95611312"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "ad8b50cf9ef199052edc8f9933f65577b18a0131c4cc82d967f3774f5ff559b6"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1479606,
+          "file": "grey_plaster_03_ao_2k.jpg",
+          "sha256": "eb631c4593a9ea45940001a4682b03b39680a639f65edec9940efeacef275abf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 2284426,
+          "file": "grey_plaster_03_diff_2k.jpg",
+          "sha256": "5d0fa0b107b1fe6513701d3e2606cce25da4f0f1c4290dc063cd2c8f88196039",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 7227137,
+          "file": "grey_plaster_03_disp_2k.png",
+          "sha256": "e09d0dc07fa55746d08e16cab4adee47d48a41a0057ff036c51301932b005689",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/grey_plaster_03/grey_plaster_03_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 2572971,
+          "file": "grey_plaster_03_nor_gl_2k.jpg",
+          "sha256": "c02be4797ae113e83899981986eefc0b4e6baa64b41a723bd26e639547603ba7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 1926962,
+          "file": "grey_plaster_03_rough_2k.jpg",
+          "sha256": "03283a3f9f4ae9de7b4040265648126a7562b52e73bc2ed712f965192afd095c",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_03/grey_plaster_03_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/grey_plaster_03",
+      "sizeM": [
+        1.0,
+        1.0
+      ],
+      "source": "Poly Haven"
+    },
+    "hanging_halberstadt_karlsteppich": {
+      "authors": [
+        "Kulturstiftung Sachsen-Anhalt, Foto: Falk Wenzel"
+      ],
+      "credit": "Kulturstiftung Sachsen-Anhalt, Domschatz Halberstadt",
+      "crop": [
+        0.134,
+        0.025,
+        0.982,
+        0.969
+      ],
+      "date": "2020-09-26 00:06:26",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            848,
+            918
+          ],
+          "sha256": "b02443ec63c474c42626182bb2c239799acba02b7ba2a4dc9e821e403cc8041b"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.134, 0.025, 0.982, 0.969], Lanczos to at most 1000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 1000,
+      "object": "Karlsteppich, 1225-1250, Domschatz Halberstadt",
+      "originals": {
+        "color": {
+          "bytes": 1322366,
+          "file": "Karlsteppich,_1225-1250,_Domschatz_Halberstadt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "b54ee4ad5acb06063c3650beaf973fb6230d3bb8dd0f70d561acec1093a720c7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Karlsteppich%2C_1225-1250%2C_Domschatz_Halberstadt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Karlsteppich,_1225-1250,_Domschatz_Halberstadt.jpg",
+      "source": "Wikimedia Commons",
+      "title": "Charlemagne tapestry (Karlsteppich), Lower Saxony, second quarter of the 13th century (Domschatz Halberstadt); photograph: Kulturstiftung Sachsen-Anhalt, Falk Wenzel, CC BY-SA 3.0",
+      "used_by": [
+        "gothic"
+      ],
+      "webp_quality": 90,
+      "work_date": "second quarter of the 13th century"
+    },
+    "hl_anastasis": {
+      "authors": [
+        "AnonymousUnknown author"
+      ],
+      "credit": "[1]",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "11th century",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1416
+          ],
+          "sha256": "6ff68ae8106987093a04016832f5aae29b7ff58e66daa3ba40070cf3cb34c985"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Hosios Loukas (narthex) - East wall, right (Harrowing of Hell) 03",
+      "originals": {
+        "color": {
+          "bytes": 37615591,
+          "file": "Hosios_Loukas_(narthex)_-_East_wall,_right_(Harrowing_of_Hell)_03.jpg",
+          "sha256": "eecd5435c123d6b05671d8ebf011fd326bba1bb8317f76c1d4413e764b6c6a90",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Hosios_Loukas_%28narthex%29_-_East_wall%2C_right_%28Harrowing_of_Hell%29_03.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_right_(Harrowing_of_Hell)_03.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Descent into Hell",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_andrew": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            443,
+            1024
+          ],
+          "sha256": "549741d07bba6546d37b70da662b0491d345ac72ee9157c8f74e8adbb0aecc67"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - West wall, 2nd arch (S.Andrew) 03",
+      "originals": {
+        "color": {
+          "bytes": 6173716,
+          "file": "Hosios_Loukas_(narthex)_-_West_wall,_2nd_arch_(S.Andrew)_03.jpg",
+          "sha256": "330b348d1182b928983ed58605e6aaa5486b80756d324fa0a753ace17482f006",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hosios_Loukas_%28narthex%29_-_West_wall%2C_2nd_arch_%28S.Andrew%29_03.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_2nd_arch_(S.Andrew)_03.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Andrew",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_baptism": {
+      "authors": [
+        "WillYs Fotowerkstatt"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2014-08-09 19:30:01",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            784
+          ],
+          "sha256": "dc34f9ee621702221645e205b82231d468112b7a1f7b96abc0c969eee1be18cf"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Hosios Loukas Katholikon (nave, South-West squinch) - Baptism 04",
+      "originals": {
+        "color": {
+          "bytes": 4598460,
+          "file": "Hosios_Loukas_Katholikon_(nave,_South-West_squinch)_-_Baptism_04.jpg",
+          "sha256": "e741c5fbe5d56538309eb2949c47390b71aa134e664d32611ef1bd2ef3dc85be",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hosios_Loukas_Katholikon_%28nave%2C_South-West_squinch%29_-_Baptism_04.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_Katholikon_(nave,_South-West_squinch)_-_Baptism_04.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Baptism",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_bartholomew_bust": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own workcrop by shakko from File:Hosios Loukas (narthex) - Ceiling, 4th arch (S.Bartholomew).jpg",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            996
+          ],
+          "sha256": "d0614e2a975557a3f42bc56b6c6ef6ff1b060038c8dbb452123f227da806da62"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - Ceiling, 4th arch (S.Bartholomew) crop",
+      "originals": {
+        "color": {
+          "bytes": 1133278,
+          "file": "Hosios_Loukas_(narthex)_-_Ceiling,_4th_arch_(S.Bartholomew)_crop.jpg",
+          "sha256": "3e31fb2553c98cf1b54bd76af7c9fcaca77492afc2668d1b7377129143a7aa64",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Hosios_Loukas_%28narthex%29_-_Ceiling%2C_4th_arch_%28S.Bartholomew%29_crop.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_4th_arch_(S.Bartholomew)_crop.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Bartholomew",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_christ": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            683
+          ],
+          "sha256": "7e2b828a053cfd052940ef8939efb6bd1a29a8a5c460740b10e3a881a4f33dc1"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - East wall, central (Pantocrator) 01",
+      "originals": {
+        "color": {
+          "bytes": 8716692,
+          "file": "Hosios_Loukas_(narthex)_-_East_wall,_central_(Pantocrator)_01.jpg",
+          "sha256": "f38bcbef86028287585fc2923757c52694a2127b0de3adf053b7df1a51cc89f7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Hosios_Loukas_%28narthex%29_-_East_wall%2C_central_%28Pantocrator%29_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_central_(Pantocrator)_01.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Christ",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_crucifixion": {
+      "authors": [
+        "Michel Bakni"
+      ],
+      "credit": "Michel Bakni",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1100",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1569
+          ],
+          "sha256": "1e2cc9d44edcaec641c91c2e31a0fb96934853b2159f323609863c5f3a6d1560"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Crucifixion of Jesus",
+      "originals": {
+        "color": {
+          "bytes": 56947439,
+          "file": "Crucifixion_of_Jesus-Hosios_Loukas.jpg",
+          "sha256": "c99e5ae6a490293d7264412dfb1e5ef2e65b1492fa442e1364fd2bdfde855154",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Crucifixion_of_Jesus-Hosios_Loukas.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Jesus-Hosios_Loukas.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Crucifixion",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_james_bust": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            1008
+          ],
+          "sha256": "e0a161f64f4dea122312fcfe37767916077a8d7b888a3430a75b513ae4790da4"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - ceiling, 3rd arch (S.Jacob) crop",
+      "originals": {
+        "color": {
+          "bytes": 1896924,
+          "file": "Hosios_Loukas_(narthex)_-_ceiling,_3rd_arch_(S.Jacob)_crop.jpg",
+          "sha256": "11bb898533bb8ccfa29afd9f5c2581b5f01d0329a0272f4ffdb235732d0cd1e9",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Hosios_Loukas_%28narthex%29_-_ceiling%2C_3rd_arch_%28S.Jacob%29_crop.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_ceiling,_3rd_arch_(S.Jacob)_crop.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint James",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_john": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            380,
+            1024
+          ],
+          "sha256": "e0250c28e8a71cda94d7187eba5f7bf8614092ee1f25818ce2ff87a9f8f359e6"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - West wall, 3rd arch (S.John) 01",
+      "originals": {
+        "color": {
+          "bytes": 3763865,
+          "file": "Hosios_Loukas_(narthex)_-_West_wall,_3rd_arch_(S.John)_01.jpg",
+          "sha256": "7e47f4b0dded6cb7415d52baf229aee2d9fe3f51cfe3a9f7cef934f1a369461c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hosios_Loukas_%28narthex%29_-_West_wall%2C_3rd_arch_%28S.John%29_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_3rd_arch_(S.John)_01.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint John",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_luke": {
+      "authors": [
+        "AnonymousUnknown author"
+      ],
+      "credit": "Chatzidakis. Byzantine Art in Greece",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "12-13 c.",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            303,
+            1024
+          ],
+          "sha256": "1a7a36245b4087b08d7f37a398eb3853474b2fe04f3c138c47af75d9014b9bbf"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Hosios Loukas (narthex) - West wall, 1st arch (S.Luke) 01",
+      "originals": {
+        "color": {
+          "bytes": 2962121,
+          "file": "Hosios_Loukas_(narthex)_-_West_wall,_1st_arch_(S.Luke)_01.jpg",
+          "sha256": "c410d4549c8ac26b197c80ccf705afd913f2e07024418a60f7e97de1c50b3634",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Hosios_Loukas_%28narthex%29_-_West_wall%2C_1st_arch_%28S.Luke%29_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_1st_arch_(S.Luke)_01.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Luke",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_mark_bust": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            995
+          ],
+          "sha256": "03ff102649ff434e04205a5fbabac99b2f59fb462485ca8f9073fc1d52ceaec9"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - Ceiling, 2nd arch (S.Mark) 02",
+      "originals": {
+        "color": {
+          "bytes": 2542231,
+          "file": "Hosios_Loukas_(narthex)_-_Ceiling,_2nd_arch_(S.Mark)_02.jpg",
+          "sha256": "a04a1b40e8291c5fe7b1ea4615e239e0791a5416c5dbc0a89288e3f4a9af4c4d",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Hosios_Loukas_%28narthex%29_-_Ceiling%2C_2nd_arch_%28S.Mark%29_02.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_2nd_arch_(S.Mark)_02.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Mark",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_matthew": {
+      "authors": [
+        "AnonymousUnknown author"
+      ],
+      "credit": "Chatzidakis. Byzantine Art in Greece",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "12-13 c.",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            308,
+            1024
+          ],
+          "sha256": "5a17be931945521a66ff0de8a458961fdd9326fed2f8cbded9b9041d4071a0d4"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Hosios Loukas (narthex) - East wall, 1st arch (S.Matthew) 02",
+      "originals": {
+        "color": {
+          "bytes": 2677155,
+          "file": "Hosios_Loukas_(narthex)_-_East_wall,_1st_arch_(S.Matthew)_02.jpg",
+          "sha256": "8b12c0a02c9fc8dee2897350b863e0aadb413b2d975961ee522cc45d7f5d0ad1",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Hosios_Loukas_%28narthex%29_-_East_wall%2C_1st_arch_%28S.Matthew%29_02.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_1st_arch_(S.Matthew)_02.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Matthew",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_paul": {
+      "authors": [
+        "Shakko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2014",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            398,
+            1024
+          ],
+          "sha256": "a87f26f2b22d090e9d8d42e6ee35d8cc080911c960d4f7624a108c2e3c5af571"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "Hosios Loukas (narthex) - East wall, 3rd arch (S.Paul) 01",
+      "originals": {
+        "color": {
+          "bytes": 696368,
+          "file": "Hosios_Loukas_(narthex)_-_East_wall,_3rd_arch_(S.Paul)_01.jpg",
+          "sha256": "b67c5c849a09f803e7a39d001289ed18a803365fa28451c7ae2df7d6f20f2811",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Hosios_Loukas_%28narthex%29_-_East_wall%2C_3rd_arch_%28S.Paul%29_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_3rd_arch_(S.Paul)_01.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Paul",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_peter": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            405,
+            1024
+          ],
+          "sha256": "1dce5d8dd6c29ac81bc76cd8c5859fdc867d53e90890dd7140e1975a3c8f72e8"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - East wall, 2nd arch (S.Peter) 03",
+      "originals": {
+        "color": {
+          "bytes": 3754190,
+          "file": "Hosios_Loukas_(narthex)_-_East_wall,_2nd_arch_(S.Peter)_03.jpg",
+          "sha256": "7129ad65cb1a3c5a0a23ac96191ac78eb1b860134a61c3c6e388d11ec3505ab6",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Hosios_Loukas_%28narthex%29_-_East_wall%2C_2nd_arch_%28S.Peter%29_03.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_2nd_arch_(S.Peter)_03.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Peter",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_philip": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            315,
+            1024
+          ],
+          "sha256": "7420ac7c8cac23ff1b1bb71c3ff449f4e138efd3406d09ab002b3a2128e7ab64"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - West wall, 4th arch (S.Philip) 02",
+      "originals": {
+        "color": {
+          "bytes": 2362370,
+          "file": "Hosios_Loukas_(narthex)_-_West_wall,_4th_arch_(S.Philip)_02.jpg",
+          "sha256": "c16205890591a1ed29bca2ca3caf833d44ba06ec43a4b6a7de219f3e3a9ebed4",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Hosios_Loukas_%28narthex%29_-_West_wall%2C_4th_arch_%28S.Philip%29_02.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_4th_arch_(S.Philip)_02.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Philip",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_simon_bust": {
+      "authors": [
+        "Hans A. Rosbach"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2009-11-16",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            904,
+            833
+          ],
+          "sha256": "bb8c204eee1a7746cff3a7ddc807a1098adefd775ead72812dcef4e3acd4b1a1"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "object": "Hosios Loukas (narthex) - Ceiling, 1st arch (S.Simon)",
+      "originals": {
+        "color": {
+          "bytes": 209909,
+          "file": "Hosios_Loukas_(narthex)_-_Ceiling,_1st_arch_(S.Simon).jpg",
+          "sha256": "0e7d3382fb91fd8a25998bd007c4ef4dd766377de7377f4214faeb0f73203406",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Hosios_Loukas_%28narthex%29_-_Ceiling%2C_1st_arch_%28S.Simon%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_1st_arch_(S.Simon).jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Saint Simon",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "hl_washing": {
+      "authors": [
+        "Michel Bakni"
+      ],
+      "credit": "Michel Bakni",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "circa 1100",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1305,
+            2048
+          ],
+          "sha256": "cf61d0e52fd9d625c7bfe2ee3bafef5e6be827c241f1466b439b42752cb2bba4"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Maundy (Foot Washing)",
+      "originals": {
+        "color": {
+          "bytes": 23287713,
+          "file": "Maundy_(foot_washing)-Hosios_Loukas.jpg",
+          "sha256": "7f53d593c2aa710a8b56f422a78b9ff2c52e3f50606030da0857041e20074665",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Maundy_%28foot_washing%29-Hosios_Loukas.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Maundy_(foot_washing)-Hosios_Loukas.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Hosios Loukas, early 11th century)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Hosios Loukas: Washing of the Feet",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "icon_christ_merciful": {
+      "authors": [
+        "Andreas Praefcke"
+      ],
+      "credit": "Self-photographed",
+      "crop": [
+        0.05,
+        0.03,
+        0.945,
+        0.955
+      ],
+      "date": "2007",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1422,
+            2048
+          ],
+          "sha256": "663363456c4c792d0a5fd71decdb10736e964e8cb580d03b4434b2e2d2acd8ae"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.05, 0.03, 0.945, 0.955], Lanczos to at most 2048 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Mosaik-Ikone Christus der Barmherzige",
+      "originals": {
+        "color": {
+          "bytes": 3614842,
+          "file": "Mosaik-Ikone_Christus_der_Barmherzige.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "18862241d53577381b044d0928ba05840acae5d9a96f7bce3e016419ddf6e6c7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Mosaik-Ikone_Christus_der_Barmherzige.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Mosaik-Ikone_Christus_der_Barmherzige.jpg",
+      "pd_basis": "The mosaic icon (Constantinople, 12th century) is in the public domain; the photographer released his photograph into the public domain (Commons PD-self).",
+      "source": "Wikimedia Commons",
+      "title": "Christ the Merciful (mosaic icon)",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 90,
+      "work_date": "12th century"
+    },
+    "icon_kastoria_hodegetria": {
+      "authors": [
+        "Spyros Liokis"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.07,
+        0.06,
+        0.93,
+        0.945
+      ],
+      "date": "2018-04-25 09:40:17",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1439,
+            2048
+          ],
+          "sha256": "7ab35db047d3483cbfcc5b7d72c78be040dbee0367943771d48dfe61545a91df"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.07, 0.06, 0.93, 0.945], Lanczos to at most 2048 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 2048,
+      "object": "\u0392\u03c5\u03b6\u03b1\u03bd\u03c4\u03b9\u03bd\u03cc \u039c\u03bf\u03c5\u03c3\u03b5\u03af\u03bf \u039a\u03b1\u03c3\u03c4\u03bf\u03c1\u03b9\u03ac\u03c2 36",
+      "originals": {
+        "color": {
+          "bytes": 4002624,
+          "file": "\u0392\u03c5\u03b6\u03b1\u03bd\u03c4\u03b9\u03bd\u03cc_\u039c\u03bf\u03c5\u03c3\u03b5\u03af\u03bf_\u039a\u03b1\u03c3\u03c4\u03bf\u03c1\u03b9\u03ac\u03c2_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "12951d89f49adab017d51acd02035c8e26cbd316d59acfefecaa524689bbf28c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/%CE%92%CF%85%CE%B6%CE%B1%CE%BD%CF%84%CE%B9%CE%BD%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9A%CE%B1%CF%83%CF%84%CE%BF%CF%81%CE%B9%CE%AC%CF%82_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:%CE%92%CF%85%CE%B6%CE%B1%CE%BD%CF%84%CE%B9%CE%BD%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9A%CE%B1%CF%83%CF%84%CE%BF%CF%81%CE%B9%CE%AC%CF%82_36.jpg",
+      "source": "Wikimedia Commons",
+      "title": "Virgin Hodegetria",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 90,
+      "work_date": "last quarter of the 12th century"
+    },
+    "island_tree_01": {
+      "authors": [
+        "Rico Cilliers",
+        "Rob Tuytel"
+      ],
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            1024
+          ],
+          "sha256": "79e0132124a4fb224147238970931799af7972970546ce1101bf8f35095383d9"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-10",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "model_map": "leaves_diff",
+      "object": "Island Tree 01 (3D model): leaves_diff map",
+      "originals": {
+        "color": {
+          "bytes": 1638916,
+          "file": "island_tree_01_leaves_diff_1k.png",
+          "sha256": "63d3563a22a62151f338ceb4e992de7c31b62e8e3582e2762d5071f02d286349",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_01/island_tree_01_leaves_diff_1k.png"
+        }
+      },
+      "page": "https://polyhaven.com/a/island_tree_01",
+      "source": "Poly Haven"
+    },
+    "kyiv_bishops_left": {
+      "authors": [
+        "Unknown"
+      ],
+      "credit": "xQEv8mJ3jXYLbw at Google Cultural Institute, zoom level maximum",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1000",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            782
+          ],
+          "sha256": "3ab531135af23a7c393d72bc5641a24b573a5d224a36b1bca33c49f2376fe2df"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Church Fathers Order (left part)",
+      "originals": {
+        "color": {
+          "bytes": 268391,
+          "file": "Church_Fathers_Order_(left_part)_-_Google_Art_Project.jpg",
+          "sha256": "a5f81f918ca2d8de9e98524623ada442627e858557ae2ceb6da1a69948d4cd74",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Church_Fathers_Order_%28left_part%29_-_Google_Art_Project.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Church_Fathers_Order_(left_part)_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Saint Sophia, Kyiv, 1030s to 1040s)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Saint Sophia, Kyiv: Church Fathers",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "kyiv_dome": {
+      "authors": [
+        "Rasal Hague"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2021-09-03 12:38:22",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3660,
+            3060
+          ],
+          "sha256": "7ebc790320160dd7e70d248adc4f96dbc7e10eabb7bf121ea4bc6942b9787098"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3660 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 3660,
+      "object": "\u041f\u0430\u043d\u0442\u043e\u043a\u0440\u0430\u0442\u043e\u0440 (20210903)",
+      "originals": {
+        "color": {
+          "bytes": 2920699,
+          "file": "\u041f\u0430\u043d\u0442\u043e\u043a\u0440\u0430\u0442\u043e\u0440_(20210903).jpg",
+          "sha256": "667952a4083aa866188d691d87c90f80e3911c4ed20314dd2e472c0c0513438a",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/%D0%9F%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BE%D1%80_%2820210903%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BE%D1%80_(20210903).jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Saint Sophia, Kyiv, 1030s to 1040s)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Saint Sophia, Kyiv: Christ Pantocrator with archangels",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "moon_lroc": {
+      "authors": [
+        "NASA's Scientific Visualization Studio"
+      ],
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2019",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            512
+          ],
+          "sha256": "7fe582b7db5ea321837e32e447f38d81252ff619758fe4d18c4a9c5edba3f17a"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-12",
+      "kind": "image",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 139068,
+          "file": "lroc_color_poles_1k.jpg",
+          "sha256": "b246064f217f8d479df78c49c7c8595a8f5fbda008a72fd539978d2e121e0109",
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg"
+        }
+      },
+      "page": "https://svs.gsfc.nasa.gov/4720/",
+      "pd_basis": "NASA material is not protected by copyright in the United States (17 U.S.C. 105; NASA Media Usage Guidelines) and is released for any use; it shows no person and no NASA insignia",
+      "source": "NASA",
+      "title": "The Moon (CGI Moon Kit, Lunar Reconnaissance Orbiter colour map)",
+      "used_by": [
+        "romanesque"
+      ]
+    },
+    "mosaic_san_apollinare_north": {
+      "authors": [
+        "Chester M. Wood"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.58,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-11 13:05:00",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            5743,
+            501
+          ],
+          "sha256": "60b0ff94a0922d305be08dde002f254505b0ecc25ab3c4ee1ff3e71fcbbbf9c9"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.58, 1.0, 1.0], Lanczos to at most 5743 px, RGB WebP quality 92",
+      "downloaded": "2026-12-10",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 5743,
+      "object": "Sant Apollinare Nuovo North Wall Panorama 01",
+      "originals": {
+        "color": {
+          "bytes": 2541682,
+          "file": "Sant_Apollinare_Nuovo_North_Wall_Panorama_01.jpg",
+          "sha256": "3d20f5b412ba3e73deafdfc3eee209be61a8f9d9d0a90e9ffc80df62d38ebd50",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Sant_Apollinare_Nuovo_North_Wall_Panorama_01.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_North_Wall_Panorama_01.jpg",
+      "source": "Wikimedia Commons",
+      "title": "Procession of Virgins, Sant'Apollinare Nuovo, Ravenna (north wall panorama)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 92
+    },
+    "mosaic_san_apollinare_south": {
+      "authors": [
+        "Chester M. Wood"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.58,
+        1.0,
+        1.0
+      ],
+      "date": "2017-06-11 13:11:20",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            9286,
+            811
+          ],
+          "sha256": "6f7ddf5f30894231716dcac0cc91eb8c59c3c9ea73ca61b8c0a5a5c15cc8a188"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.58, 1.0, 1.0], Lanczos to at most 9286 px, RGB WebP quality 92",
+      "downloaded": "2026-12-10",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 9286,
+      "object": "Sant Apollinare Nuovo South Wall Panorama",
+      "originals": {
+        "color": {
+          "bytes": 6897173,
+          "file": "Sant_Apollinare_Nuovo_South_Wall_Panorama.jpg",
+          "sha256": "b298b75e88dc358996cd8b1d96754afd004b0b878009bf56b0b016aa32753adc",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Sant_Apollinare_Nuovo_South_Wall_Panorama.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_South_Wall_Panorama.jpg",
+      "source": "Wikimedia Commons",
+      "title": "Procession of Martyrs, Sant'Apollinare Nuovo, Ravenna (south wall panorama)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 92
+    },
+    "nea_moni_anastasis": {
+      "authors": [
+        "Lunar sea n"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2012-08-24 09:55:49",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            768
+          ],
+          "sha256": "a3dbf9126b90c767d3122d8ddb22d154a0ba11d86d7a74eae5ac3def3e55e883"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "object": "\u039d\u03ad\u03b1 \u039c\u03bf\u03bd\u03ae \u03a7\u03af\u03bf\u03c5 - \u039a\u03b1\u03b8\u03bf\u03bb\u03b9\u03ba\u03cc - \u0397 \u0391\u03bd\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7",
+      "originals": {
+        "color": {
+          "bytes": 3637829,
+          "file": "\u039d\u03ad\u03b1_\u039c\u03bf\u03bd\u03ae_\u03a7\u03af\u03bf\u03c5_-_\u039a\u03b1\u03b8\u03bf\u03bb\u03b9\u03ba\u03cc_-_\u0397_\u0391\u03bd\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7.jpg",
+          "sha256": "c50ebf20cd44e28398f1a1e9977a3073ef69ec555bf1d6462054e2c9c4387e65",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/%CE%9D%CE%AD%CE%B1_%CE%9C%CE%BF%CE%BD%CE%AE_%CE%A7%CE%AF%CE%BF%CF%85_-_%CE%9A%CE%B1%CE%B8%CE%BF%CE%BB%CE%B9%CE%BA%CF%8C_-_%CE%97_%CE%91%CE%BD%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:%CE%9D%CE%AD%CE%B1_%CE%9C%CE%BF%CE%BD%CE%AE_%CE%A7%CE%AF%CE%BF%CF%85_-_%CE%9A%CE%B1%CE%B8%CE%BF%CE%BB%CE%B9%CE%BA%CF%8C_-_%CE%97_%CE%91%CE%BD%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (surface decoration, Nea Moni, Chios, 1049 to 1055)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Nea Moni, Chios: Descent into Hell",
+      "used_by": [
+        "byzantine"
+      ],
+      "webp_quality": 93
+    },
+    "old_planks_02": {
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "64c8762247a5371342a99f5d5f5133ffc75ba8559009cf9066119ba9f0971a70"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "296841a95202652c52bdedb230be88ce18148c6dd36c4aa890f9e33db2302e7c"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "1d2509926c74786b8d605cb14b1844dd3efdab70dfdb475f699be967761bac31"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "19306248401cbe09b5be55d543626047fc4a2c8084238154640df6c279a57fca"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "952edb81f941f64757b1c44a9e04e4c3eccf807ad0b7bbc71b9f225381897c26"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1162458,
+          "file": "old_planks_02_ao_2k.jpg",
+          "sha256": "2a3e48b66397dca1a239179c93f29fcb7cb94e56bfa0966f0ffae4c5b1f151cd",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 1430659,
+          "file": "old_planks_02_diff_2k.jpg",
+          "sha256": "04191d71093db79b378b6b16d0f7c51560294cfd8b7c15d20456d154eb5811d7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 7042411,
+          "file": "old_planks_02_disp_2k.png",
+          "sha256": "cbf77fea28430e4da80401bac699d73553e410c1760e177625b2c7e0340f2af6",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/old_planks_02/old_planks_02_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 2347468,
+          "file": "old_planks_02_nor_gl_2k.jpg",
+          "sha256": "4a18fab38628fa7a800f3d3f6aa29bdaea4c01711738718ec6286fb392a1aa1f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 909849,
+          "file": "old_planks_02_rough_2k.jpg",
+          "sha256": "dee95674281f907175030c1ba90afbf2f6d2a7a429453bcf295f7fd1bbd93374",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/old_planks_02",
+      "sizeM": [
+        2.0,
+        2.0
+      ],
+      "source": "Poly Haven"
+    },
+    "prassede_arch_left": {
+      "authors": [
+        "Luciano Tronati"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2016-05-02 09:57:46",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1154
+          ],
+          "sha256": "5a24ac0b3d7ed8977f4ae8ea451049891d9a1c6c1d97fca3a1d4fa2ab7c1bfed"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 2048,
+      "object": "Santa Prassede - mosaici dell'arco absidale 001",
+      "originals": {
+        "color": {
+          "bytes": 4455055,
+          "file": "Santa_Prassede_-_mosaici_dell'arco_absidale_001.jpg",
+          "sha256": "e4245c0cbd04c9d1aaae00594733b511570b1029c398f3bd8472acf69dc9d83e",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Santa_Prassede_-_mosaici_dell%27arco_absidale_001.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_001.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Santa Prassede, Rome, 817 to 824)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+      "used_by": [
+        "pre_romanesque"
+      ],
+      "webp_quality": 93
+    },
+    "prassede_arch_right": {
+      "authors": [
+        "Luciano Tronati"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2016-05-02 09:56:41",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1154
+          ],
+          "sha256": "d9d3115548d87c137c5f1875bded0e8617d1f993e429039992241db7eadc5ffd"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-4.0",
+      "max_px": 2048,
+      "object": "Santa Prassede - mosaici dell'arco absidale 003",
+      "originals": {
+        "color": {
+          "bytes": 4342941,
+          "file": "Santa_Prassede_-_mosaici_dell'arco_absidale_003.jpg",
+          "sha256": "632691fccd232f7552c81f4c58b2115c2d374efb41173bb5d712d6907cd23e98",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Santa_Prassede_-_mosaici_dell%27arco_absidale_003.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_003.jpg",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Santa Prassede, Rome, 817 to 824)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+      "used_by": [
+        "pre_romanesque"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_01": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3400,
+            2247
+          ],
+          "sha256": "b6e0179e34e98ba6cb85d379771aa68efe78996321c3e77a507e239c8e396db1"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 01",
+      "originals": {
+        "color": {
+          "bytes": 5674281,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_01.JPG",
+          "sha256": "177da48e2bc9a8d1a9a95b2c3b99f76e3b83c05284f21b4d0d1df135991cdb2c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_01.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_01.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_03": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2896,
+            2636
+          ],
+          "sha256": "f44e9f75947d2760f2c68f3c9d34b977bfe44ab29aba9c8a4c095da076726027"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 03",
+      "originals": {
+        "color": {
+          "bytes": 4489831,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_03.JPG",
+          "sha256": "6e1a9854aac0e2f6383949de06923931e2d709d7affdcdd69422b1494f6efdbe",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_03.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_03.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_05": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2940,
+            2620
+          ],
+          "sha256": "7b207b3d278874ad681766e533ff25fa94c2828e072882390210d5fe92d74dc0"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 05",
+      "originals": {
+        "color": {
+          "bytes": 4486797,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_05.JPG",
+          "sha256": "414790ccd9343fed25260aa5df880a6ce4485c1b4e8bb4850cf2b432acfb42af",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_05.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_05.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_06": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3204,
+            2620
+          ],
+          "sha256": "0ada58dfc9b306ebf6f895df9d1501afaff64bc2c2ce2baad0e0b7ee59bbd6a7"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 06",
+      "originals": {
+        "color": {
+          "bytes": 4483737,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_06.JPG",
+          "sha256": "d85aaf9dec0a1c37b440292d054cd0d9c3c5bd7b8615c7073338ab58bcd39186",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_06.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_06.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_08": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3056,
+            2268
+          ],
+          "sha256": "fddb36eb28d8cfadd4641f07c94cbf6e0cfdd92e208246cc693f482d5b610155"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 08",
+      "originals": {
+        "color": {
+          "bytes": 3960757,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_08.JPG",
+          "sha256": "3c687ec6356cc7b67dfd6162eba972b18009f38cb3d7cce3de8f1f342753b54b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_08.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_08.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "ravenna_nuovo_10": {
+      "authors": [
+        "Sailko"
+      ],
+      "credit": "Own work",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2013-07-28 13:44:21",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2948,
+            2376
+          ],
+          "sha256": "83373c2585ce6f37277f96e480b95b2d10d2aaf3cc8fa2ea1a2ea65c0947a712"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3400 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "CC-BY-SA-3.0",
+      "max_px": 3400,
+      "object": "Ravenna, sant'apollinare nuovo, int., santi e profeti, epoca di teodorico 10",
+      "originals": {
+        "color": {
+          "bytes": 5510834,
+          "file": "Ravenna,_sant'apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_10.JPG",
+          "sha256": "58e78596ff5a262328491711e55cc4950191b560b0d0fe22146c3cec2e0a66fe",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ravenna%2C_sant%27apollinare_nuovo%2C_int.%2C_santi_e_profeti%2C_epoca_di_teodorico_10.JPG"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_10.JPG",
+      "pd_basis": "Faithful photograph of public-domain mosaics (Sant'Apollinare Nuovo, Ravenna, under Theoderic, about 500)",
+      "source": "Wikimedia Commons",
+      "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+      "used_by": [
+        "early_christian"
+      ],
+      "webp_quality": 93
+    },
+    "retable_margarito_arezzo": {
+      "authors": [
+        "Margarito d'Arezzo"
+      ],
+      "credit": "http://www.nationalgallery.org.uk/cgi-bin/WebObjects.dll/CollectionPublisher.woa/wa/work?workNumber=NG564",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "13th century",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            3000,
+            1533
+          ],
+          "sha256": "6c5b9889746f402b380a03e0236ee060817c1f3f31dc245080cd9a363f48df63"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 3000 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 3000,
+      "object": "The Virgin and Child Enthroned, with Narrative Scenes\u00a0title QS:P1476,en:\"The Virgin and Child Enthroned, with Narrative Scenes\u00a0\"label QS:Len,\"The Virgin and Child Enthroned, with Narrative Scenes\u00a0\"label QS:Lit,\"Madonna con Bambino in trono\"",
+      "originals": {
+        "color": {
+          "bytes": 10494027,
+          "file": "Margaritone_d'arezzo_madonna_and_child_enthroned_with_narrative_scenes_london_ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "5a2a9ebe4a8eab7adf8c56ac40a2eed564052c39f030e7866be690853b2a11e1",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Margaritone_d%27arezzo_madonna_and_child_enthroned_with_narrative_scenes_london_ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Margaritone_d%27arezzo_madonna_and_child_enthroned_with_narrative_scenes_london_ng.jpg",
+      "pd_basis": "Panel painting of probably about 1263-4 by Margarito d'Arezzo (National Gallery, London, NG564), public domain by age; faithful photograph of a two-dimensional work (Commons PD-Art, PD-old-100-expired)",
+      "source": "Wikimedia Commons",
+      "title": "Margarito d'Arezzo, The Virgin and Child Enthroned, with Narrative Scenes, probably about 1263-4 (National Gallery, London)",
+      "used_by": [
+        "gothic"
+      ],
+      "webp_quality": 90,
+      "work_date": "probably about 1263-4"
+    },
+    "retable_soest_crucifixion": {
+      "authors": [
+        "unknown Westphalian painter"
+      ],
+      "credit": "Objekt in der Onlinesammlung  der Staatlichen Museen zu Berlin: 862977 Fotograf: Christoph Schmidt",
+      "crop": [
+        0.016,
+        0.02,
+        0.982,
+        0.965
+      ],
+      "date": "circa 1240",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            916
+          ],
+          "sha256": "b82c4f47a8144fbf441a4421112ebbf3740bba35c303beafd780933e8bfb7182"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.016, 0.02, 0.982, 0.965], Lanczos to at most 2048 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "German:  Kreuzigungsretabel aus Soest\u00a0Crucifixion retable from Soesttitle QS:P1476,de:\"Kreuzigungsretabel aus Soest\u00a0\"label QS:Lde,\"Kreuzigungsretabel aus Soest\u00a0\"label QS:Lit,\"altare con la crocifissione di cristo\"label QS:Len,\"Crucifixion retable from Soest\"label QS:Lru,\"\u0410\u043b\u0442\u0430\u0440\u044c \u0441 \u0440\u0430\u0441\u043f\u044f\u0442\u0438\u0435\u043c \u0425\u0440\u0438\u0441\u0442\u0430\"",
+      "originals": {
+        "color": {
+          "bytes": 1411646,
+          "file": "Kreuzigungsretabel_aus_Soest_-_Gem\u00e4ldegalerie_Berlin_-_4009887.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "22a58ccbb77fd70b3fa4225427fc095767e50bdc6e94df0fd8ba34715ff397b1",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Kreuzigungsretabel_aus_Soest_-_Gem%C3%A4ldegalerie_Berlin_-_4009887.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kreuzigungsretabel_aus_Soest_-_Gem%C3%A4ldegalerie_Berlin_-_4009887.jpg",
+      "pd_basis": "Panel painting of about 1240 (Gem\u00e4ldegalerie, Staatliche Museen zu Berlin, 1216A), public domain by age; the museum released its photograph (Christoph Schmidt) with the Public Domain Mark 1.0 (Commons PD-art-old-100-expired, PDMark-owner)",
+      "source": "Wikimedia Commons",
+      "title": "Crucifixion retable from the Wiesenkirche, Soest, about 1240 (Gem\u00e4ldegalerie, Berlin)",
+      "used_by": [
+        "gothic"
+      ],
+      "webp_quality": 90,
+      "work_date": "about 1240"
+    },
+    "retable_soest_mercy_seat": {
+      "authors": [
+        "unknown painter (Cologne or Westphalia)"
+      ],
+      "credit": "Google Arts & Culture  \u2014 tAFttxObUUVpIA",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "between 1260s and 1270s",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1197
+          ],
+          "sha256": "e4d8904a023085136873f581cb3db1da9a90972eefca00c0f2000cd0bff4bf0d"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 90",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "German:  Altaraufsatz in drei Abteilungen mit dem Gnadenstuhl\u00a0Retable with the seat of mercytitle QS:P1476,de:\"Altaraufsatz in drei Abteilungen mit dem Gnadenstuhl\u00a0\"label QS:Lde,\"Altaraufsatz in drei Abteilungen mit dem Gnadenstuhl\u00a0\"label QS:Len,\"Retable with the seat of mercy\"label QS:Lru,\"\u0410\u043b\u0442\u0430\u0440\u044c \u0432 \u0442\u0440\u0435\u0445 \u0441\u0435\u043a\u0446\u0438\u044f\u0445 \u0441 \u0441\u0438\u0434\u0435\u043d\u0438\u0435\u043c \u043c\u0438\u043b\u043e\u0441\u0435\u0440\u0434\u0438\u044f\"",
+      "originals": {
+        "color": {
+          "bytes": 24669238,
+          "file": "Altaraufsatz_in_drei_Abteilungen_mit_dem_Gnadenstuhl_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "705a875560dcf33226cb1ae30ee837b9665cc24ec2c344cbea37f4274510f75c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Altaraufsatz_in_drei_Abteilungen_mit_dem_Gnadenstuhl_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Altaraufsatz_in_drei_Abteilungen_mit_dem_Gnadenstuhl_-_Google_Art_Project.jpg",
+      "pd_basis": "Panel painting of about 1250/60 (Gem\u00e4ldegalerie, Staatliche Museen zu Berlin, 1216B), public domain by age; faithful photograph of a two-dimensional work (Google Art Project; Commons PD-Art, PD-old-100-expired)",
+      "source": "Wikimedia Commons",
+      "title": "Retable with the Mercy Seat from the Wiesenkirche, Soest, about 1250/60 (Gem\u00e4ldegalerie, Berlin)",
+      "used_by": [
+        "gothic"
+      ],
+      "webp_quality": 90,
+      "work_date": "about 1250/60"
+    },
+    "rock_surface": {
+      "authors": [
+        "Amal Kumar"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "efff5c164e366c03772b8050edd50e67266ccce884b5cbf64ebaa42d5fb9c162"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "c5d32d60c985ad42d89a659e77c7d7e6f810a279bf20d583ab64a5abe84d66f1"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "10ea74703504855ee5dc9cbacfeb5797c8bb47be5c46a4f1d761d52957dbdf64"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "2e7f53c65a9038777b2543a6783bc28913828c43256de6c33b8ae52681df7a36"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "52953e656428b118d40d5f64bf97af75d350c4ebec9c980fa08c8d24cc0ab44e"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 2870519,
+          "file": "rock_surface_ao_2k.jpg",
+          "sha256": "7f6ebaab2e60dc8a7a9214be5c920b38d46a92253f9b4a047426ab80bf262f8f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_surface/rock_surface_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 3750802,
+          "file": "rock_surface_diff_2k.jpg",
+          "sha256": "00b52fc626948b0bb4a3ebe4c6513d75d19cc8ff50c3bc92567d66002836877b",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_surface/rock_surface_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 6623407,
+          "file": "rock_surface_disp_2k.png",
+          "sha256": "5e1495e6209dc41afd3d564bebbf4ff5a476c35f45c116ba653a2855b900f7ee",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_surface/rock_surface_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 4709620,
+          "file": "rock_surface_nor_gl_2k.jpg",
+          "sha256": "f1cc9e614014461bbd556e5c83f434abf2b7b2a3b19af57ab39d6dfc1fd61f32",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_surface/rock_surface_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 2442707,
+          "file": "rock_surface_rough_2k.jpg",
+          "sha256": "d64d3cda42beeea104d72d3b7b47f19968bd3deec021b17b80b65af015b9c4db",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_surface/rock_surface_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/rock_surface",
+      "sizeM": [
+        2.0,
+        2.0
+      ],
+      "source": "Poly Haven"
+    },
+    "rood_cimabue_arezzo": {
+      "authors": [
+        "Cimabue"
+      ],
+      "credit": "The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202.",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "about 1267 to 1271",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1680,
+            2048
+          ],
+          "sha256": "e86c9a0ab61df9482062ab1adc90599c5f091d240957ea541037563e68592f1d"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Crucifix (San Domenico, Arezzo)",
+      "originals": {
+        "color": {
+          "bytes": 351823,
+          "file": "Cimabue_027.jpg",
+          "sha256": "96096a531bd344b27b7aa7bfec8249837226f05d314aa47578cee8ffded17b66",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Cimabue_027.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Cimabue_027.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (Panel painting (painted cross by Cimabue, 13th century; San Domenico, Arezzo); its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Cimabue, painted cross of San Domenico, Arezzo",
+      "used_by": [
+        "gothic"
+      ],
+      "webp_quality": 93
+    },
+    "rood_cross_432": {
+      "authors": [
+        "Maestro della Croce 432"
+      ],
+      "credit": "http://www.museumsinflorence.com/uffizi/13/13.html",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "12th century",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1624,
+            1912
+          ],
+          "sha256": "dafe53e71be0e4ff75adbaaaaa4b13522beef5a8171e738d8e373786ea77f4fb"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, RGB WebP quality 93",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "max_px": 2048,
+      "object": "Christ crucified and stories of the Passion (Cross no. 432)",
+      "originals": {
+        "color": {
+          "bytes": 1229107,
+          "file": "Maestro_della_Croce_432.jpg",
+          "sha256": "a28322f4bcc08624ec7b36f5b9831560d8167b09a24313b5c326a712c5f43bfa",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Maestro_della_Croce_432.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Maestro_della_Croce_432.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (Panel painting (painted cross, about 1180 to 1200; Uffizi, Florence, inv. 1890 no. 432); its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "title": "Cross no. 432, a painted cross from Pisa",
+      "used_by": [
+        "romanesque"
+      ],
+      "webp_quality": 93
+    },
+    "rublev_christ": {
+      "authors": [
+        "Andrei Rublev"
+      ],
+      "credit": "Photo by X-ray",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "2008",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            984,
+            1024
+          ],
+          "sha256": "2dc04f15347f2eee501818667f578c6f9e2daadea718c3ad90da54477c1356ea"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-22",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Andrej Rubljov Vladimir Pantokrqtor",
+      "originals": {
+        "color": {
+          "bytes": 1193421,
+          "file": "Andrej_Rubljov_Vladimir_Pantokrqtor.jpg",
+          "sha256": "d01b4cae4d7d7da134492241709ab35b6379abc288efb28e883ffce6a44c989e",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Andrej_Rubljov_Vladimir_Pantokrqtor.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Andrej_Rubljov_Vladimir_Pantokrqtor.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork: wall painting by Andrei Rublev and Daniil Chorny, 1408",
+      "source": "Wikimedia Commons",
+      "title": "Christ in Glory, Dormition Cathedral, Vladimir (Andrei Rublev and Daniil Chorny, 1408)",
+      "used_by": [
+        "russian_orthodox"
+      ]
+    },
+    "textile_aachen_elephant_silk": {
+      "authors": [
+        "Unknown author"
+      ],
+      "credit": "Photograph published in Herta Lepie and Georg Minkenberg, The Cathedral Treasury of Aachen, Schnell & Steiner, Regensburg, 2010, p. 18",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.965
+      ],
+      "date": "2017-12-15 12:44:20",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            1024,
+            1017
+          ],
+          "sha256": "b1c55cb4ff31ddd8a1e996c234e19a4c242e9c6abee84423c481fb15f4e2dc23"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 0.965], Lanczos to at most 1024 px, lossless RGB WebP",
+      "downloaded": "2026-12-10",
+      "kind": "image",
+      "licence": "public-domain",
+      "object": "Aachen Cathedral Treasury, cloth with elephants from Karlsschrein",
+      "originals": {
+        "color": {
+          "bytes": 2948254,
+          "file": "Aachen_Cathedral_Treasury,_cloth_with_elephants_from_Karlsschrein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "cdcf6dd9385c0463d2c66f257238e901fb4f8a1b6e904337761ad2e3b69c43a7",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Aachen_Cathedral_Treasury%2C_cloth_with_elephants_from_Karlsschrein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Aachen_Cathedral_Treasury,_cloth_with_elephants_from_Karlsschrein.jpg",
+      "pd_basis": "Faithful photograph of a two-dimensional public-domain artwork (a Byzantine silk of before about 1000): PD-Art (EU DSM Directive Art. 14)",
+      "source": "Wikimedia Commons",
+      "title": "Silk with Elephants (Aachen Cathedral Treasury)",
+      "used_by": [
+        "byzantine"
+      ]
+    },
+    "velvet_pomegranate_cleveland": {
+      "authors": [
+        "Cleveland Museum of Art"
+      ],
+      "credit": "https://clevelandart.org/art/1940.596",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "date": "1450",
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": [
+            2048,
+            1011
+          ],
+          "sha256": "38d5359be59cac30d164617c0bfa43401f5146041e34c30671ef6bcc82a970fb"
+        }
+      },
+      "derive": "tools/cc0.py derive image v1: crop [0.0, 0.0, 1.0, 1.0], Lanczos to at most 2048 px, lossless RGB WebP",
+      "downloaded": "2026-12-09",
+      "kind": "image",
+      "licence": "CC0-1.0",
+      "max_px": 2048,
+      "object": "Silk Velvet with Gold in Pomegranate Pattern",
+      "originals": {
+        "color": {
+          "bytes": 37038528,
+          "file": "Italy,_possibly_Florence,_15th_century_-_Silk_Velvet_with_Gold_in_Pomegranate_Pattern_-_1940.596_-_Cleveland_Museum_of_Art.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "sha256": "2428ae58891d920e8556e379dc26fe516bd0c2f5cd02a8f4c8d025766f7a3b75",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Italy%2C_possibly_Florence%2C_15th_century_-_Silk_Velvet_with_Gold_in_Pomegranate_Pattern_-_1940.596_-_Cleveland_Museum_of_Art.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Italy,_possibly_Florence,_15th_century_-_Silk_Velvet_with_Gold_in_Pomegranate_Pattern_-_1940.596_-_Cleveland_Museum_of_Art.tif",
+      "source": "Wikimedia Commons",
+      "title": "Silk velvet with gold in a pomegranate pattern, Italy, possibly Florence, 1450 to 1500",
+      "used_by": [
+        "renaissance"
+      ]
+    },
+    "white_stucco": {
+      "authors": [
+        "Amal Kumar"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "d74211daaeffdb4cf5d6dcedeab6213b10b214d7ed858a2f07b6bf6d27dc4d09"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "0eb2d6acd58e9a837f6ef133af117cb7cd0af9be719c5e0019051cf8d0fada1f"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "803e09a8ef66fce8cfb11eedf98c19dc9a4618998979b3e611c51694fc0c73e9"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "1464a49ff50ebf8b27d437ce8a8d7d834cd9bdb0bde3e1f98d567ea322cc6808"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "27e02be2ffc489ce4f215ff58824c8255c9b1bdc1b57b207a8ec5af0579a5a4d"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1821323,
+          "file": "white_stucco_ao_2k.jpg",
+          "sha256": "7c77345981cf41abd02b6793db3088aec529fca2807871b09df9786c34c5e697",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 2326889,
+          "file": "white_stucco_diff_2k.jpg",
+          "sha256": "a1cf9063e72d82306c5f3330cfaa56ed75ee365dc6a6eb875cde125395dbe4ea",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 7127853,
+          "file": "white_stucco_disp_2k.png",
+          "sha256": "413922c6800e52cf0969b6ab6258db827c1d38a8d4809e0f9e5d60081f3046db",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_stucco/white_stucco_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 4025312,
+          "file": "white_stucco_nor_gl_2k.jpg",
+          "sha256": "d11eae11d09af20a1bd4e1262b1d35ad4259451a19651307a7fa8f6c0cadfc59",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 1348405,
+          "file": "white_stucco_rough_2k.jpg",
+          "sha256": "6c2aea6bd796d46c926066e48378563366661fffa255df2e82913eae68c1e2f8",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/white_stucco",
+      "sizeM": [
+        1.9981,
+        1.9981
+      ],
+      "source": "Poly Haven"
+    },
+    "wood_planks": {
+      "authors": [
+        "Amal Kumar"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "ca4ab67ab25577b1d3a586cbb8207c1b8482dadf76d998ad3998294f0791fe22"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "29baaf6e39f7093a35dd2e1f5ea04d42e05258031641930b14d3b29e47cd633c"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "9e384e47a28005e370edc188b4372d82d583a8ef296803b05b0adbbe8a45d58d"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "d18036e357e7f471b7c19148e0a825e878f232ce4b7b27c9324a903e432266fe"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "9b9555096b81be0b9656ffef3d413011ab83cd5871730ba0b853639274d3ece7"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1404358,
+          "file": "wood_planks_ao_2k.jpg",
+          "sha256": "08d0c16665dd88be24eff9ca2fbab983b8d8c56af76f689377c674f1da3679f1",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 2387732,
+          "file": "wood_planks_diff_2k.jpg",
+          "sha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 5714809,
+          "file": "wood_planks_disp_2k.png",
+          "sha256": "71c86b48ffa578b8b21af73c77264e6b0a89b3346ac097de07676916348113dc",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/wood_planks/wood_planks_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 2906326,
+          "file": "wood_planks_nor_gl_2k.jpg",
+          "sha256": "908d0fe05d5abd963f2e518776bbff0db9617d3ccbb09e5e8503290572caaf27",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 1151798,
+          "file": "wood_planks_rough_2k.jpg",
+          "sha256": "56e3bafda8dfbeb8730b10d59c7541e983cff43b5b74f58d6d2c437f2b9455a1",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/wood_planks",
+      "sizeM": [
+        1.5,
+        1.5
+      ],
+      "source": "Poly Haven"
+    },
+    "worn_rock_natural_01": {
+      "authors": [
+        "Dimitrios Savva",
+        "Rob Tuytel"
+      ],
+      "derivatives": {
+        "ao": {
+          "file": "ao.webp",
+          "px": 1024,
+          "sha256": "954e48135a6169b48d3a6f6711d802cd85f54851539ecd2f6c8df3b13e7ee642"
+        },
+        "color": {
+          "file": "color.webp",
+          "px": 1024,
+          "sha256": "0e5b11c812df5861b9f3681c05af3a26e17045ce6efb790c8359fb9d0de33772"
+        },
+        "height": {
+          "file": "height.png",
+          "px": 1024,
+          "sha256": "8c116e4508d95f5b157a7c5454e94067571f50c5c306b064d62c3979c8aae4f9"
+        },
+        "normal": {
+          "file": "normal.webp",
+          "px": 1024,
+          "sha256": "02972a35ffed18175a8e6b40271c441c64b979eb3e78795d26a391e843311cb4"
+        },
+        "rough": {
+          "file": "rough.webp",
+          "px": 1024,
+          "sha256": "4491e3ba1f57553f48e1ff6c580b0fad5de572f44e1ef0bf6c2218a43a707d00"
+        }
+      },
+      "derive": "tools/cc0.py derive v1: Lanczos to 1024 px; colour, normal (OpenGL), roughness, AO lossless WebP; height 16-bit PNG",
+      "downloaded": "2026-12-02",
+      "licence": "CC0-1.0",
+      "originals": {
+        "ao": {
+          "bytes": 1149086,
+          "file": "worn_rock_natural_01_ao_2k.jpg",
+          "sha256": "6374bfebfdabb1c9f11f2bcb21bd4fbdb436b9c6b658964b212b4d49f70bbe74",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_ao_2k.jpg"
+        },
+        "color": {
+          "bytes": 3376056,
+          "file": "worn_rock_natural_01_diff_2k.jpg",
+          "sha256": "084e528a8b63684cf6cd9c9c1d44cef32a8f4c9e8404394a4a1a40c70cbf000d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_diff_2k.jpg"
+        },
+        "height": {
+          "bytes": 5111693,
+          "file": "worn_rock_natural_01_disp_2k.png",
+          "sha256": "18f7556d90ea400c180547d74caddfaf8dc6d3fd7ece9061b5544058e2a5f200",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_rock_natural_01/worn_rock_natural_01_disp_2k.png"
+        },
+        "normal": {
+          "bytes": 3486332,
+          "file": "worn_rock_natural_01_nor_gl_2k.jpg",
+          "sha256": "51fb7b64eda0d68babd621c43a06d89300d789f27fbe63d917cd7b6ab93365cb",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_nor_gl_2k.jpg"
+        },
+        "rough": {
+          "bytes": 2166423,
+          "file": "worn_rock_natural_01_rough_2k.jpg",
+          "sha256": "1aac2cf72392f1207b5dbf880cbe0ef58d4c7eecd9dadc12640f031670969395",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_rough_2k.jpg"
+        }
+      },
+      "page": "https://polyhaven.com/a/worn_rock_natural_01",
+      "sizeM": [
+        2.0,
+        2.0
+      ],
+      "source": "Poly Haven"
+    }
+  }
+}

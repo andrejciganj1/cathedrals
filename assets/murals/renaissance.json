@@ -1,0 +1,12 @@
+{
+  "image": "assets/murals/renaissance.webp",
+  "px": [
+    2048,
+    2048
+  ],
+  "sha256": "ebf17aa7973c4f188ae07614cf30d6dff544e1410e295028dd9318c3766ecb16",
+  "source": "assets/cc0/velvet_pomegranate_cleveland/color.webp",
+  "source_sha256": "38d5359be59cac30d164617c0bfa43401f5146041e34c30671ef6bcc82a970fb",
+  "layout": "23c540b5ab2e44ccfe8d90683a6b81585f5e58d832efb750ef6992104052a542",
+  "made_by": "tools/murals.py draw renaissance v1: one repeat of the photograph (turned 270 degrees, Lanczos, top and bottom cross-faded) laid side by side at [0.5713, 0.8255] m, drawn galloon round it, WebP quality 90"
+}

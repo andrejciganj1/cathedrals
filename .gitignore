@@ -1,0 +1,19 @@
+.superpowers/
+.DS_Store
+shots/
+models/*/plain/
+__pycache__/
+models/*/.textures/
+models/*/lightmaps/.*.exr
+models-preview/
+
+# Reference PDFs and texts for research reviews (not shipped, not committed)
+library/
+.claude/worktrees/
+
+# Publish output (tools/publish.mjs)
+dist/
+.wrangler/
+
+# CC0 asset originals (tools/cc0.py; derivatives are committed under assets/cc0/)
+.cache/

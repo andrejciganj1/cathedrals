@@ -1,0 +1,336 @@
+{
+  "assets": {
+    "bamberg_angel": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 197964,
+          "file": "bamberg_angel.mesh",
+          "sha256": "b28cb281e51f5dbbc71bda6004f08ef871486ef0a7a68936335b7fbc9e3f158d"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-09",
+      "licence": "public-domain",
+      "object": "KAS1221",
+      "originals": {
+        "scan": {
+          "bytes": 20000084,
+          "file": "bamberg_angel.stl",
+          "sha256": "0a46cf6fde7af85ee9ee28ade364c7d03520e43f9018a8fbd4b679c19e803f82",
+          "url": "https://api.smk.dk/api/v1/download-3d/q811kq43k_KAS1221_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS1221",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.74,
+        "tris": 11000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1230-40 evt. før; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Bamberg, Domkirken, indv. Georgskoret",
+        "title": "Englen Gabriel? med due"
+      }
+    },
+    "bamberg_kunigunde": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 215988,
+          "file": "bamberg_kunigunde.mesh",
+          "sha256": "099c66f7daa8484dfd6c5c116f40be9efd1a14c3089df7ffa44c8aef6789cafd"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-09",
+      "licence": "public-domain",
+      "object": "KAS862",
+      "originals": {
+        "scan": {
+          "bytes": 20000484,
+          "file": "bamberg_kunigunde.stl",
+          "sha256": "b225219a62eddc55fd15b2a3f31a4b7a662e88439c02e22bda6dae56b8df5c06",
+          "url": "https://api.smk.dk/api/v1/download-3d/pv63g5083_KAS862_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS862",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.77,
+        "tris": 12000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1240; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Bamberg, Domkirken, sø-portal, venstre side",
+        "title": "Kejserinde Kunigunde med kirkemodel (ikke Bamberg)"
+      }
+    },
+    "bamberg_last_judgement": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 719748,
+          "file": "bamberg_last_judgement.mesh",
+          "sha256": "cb14f459e1a05f566d1ac0f81b76422134299b2550b16d35dbeba3853b8b3f02"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS1964",
+      "originals": {
+        "scan": {
+          "bytes": 20005084,
+          "file": "bamberg_last_judgement.stl",
+          "sha256": "79b2954af24ec55ea30e04c3457c1b2ba50dc1e6618dc043e6ec366538b717bc",
+          "url": "https://api.smk.dk/api/v1/download-3d/9019s714d_KAS1964_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS1964",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-x",
+        "tris": 40000,
+        "up": "+z",
+        "widthM": 3.01
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "Last Judgement, tympanum of the Princes' Portal, Bamberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1240; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Bamberg, Domkirken, nordfacade, 'Fyrsteport'",
+        "title": "Dommedag"
+      },
+      "work_date": "c. 1240"
+    },
+    "freiberg_aaron": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 107844,
+          "file": "freiberg_aaron.mesh",
+          "sha256": "04d72ecbd91ca082c36990746ecce0cc34756e0d5cb52f23ff86776372c75781"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS52/5",
+      "originals": {
+        "scan": {
+          "bytes": 20000984,
+          "file": "freiberg_aaron.stl",
+          "sha256": "b7dbf46f6bf7330ff3a01399cd33d8ff4988a8ecf0d69b54a5d9ad233b2eafaf",
+          "url": "https://api.smk.dk/api/v1/download-3d/dj52w923z_KAS52-5_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS52/5",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.31,
+        "tris": 6000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "Aaron with an almond rod and a jug, Golden Gate, Freiberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1200-1250; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Freiberg, Domkirken, sydlige tværskib 'Den gyldne port'",
+        "title": "Aron med mandelgren og kande"
+      },
+      "work_date": "c. 1200-1250"
+    },
+    "freiberg_bathsheba": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 108000,
+          "file": "freiberg_bathsheba.mesh",
+          "sha256": "430530971ee6e982d46afc3f09e3689173c4d8182a5b360fa5a696bd821e2f57"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS52/6",
+      "originals": {
+        "scan": {
+          "bytes": 19999884,
+          "file": "freiberg_bathsheba.stl",
+          "sha256": "4e1eeb13172b0c6efaa01073ca7f96abc386b4dfd45134ea5162317e4ff6fcde",
+          "url": "https://api.smk.dk/api/v1/download-3d/ns064b501_KAS52-6_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS52/6",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.31,
+        "tris": 6000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "Standing woman with crown, sceptre and scroll, Ecclesia or Bathsheba, Golden Gate, Freiberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1200-1250; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Freiberg, Domkirken, sydlige tværskib 'Den gyldne port'",
+        "title": "Stående kvinde med krone,scepter og skriftrulle, Ecclesia eller Bathseba"
+      },
+      "work_date": "c. 1200-1250"
+    },
+    "freiberg_daniel": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 107928,
+          "file": "freiberg_daniel.mesh",
+          "sha256": "b64bd019927e953d226f6fe007b7a0ceec59d31e69623cc04c9289afbd764904"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS52/1",
+      "originals": {
+        "scan": {
+          "bytes": 20001884,
+          "file": "freiberg_daniel.stl",
+          "sha256": "d1096af107611898f8118b609a154c378a14acd2dfada0d86cddae9582b69384",
+          "url": "https://api.smk.dk/api/v1/download-3d/9880vw73w_KAS52-1_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS52/1",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-x",
+        "heightM": 1.31,
+        "tris": 6000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "The prophet Daniel with a scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1200-1250; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Freiberg, Domkirken, sydlige tværskib 'Den gyldne port'",
+        "title": "Profeten Daniel med skriftrulle"
+      },
+      "work_date": "c. 1200-1250"
+    },
+    "freiberg_sheba": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 107964,
+          "file": "freiberg_sheba.mesh",
+          "sha256": "fba6139c66351afec09a92182e6d35c97a5666dfe3309864903569cb295c621b"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS52/2",
+      "originals": {
+        "scan": {
+          "bytes": 20000584,
+          "file": "freiberg_sheba.stl",
+          "sha256": "e806d733a5f6d59cd36df3560c597498d7abc0321fe8606a882b76614ed19c3f",
+          "url": "https://api.smk.dk/api/v1/download-3d/j098zg76n_KAS52-2_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS52/2",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.31,
+        "tris": 6000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "The Queen of Sheba with crown and open scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1200-1250; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Freiberg, Domkirken, sydlige tværskib 'Den gyldne port'",
+        "title": "Dronningen af Saba med krone og opslået skriftrulle"
+      },
+      "work_date": "c. 1200-1250"
+    },
+    "freiberg_solomon": {
+      "authors": [],
+      "derivatives": {
+        "mesh": {
+          "bytes": 107916,
+          "file": "freiberg_solomon.mesh",
+          "sha256": "3e0ca710cf84efaf3ed6c60cb1106f4e38fe437f90db5f4c0b1f4fb378997181"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "object": "KAS52/3",
+      "originals": {
+        "scan": {
+          "bytes": 20001284,
+          "file": "freiberg_solomon.stl",
+          "sha256": "922c61beeeef6e55d39bf63d0b2dfe2d1d389cef72296f29fa39bde3d2c86dbd",
+          "url": "https://api.smk.dk/api/v1/download-3d/9593v095v_KAS52-3_small.stl"
+        }
+      },
+      "page": "https://open.smk.dk/artwork/image/KAS52/3",
+      "pd_basis": "The original is a medieval sculpture (its sculptor died centuries ago) and the scanned object is a 19th or early 20th century plaster cast of it; SMK publishes the record and its 3D scan as free of known copyright (Public Domain Mark 1.0 in the API record's `rights`, `public_domain: true`).",
+      "pose": {
+        "front": "-y",
+        "heightM": 1.31,
+        "tris": 6000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection",
+      "title": "King Solomon with crown, sceptre and scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+      "work": {
+        "cast": "plaster cast; ",
+        "date": "Ca. 1200-1250; Gotisk",
+        "material": "Sandstone",
+        "note": "as SMK's record gives it; check against research/ before citing in player-facing text",
+        "original": "Tyskland, Freiberg, Domkirken, sydlige tværskib 'Den gyldne port'",
+        "title": "Kong Salomon med krone, scepter og skriftrulle"
+      },
+      "work_date": "c. 1200-1250"
+    }
+  }
+}

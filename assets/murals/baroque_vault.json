@@ -1,0 +1,15 @@
+{
+  "image": "assets/murals/baroque_vault.webp",
+  "px": [
+    3072,
+    3072
+  ],
+  "sha256": "fbec118e161a1e112cd317f81049f23b7752d89fc50ee867b84538e00248dca1",
+  "sources": {
+    "gaulli_dome": "769a58753225e9a42cd717bc5aff478a8a3899fc2c491788fbca95b07b5dbe0d",
+    "gaulli_pendentives": "3551ca8a7a41c4d66ce979c7b317459bcc0d32b53051a81c0171ca14320e2fb1",
+    "gaulli_vault": "482a5e3e4f9a86d88a4ee382a01edf2dc6a465044461b1e5367d02dda2172df7"
+  },
+  "layout": "07fb8a8af9a98ceb2c978d3bb1dc1d7e8f9da208ddf3962e3490b5002dc3b8d4",
+  "made_by": "tools/murals.py draw, baroque_vault v1, WebP quality 90"
+}

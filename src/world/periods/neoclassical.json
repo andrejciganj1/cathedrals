@@ -1,0 +1,9 @@
+{
+  "id": "neoclassical",
+  "ground": { "size": 2000 },
+  "road": { "pavedFrom": -66, "width": 6, "points": [[-90, 0], [-66, 0], [-48, 0], [-30, 0], [-11.4, 0]] },
+  "churches": [
+    { "id": "neoclassical", "era": 10, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-50, 0], "yaw": -1.5708, "pitch": 0.16 }
+}

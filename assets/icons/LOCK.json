@@ -1,0 +1,1456 @@
+{
+  "assets": {
+    "deesis_01_christ_in_majesty": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "2c413811e7e6d5ef670dbc1e310b1c258786e364a64555d9e21a50d1f4110fb7"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 101494,
+          "file": "deesis_01_christ_in_majesty.jpg",
+          "sha256": "b1f2feb556f35a0ff1a60ab7f0dcd4b68cadfa889dcfabeae18255c2ce730bd5",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22203.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22203.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Christ enthroned (Saviour in Majesty / Pantocrator), Deesis centre"
+      }
+    },
+    "deesis_02_theotokos": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "d4b6f2c19a20cd09de498cc51745768ecb1c46a7c9b2309691fdf7cbbf97d7c6"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 67642,
+          "file": "deesis_02_theotokos.jpg",
+          "sha256": "de669d772e844d6c53b2dc07fce29bd657242a0599bf65315c4fce3ffafe692d",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22202.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22202.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Theotokos (Mother of God), Deesis"
+      }
+    },
+    "deesis_03_john_baptist": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "ff193ca15dbeabbd38d2dea581934bcc02c20e4cbcf8fda6329df30efe2f2ddb"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 71784,
+          "file": "deesis_03_john_baptist.jpg",
+          "sha256": "8f95fafc49351408d16ddac4f02520209b397a296d7d954b323724b2d69f2a72",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22204.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22204.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "St John the Baptist (Forerunner), Deesis"
+      }
+    },
+    "deesis_04_archangel_michael": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "1e14bd82ff87fa62b463bd1d23d7e4f92b3d284b82a9e9f50d698b167a6703f2"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 222562,
+          "file": "deesis_04_archangel_michael.jpg",
+          "sha256": "896905f4be90fdba066f93a8b87a37c63da0fd8730cd727f5313a81ebbb996fc",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22201.jpg/500px-Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22201.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22201.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Archangel Michael, Deesis"
+      }
+    },
+    "deesis_05_archangel_gabriel": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "323ce53d36f10d6408a035fcec7292ffd8d9938162c1725fe298253fc59f4bfa"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 85630,
+          "file": "deesis_05_archangel_gabriel.jpg",
+          "sha256": "cbeab7ea87fa8e5038547cd0198d11fed4b2c12e65877c816cfeaba9f05e7756",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22205.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22205.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Archangel Gabriel, Deesis"
+      }
+    },
+    "deesis_06_apostle_peter": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "49e6528d8776bdf07fe27afac1db17535fa14671332678c2308dc61f32d3487b"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 288209,
+          "file": "deesis_06_apostle_peter.jpg",
+          "sha256": "d28190e8761f54c783d55cadc97937fa6c81e7e27a7b67efddd321c6bd645495",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22200.jpg/500px-Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22200.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22200.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Apostle Peter, Deesis"
+      }
+    },
+    "deesis_07_apostle_paul": {
+      "authors": [
+        "Theophanes the Greek (?)"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "33af5d4f8d299274bc84a2b393d9f0c0c627372ab0a08f8798759218beb954b1"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 164433,
+          "file": "deesis_07_apostle_paul.jpg",
+          "sha256": "583aad8000388cdd12bb894fbc1d8ddfa570d9500d3b20a9195fbc42e58bad6f",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Saint_Paul_%28Annunciation_Cathedral_in_Moscow%29.jpg/500px-Saint_Paul_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Saint_Paul_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, late 14th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek (?)",
+        "date": "late 14th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Apostle Paul, Deesis"
+      }
+    },
+    "deesis_08_john_chrysostom": {
+      "authors": [
+        "Theophanes the Greek"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "e1676f9131ec4f6d8fb520605f4c287ba1cdcbadc8c7b328533426f9b76f7a87"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 67158,
+          "file": "deesis_08_john_chrysostom.jpg",
+          "sha256": "24e0d5ab6123ee095fb27b2d8da429f705a0404a30cc0c4bc9d310a5b50c4f0b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22206.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22206.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1399; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Theophanes the Greek",
+        "date": "circa 1399",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "St John Chrysostom, Deesis"
+      }
+    },
+    "deesis_09_george": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "bd41f489eb2fcdd267c41269e48e3eef65eed3c5b19ca935a6222e4eae01a37e"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 311418,
+          "file": "deesis_09_george.jpg",
+          "sha256": "39a1eacf9110d31eabd46fba43193b0510b38b17925394b2ad98400cdde36f39",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Saint_George_%28Annunciation_Cathedral_in_Moscow%29.jpg/500px-Saint_George_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Saint_George_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 14th century (?); its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "14th century (?)",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "St George, Deesis"
+      }
+    },
+    "deesis_10_demetrius": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "8c3d14aafe94d5ac74882a08f1787032c587ad4ba02e65095f0952d1524c7db2"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 289512,
+          "file": "deesis_10_demetrius.jpg",
+          "sha256": "a828e35ebd654f704d76465b7b80276978697ea004537330e0717ff275455684",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Saint_Dmitrius_%28Annunciation_Cathedral_in_Moscow%29.jpg/500px-Saint_Dmitrius_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Saint_Dmitrius_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, last quarter of the 14th century (?); its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "last quarter of the 14th century (?)",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "St Demetrius of Thessaloniki, Deesis"
+      }
+    },
+    "feasts_01_annunciation": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "af87b61be5b7e62ed582868213d82f7a21ca509f929a2ddec6da4431b3b889b0"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 2205438,
+          "file": "feasts_01_annunciation.jpg",
+          "sha256": "675710c88152e7aad254cc1e508a0a4e66e138a997e7e3e4586e668775b88593",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Annunciation_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Annunciation_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Annunciation"
+      }
+    },
+    "feasts_02_nativity": {
+      "authors": [
+        "Andrei Rublev"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "ca035626c23b624b283ea1371f3d9a4e1c0605015a87a380ece812562bf57d6c"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 641418,
+          "file": "feasts_02_nativity.jpg",
+          "sha256": "6df3a1eb0e66c5285aad250943126348d7cc60a4d404fe4d274924119abe5fd5",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Nativity_%2815th_c.%2C_Annunciation_Cathedral_in_Moscow%29.jpg/960px-Nativity_%2815th_c.%2C_Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Nativity_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-auto-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Andrei Rublev",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Nativity of Christ"
+      }
+    },
+    "feasts_03_presentation": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "c97d1e707d8e987144a1eec1c6d30dbc04c56f3504131f5be46f500c0f68d112"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 333182,
+          "file": "feasts_03_presentation.jpg",
+          "sha256": "bdf608dfc86f1c186f6b828b7c31db32ef0acb05e77deb5a43a48f7844db7849",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Sretenie_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Sretenie_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Presentation of Christ in the Temple (Sretenie)"
+      }
+    },
+    "feasts_04_baptism": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "29dea7aeb1fff467a27d6e2ba47f68be12625235854307944f9878e6fc919ec5"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 675189,
+          "file": "feasts_04_baptism.jpg",
+          "sha256": "a4078372d5ee58f7643385e88e9eaf146dd0d1266ff388ec45e5abc6ad2ce5d8",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Baptism_%2815th_c.%2C_Annunciation_Cathedral_in_Moscow%29.jpg/960px-Baptism_%2815th_c.%2C_Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Baptism_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Baptism of Christ (Theophany)"
+      }
+    },
+    "feasts_05_transfiguration": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "59ae3a8cb13989c5fe93eb5df9c9c4d1412205a9c744a28d2d03b5534e0abd84"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 663118,
+          "file": "feasts_05_transfiguration.jpg",
+          "sha256": "ec8b35b31eead0fd4fa1174c4f85d11e5aca5cbd8c2ee823a4e288eaa9e75756",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Transfiguration_%28Annunciation_Cathedral%2C_Kremlin%29.jpg/960px-Transfiguration_%28Annunciation_Cathedral%2C_Kremlin%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Transfiguration_(Annunciation_Cathedral,_Kremlin).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1405; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1405",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Transfiguration"
+      }
+    },
+    "feasts_06_raising_of_lazarus": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "d593f3daa9f0d8502d645d19488b36c72030669594a0b2d2bf7d11dc7c38d1aa"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 553731,
+          "file": "feasts_06_raising_of_lazarus.jpg",
+          "sha256": "e32bf076c0424f4067dfd8b21aa6f785b60eb7b9f9e8f03d6fb0ed2a761e664c",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Resurrection_of_Lazarus_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Resurrection_of_Lazarus_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Raising of Lazarus"
+      }
+    },
+    "feasts_07_entry_into_jerusalem": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 646,
+          "sha256": "271cd3d87ae6b0c8d89267342061163a112af5426342ca3c2a8164574b510cbd"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 173050,
+          "file": "feasts_07_entry_into_jerusalem.jpg",
+          "sha256": "aaddfea2d8c423a68a473137524a0b442ed359107c58cab98b26f95b38fe6d65",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Entry_into_Jerusalem_%28Annunciation_Cathedral_in_Moscow%29.jpg/500px-Entry_into_Jerusalem_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Entry_into_Jerusalem_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Entry into Jerusalem"
+      }
+    },
+    "feasts_08_last_supper": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "fc423c1bb51d0e2a556d3176a61631d876ed380c716b2222da58a18f51efa895"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 555236,
+          "file": "feasts_08_last_supper.jpg",
+          "sha256": "a2ca59bcd3b4a4c13f8b43dc421b9e0ddf91589acc71b4043bc65f2b6dabd7cf",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Last_Supper_%28Annunciation_Cathedral_in_Moscow%29.jpg/960px-Last_Supper_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Last_Supper_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Last Supper"
+      }
+    },
+    "feasts_09_crucifixion": {
+      "authors": [
+        "Prokhor of Gorodets"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "a24de2988c70198136493b1e4cc648e216ee6f47d18238933d83225400dbc3cb"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 621201,
+          "file": "feasts_09_crucifixion.jpg",
+          "sha256": "44e9aaa37a7c6a74fd0879aec2ce5fea3d917bd672cf82b84202bae3c4e2dadd",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Raspyatie_ProhorBlagSoborMK.jpg/960px-Raspyatie_ProhorBlagSoborMK.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Raspyatie_ProhorBlagSoborMK.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Prokhor of Gorodets",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Crucifixion"
+      }
+    },
+    "feasts_10_entombment": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "a766894f7396cbdea8e2122951a3f8aa7946707ec0fa547098163d2e0c07cdd9"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 423016,
+          "file": "feasts_10_entombment.jpg",
+          "sha256": "c0a6a2fa861bf45f6a3108346240dc33c6c4e9ec0c3002b20b273be0fc261cac",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lamentation_%28Annunciation_Cathedral_in_Moscow%29.jpg/960px-Lamentation_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Lamentation_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Entombment (Lamentation)"
+      }
+    },
+    "feasts_11_ascension": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 400,
+          "sha256": "95d3a87a3f10346cfea2d3f066181d9cf5dbdda62ec2d152cee1b4bb947d557e"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 26901,
+          "file": "feasts_11_ascension.jpg",
+          "sha256": "5b431a094d2b8be67c0b77f79eaae10f9cd596b324161b5c2ce9ef94985ac430",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Ascention_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Ascention_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Ascension"
+      }
+    },
+    "feasts_12_dormition": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 400,
+          "sha256": "e1e5bb8c9967f5cd1854ebda8e724c5491d30915d6812e4b7e4ffd92575c1bb6"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 27595,
+          "file": "feasts_12_dormition.jpg",
+          "sha256": "868cdf5c8a65f9f9b064d99e57cf93b5702d468d9d63147795779e8f3750d923",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Assumption_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Assumption_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Dormition of the Theotokos"
+      }
+    },
+    "feasts_13_pentecost": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 400,
+          "sha256": "21f481b231ca9636e82fb3ca06db494cfd69baab38d4ebebcd5cebe22be28338"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 27651,
+          "file": "feasts_13_pentecost.jpg",
+          "sha256": "d31695fe20bcc38ea58653718019d9c614a2b611b02ad78215afef9d5807ab35",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Pentecost_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Pentecost_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Pentecost"
+      }
+    },
+    "feasts_14_harrowing": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 400,
+          "sha256": "8df58eddeaced2278bbcd37f5f39cac9faab26ca22f3b60a976042d5bf1e7284"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 26594,
+          "file": "feasts_14_harrowing.jpg",
+          "sha256": "f896a5291724c7ddbb2930fdae1c4d39cbcabb73ecdba57578f15a74fd4bc03b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Harrowing_%28Annunciation_Cathedral_in_Moscow%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Harrowing_(Annunciation_Cathedral_in_Moscow).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Annunciation Cathedral, Moscow Kremlin",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Descent into Hades"
+      }
+    },
+    "local_01_trinity": {
+      "authors": [
+        "Andrei Rublev"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "b9be2739dbdbcc74ec2e598fcd3d3cfec134c19bc24e86f3b71947dc7aa6c832"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 609940,
+          "file": "local_01_trinity.jpg",
+          "sha256": "7c8da3e4f2b4a11da4730468e719a965abae12156fb632da76518ebe7b7ceb08",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Andrey_Rublev_-_%D0%A1%D0%B2._%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%B0_-_Google_Art_Project.jpg/960px-Andrey_Rublev_-_%D0%A1%D0%B2._%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%B0_-_Google_Art_Project.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Andrey_Rublev_-_%D0%A1%D0%B2._%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%B0_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, from 1425 until 1427; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Andrei Rublev",
+        "date": "from 1425 until 1427",
+        "holding": "State Tretyakov Gallery, Moscow (per Google Arts & Culture source)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Old Testament Trinity (Hospitality of Abraham)"
+      }
+    },
+    "local_02_saviour_zvenigorod": {
+      "authors": [
+        "Andrei Rublev"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "9832ccaa4e00c1bb6141062ec7be4be4ebabb08375bc97460b03f132446a79ff"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 251332,
+          "file": "local_02_saviour_zvenigorod.jpg",
+          "sha256": "4a73c62fb0fd6cac1affc90c441a53bafb7fab4e5a0aaf44a9bdbe0337ab8462",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Rublev%27s_saviour.jpg/500px-Rublev%27s_saviour.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Rublev%27s_saviour.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, Early 15th century (1410s); its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-auto-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Andrei Rublev",
+        "date": "Early 15th century (1410s)",
+        "holding": "State Tretyakov Gallery, Moscow (per Google Arts & Culture source)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Christ the Saviour (Zvenigorod Saviour), from a Deesis tier"
+      }
+    },
+    "local_03_theotokos_vladimir": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "b0dadd7e8cccdd7e3b1da37d37bb46480f55a25751d5a3d88a575984d7e89958"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 527187,
+          "file": "local_03_theotokos_vladimir.jpg",
+          "sha256": "22b4aeb3cf6f0469255d88830d5ab20b08c0d933720a558c2a56b6444e8c53cd",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Vladimirskaja_ikona_Bo%C5%BEiej_Materi.jpg/960px-Vladimirskaja_ikona_Bo%C5%BEiej_Materi.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Vladimirskaja_ikona_Bo%C5%BEiej_Materi.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 12th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "12th century",
+        "holding": "State Tretyakov Gallery, Moscow (source: Tretyakov Gallery CD-ROM)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Theotokos of Vladimir (Our Lady of Vladimir)"
+      }
+    },
+    "local_04_nicholas_life": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "2d134c776c78414e836a26e14cc4f7a62fb1abedd24d317d409b8a5176f50ed8"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-22",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 3767345,
+          "file": "local_04_nicholas_life.jpg",
+          "sha256": "bf93a95bb1c334bec70e0c53bf8509cfe1a8cfe1e04eb7e00d37c32676f3481e",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/0639Ha._%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%AD%D1%80%D0%BC%D0%B8%D1%82%D0%B0%D0%B6_%28%D0%97%D0%B0%D0%BB_145%29._%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%22%D0%A1%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%2C_%D0%B0%D1%80%D1%85%D0%B8%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%9C%D0%B0%D1%80%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%2C_%D1%81_%D0%B6%D0%B8%D1%82%D0%B8%D0%B5%D0%BC_%D0%B2_14_%D0%BA%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D1%85%22.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:0639Ha._%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%AD%D1%80%D0%BC%D0%B8%D1%82%D0%B0%D0%B6_(%D0%97%D0%B0%D0%BB_145)._%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%22%D0%A1%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9,_%D0%B0%D1%80%D1%85%D0%B8%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%9C%D0%B0%D1%80%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9,_%D1%81_%D0%B6%D0%B8%D1%82%D0%B8%D0%B5%D0%BC_%D0%B2_14_%D0%BA%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D1%85%22.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, first quarter of the 16th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons marks it public domain).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "first quarter of the 16th century",
+        "holding": "State Hermitage Museum, Saint Petersburg",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Saint Nicholas with fourteen scenes of his life"
+      }
+    },
+    "local_05_hodegetria": {
+      "authors": [
+        "Dionysius and workshop"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "a3b341d89d211b800dd67bac0589d3e9215c0faeece2d5106578bc8a6e943700"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-22",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 3932328,
+          "file": "local_05_hodegetria.jpg",
+          "sha256": "ce19141a5ffb422b9769b95095d9d9854b32d81410e7a6d1f3f83937b4790733",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Dionysius_and_Workshop_-_The_Mother_of_God_Hodigitria_-_Google_Art_Project.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Dionysius_and_Workshop_-_The_Mother_of_God_Hodigitria_-_Google_Art_Project.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1502-1503; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons marks it public domain).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Dionysius and workshop",
+        "date": "circa 1502-1503",
+        "holding": "as in the Google Art Project (holding: see the Commons page)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "The Mother of God Hodegetria"
+      }
+    },
+    "patriarchs_01_enoch": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "e014bf6d29dfd4dbabd9b30d1a2375bce188f0c21c7f4bcad0489fbef486166a"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 107891,
+          "file": "patriarchs_01_enoch.jpg",
+          "sha256": "0cf11d5af94cc9d97e51bf50f0780628b5b0af38832eb769cf0ad6fb9e0a3c14",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Vladimirskaya_church_iconostasis_-_Enoch_%2816th_c.%2C_Yaroslavl%29.jpg/330px-Vladimirskaya_church_iconostasis_-_Enoch_%2816th_c.%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Vladimirskaya_church_iconostasis_-_Enoch_(16th_c.,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, late 16th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "late 16th century",
+        "holding": "Yaroslavl Art Museum (from the Church of Our Lady of Vladimir, Yaroslavl)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Enoch"
+      }
+    },
+    "patriarchs_02_gad": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "46f4538e17b78a687ecf932d44d8474f069ac2eaeff621a2d3ecf309829abdd6"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 68380,
+          "file": "patriarchs_02_gad.jpg",
+          "sha256": "dced9f8d8244efde4598dc931e043d3084ed54983be3f9faefc0a929c38a5e82",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Vladimirskaya_church_iconostasis_-_Gad_%2816th_c.%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Vladimirskaya_church_iconostasis_-_Gad_(16th_c.,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, late 16th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "late 16th century",
+        "holding": "Yaroslavl Art Museum (from the Church of Our Lady of Vladimir, Yaroslavl)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Gad"
+      }
+    },
+    "patriarchs_06_shem": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "10ac28b709bd9ccce5696937619f0125c636f6865b4aa28875d359d31faf31d1"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 68185,
+          "file": "patriarchs_06_shem.jpg",
+          "sha256": "a39300ee5507592d16a38575a2b403af697d7497ffa2411b246c5a8e544b2647",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/John_in_Korovniki_church_-_patriarch_01_Shem_%28c._1654%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_01_Shem_(c._1654,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1654; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "circa 1654",
+        "holding": "Church of St John Chrysostom in Korovniki, Yaroslavl (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Shem"
+      }
+    },
+    "patriarchs_07_noah": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "ee57589f982274575dd11d509c823423eedaa399f424dd8761b9fa2dd7766097"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 69623,
+          "file": "patriarchs_07_noah.jpg",
+          "sha256": "786e529d3c9950970fe3c8ee0ad99d5dbb796dda5dfe14722b2821ebb475f42a",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/John_in_Korovniki_church_-_patriarch_04_Noah_%28c._1654%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_04_Noah_(c._1654,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1654; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "circa 1654",
+        "holding": "Church of St John Chrysostom in Korovniki, Yaroslavl (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Noah"
+      }
+    },
+    "patriarchs_08_abel": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "ff1eb8dc59ed291fbea9b95972828861d1f050fecdc0b01f77872c3681b59f65"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 80333,
+          "file": "patriarchs_08_abel.jpg",
+          "sha256": "0d4f8656917c62ffc0bc45aabbf978dc618d7c867c4dc34091d38fe7873ffbd8",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/John_in_Korovniki_church_-_patriarch_06_Abel_%28c._1654%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_06_Abel_(c._1654,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1654; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "circa 1654",
+        "holding": "Church of St John Chrysostom in Korovniki, Yaroslavl (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Abel"
+      }
+    },
+    "patriarchs_09_isaac": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "34fa8a50ff161f7c0655f30c4e26a01747a6a6f7805cd24fbd64e3cb12974a67"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 74075,
+          "file": "patriarchs_09_isaac.jpg",
+          "sha256": "aa68d7d47415677a07dd2f0cc7039cc51283a1dbba5e81acc7430fd5c7607a4e",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/John_in_Korovniki_church_-_patriarch_10_Isaak_%28c._1654%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_10_Isaak_(c._1654,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1654; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "circa 1654",
+        "holding": "Church of St John Chrysostom in Korovniki, Yaroslavl (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Forefather Isaac"
+      }
+    },
+    "patriarchs_10_paternity": {
+      "authors": [
+        "Anonymous"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 511,
+          "sha256": "054cb72b5bd5e3307017b7554ee86dbbfc19a1c3180195d07f32bf91dca60895"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 63982,
+          "file": "patriarchs_10_paternity.jpg",
+          "sha256": "c708e24223c61b07c0babd22499a5e29622b5b4f2c74a15be71fddfef84a6098",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/John_in_Korovniki_church_-_patriarch_08_Trinity_Parenthood_%28c._1654%2C_Yaroslavl%29.jpg/330px-John_in_Korovniki_church_-_patriarch_08_Trinity_Parenthood_%28c._1654%2C_Yaroslavl%29.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_08_Trinity_Parenthood_(c._1654,_Yaroslavl).jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, circa 1654; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous",
+        "date": "circa 1654",
+        "holding": "Church of St John Chrysostom in Korovniki, Yaroslavl (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Paternity (Otechestvo), the Trinity at the centre of a forefathers tier"
+      }
+    },
+    "prophets_01_habakkuk_jeremiah_jonah": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "98af0afe57c396e187bebe60c263023303abfbfffec10c3abce657dfbf758d0e"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 259467,
+          "file": "prophets_01_habakkuk_jeremiah_jonah.jpg",
+          "sha256": "6822e353e3979dd6bc4872d487a8debbec79fd9a31fc164bba4a265e25a6a377",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Kirillo-Belozersky_iconostasis_01._Habakkuk%2C_Jeremiah%2C_Jonah.jpg/1280px-Kirillo-Belozersky_iconostasis_01._Habakkuk%2C_Jeremiah%2C_Jonah.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_01._Habakkuk,_Jeremiah,_Jonah.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis (Dormition Cathedral), 1497",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Habakkuk, Jeremiah, Jonah (one board, three half-length figures)"
+      }
+    },
+    "prophets_02_micah_elijah_gideon": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "2128c1658b2bf7535884be5ce70c7e2a236283cbd8528cf395bfdae7c6d1846f"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 270772,
+          "file": "prophets_02_micah_elijah_gideon.jpg",
+          "sha256": "262c1154de1f161f578d3ae4a6e716ffc5dcd883e0a4fe96d174385eeddfca91",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kirillo-Belozersky_iconostasis_03._Micah%2C_Elijah%2C_Gideon.jpg/1280px-Kirillo-Belozersky_iconostasis_03._Micah%2C_Elijah%2C_Gideon.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_03._Micah,_Elijah,_Gideon.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis (Dormition Cathedral), 1497",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Micah, Elijah, Gideon (one board, three half-length figures)"
+      }
+    },
+    "prophets_03_daniel_david_solomon": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "891956687b755cae0e65150de0c2c2110ced4702a7253b742561483a50f0c72c"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 274952,
+          "file": "prophets_03_daniel_david_solomon.jpg",
+          "sha256": "c121466b8e7c4b3b77f22d68a1007d16ddecbdba3bef54b2daea6bf726ed634c",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kirillo-Belozersky_iconostasis_04._Daniel%2C_David%2C_Solomon.jpg/1280px-Kirillo-Belozersky_iconostasis_04._Daniel%2C_David%2C_Solomon.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_04._Daniel,_David,_Solomon.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis (Dormition Cathedral), 1497",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Daniel, David, Solomon (one board, three half-length figures)"
+      }
+    },
+    "prophets_04_ezekiel_isaiah_jacob": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "274f8602197369a0be5f36da229740d43c1bef5ed64e0fb3a6c46b06e761f340"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 286508,
+          "file": "prophets_04_ezekiel_isaiah_jacob.jpg",
+          "sha256": "fdb56b2c89c1f0223842502bf0b65d46d7bed5c01a5eff4a324fd437f3c18078",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Kirillo-Belozersky_iconostasis_05._Ezekiel%2C_Isaiah%2C_Jacob.jpg/1280px-Kirillo-Belozersky_iconostasis_05._Ezekiel%2C_Isaiah%2C_Jacob.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_05._Ezekiel,_Isaiah,_Jacob.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis (Dormition Cathedral), 1497",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Ezekiel, Isaiah, Jacob (one board, three half-length figures)"
+      }
+    },
+    "prophets_05_nathan_haggai_samuel": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "ef5eb612e6f49ef1df618afb9c032ba9a4e387b18d796f981cae972ba926fdf6"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 237123,
+          "file": "prophets_05_nathan_haggai_samuel.jpg",
+          "sha256": "c65ad80effc027f055367ea87ad5ccbce804f4925e3c7a1c07db4fbd5996ada4",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Kirillo-Belozersky_iconostasis_02._Nathan%2C_Haggai%2C_Samuel.jpg/1280px-Kirillo-Belozersky_iconostasis_02._Nathan%2C_Haggai%2C_Samuel.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_02._Nathan,_Haggai,_Samuel.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis, 1497 (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Nathan, Haggai and Samuel"
+      }
+    },
+    "prophets_06_hosea_amos_zephaniah": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "d5eb5d6317f3dd35442ebfe30cfb50b010277fa5a458732d36c28e351df218ad"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-06",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 239274,
+          "file": "prophets_06_hosea_amos_zephaniah.jpg",
+          "sha256": "fd54d133c4a5faa941c3bfd1b12c7ea0a128d8eeb2bbb158489ba0141d65f78f",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Kirillo-Belozersky_iconostasis_06._Hosea%2C_Amos%2C_Zephaniah.jpg/1280px-Kirillo-Belozersky_iconostasis_06._Hosea%2C_Amos%2C_Zephaniah.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_06._Hosea,_Amos,_Zephaniah.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-70)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis, 1497 (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Hosea, Amos and Zephaniah"
+      }
+    },
+    "prophets_07_elisha_zechariah_joel": {
+      "authors": [
+        "Anonymous Russian icon painter"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "6b22c524513fc41f03cf160cd234d2d2a1ebc895061ca1bbfab66014a0b7b9d8"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-22",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 217185,
+          "file": "prophets_07_elisha_zechariah_joel.jpg",
+          "sha256": "d6b29ecb8144fd3d3d15e14f263e0a645cc8508aeeedd7695841d4cf22bb5152",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kirillo-Belozersky_iconostasis_07._Elisha%2C_Zechariah%2C_Joel.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_07._Elisha,_Zechariah,_Joel.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 1497; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons marks it public domain).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Anonymous Russian icon painter",
+        "date": "1497",
+        "holding": "Kirillo-Belozersky Monastery iconostasis, 1497 (present holding not stated on Commons)",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Prophets Elisha, Zechariah and Joel"
+      }
+    },
+    "royal_doors_01_royal_doors_novgorod": {
+      "authors": [
+        "Unknown author"
+      ],
+      "derivatives": {
+        "color": {
+          "file": "color.webp",
+          "px": 768,
+          "sha256": "02c5975bc0bf61f8f25b730be81c13617d7e39810a6f158f19ed6a53c3d1c0e8"
+        }
+      },
+      "derive": "tools/icons.py derive v1: RGB, Lanczos to at most 768 px on the long side, WebP quality 90",
+      "downloaded": "2026-12-05",
+      "licence": "public-domain",
+      "originals": {
+        "color": {
+          "bytes": 220054,
+          "file": "royal_doors_01_royal_doors_novgorod.jpg",
+          "sha256": "2e12c9427d71e1292d364dfbf1420edd04f80bad46fe2882a628a185bd1cfc02",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Escola_de_Novgorod_-_Os_port%C3%B5es_reais.jpg"
+        }
+      },
+      "page": "https://commons.wikimedia.org/wiki/File:Escola_de_Novgorod_-_Os_port%C3%B5es_reais.jpg",
+      "pd_basis": "Faithful photographic reproduction of a two-dimensional public-domain painting (icon on wood, 15th century; its painter died more than 100 years ago): no new copyright in the photo (EU DSM Directive Art. 14; Commons PD-Art (PD-old-100-expired)).",
+      "source": "Wikimedia Commons",
+      "work": {
+        "attribution": "Unknown author",
+        "date": "15th century",
+        "holding": "Timken Museum of Art, San Diego",
+        "note": "as given on the Commons page; check before citing in player-facing text",
+        "subject": "Royal Doors with the Annunciation and the four Evangelists"
+      }
+    }
+  }
+}

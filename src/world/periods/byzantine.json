@@ -1,0 +1,9 @@
+{
+  "id": "byzantine",
+  "ground": { "size": 2000 },
+  "road": { "width": 4, "points": [[-50, -0.8], [-38, 0.7], [-26, -0.5], [-14, 0.3], [-4, 0], [0, 0]] },
+  "churches": [
+    { "id": "byzantine", "era": 2, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-42, 0], "yaw": -1.5708, "pitch": 0.14 }
+}

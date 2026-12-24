@@ -1,0 +1,72 @@
+{
+  "inputs": {
+    "makehuman_system_assets": {
+      "authors": "MakeHuman community",
+      "file": "sysassets.zip",
+      "licence": "CC0-1.0",
+      "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+      "unpack": "assets",
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "use": "skins, eyes, eyebrows, eyelashes, hair and shoes of the built clerics"
+    },
+    "mpfb": {
+      "authors": "MakeHuman team (Joel Palmius and contributors)",
+      "file": "mpfb.zip",
+      "licence": "GPL-3.0-or-later (code), CC0-1.0 (data and what it generates)",
+      "page": "https://extensions.blender.org/add-ons/mpfb/",
+      "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+      "tool": true,
+      "unpack": "repo/mpfb",
+      "url": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+      "use": "build tool only (as Blender is): makes the body mesh and rig; its code is not shipped",
+      "version": "2.0.18"
+    }
+  },
+  "models": {
+    "baroque": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "81f4775d3d41d584367b47102ee582774eedaad6cc7f3e0e6e989fcf6b9f60b8"
+    },
+    "byzantine": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "d93a7d4a51acb5d0177ac002cd6dddfb8eb90f154006786beb79177bd7b02dc4"
+    },
+    "early_christian": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "af12ab75610655a6b08aa8dbb60f0af2b9dbf936ffacd9a36cdd9af3c48b1230"
+    },
+    "gothic": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "7ebe204aae7b0256e540e56849150fb661a84a3f7848d5cb5768c23e3028eba8"
+    },
+    "modern": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "309c5afd942dc24ef18cd12885fe99c9986d512c492489799661999d669490b5"
+    },
+    "neoclassical": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "1009271c27880c5c057c26a7d1235ae625af1315d6bad3f62bb8cdf6d3bf92df"
+    },
+    "pre_romanesque": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "adbb7279866f5409409a1542aa86733db94f0aab5a0ce8a6397445b54a4609fd"
+    },
+    "protestant": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "5c1a2d104c7432ead613ec578f8196de93b1211fd000fba2e111b2250e2a14f4"
+    },
+    "renaissance": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "f4e6ca472af7fc482d2feb47f2ae05ec45b2669f942f2aefff45fe6481a81a89"
+    },
+    "romanesque": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "b4ca80c0e107f8628029115016433ac2785774f145f547e9af65edb326146294"
+    },
+    "russian_orthodox": {
+      "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
+      "sha256": "835a7de30f4faf962f776f2e1f30b16133d0668b43e00857a77b87241ef1c2a1"
+    }
+  }
+}

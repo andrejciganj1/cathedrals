@@ -1,0 +1,9 @@
+{
+  "id": "russian_orthodox",
+  "ground": { "size": 2000 },
+  "road": { "width": 4, "points": [[-52, 0.9], [-40, -0.6], [-28, 0.5], [-16, -0.3], [-5, 0], [0, 0]] },
+  "churches": [
+    { "id": "russian_orthodox", "era": 8, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-44, 0], "yaw": -1.5708, "pitch": 0.16 }
+}

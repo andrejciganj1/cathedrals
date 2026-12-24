@@ -1,0 +1,479 @@
+{
+  "axes": "glTF: metres, y up, trunk foot at the origin; crown centre and radii in these axes",
+  "blender": "5.3.0",
+  "generator": "tools/blender/trees.py",
+  "inputs": "73f16894358002c3f3e14f80b15249d955ecd9974c907f638f4dcfd819e242c0",
+  "photo": "island_tree_01",
+  "species": {
+    "birch": {
+      "bytes": 482796,
+      "file": "birch.glb",
+      "height": 14.71,
+      "leaf_cover": 0.395,
+      "lods": [
+        {
+          "cards": 2076,
+          "crown": {
+            "centre": [
+              -0.529,
+              8.65,
+              -0.626
+            ],
+            "radii": [
+              4.613,
+              5.723,
+              4.534
+            ],
+            "radius": 6.513
+          },
+          "geometry": "8538f8df8a843ecdf3a828d292e9bf3c4c9f38c59934386984e69712b4baf0b8",
+          "mesh": "birch_lod0",
+          "triangles": 10566
+        },
+        {
+          "cards": 849,
+          "crown": {
+            "centre": [
+              -0.56,
+              8.684,
+              -0.598
+            ],
+            "radii": [
+              4.861,
+              5.984,
+              4.775
+            ],
+            "radius": 6.746
+          },
+          "geometry": "519ed584bea41b5ce7a8b51145c724f757ab4052a35955030a0d305ec55bb143",
+          "mesh": "birch_lod1",
+          "triangles": 2152
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              -0.594,
+              8.643,
+              -0.936
+            ],
+            "radii": [
+              5.614,
+              6.655,
+              5.101
+            ],
+            "radius": 7.329
+          },
+          "geometry": "2875802ad6a7eb9e47b2068856de13df514e63ab35d741b8ea4596da306ce1e6",
+          "mesh": "birch_lod2",
+          "triangles": 416
+        }
+      ],
+      "seed": 0,
+      "sha256": "bffb3bf3ee89ec465dcd0d184bb2d1ff3a22691d6a7bcfca4ca7378b971ca60d"
+    },
+    "cypress": {
+      "bytes": 313332,
+      "file": "cypress.glb",
+      "height": 12.55,
+      "leaf_cover": 0.485,
+      "lods": [
+        {
+          "cards": 1179,
+          "crown": {
+            "centre": [
+              -0.196,
+              6.235,
+              -0.009
+            ],
+            "radii": [
+              1.257,
+              6.044,
+              1.25
+            ],
+            "radius": 6.055
+          },
+          "geometry": "e49d48a47dc34c8592aedb1a0480f4c05511ac54d7cddf85d36546a54ef4791c",
+          "mesh": "cypress_lod0",
+          "triangles": 5164
+        },
+        {
+          "cards": 483,
+          "crown": {
+            "centre": [
+              -0.18,
+              6.227,
+              0.02
+            ],
+            "radii": [
+              1.458,
+              6.237,
+              1.416
+            ],
+            "radius": 6.249
+          },
+          "geometry": "9394bd4f6b22a9a5073e9a22b30e7b6ebb2dd901f9019d0a65450e30b14a8e22",
+          "mesh": "cypress_lod1",
+          "triangles": 1160
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              -0.184,
+              6.199,
+              -0.042
+            ],
+            "radii": [
+              1.751,
+              6.476,
+              1.706
+            ],
+            "radius": 6.488
+          },
+          "geometry": "ab1abf48237f9be1174a66ebdb3d4fa72612d42362b29d67cad4d09749a519ae",
+          "mesh": "cypress_lod2",
+          "triangles": 400
+        }
+      ],
+      "seed": 0,
+      "sha256": "78ba9a3f7228cd7eeb8166df5b9d940982bffcd57f84940063ddd409f8dfcd91"
+    },
+    "lime": {
+      "bytes": 419248,
+      "file": "lime.glb",
+      "height": 12.08,
+      "leaf_cover": 0.499,
+      "lods": [
+        {
+          "cards": 1423,
+          "crown": {
+            "centre": [
+              0.026,
+              7.284,
+              -0.236
+            ],
+            "radii": [
+              5.267,
+              4.417,
+              5.026
+            ],
+            "radius": 7.042
+          },
+          "geometry": "a926dd000f1798d0140aab31e0892f70a520abb853e56d061fe57b02e147ebf3",
+          "mesh": "lime_lod0",
+          "triangles": 10196
+        },
+        {
+          "cards": 591,
+          "crown": {
+            "centre": [
+              -0.128,
+              7.067,
+              -0.24
+            ],
+            "radii": [
+              5.494,
+              4.537,
+              5.411
+            ],
+            "radius": 7.284
+          },
+          "geometry": "00d91bb81ffaa264a7fc026aab82924d61d45f984050ab025de4353ecc4e7e6f",
+          "mesh": "lime_lod1",
+          "triangles": 2372
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              0.15,
+              7.442,
+              -0.399
+            ],
+            "radii": [
+              6.278,
+              5.353,
+              6.075
+            ],
+            "radius": 8.121
+          },
+          "geometry": "784765737c97c09561e9dc8c6042c54edf3ef12ff7d130b002dc0abeae40ec0b",
+          "mesh": "lime_lod2",
+          "triangles": 680
+        }
+      ],
+      "seed": 0,
+      "sha256": "0df2108bda72046fd23593357bc01b96707c77338f2a3a1fb92b4b45e2d0fda0"
+    },
+    "oak": {
+      "bytes": 629172,
+      "file": "oak.glb",
+      "height": 9.56,
+      "leaf_cover": 0.433,
+      "lods": [
+        {
+          "cards": 3012,
+          "crown": {
+            "centre": [
+              0.242,
+              5.06,
+              0.601
+            ],
+            "radii": [
+              5.403,
+              4.107,
+              5.324
+            ],
+            "radius": 6.047
+          },
+          "geometry": "1c6c31c40cbf040c38099eea6f8e5c844a59181b27580431af0ebd4978c21388",
+          "mesh": "oak_lod0",
+          "triangles": 13314
+        },
+        {
+          "cards": 1235,
+          "crown": {
+            "centre": [
+              0.198,
+              5.057,
+              0.576
+            ],
+            "radii": [
+              5.575,
+              4.249,
+              5.52
+            ],
+            "radius": 6.259
+          },
+          "geometry": "22dcf5ce7084b1c6a4df3ea325d20e6b8fb020fe93ec0103a3d9833a50a76e3f",
+          "mesh": "oak_lod1",
+          "triangles": 4152
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              0.083,
+              5.093,
+              0.713
+            ],
+            "radii": [
+              6.344,
+              5.047,
+              6.185
+            ],
+            "radius": 7.133
+          },
+          "geometry": "5189c90acc8d0f6c06ad34c115feebd470139698d1791483f02ad9385268cde2",
+          "mesh": "oak_lod2",
+          "triangles": 704
+        }
+      ],
+      "seed": 0,
+      "sha256": "ff240d42310dc181089cb20c8e78454edcdef25935ac37e19378c3492d2fa9bf"
+    },
+    "olive": {
+      "bytes": 447488,
+      "file": "olive.glb",
+      "height": 6.52,
+      "leaf_cover": 0.386,
+      "lods": [
+        {
+          "cards": 1461,
+          "crown": {
+            "centre": [
+              -1.741,
+              3.492,
+              1.6
+            ],
+            "radii": [
+              3.698,
+              2.833,
+              4.143
+            ],
+            "radius": 5.133
+          },
+          "geometry": "6af3fb1d34954d22be42f8fb192593de93042c96e5b97e8cd89137e36697fab7",
+          "mesh": "olive_lod0",
+          "triangles": 8190
+        },
+        {
+          "cards": 606,
+          "crown": {
+            "centre": [
+              -1.797,
+              3.468,
+              1.488
+            ],
+            "radii": [
+              3.866,
+              3.032,
+              4.252
+            ],
+            "radius": 5.132
+          },
+          "geometry": "091e5cb23345679f57cc2642a70aa7d1ebc052454393c3ae2a1d3b1979b2cccd",
+          "mesh": "olive_lod1",
+          "triangles": 1844
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              -1.698,
+              3.504,
+              1.693
+            ],
+            "radii": [
+              4.455,
+              3.485,
+              4.703
+            ],
+            "radius": 5.842
+          },
+          "geometry": "fc80b0f916235d1e8371d32296df9160809023531291b691deab286fab2666b4",
+          "mesh": "olive_lod2",
+          "triangles": 528
+        }
+      ],
+      "seed": 0,
+      "sha256": "be226025b1509665671af366d566d7b82464126b444c9bfeafba05e65b0ba2aa"
+    },
+    "pine": {
+      "bytes": 455536,
+      "file": "pine.glb",
+      "height": 13.9,
+      "leaf_cover": 0.493,
+      "lods": [
+        {
+          "cards": 1711,
+          "crown": {
+            "centre": [
+              1.228,
+              10.394,
+              1.642
+            ],
+            "radii": [
+              5.448,
+              3.296,
+              4.568
+            ],
+            "radius": 6.315
+          },
+          "geometry": "1e11fe09c478c88f67457d1fdae9f83faf09ad66e3cfce187ec706522eccf9ba",
+          "mesh": "pine_lod0",
+          "triangles": 9314
+        },
+        {
+          "cards": 698,
+          "crown": {
+            "centre": [
+              1.23,
+              10.384,
+              1.728
+            ],
+            "radii": [
+              5.872,
+              3.694,
+              4.917
+            ],
+            "radius": 6.659
+          },
+          "geometry": "bb2e758dddc1c2d84315b71d2579f099c3ba2621078845ee31a153161ff08599",
+          "mesh": "pine_lod1",
+          "triangles": 1870
+        },
+        {
+          "cards": 90,
+          "crown": {
+            "centre": [
+              1.458,
+              10.414,
+              1.938
+            ],
+            "radii": [
+              6.748,
+              4.588,
+              5.832
+            ],
+            "radius": 7.135
+          },
+          "geometry": "ba93c8e2496dc94f3f933b8f243353ebb60953aecebaa58673177114bd5d9a00",
+          "mesh": "pine_lod2",
+          "triangles": 464
+        }
+      ],
+      "seed": 0,
+      "sha256": "d10bd14195345944f3cf2ce461279a7b2ea047bfcf3e250942cebc48026864f1"
+    },
+    "spruce": {
+      "bytes": 550388,
+      "file": "spruce.glb",
+      "height": 17.52,
+      "leaf_cover": 0.363,
+      "lods": [
+        {
+          "cards": 2182,
+          "crown": {
+            "centre": [
+              0.321,
+              8.308,
+              0.079
+            ],
+            "radii": [
+              3.701,
+              9.109,
+              4.181
+            ],
+            "radius": 9.629
+          },
+          "geometry": "3b9c78bfc22d012bf0dd4c0cb1355daf049d9684dfdcae16cd150b77d0c312d8",
+          "mesh": "spruce_lod0",
+          "triangles": 13722
+        },
+        {
+          "cards": 880,
+          "crown": {
+            "centre": [
+              0.281,
+              8.283,
+              0.183
+            ],
+            "radii": [
+              3.969,
+              9.375,
+              4.316
+            ],
+            "radius": 9.794
+          },
+          "geometry": "0b731367f088bc391b3dbf83e3064b89d188998051c51abaef81a59f3f458701",
+          "mesh": "spruce_lod1",
+          "triangles": 3120
+        },
+        {
+          "cards": 110,
+          "crown": {
+            "centre": [
+              0.254,
+              8.399,
+              -0.068
+            ],
+            "radii": [
+              4.668,
+              10.007,
+              5.146
+            ],
+            "radius": 10.273
+          },
+          "geometry": "4fd83e512177cf8c40234b87f1b250b2673266359d3ed485d422391eb03e5d89",
+          "mesh": "spruce_lod2",
+          "triangles": 688
+        }
+      ],
+      "seed": 0,
+      "sha256": "67c54ae8374a3667fcc77d2dcde25d022716cea62072146d6222a8af2b8bcbcf"
+    }
+  },
+  "version": "1.1.0"
+}

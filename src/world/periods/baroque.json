@@ -1,0 +1,9 @@
+{
+  "id": "baroque",
+  "ground": { "size": 2000 },
+  "road": { "pavedFrom": -52, "width": 6, "points": [[-60, 0], [-42, 0], [-24, 0], [-10, 0], [-6.0, 0]] },
+  "churches": [
+    { "id": "baroque", "era": 7, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-48, 0], "yaw": -1.5708, "pitch": 0.16 }
+}

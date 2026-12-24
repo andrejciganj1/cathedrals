@@ -1,0 +1,9 @@
+{
+  "id": "renaissance",
+  "ground": { "size": 2000 },
+  "road": { "pavedFrom": -54, "width": 6, "points": [[-60, 0], [-42, 0], [-24, 0], [-10, 0], [-5.0, 0]] },
+  "churches": [
+    { "id": "renaissance", "era": 5, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-46, 0], "yaw": -1.5708, "pitch": 0.14 }
+}

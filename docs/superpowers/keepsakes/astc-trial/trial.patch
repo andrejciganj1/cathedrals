@@ -1,0 +1,38 @@
+diff --git a/src/world/churches.js b/src/world/churches.js
+index a3381da..1b2e0df 100644
+--- a/src/world/churches.js
++++ b/src/world/churches.js
+@@ -18,6 +18,10 @@ import { previewChanged } from "../sim/preview.js";
+ import { isFullLight, apronOpen } from "../sim/fulllight.js";
+ import { bakedSunMaterial } from "./bakedsun.js";
+ import { withLight } from "../sim/light.js";
++import { KTXLoader } from "three/addons/loaders/KTXLoader.js";
++// TRIAL (not for commit): ?debug&astc loads ASTC copies of the day lightmaps from .cache/ktx-trial/
++const ASTC_TRIAL = new URLSearchParams(location.search).has("astc");
++const ktxLoader = new KTXLoader();
+ 
+ // Baked models, or with { preview: true } the --preview builds (tools/preview.py), lit live.
+ const MODELS = new URL("../../models/", import.meta.url);
+@@ -102,6 +106,13 @@ async function loadModel(id, manifest, models, interiors) {
+     Promise.all(entries.map(([, lm]) => textureLoader.loadAsync(new URL(lm.file, base).href))),
+     Promise.all(stained.map((w) => textureLoader.loadAsync(new URL(w.texture, base).href))),
+   ]);
++  let astc = null;
++  if (ASTC_TRIAL) {
++    astc = await Promise.all(entries.map(([, lm]) => /^lightmaps\/[^/]+\.webp$/.test(lm.file) && !/_apron/.test(lm.file)
++      ? ktxLoader.loadAsync(new URL(`../.cache/ktx-trial/${id}/${lm.file.replace(/\.webp$/, ".ktx")}`, models).href)
++      : null));
++    console.log("astc trial:", astc.filter(Boolean).length, "of", entries.length, "lightmaps");
++  }
+   const model = gltf.scene;
+   const disposeTextures = () => {
+     for (const t of maps) t.dispose();
+@@ -138,7 +149,7 @@ async function loadModel(id, manifest, models, interiors) {
+     const log2 = manifest.lightmapEncoding?.transfer === "log2";
+     entries.forEach(([name, lm], i) => {
+       const mesh = model.getObjectByName(name);
+-      const tex = maps[i];
++      const tex = astc?.[i] ?? maps[i];
+       tex.flipY = false;
+       tex.channel = 1; // TEXCOORD_1, which GLTFLoader exposes as uv1
+       // log-encoded maps hold log values, not sRGB colours: no decode on upload

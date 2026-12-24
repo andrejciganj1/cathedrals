@@ -1,0 +1,10 @@
+{
+  "image": "assets/murals/early_christian_vela.webp",
+  "px": [
+    1024,
+    1024
+  ],
+  "sha256": "43493397bec81d26a84d79bdc24a0783c180674d5ef7b1645a608cd33ea713f3",
+  "layout": "a1b143d674378473fe5284e8daf914c28de97513015dae89ffcf0cf571c335c2",
+  "made_by": "tools/murals.py draw early_christian v1: drawn linen, rosettes, band and fringe (2x supersampled), WebP quality 90"
+}

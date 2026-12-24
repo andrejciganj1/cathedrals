@@ -1,0 +1,9 @@
+{
+  "id": "early_christian",
+  "ground": { "size": 2000 },
+  "road": { "width": 4, "points": [[-72, -1.2], [-60, 1.0], [-48, -0.8], [-38, 0.5], [-31.5, 0], [-29.4, 0]] },
+  "churches": [
+    { "id": "early_christian", "era": 1, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-62, 0], "yaw": -1.5708, "pitch": 0.12 }
+}

@@ -1,0 +1,119 @@
+{
+  "note": "Period lettering fonts (tools/fonts.py builds them, tools/fonts_check.mjs checks them). Each face is a subset of the original, renamed because a Modified Version under the SIL OFL 1.1 may not use a Reserved Font Name. Licences allowed for fonts: OFL-1.1 (owner, 2026-12-05), CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, public domain. fallback: required characters a face lacks on purpose (the browser draws them in the next font of the stack).",
+  "subset": "U+0020-007E,U+00A0-00FF,U+0100-017F,U+0218-021B,U+02C6-02C7,U+02D8-02DD,U+2010-2027,U+202F,U+2030-203A,U+20AC,U+2122",
+  "fonts": {
+    "capitalis": {
+      "family": "Cathedrals Capitalis",
+      "file": "fonts/capitalis.woff2",
+      "based_on": "Cinzel",
+      "authors": "Natanael Gama",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/Cinzel-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cinzel/OFL.txt",
+      "reserved_font_names": [],
+      "source_page": "https://fonts.google.com/specimen/Cinzel",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/cinzel/Cinzel%5Bwght%5D.ttf",
+      "fallback": "\u202f",
+      "upstream": "https://github.com/NDISCOVER/Cinzel",
+      "instance": {
+        "wght": 500
+      },
+      "source_sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "sha256": "b814eb50e2da39f9e568eb53482b4e1c39e864b78605b536b02dabb15af8443c",
+      "bytes": 16980
+    },
+    "majuscula": {
+      "family": "Cathedrals Majuscula",
+      "file": "fonts/majuscula.woff2",
+      "based_on": "Uncial Antiqua",
+      "authors": "Brian J. Bonislawsky, Astigmatic",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/UncialAntiqua-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/uncialantiqua/OFL.txt",
+      "reserved_font_names": [
+        "Uncial Antiqua"
+      ],
+      "source_page": "https://fonts.google.com/specimen/Uncial+Antiqua",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/uncialantiqua/UncialAntiqua-Regular.ttf",
+      "fallback": "\u202f",
+      "source_sha256": "33a5128b59d1c95d4f3788164f4ab3a1196f0a982263cb2cd278c47418366766",
+      "sha256": "243ca7caaea80cdb39b99b11f0fd9f14c8e7da455612afdd5efde3e1b6d62210",
+      "bytes": 23384
+    },
+    "romanica": {
+      "family": "Cathedrals Romanica",
+      "file": "fonts/romanica.woff2",
+      "based_on": "Metamorphous",
+      "authors": "James Grieshaber, Sorkin Type",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/Metamorphous-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/metamorphous/OFL.txt",
+      "reserved_font_names": [
+        "Metamorphous"
+      ],
+      "source_page": "https://fonts.google.com/specimen/Metamorphous",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/metamorphous/Metamorphous-Regular.ttf",
+      "fallback": "\u202f",
+      "upstream": "https://github.com/SorkinType/Metamorphous",
+      "source_sha256": "55939a5664e06807e87fa4af64f52039ead12f002dda8317393fdce2f7ff57fe",
+      "sha256": "10449fb8938ee9fe88f561c3ca29e900b3a2205417173192dd565336df17c3da",
+      "bytes": 17444
+    },
+    "textura": {
+      "family": "Cathedrals Textura",
+      "file": "fonts/textura.woff2",
+      "based_on": "Pirata One",
+      "authors": "Rodrigo Fuenzalida, Nicolas Massi",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/PirataOne-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/pirataone/OFL.txt",
+      "reserved_font_names": [
+        "Pirata"
+      ],
+      "source_page": "https://fonts.google.com/specimen/Pirata+One",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/pirataone/PirataOne-Regular.ttf",
+      "fallback": "\u202f",
+      "source_sha256": "5347a2e155589ecf667d4b766613c8ee003edde9f83717fd24c09599a4b1ecc0",
+      "sha256": "4c68b5b97a8cc62983b6180d57be2524db053a8f35e68499348f98c7310dab51",
+      "bytes": 11060
+    },
+    "florentina": {
+      "family": "Cathedrals Florentina",
+      "file": "fonts/florentina.woff2",
+      "based_on": "Marcellus",
+      "authors": "Brian J. Bonislawsky, Astigmatic",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/Marcellus-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/marcellus/OFL.txt",
+      "reserved_font_names": [
+        "Marcellus"
+      ],
+      "source_page": "https://fonts.google.com/specimen/Marcellus",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/marcellus/Marcellus-Regular.ttf",
+      "fallback": "\u202f",
+      "source_sha256": "1cf0cd10b17d35e852729962cc1ffaffed94514895972458345e2df34abb2f81",
+      "sha256": "97cbc846a1826f8f89eeed0242bef93e6f43f2c921552fc66b8ef2b689b74399",
+      "bytes": 16596
+    },
+    "humanist": {
+      "family": "Cathedrals Humanist",
+      "file": "fonts/humanist.woff2",
+      "based_on": "EB Garamond",
+      "authors": "Georg Duffner, Octavio Pardo",
+      "licence": "OFL-1.1",
+      "licence_file": "fonts/licences/EBGaramond-OFL.txt",
+      "licence_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ebgaramond/OFL.txt",
+      "reserved_font_names": [],
+      "source_page": "https://fonts.google.com/specimen/EB+Garamond",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf",
+      "fallback": "\u202f",
+      "upstream": "https://github.com/octaviopardo/EBGaramond12",
+      "instance": {
+        "wght": 400
+      },
+      "source_sha256": "ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027",
+      "sha256": "0834115ef6830dacd9debc005478a7e081b2461c675d4a2713bc701e229dae6c",
+      "bytes": 22880
+    }
+  }
+}

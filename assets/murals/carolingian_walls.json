@@ -1,0 +1,11 @@
+{
+  "image": "assets/murals/carolingian_walls.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "aa3f9dc2c634395718abdef94dbd420a2a5f2be46414ef42d3b84bb462123deb",
+  "sources": {},
+  "layout": "ae663c171d71db4079d4f504a044e42b9a103dd5e16e702a7917a546abffe7d7",
+  "made_by": "tools/murals.py draw, carolingian_walls v1, WebP quality 90"
+}

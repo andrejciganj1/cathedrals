@@ -1,0 +1,299 @@
+{
+  "note": "Music per period. Source, licence and conversion of every file; see research/topics/music.md. Licences ask for changes to be indicated: the credits say the files were trimmed, loudness-matched and converted. A recording may serve more than one period: its entry is then repeated unchanged in each playlist and the file is shipped once.",
+  "tracks": {
+    "early_christian": [
+      {
+        "file": "early_christian_te_deum.m4a",
+        "title": "Te Deum (chant; text c. 400)",
+        "performer": "Bautsch",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Te.Deum.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "984afd3d8bed1c6084fe08657a94d8ca1c308b5d1159da5cf9fb17edfa24ce67"
+      },
+      {
+        "file": "early_christian_pater_noster.m4a",
+        "title": "Pater noster (chant)",
+        "performer": "Schola Gregoriana, Ołtarzew",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Schola_Gregoriana-Pater_Noster.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "fdc08c36a00262490f45b080a13f2724aa469710eb013a02f80b6d6b917ebf48"
+      }
+    ],
+    "byzantine": [
+      {
+        "file": "byzantine_soma_christou.m4a",
+        "title": "Soma Christou, Easter communion hymn (Byzantine chant)",
+        "performer": "Edward Yong",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://archive.org/details/EdwardYongPaschalChants",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "87d2d2bd6dd2475a1313f0c6ae0dd475d521d7cd22f98d2b4f4d7f1f4e7819e9"
+      },
+      {
+        "file": "byzantine_christos_anesti.m4a",
+        "title": "Christos anesti (Byzantine chant)",
+        "performer": "Edward Yong",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://archive.org/details/EdwardYongPaschalChants",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "175091f224770d5873dc583d726298c2adc716c04e1339f2f2ddcb604a294b17"
+      }
+    ],
+    "pre_romanesque": [
+      {
+        "file": "romanesque_rorate_caeli.m4a",
+        "title": "Rorate caeli, Advent introit (Gregorian chant)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rorate.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "d92d8aeab5d833eb95512bed1f558c098e18c6dc8b0df211ae497e814ac11d29"
+      },
+      {
+        "file": "romanesque_puer_natus_est.m4a",
+        "title": "Puer natus est, Christmas introit (Gregorian chant)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Puer.natus.est.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "606d2ddefe7bbac3a282a4ee989e6b66ddd74051c502cb29b493fcbd6b93722d"
+      },
+      {
+        "file": "early_christian_te_deum.m4a",
+        "title": "Te Deum (chant; text c. 400)",
+        "performer": "Bautsch",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Te.Deum.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "984afd3d8bed1c6084fe08657a94d8ca1c308b5d1159da5cf9fb17edfa24ce67"
+      }
+    ],
+    "romanesque": [
+      {
+        "file": "romanesque_victimae_paschali.m4a",
+        "title": "Victimae paschali laudes (attributed to Wipo of Burgundy)",
+        "performer": "Makemi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Victimae_Paschali_Laudes.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "858a3e897be612ea91b92bdb60c6dd977563841d5ba0f542baa3641bbee92901"
+      },
+      {
+        "file": "romanesque_salve_regina.m4a",
+        "title": "Salve Regina (attributed to Hermann of Reichenau)",
+        "performer": "Les Petits Chanteurs de Passy",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Petits_Chanteurs_de_Passy_-_Salve_Regina_de_Hermann_Contract.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "57158dacb27923cd4e0fb4ce2a56486085f1c682fe701cefd8d2fe731421e781"
+      },
+      {
+        "file": "romanesque_rorate_caeli.m4a",
+        "title": "Rorate caeli, Advent introit (Gregorian chant)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rorate.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "d92d8aeab5d833eb95512bed1f558c098e18c6dc8b0df211ae497e814ac11d29"
+      },
+      {
+        "file": "romanesque_puer_natus_est.m4a",
+        "title": "Puer natus est, Christmas introit (Gregorian chant)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Puer.natus.est.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "606d2ddefe7bbac3a282a4ee989e6b66ddd74051c502cb29b493fcbd6b93722d"
+      }
+    ],
+    "gothic": [
+      {
+        "file": "gothic_breves_dies.m4a",
+        "title": "Breves dies hominis (Notre-Dame school, attributed to Léonin or Pérotin)",
+        "performer": "Makemi",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Breves_dies_hominis.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "eec4db8077ac973d1d54553ad5aa2755f9dff9e827b8b2842dabd1d549106fbf"
+      },
+      {
+        "file": "gothic_veni_sancte_spiritus.m4a",
+        "title": "Veni sancte spiritus (sequence, c. 1200)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Veni.sancte.spiritus.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "44e999daa89aebdc613d64690134e5c81f92e5ca68f7ee02e6d8e9020d9d5e7e"
+      },
+      {
+        "file": "gothic_dies_irae.m4a",
+        "title": "Dies irae (13th-century sequence)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dies.irae.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "785dbd043356b4cff2a9d3b1ff892edc29c5f93fd90ed23d0f3052ba4c06cf13"
+      }
+    ],
+    "renaissance": [
+      {
+        "file": "renaissance_palestrina_kyrie.m4a",
+        "title": "Missa Papae Marcelli: Kyrie (Giovanni Pierluigi da Palestrina)",
+        "performer": "European Archive Music",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Missa_Papae_Marcelli_-_I._Kyrie.flac",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "51142a04b11b2a92ea4a207ec05e3d4e0b12939927f6931bbd27736f86a03d02"
+      },
+      {
+        "file": "renaissance_palestrina_sicut_lilium.m4a",
+        "title": "Sicut lilium inter spinas (Giovanni Pierluigi da Palestrina)",
+        "performer": "The Tudor Consort",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Tudor_Consort_-_01_-_Palestrina_-_Sicut_lilium_inter_spinas.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "b3c40d0c5243fd646a49efc5f4f3b0ed5a2327a386de6db9deafb367586f175b"
+      },
+      {
+        "file": "renaissance_victoria_o_vos_omnes.m4a",
+        "title": "O vos omnes (Tomás Luis de Victoria)",
+        "performer": "The Tudor Consort",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "source": "https://commons.wikimedia.org/wiki/File:Tomas_Luis_de_Victoria_O_vos_omnes_(The_Tudor_Consort).ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "12a0347c31a10cb2a69e95dcd4a8139d4cc86832ba6e1bfeaf2814abdf887969"
+      },
+      {
+        "file": "renaissance_palestrina_agnus_dei.m4a",
+        "title": "Missa Sicut lilium: Agnus Dei (Giovanni Pierluigi da Palestrina)",
+        "performer": "The Tudor Consort",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Tudor_Consort_-_06_-_Palestrina_-_Agnus_dei_-_Missa_Sicut_lilium_inter_spinas.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "9e69e99e442df3ecc6b85ac7295048ca4d9583d2a2cf8f648c3057393442525e"
+      }
+    ],
+    "baroque": [
+      {
+        "file": "baroque_allegri_miserere.m4a",
+        "title": "Miserere mei, Deus (Gregorio Allegri)",
+        "performer": "Ensamble Escénico Vocal",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Allegri_-_Miserere_Mei,_Deus_-_Ensamble_Esc%C3%A9nico_Vocal_(audio).ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "b37c5816b525a5ed39bae4d9eb2a3a01881e0a74fdfa673ab632e76835c72b25"
+      },
+      {
+        "file": "baroque_vivaldi_magnificat_gloria.m4a",
+        "title": "Magnificat: Gloria Patri (Antonio Vivaldi)",
+        "performer": "Associazione Culturale Panharmonikon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:09_-_Gloria.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "ac006092731607aaebedd7ef5e21057af325e7c4ce24a22bb9af962eb69940e2"
+      },
+      {
+        "file": "baroque_vivaldi_domine_deus.m4a",
+        "title": "Gloria RV 589: Domine Deus (Antonio Vivaldi)",
+        "performer": "Monora",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dominedeus.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "9ab7edbf73ec5d459e775a4603dc1a173906cf55256f49930c2147b0c05c6a44"
+      },
+      {
+        "file": "baroque_charpentier_te_deum_prelude.m4a",
+        "title": "Te Deum: Prelude (Marc-Antoine Charpentier)",
+        "performer": "Ian Dollins (Musopen)",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Charpentier,_Te_Deum_(Prelude).ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "115e70a2f1ca81b41b1b8df6f62659e986ed0195fd59dcb0e8e9baa79689e7fc"
+      }
+    ],
+    "russian_orthodox": [
+      {
+        "file": "russian_orthodox_bortniansky_cherubic_hymn_7.m4a",
+        "title": "Cherubic Hymn No. 7 (Dmitry Bortniansky)",
+        "performer": "Choir of A. A. Arkhangelsky, Zvukopis record, St Petersburg, 1911 to 1913",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B6%D0%B5_%D0%A5%D0%B5%D1%80%D1%83%D0%B2%D0%B8%D0%BC%D1%8B,_%E2%84%967._%D0%91%D0%BE%D1%80%D1%82%D0%BD%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D0%B3%D0%BE.ogg",
+        "pd_basis": "Composition: Dmitry Bortniansky died in 1825. Recording: made and published in the Russian Empire between 1911 and 1913 (Commons PD-RusEmpire); a sound recording published before 1963 is out of related rights in the EU (term of 50 years from publication, not revived by Directive 2011/77/EU). Source of the record: russian-records.com image 34590.",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "4455c83002a594d6b51d977d063d380542a2ab59d63848ed11faca88c202816d"
+      },
+      {
+        "file": "russian_orthodox_arkhangelsky_hear_my_prayer.m4a",
+        "title": "Lord, hear my prayer (Alexander Arkhangelsky)",
+        "performer": "A. Grigorovitch and the Choir of the Russian Metropolitan Church, Paris, directed by Nicholas P. Afonsky (HMV, recorded 1931)",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_A._Grigorovitch_and_the_Choir_of_the_Russian_Metropolitan_Church,_Paris_-_Nicholas_P._Afonsky_-_Lord,_hear_my_prayer_-_Alexander_Arkhangelsky_-_Hmv-c2206-32-2043.flac",
+        "pd_basis": "Composition: Alexander Arkhangelsky died in 1924 (Commons PD-old-70). Recording: HMV C2206, recorded 4 February 1931, first released 1932, transferred by the Public Domain Project (Commons Pdproject, pool.publicdomainproject.org Hmv-c2206-32-2043); its EU related rights (50 years from publication) ended in 1982, before Directive 2011/77/EU.",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "3167415b172abf71ec636353d294964258a2309a9440ab236dc9dca455ec4f24"
+      }
+    ],
+    "modern": [
+      {
+        "file": "romanesque_rorate_caeli.m4a",
+        "title": "Rorate caeli, Advent introit (Gregorian chant)",
+        "performer": "Membeth",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rorate.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "d92d8aeab5d833eb95512bed1f558c098e18c6dc8b0df211ae497e814ac11d29"
+      }
+    ],
+    "neoclassical": [
+      {
+        "file": "baroque_allegri_miserere.m4a",
+        "title": "Miserere mei, Deus (Gregorio Allegri)",
+        "performer": "Ensamble Escénico Vocal",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Allegri_-_Miserere_Mei,_Deus_-_Ensamble_Esc%C3%A9nico_Vocal_(audio).ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "b37c5816b525a5ed39bae4d9eb2a3a01881e0a74fdfa673ab632e76835c72b25"
+      }
+    ],
+    "protestant": [
+      {
+        "file": "protestant_sweelinck_mein_junges_leben.m4a",
+        "title": "Mein junges Leben hat ein End (J. P. Sweelinck)",
+        "performer": "Matthias Flierl, organ (recorded by Metzner)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sweelinck_Mein_junges_Leben.ogg",
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
+        "sha256": "eee90d705448e9baef748d27812537d9b8db0c108fc1ff12a7443afa14330cab"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "protestant",
+  "ground": {
+    "size": 2000,
+    "holes": [
+      { "x0": -41, "x1": -33, "z0": -640, "z1": -3.8 },
+      { "x0": -41, "x1": -33, "z0": 3.8, "z1": 640 }
+    ]
+  },
+  "road": { "pavedFrom": -32, "width": 6, "points": [[-32, 0], [-20, 0], [-2, 0]] },
+  "churches": [
+    { "id": "protestant", "era": 9, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-49, 0], "yaw": -1.5708, "pitch": 0.16 }
+}

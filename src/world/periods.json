@@ -1,0 +1,18 @@
+{
+  "streams": ["west", "east"],
+  "periods": [
+    { "id": "early_christian", "era": 1, "stream": "common", "layout": "periods/early_christian.json", "night": true },
+    { "id": "pre_romanesque", "era": 6, "stream": "west", "layout": "periods/pre_romanesque.json", "night": true },
+    { "id": "romanesque", "era": 3, "stream": "west", "layout": "periods/romanesque.json", "night": true },
+    { "id": "gothic", "era": 4, "stream": "west", "layout": "periods/gothic.json", "night": true },
+    { "id": "renaissance", "era": 5, "stream": "west", "layout": "periods/renaissance.json", "night": true },
+    { "id": "baroque", "era": 7, "stream": "west", "layout": "periods/baroque.json", "night": true },
+    { "id": "protestant", "era": 9, "stream": "west", "layout": "periods/protestant.json", "night": true },
+    { "id": "neoclassical", "era": 10, "stream": "west", "layout": "periods/neoclassical.json", "night": true },
+    { "id": "modern", "era": 11, "stream": "west", "layout": "periods/modern.json", "night": true },
+
+    { "id": "byzantine", "era": 2, "stream": "east", "alongside": ["pre_romanesque", "romanesque", "gothic"], "layout": "periods/byzantine.json", "night": true },
+
+    { "id": "russian_orthodox", "era": 8, "stream": "east", "alongside": ["renaissance", "baroque"], "layout": "periods/russian_orthodox.json", "night": true }
+  ]
+}

@@ -1,0 +1,2441 @@
+{
+  "note": "Written by tools/cc0.py credits from assets/cc0/LOCK.json and the icon, sculpture and people locks; do not edit by hand.",
+  "periods": {
+    "baroque": [
+      {
+        "title": "Burial of St Petronilla",
+        "authors": [
+          "Guercino"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Guercino_-_Burial_of_Saint_Petronilla_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Crucifixion of St Peter",
+        "authors": [
+          "Guido Reni"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Guido_Reni_047.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Giovanni Battista Gaulli: Paradise, dome of Il Gesù, Rome (contract of 1672)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Ges%C3%B9,_Roma,_Italia,_2022-09-16,_DD_109-111_HDR.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Giovanni Battista Gaulli: Triumph of the Name of Jesus, Il Gesù, Rome (1676 to 1679)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:G.B.Gaulli-Triumph_of_the_Name_of_Jesus.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Giovanni Battista Gaulli: pendentives of Il Gesù, Rome (contract of 1672)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Roma_-_chiesa_del_Ges%C3%B9_-_La_cupola.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Madonna di Loreto (Madonna of the Pilgrims)",
+        "authors": [
+          "Caravaggio"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Martyrdom of Sts Processus and Martinian",
+        "authors": [
+          "Valentin de Boulogne"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Martyrdom_of_St_Processo_and_St_Martiniano,_by_Valentin_de_Boulogne.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Entombment of Christ",
+        "authors": [
+          "Caravaggio"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Last Communion of St Jerome",
+        "authors": [
+          "Domenichino"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:LastCommunion.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Miracles of St Francis Xavier",
+        "authors": [
+          "Peter Paul Rubens"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_miracles_of_St._Francis_Xavier_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Miracles of St Ignatius of Loyola",
+        "authors": [
+          "Peter Paul Rubens"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Wunder_des_Hl._Ignatius_von_Loyola_-_GG_517_-_Kunsthistorisches_Museum.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Vision of St Romuald",
+        "authors": [
+          "Andrea Sacchi"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:RomualdSacchi.jpg",
+        "shareAlike": false
+      }
+    ],
+    "byzantine": [
+      {
+        "title": "Christ the Merciful (mosaic icon)",
+        "authors": [
+          "Andreas Praefcke"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mosaik-Ikone_Christus_der_Barmherzige.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Daphni: Archangel",
+        "authors": [
+          "Ktiv"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dafni_Erzengel.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Daphni: Nativity",
+        "authors": [
+          "Meister von Daphni"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meister_von_Daphni_001.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Baptism",
+        "authors": [
+          "WillYs Fotowerkstatt"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_Katholikon_(nave,_South-West_squinch)_-_Baptism_04.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Christ",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_central_(Pantocrator)_01.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Crucifixion",
+        "authors": [
+          "Michel Bakni"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Jesus-Hosios_Loukas.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Descent into Hell",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_right_(Harrowing_of_Hell)_03.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Andrew",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_2nd_arch_(S.Andrew)_03.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Bartholomew",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_4th_arch_(S.Bartholomew)_crop.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint James",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_ceiling,_3rd_arch_(S.Jacob)_crop.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint John",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_3rd_arch_(S.John)_01.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Luke",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_1st_arch_(S.Luke)_01.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Mark",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_2nd_arch_(S.Mark)_02.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Matthew",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_1st_arch_(S.Matthew)_02.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Paul",
+        "authors": [
+          "Shakko"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_3rd_arch_(S.Paul)_01.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Peter",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_2nd_arch_(S.Peter)_03.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Philip",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_4th_arch_(S.Philip)_02.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Simon",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_1st_arch_(S.Simon).jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Washing of the Feet",
+        "authors": [
+          "Michel Bakni"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Maundy_(foot_washing)-Hosios_Loukas.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Nea Moni, Chios: Descent into Hell",
+        "authors": [
+          "Lunar sea n"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%CE%9D%CE%AD%CE%B1_%CE%9C%CE%BF%CE%BD%CE%AE_%CE%A7%CE%AF%CE%BF%CF%85_-_%CE%9A%CE%B1%CE%B8%CE%BF%CE%BB%CE%B9%CE%BA%CF%8C_-_%CE%97_%CE%91%CE%BD%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Saint Sophia, Kyiv: Christ Pantocrator with archangels",
+        "authors": [
+          "Rasal Hague"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BE%D1%80_(20210903).jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Saint Sophia, Kyiv: Church Fathers",
+        "authors": [
+          "Unknown"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Church_Fathers_Order_(left_part)_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Silk with Elephants (Aachen Cathedral Treasury)",
+        "authors": [
+          "Unknown author"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Aachen_Cathedral_Treasury,_cloth_with_elephants_from_Karlsschrein.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Virgin Hodegetria",
+        "authors": [
+          "Spyros Liokis"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%CE%92%CF%85%CE%B6%CE%B1%CE%BD%CF%84%CE%B9%CE%BD%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9A%CE%B1%CF%83%CF%84%CE%BF%CF%81%CE%B9%CE%AC%CF%82_36.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Virgin and Child, apse mosaic of Hagia Sophia, Constantinople, 9th century",
+        "authors": [
+          "Myrabella"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg",
+        "shareAlike": false
+      }
+    ],
+    "early_christian": [
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_01.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_03.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_05.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_06.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_08.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_10.JPG",
+        "shareAlike": true
+      },
+      {
+        "title": "Procession of Martyrs, Sant'Apollinare Nuovo, Ravenna (south wall panorama)",
+        "authors": [
+          "Chester M. Wood"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_South_Wall_Panorama.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Procession of Virgins, Sant'Apollinare Nuovo, Ravenna (north wall panorama)",
+        "authors": [
+          "Chester M. Wood"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_North_Wall_Panorama_01.jpg",
+        "shareAlike": true
+      }
+    ],
+    "gothic": [
+      {
+        "title": "Charlemagne tapestry (Karlsteppich), Lower Saxony, second quarter of the 13th century (Domschatz Halberstadt); photograph: Kulturstiftung Sachsen-Anhalt, Falk Wenzel, CC BY-SA 3.0",
+        "authors": [
+          "Kulturstiftung Sachsen-Anhalt, Foto: Falk Wenzel"
+        ],
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Karlsteppich,_1225-1250,_Domschatz_Halberstadt.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Cimabue, painted cross of San Domenico, Arezzo",
+        "authors": [
+          "Cimabue"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Cimabue_027.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Crucifixion retable from the Wiesenkirche, Soest, about 1240 (Gemäldegalerie, Berlin)",
+        "authors": [
+          "unknown Westphalian painter"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kreuzigungsretabel_aus_Soest_-_Gem%C3%A4ldegalerie_Berlin_-_4009887.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Margarito d'Arezzo, The Virgin and Child Enthroned, with Narrative Scenes, probably about 1263-4 (National Gallery, London)",
+        "authors": [
+          "Margarito d'Arezzo"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Margaritone_d%27arezzo_madonna_and_child_enthroned_with_narrative_scenes_london_ng.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Retable with the Mercy Seat from the Wiesenkirche, Soest, about 1250/60 (Gemäldegalerie, Berlin)",
+        "authors": [
+          "unknown painter (Cologne or Westphalia)"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Altaraufsatz_in_drei_Abteilungen_mit_dem_Gnadenstuhl_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      }
+    ],
+    "neoclassical": [
+      {
+        "title": "Christ on the Cross",
+        "authors": [
+          "Sailko"
+        ],
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pierre-paul_prud%27hon,_cristo_sulla_croce,_la_maddalena_e_la_vergine_ai_suoi_piedi,_1822,_01.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Saint Roch Interceding with the Virgin for the Plague-Stricken",
+        "authors": [
+          "Finoskov"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Longchamp117_David_St_Roch_1780.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Vow of Louis XIII",
+        "authors": [
+          "Didier Descouens"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:(Montauban)_%27Le_v%C5%93u_de_Louis_XIII%27,_par_Ingres.jpg",
+        "shareAlike": false
+      }
+    ],
+    "pre_romanesque": [
+      {
+        "title": "Godescalc Evangelistary: Christ enthroned (781 to 783)",
+        "authors": [
+          "Meister der Hofschule Karls des Großen"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meister_der_Hofschule_Karls_des_Gro%C3%9Fen_001.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+        "authors": [
+          "Luciano Tronati"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_001.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+        "authors": [
+          "Luciano Tronati"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_003.jpg",
+        "shareAlike": true
+      }
+    ],
+    "renaissance": [
+      {
+        "title": "Adoration of the Shepherds",
+        "authors": [
+          "Domenico Ghirlandaio"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_001.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Annunciation",
+        "authors": [
+          "Filippo Lippi"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lippi,_annunciazione_Martelli.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Bardi Altarpiece",
+        "authors": [
+          "Sandro Botticelli"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_with_Saints_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Madonna del Baldacchino",
+        "authors": [
+          "Raphael"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Raffaello_(Urbino_1483_%E2%80%93_Roma_1520)_-_Madonna_con_Bambino_in_trono_e_i_santi_Pietro,_Bernardo,_Agostino_e_Ranieri,_detta_Madonna_del_Baldacchino_-_165_-_Galleria_Palatina.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Madonna of the Harpies",
+        "authors": [
+          "Andrea del Sarto"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Silk velvet with gold in a pomegranate pattern, Italy, possibly Florence, 1450 to 1500",
+        "authors": [
+          "Cleveland Museum of Art"
+        ],
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Italy,_possibly_Florence,_15th_century_-_Silk_Velvet_with_Gold_in_Pomegranate_Pattern_-_1940.596_-_Cleveland_Museum_of_Art.tif",
+        "shareAlike": false
+      },
+      {
+        "title": "St Lucy Altarpiece",
+        "authors": [
+          "Domenico Veneziano"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg",
+        "shareAlike": false
+      }
+    ],
+    "romanesque": [
+      {
+        "title": "Christ in Majesty, apse of Sant Climent de Taüll, about 1123 (MNAC, Barcelona)",
+        "authors": [
+          "David Monniaux"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+        "shareAlike": false
+      },
+      {
+        "title": "Cross no. 432, a painted cross from Pisa",
+        "authors": [
+          "Maestro della Croce 432"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Maestro_della_Croce_432.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Mary and the apostles, apse wall of Sant Climent de Taüll, about 1123 (MNAC, Barcelona)",
+        "authors": [
+          "David Monniaux"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+        "shareAlike": false
+      },
+      {
+        "title": "The Moon (CGI Moon Kit, Lunar Reconnaissance Orbiter colour map)",
+        "authors": [
+          "NASA's Scientific Visualization Studio"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://svs.gsfc.nasa.gov/4720/",
+        "shareAlike": false
+      }
+    ],
+    "russian_orthodox": [
+      {
+        "title": "A bishop saint, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Trasprd"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_1.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Archangel, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Archange_au_monast%C3%A8re_de_Feraponotv.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "Christ in Glory, Dormition Cathedral, Vladimir (Andrei Rublev and Daniil Chorny, 1408)",
+        "authors": [
+          "Andrei Rublev"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrej_Rubljov_Vladimir_Pantokrqtor.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Saint Nicholas, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisius_004.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "Saints Boris and Gleb, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Boris_and_Gleb_(Dionisius,_1502%E2%80%931503).jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Fifth Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%8F%D1%82%D1%8B%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The Third Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The condemnation of Nestorius, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:DionisiusNestorius.jpg",
+        "shareAlike": false
+      },
+      {
+        "title": "The marriage at Cana, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_,_fresque_de_l%27%C3%A9glise_de_la_Nativit%C3%A9-de-la-Vierge_par_Dionisius_%C3%A0_Ferapontov.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "The parable of the wedding feast, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_La_parabole_des_invit%C3%A9s_qui_se_d%C3%A9robent.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "The raising of Jairus' daughter, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9surrection_de_la_fille_de_Ja%C3%AFre_,_monast%C3%A8re_de_Ferapontov.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "The west portal, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Trasprd"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_4.jpg",
+        "shareAlike": true
+      },
+      {
+        "title": "The widow's mite, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_,_la_parabole_de_l%27obole.jpg",
+        "shareAlike": true
+      }
+    ]
+  },
+  "works": {
+    "artworks": [
+      {
+        "title": "A bishop saint, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Trasprd"
+        ],
+        "date": "2017-08-01 13:55:22",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_1.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Adoration of the Shepherds",
+        "authors": [
+          "Domenico Ghirlandaio"
+        ],
+        "date": "1485",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_001.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Angel of the Annunciation",
+        "authors": [
+          "anonymous"
+        ],
+        "date": "circa 1290",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Angel_of_the_Annunciation_MET_DP369309.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Annunciation",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Annunciation_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Annunciation",
+        "authors": [
+          "Filippo Lippi"
+        ],
+        "date": "c. 1440",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lippi,_annunciazione_Martelli.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Apostle Paul, Deesis",
+        "authors": [
+          "Theophanes the Greek (?)"
+        ],
+        "date": "late 14th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Saint_Paul_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Apostle Peter, Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22200.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Archangel Gabriel, Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22205.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Archangel Michael, Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22201.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Archangel, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "date": "2017-06-29 10:22:55",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Archange_au_monast%C3%A8re_de_Feraponotv.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Ascension",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ascention_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Baptism of Christ (Theophany)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Baptism_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Bardi Altarpiece",
+        "authors": [
+          "Sandro Botticelli"
+        ],
+        "date": "1484 to 1485",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_with_Saints_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Burial of St Petronilla",
+        "authors": [
+          "Guercino"
+        ],
+        "date": "1621 to 1623",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Guercino_-_Burial_of_Saint_Petronilla_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Charlemagne tapestry (Karlsteppich), Lower Saxony, second quarter of the 13th century (Domschatz Halberstadt); photograph: Kulturstiftung Sachsen-Anhalt, Falk Wenzel, CC BY-SA 3.0",
+        "authors": [
+          "Kulturstiftung Sachsen-Anhalt, Foto: Falk Wenzel"
+        ],
+        "date": "second quarter of the 13th century",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Karlsteppich,_1225-1250,_Domschatz_Halberstadt.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ enthroned (Saviour in Majesty / Pantocrator), Deesis centre",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22203.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ in Glory, Dormition Cathedral, Vladimir (Andrei Rublev and Daniil Chorny, 1408)",
+        "authors": [
+          "Andrei Rublev"
+        ],
+        "date": "2008",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrej_Rubljov_Vladimir_Pantokrqtor.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ in Majesty, apse of Sant Climent de Taüll, about 1123 (MNAC, Barcelona)",
+        "authors": [
+          "David Monniaux"
+        ],
+        "date": "2011-09-28",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ on the Cross",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "1822",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pierre-paul_prud%27hon,_cristo_sulla_croce,_la_maddalena_e_la_vergine_ai_suoi_piedi,_1822,_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ the Merciful (mosaic icon)",
+        "authors": [
+          "Andreas Praefcke"
+        ],
+        "date": "12th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mosaik-Ikone_Christus_der_Barmherzige.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Christ the Saviour (Zvenigorod Saviour), from a Deesis tier",
+        "authors": [
+          "Andrei Rublev"
+        ],
+        "date": "Early 15th century (1410s)",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rublev%27s_saviour.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Cimabue, painted cross of San Domenico, Arezzo",
+        "authors": [
+          "Cimabue"
+        ],
+        "date": "about 1267 to 1271",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Cimabue_027.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Cross no. 432, a painted cross from Pisa",
+        "authors": [
+          "Maestro della Croce 432"
+        ],
+        "date": "12th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Maestro_della_Croce_432.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Crucifixion",
+        "authors": [
+          "Prokhor of Gorodets"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Raspyatie_ProhorBlagSoborMK.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Crucifixion of St Peter",
+        "authors": [
+          "Guido Reni"
+        ],
+        "date": "1604 to 1605",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Guido_Reni_047.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Crucifixion retable from the Wiesenkirche, Soest, about 1240 (Gemäldegalerie, Berlin)",
+        "authors": [
+          "unknown Westphalian painter"
+        ],
+        "date": "about 1240",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kreuzigungsretabel_aus_Soest_-_Gem%C3%A4ldegalerie_Berlin_-_4009887.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Descent into Hades",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Harrowing_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Dormition of the Theotokos",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Assumption_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Entombment (Lamentation)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lamentation_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Entry into Jerusalem",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Entry_into_Jerusalem_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Figure of Saint",
+        "authors": [],
+        "date": "circa 1245",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Figure_of_Saint_MET_MED686.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Abel",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "circa 1654",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_06_Abel_(c._1654,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Enoch",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "late 16th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Vladimirskaya_church_iconostasis_-_Enoch_(16th_c.,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Gad",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "late 16th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Vladimirskaya_church_iconostasis_-_Gad_(16th_c.,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Isaac",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "circa 1654",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_10_Isaak_(c._1654,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Noah",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "circa 1654",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_04_Noah_(c._1654,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Forefather Shem",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "circa 1654",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_01_Shem_(c._1654,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Giovanni Battista Gaulli: Paradise, dome of Il Gesù, Rome (contract of 1672)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "date": "Contract of 1672",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Iglesia_del_Ges%C3%B9,_Roma,_Italia,_2022-09-16,_DD_109-111_HDR.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Giovanni Battista Gaulli: Triumph of the Name of Jesus, Il Gesù, Rome (1676 to 1679)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "date": "Started in 1672 and Completed in 1677",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:G.B.Gaulli-Triumph_of_the_Name_of_Jesus.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Giovanni Battista Gaulli: pendentives of Il Gesù, Rome (contract of 1672)",
+        "authors": [
+          "Giovanni Battista Gaulli"
+        ],
+        "date": "Contract of 1672",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Roma_-_chiesa_del_Ges%C3%B9_-_La_cupola.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Godescalc Evangelistary: Christ enthroned (781 to 783)",
+        "authors": [
+          "Meister der Hofschule Karls des Großen"
+        ],
+        "date": "781-783",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meister_der_Hofschule_Karls_des_Gro%C3%9Fen_001.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Last Supper",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Last_Supper_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Madonna del Baldacchino",
+        "authors": [
+          "Raphael"
+        ],
+        "date": "c. 1506 to 1508",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Raffaello_(Urbino_1483_%E2%80%93_Roma_1520)_-_Madonna_con_Bambino_in_trono_e_i_santi_Pietro,_Bernardo,_Agostino_e_Ranieri,_detta_Madonna_del_Baldacchino_-_165_-_Galleria_Palatina.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Madonna di Loreto (Madonna of the Pilgrims)",
+        "authors": [
+          "Caravaggio"
+        ],
+        "date": "c. 1604 to 1606",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Madonna_di_Loreto-Caravaggio_(c.1604-6).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Madonna of the Harpies",
+        "authors": [
+          "Andrea del Sarto"
+        ],
+        "date": "1517",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Margarito d'Arezzo, The Virgin and Child Enthroned, with Narrative Scenes, probably about 1263-4 (National Gallery, London)",
+        "authors": [
+          "Margarito d'Arezzo"
+        ],
+        "date": "probably about 1263-4",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Margaritone_d%27arezzo_madonna_and_child_enthroned_with_narrative_scenes_london_ng.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Martyrdom of Sts Processus and Martinian",
+        "authors": [
+          "Valentin de Boulogne"
+        ],
+        "date": "1629",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Martyrdom_of_St_Processo_and_St_Martiniano,_by_Valentin_de_Boulogne.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mary and the apostles, apse wall of Sant Climent de Taüll, about 1123 (MNAC, Barcelona)",
+        "authors": [
+          "David Monniaux"
+        ],
+        "date": "about 1123",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Barcelona_MNAC_P1290661.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Daphni: Archangel",
+        "authors": [
+          "Ktiv"
+        ],
+        "date": "2017-07-04 10:57:52",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dafni_Erzengel.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Daphni: Nativity",
+        "authors": [
+          "Meister von Daphni"
+        ],
+        "date": "circa 1100",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meister_von_Daphni_001.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Baptism",
+        "authors": [
+          "WillYs Fotowerkstatt"
+        ],
+        "date": "2014-08-09 19:30:01",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_Katholikon_(nave,_South-West_squinch)_-_Baptism_04.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Christ",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_central_(Pantocrator)_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Crucifixion",
+        "authors": [
+          "Michel Bakni"
+        ],
+        "date": "circa 1100",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Crucifixion_of_Jesus-Hosios_Loukas.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Descent into Hell",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "date": "11th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_right_(Harrowing_of_Hell)_03.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Andrew",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_2nd_arch_(S.Andrew)_03.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Bartholomew",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_4th_arch_(S.Bartholomew)_crop.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint James",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_ceiling,_3rd_arch_(S.Jacob)_crop.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint John",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_3rd_arch_(S.John)_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Luke",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "date": "12-13 c.",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_1st_arch_(S.Luke)_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Mark",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_2nd_arch_(S.Mark)_02.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Matthew",
+        "authors": [
+          "AnonymousUnknown author"
+        ],
+        "date": "12-13 c.",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_1st_arch_(S.Matthew)_02.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Paul",
+        "authors": [
+          "Shakko"
+        ],
+        "date": "2014",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_3rd_arch_(S.Paul)_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Peter",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_East_wall,_2nd_arch_(S.Peter)_03.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Philip",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_West_wall,_4th_arch_(S.Philip)_02.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Saint Simon",
+        "authors": [
+          "Hans A. Rosbach"
+        ],
+        "date": "2009-11-16",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hosios_Loukas_(narthex)_-_Ceiling,_1st_arch_(S.Simon).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Hosios Loukas: Washing of the Feet",
+        "authors": [
+          "Michel Bakni"
+        ],
+        "date": "circa 1100",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Maundy_(foot_washing)-Hosios_Loukas.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Nea Moni, Chios: Descent into Hell",
+        "authors": [
+          "Lunar sea n"
+        ],
+        "date": "2012-08-24 09:55:49",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%CE%9D%CE%AD%CE%B1_%CE%9C%CE%BF%CE%BD%CE%AE_%CE%A7%CE%AF%CE%BF%CF%85_-_%CE%9A%CE%B1%CE%B8%CE%BF%CE%BB%CE%B9%CE%BA%CF%8C_-_%CE%97_%CE%91%CE%BD%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Saint Sophia, Kyiv: Christ Pantocrator with archangels",
+        "authors": [
+          "Rasal Hague"
+        ],
+        "date": "2021-09-03 12:38:22",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BE%D1%80_(20210903).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Saint Sophia, Kyiv: Church Fathers",
+        "authors": [
+          "Unknown"
+        ],
+        "date": "1000",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Church_Fathers_Order_(left_part)_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_01.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_03.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_05.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_06.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_08.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Sant'Apollinare Nuovo, Ravenna: figures and scenes of Christ (about 500)",
+        "authors": [
+          "Sailko"
+        ],
+        "date": "2013-07-28 13:44:21",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ravenna,_sant%27apollinare_nuovo,_int.,_santi_e_profeti,_epoca_di_teodorico_10.JPG",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+        "authors": [
+          "Luciano Tronati"
+        ],
+        "date": "2016-05-02 09:57:46",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_001.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Mosaics of Santa Prassede, Rome: symbols of the evangelists (817 to 824)",
+        "authors": [
+          "Luciano Tronati"
+        ],
+        "date": "2016-05-02 09:56:41",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_-_mosaici_dell%27arco_absidale_003.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Nativity of Christ",
+        "authors": [
+          "Andrei Rublev"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Nativity_(15th_c.,_Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Old Testament Trinity (Hospitality of Abraham)",
+        "authors": [
+          "Andrei Rublev"
+        ],
+        "date": "from 1425 until 1427",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Andrey_Rublev_-_%D0%A1%D0%B2._%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%B0_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Panel of a Prophet from a Jesse Tree Window",
+        "authors": [],
+        "date": "circa 1245",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Panel_of_a_Prophet_from_a_Jesse_Tree_Window_MET_sf26-218-2s1.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Paternity (Otechestvo), the Trinity at the centre of a forefathers tier",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "circa 1654",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:John_in_Korovniki_church_-_patriarch_08_Trinity_Parenthood_(c._1654,_Yaroslavl).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Pentecost",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pentecost_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Presentation of Christ in the Temple (Sretenie)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sretenie_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Procession of Martyrs, Sant'Apollinare Nuovo, Ravenna (south wall panorama)",
+        "authors": [
+          "Chester M. Wood"
+        ],
+        "date": "2017-06-11 13:11:20",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_South_Wall_Panorama.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Procession of Virgins, Sant'Apollinare Nuovo, Ravenna (north wall panorama)",
+        "authors": [
+          "Chester M. Wood"
+        ],
+        "date": "2017-06-11 13:05:00",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sant_Apollinare_Nuovo_North_Wall_Panorama_01.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Daniel, David, Solomon (one board, three half-length figures)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_04._Daniel,_David,_Solomon.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Elisha, Zechariah and Joel",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_07._Elisha,_Zechariah,_Joel.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Ezekiel, Isaiah, Jacob (one board, three half-length figures)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_05._Ezekiel,_Isaiah,_Jacob.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Habakkuk, Jeremiah, Jonah (one board, three half-length figures)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_01._Habakkuk,_Jeremiah,_Jonah.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Hosea, Amos and Zephaniah",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_06._Hosea,_Amos,_Zephaniah.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Micah, Elijah, Gideon (one board, three half-length figures)",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_03._Micah,_Elijah,_Gideon.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Prophets Nathan, Haggai and Samuel",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1497",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirillo-Belozersky_iconostasis_02._Nathan,_Haggai,_Samuel.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Raising of Lazarus",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Resurrection_of_Lazarus_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Retable with the Mercy Seat from the Wiesenkirche, Soest, about 1250/60 (Gemäldegalerie, Berlin)",
+        "authors": [
+          "unknown painter (Cologne or Westphalia)"
+        ],
+        "date": "about 1250/60",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Altaraufsatz_in_drei_Abteilungen_mit_dem_Gnadenstuhl_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Royal Doors with the Annunciation and the four Evangelists",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Escola_de_Novgorod_-_Os_port%C3%B5es_reais.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Saint Nicholas with fourteen scenes of his life",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "first quarter of the 16th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:0639Ha._%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%AD%D1%80%D0%BC%D0%B8%D1%82%D0%B0%D0%B6_(%D0%97%D0%B0%D0%BB_145)._%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%22%D0%A1%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9,_%D0%B0%D1%80%D1%85%D0%B8%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%9C%D0%B0%D1%80%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9,_%D1%81_%D0%B6%D0%B8%D1%82%D0%B8%D0%B5%D0%BC_%D0%B2_14_%D0%BA%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D1%85%22.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Saint Nicholas, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "date": "15th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisius_004.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Saint Roch Interceding with the Virgin for the Plague-Stricken",
+        "authors": [
+          "Finoskov"
+        ],
+        "date": "1780",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Longchamp117_David_St_Roch_1780.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Saints Boris and Gleb, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "date": "between 1502 and 1503",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Boris_and_Gleb_(Dionisius,_1502%E2%80%931503).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Scenes from the Legend of Saint Vincent of Saragossa and the History of His Relics",
+        "authors": [],
+        "date": "circa 1245",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Scenes_from_the_Legend_of_Saint_Vincent_of_Saragossa_and_the_History_of_His_Relics_MET_DT130.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Silk velvet with gold in a pomegranate pattern, Italy, possibly Florence, 1450 to 1500",
+        "authors": [
+          "Cleveland Museum of Art"
+        ],
+        "date": "1450",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Italy,_possibly_Florence,_15th_century_-_Silk_Velvet_with_Gold_in_Pomegranate_Pattern_-_1940.596_-_Cleveland_Museum_of_Art.tif",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Silk with Elephants (Aachen Cathedral Treasury)",
+        "authors": [
+          "Unknown author"
+        ],
+        "date": "2017-12-15 12:44:20",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Aachen_Cathedral_Treasury,_cloth_with_elephants_from_Karlsschrein.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "St Demetrius of Thessaloniki, Deesis",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "last quarter of the 14th century (?)",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Saint_Dmitrius_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "St George, Deesis",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "14th century (?)",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Saint_George_(Annunciation_Cathedral_in_Moscow).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "St John Chrysostom, Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22206.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "St John the Baptist (Forerunner), Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22204.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "St Lucy Altarpiece",
+        "authors": [
+          "Domenico Veneziano"
+        ],
+        "date": "c. 1445",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Entombment of Christ",
+        "authors": [
+          "Caravaggio"
+        ],
+        "date": "c. 1600 to 1604",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Fifth Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "date": "circa 1502",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%8F%D1%82%D1%8B%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Last Communion of St Jerome",
+        "authors": [
+          "Domenichino"
+        ],
+        "date": "1614",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:LastCommunion.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Miracles of St Francis Xavier",
+        "authors": [
+          "Peter Paul Rubens"
+        ],
+        "date": "c. 1617 to 1618",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_miracles_of_St._Francis_Xavier_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Miracles of St Ignatius of Loyola",
+        "authors": [
+          "Peter Paul Rubens"
+        ],
+        "date": "c. 1617 to 1618",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Wunder_des_Hl._Ignatius_von_Loyola_-_GG_517_-_Kunsthistorisches_Museum.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Moon (CGI Moon Kit, Lunar Reconnaissance Orbiter colour map)",
+        "authors": [
+          "NASA's Scientific Visualization Studio"
+        ],
+        "date": "2019",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://svs.gsfc.nasa.gov/4720/",
+        "provider": "NASA"
+      },
+      {
+        "title": "The Mother of God Hodegetria",
+        "authors": [
+          "Dionysius and workshop"
+        ],
+        "date": "circa 1502-1503",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionysius_and_Workshop_-_The_Mother_of_God_Hodigitria_-_Google_Art_Project.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Third Ecumenical Council, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "date": "circa 1502",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B5%D1%82%D0%B8%D0%B9_%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Vision of St Romuald",
+        "authors": [
+          "Andrea Sacchi"
+        ],
+        "date": "c. 1631",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:RomualdSacchi.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The Vow of Louis XIII",
+        "authors": [
+          "Didier Descouens"
+        ],
+        "date": "1820 to 1824",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:(Montauban)_%27Le_v%C5%93u_de_Louis_XIII%27,_par_Ingres.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The condemnation of Nestorius, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Dionisius"
+        ],
+        "date": "2013-11-09 14:56:08",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:DionisiusNestorius.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The marriage at Cana, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "date": "2017-06-29 12:02:06",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_,_fresque_de_l%27%C3%A9glise_de_la_Nativit%C3%A9-de-la-Vierge_par_Dionisius_%C3%A0_Ferapontov.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The parable of the wedding feast, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "date": "2017-06-29 10:22:00",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_La_parabole_des_invit%C3%A9s_qui_se_d%C3%A9robent.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The raising of Jairus' daughter, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "date": "2017-06-29 12:02:18",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:R%C3%A9surrection_de_la_fille_de_Ja%C3%AFre_,_monast%C3%A8re_de_Ferapontov.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The west portal, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Trasprd"
+        ],
+        "date": "2017-08-01 13:58:45",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Dionisiovy_fresky_4.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "The widow's mite, Nativity cathedral, Ferapontov Monastery (Dionisy, 1502)",
+        "authors": [
+          "Mortier.Daniel"
+        ],
+        "date": "2017-06-29 10:22:19",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fresque_de_Dionisius_%C3%A0_Ferapontov_,_la_parabole_de_l%27obole.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Theotokos (Mother of God), Deesis",
+        "authors": [
+          "Theophanes the Greek"
+        ],
+        "date": "circa 1399",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Feofan_Grek_-_Icon_from_the_De%C3%ABsis_Tier_-_WGA22202.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Theotokos of Vladimir (Our Lady of Vladimir)",
+        "authors": [
+          "Anonymous"
+        ],
+        "date": "12th century",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Vladimirskaja_ikona_Bo%C5%BEiej_Materi.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Transfiguration",
+        "authors": [
+          "Anonymous Russian icon painter"
+        ],
+        "date": "1405",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Transfiguration_(Annunciation_Cathedral,_Kremlin).jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Virgin Hodegetria",
+        "authors": [
+          "Spyros Liokis"
+        ],
+        "date": "last quarter of the 12th century",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%CE%92%CF%85%CE%B6%CE%B1%CE%BD%CF%84%CE%B9%CE%BD%CF%8C_%CE%9C%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF_%CE%9A%CE%B1%CF%83%CF%84%CE%BF%CF%81%CE%B9%CE%AC%CF%82_36.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Virgin and Child, apse mosaic of Hagia Sophia, Constantinople, 9th century",
+        "authors": [
+          "Myrabella"
+        ],
+        "date": "9th century (inaugurated 867)",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg",
+        "provider": "Wikimedia Commons"
+      },
+      {
+        "title": "Virgin of the Annunciation",
+        "authors": [
+          "anonymous"
+        ],
+        "date": "circa 1290",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Virgin_of_the_Annunciation_MET_DP369310.jpg",
+        "provider": "Wikimedia Commons"
+      }
+    ],
+    "sculpture": [
+      {
+        "title": "Aaron with an almond rod and a jug, Golden Gate, Freiberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1200-1250",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS52/5",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Englen Gabriel? med due",
+        "authors": [],
+        "date": "",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS1221",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Kejserinde Kunigunde med kirkemodel (ikke Bamberg)",
+        "authors": [],
+        "date": "",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS862",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "King Solomon with crown, sceptre and scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1200-1250",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS52/3",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Last Judgement, tympanum of the Princes' Portal, Bamberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1240",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS1964",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Standing woman with crown, sceptre and scroll, Ecclesia or Bathsheba, Golden Gate, Freiberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1200-1250",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS52/6",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "The Queen of Sheba with crown and open scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1200-1250",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS52/2",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "The prophet Daniel with a scroll, Golden Gate, Freiberg Cathedral (plaster cast)",
+        "authors": [],
+        "date": "c. 1200-1250",
+        "licence": "public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://open.smk.dk/artwork/image/KAS52/1",
+        "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      }
+    ],
+    "materials": [
+      {
+        "title": "Church Bricks 02",
+        "authors": [
+          "Rob Tuytel"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/church_bricks_02",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Clay Roof Tiles 02",
+        "authors": [
+          "Amal Kumar"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Grey Plaster 03",
+        "authors": [
+          "Rob Tuytel"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/grey_plaster_03",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Island Tree 01",
+        "authors": [
+          "Rico Cilliers",
+          "Rob Tuytel"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/island_tree_01",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Old Planks 02",
+        "authors": [
+          "Rob Tuytel"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/old_planks_02",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Rock Surface",
+        "authors": [
+          "Amal Kumar"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/rock_surface",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "White Stucco",
+        "authors": [
+          "Amal Kumar"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/white_stucco",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Wood Planks",
+        "authors": [
+          "Amal Kumar"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/wood_planks",
+        "provider": "Poly Haven"
+      },
+      {
+        "title": "Worn Rock Natural 01",
+        "authors": [
+          "Dimitrios Savva",
+          "Rob Tuytel"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://polyhaven.com/a/worn_rock_natural_01",
+        "provider": "Poly Haven"
+      }
+    ],
+    "people": [
+      {
+        "title": "MakeHuman system assets",
+        "authors": [
+          "MakeHuman community"
+        ],
+        "date": "",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+        "provider": "skins, eyes, eyebrows, eyelashes, hair and shoes of the built clerics"
+      },
+      {
+        "title": "MPFB (MakeHuman for Blender)",
+        "authors": [
+          "MakeHuman team (Joel Palmius and contributors)"
+        ],
+        "date": "",
+        "licence": "GPL-3.0-or-later (code), CC0-1.0 (data and what it generates)",
+        "licenceUrl": "",
+        "source": "https://extensions.blender.org/add-ons/mpfb/",
+        "provider": "build tool only (as Blender is): makes the body mesh and rig; its code is not shipped"
+      }
+    ]
+  }
+}

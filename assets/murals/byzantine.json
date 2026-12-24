@@ -1,0 +1,22 @@
+{
+  "image": "assets/murals/byzantine.webp",
+  "px": [
+    2048,
+    2048
+  ],
+  "sha256": "c3520060c180210039b5fdf01fa21d18a1e38df2e610e16969135189a4a7561b",
+  "source": "assets/cc0/apse_hagia_sophia_virgin/color.webp",
+  "source_sha256": "655ae1de5054f43d889842ca60aebf4502f0ef0dd7a89dc3efd4589a907d18c5",
+  "layout": "5e5363f1a547b97ca2b1ceb25ae836b6d6e2bec9c8f0d358dd3af75aa8667dcf",
+  "gold_mean": [
+    161.6,
+    139.4,
+    86.9
+  ],
+  "gain": [
+    1.2127,
+    1.1189,
+    0.8289
+  ],
+  "made_by": "tools/murals.py draw byzantine v1: photograph resampled (Lanczos) into OUTLINE, feathered 0.1 m into tesserae drawn from its own gold (2x supersampled), channels scaled so that the gold's mean becomes [196, 156, 72], WebP quality 90"
+}

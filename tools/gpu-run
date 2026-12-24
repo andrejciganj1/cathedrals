@@ -1,0 +1,82 @@
+#!/bin/bash
+# gpu-run / cpu-run: run a job through a shared pueue queue and wait for it.
+#   tools/gpu-run  group "gpu", one job at a time, shared by every project on this machine: Cathedrals
+#                  bakes, arhitekt renders, frame-time measurements (anything that needs the GPU to itself).
+#   tools/cpu-run  group "cpu" (a link to this script), a few jobs at a time: Blender jobs that do not
+#                  render or bake (cleric bodies and cloth, tools/blender/build_cleric.py), so that they
+#                  do not wait behind a bake. Never a church build or a look check.
+#
+# usage: tools/gpu-run <label> <command> [args...]
+#   label: "<project>:<what>", e.g. "cathedrals:baroque full-light", shown in `pueue status`
+#
+# Queues the command in the caller's directory with the caller's PATH, HOME and NODE_PATH (pueue tasks do
+# not inherit the caller's environment), waits for it, prints its output as it comes and exits with its
+# exit code (`pueue wait` alone exits 0 even when the task failed). Stopping this script does not stop the
+# job: see `pueue status --group <group>`, `pueue log <id>`, `pueue kill <id>`.
+# One-time setup: brew install pueue; brew services start pueue;
+#   pueue group add gpu; pueue parallel 1 --group gpu; pueue group add cpu; pueue parallel 2 --group cpu
+set -u
+me=$(basename "$0")
+case $me in cpu-run) group=cpu; setup="pueue group add cpu; pueue parallel 2 --group cpu";; *) group=gpu; setup="pueue group add gpu; pueue parallel 1 --group gpu";; esac
+if [ $# -lt 2 ]; then
+  echo "usage: $me <label> <command> [args...]" >&2
+  exit 2
+fi
+label=$1
+shift
+if ! command -v pueue >/dev/null; then
+  echo "$me: pueue is not installed (brew install pueue; brew services start pueue)" >&2
+  exit 2
+fi
+if ! pueue group 2>/dev/null | grep -q "^Group \"$group\""; then
+  echo "$me: no pueue group \"$group\" (is the daemon running? brew services start pueue; then, by the owner: $setup)" >&2
+  exit 2
+fi
+envs=(PATH="$PATH" HOME="$HOME")
+[ -n "${NODE_PATH:-}" ] && envs+=(NODE_PATH="$NODE_PATH")
+id=$(pueue add --group "$group" --label "$label" --print-task-id --escape -- env "${envs[@]}" "$@") || exit 2
+ahead=$(pueue status --json | python3 -I -c '
+import json, sys
+tasks = json.load(sys.stdin)["tasks"].values()
+me = int(sys.argv[1])
+print(sum(1 for t in tasks if t["group"] == sys.argv[2] and t["id"] < me and next(iter(t["status"])) in ("Queued", "Running")))
+' "$id" "$group")
+echo "$me: task $id ($label) queued in group $group, $ahead ahead of it; waiting" >&2
+# Keep the Mac from idle sleep until this script ends (it slept through a bake: 115 minutes instead of 42,
+# 2026-12-23). Closing the lid still puts it to sleep.
+command -v caffeinate >/dev/null && { caffeinate -i -w $$ >/dev/null 2>&1 & }
+# Once the task runs, follow its output live; a task that ended before we looked is printed from its log.
+followed=0
+while :; do
+  state=$(pueue status --json | python3 -I -c '
+import json, sys
+t = json.load(sys.stdin)["tasks"].get(sys.argv[1])
+s = t["status"] if t else "Gone"
+print(next(iter(s)) if isinstance(s, dict) else s)
+' "$id")
+  case $state in
+    Running) pueue follow "$id" 2>/dev/null && followed=1; break;;
+    Queued|Stashed|Paused|Locked) sleep 2;;
+    *) break;;
+  esac
+done
+pueue wait "$id" >/dev/null 2>&1
+pueue log "$id" --json --full | python3 -I -c '
+import json, sys
+task = next(iter(json.load(sys.stdin).values()))
+if sys.argv[1] != "1":
+    sys.stdout.write(task["output"])
+status = task["task"]["status"]
+done = status.get("Done") if isinstance(status, dict) else None
+result = done["result"] if done else status
+if result == "Success":
+    code = 0
+elif isinstance(result, dict) and "Failed" in result:
+    code = result["Failed"] or 1
+else:
+    code = 1
+if code:
+    tid = task["task"]["id"]
+    sys.stderr.write(f"{sys.argv[2]}: task {tid} ended: {json.dumps(result)}\n")
+sys.exit(code)
+' "$followed" "$me"

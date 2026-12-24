@@ -1,0 +1,10 @@
+{
+  "image": "assets/murals/romanesque.webp",
+  "px": [
+    2048,
+    2048
+  ],
+  "sha256": "5596cec3f6b2fb0e6bddb50600cbc57c100e6bfb109737243705b3e0ebdd79e8",
+  "layout": "f092bf69a4fd85d3b9c137bf8c8c110327878ab27034494c9c3b5e7d48ba49ba",
+  "made_by": "tools/murals.py draw v1: numpy, 2x supersampled, WebP quality 90"
+}

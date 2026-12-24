@@ -1,0 +1,25 @@
+{
+  "image": "assets/murals/russian_orthodox.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "3773c096c4dff776d7926fcd8b82c17844206d7582fdf95cf6e71b5a723cdb0b",
+  "sources": {
+    "fer_archangel": "23ccad6ca3e501989fd22f9d050c1c8555fcb1323b850e36a4e6be4acf1cca76",
+    "fer_banquet": "1a2fe0237155a51c5392ba19516147430c6065f8f7277bbde37ac7939ccfb2c3",
+    "fer_bishop": "771122fce07d59855f21cb16340940160cfee7f24af3b8bfddf1c550af408953",
+    "fer_boris_gleb": "ba97f96e762f406be90516c17ddca0cb7071d719c53fd714624ae72c9ff97079",
+    "fer_cana": "b5180e7818a86cbaceac50f4bd9b09c79d1946e202cbc48c53e884363a9c6b8d",
+    "fer_council_fifth": "4f8908c701a9260193c58183c6902fe96f9345506d51a9698dba34cb498d6f86",
+    "fer_council_nestorius": "f3c2bdcb807c21e51ec728f6513da2ff7ca636770fb1b21795aa1e225144ec53",
+    "fer_council_third": "3e70dee4bf4c2ee633f6feb122ba30e2e29769fd9b0f39646e9c6bd3fba32e9b",
+    "fer_jairus": "dbc3540d7b96cd893054c43d83b5c376129cd21fc6c9ce85c032f3bcad4d25cc",
+    "fer_lepta": "ea0511dc339273da23cd0d207278746a3ba1dcd8a83e0ca252c965f20e84246f",
+    "fer_nicholas": "8cf45df86d3cad47fe4f601a65dd33f80ef51410fe67165ebeb2bf6e8e329031",
+    "fer_portal": "47702f8936f061b34642d3392927ae104e480de015052a375b35b98e47339874",
+    "rublev_christ": "2dc04f15347f2eee501818667f578c6f9e2daadea718c3ad90da54477c1356ea"
+  },
+  "layout": "ac2ed7aa66ffd33b9c72e2ade212e6d81cfb87d58d0103160b215534d141f05c",
+  "made_by": "tools/murals.py draw russian_orthodox v1: photographs of the frescoes cropped, resized (Lanczos) and evened in brightness; cloths, bands, grounds and roundels drawn; WebP quality 90"
+}

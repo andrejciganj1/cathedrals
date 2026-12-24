@@ -1,0 +1,11 @@
+{
+  "image": "assets/murals/byzantine_marble.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "fa355fa84603321b43924264b16e0ed9ba4c7c0780b70b26bd4530c595c5eeb1",
+  "sources": {},
+  "layout": "f43b8d51323da7361eff090055d5e38ea4ddd162b1b363e3668f396628499944",
+  "made_by": "tools/murals.py draw, byzantine_marble v1, WebP quality 90"
+}

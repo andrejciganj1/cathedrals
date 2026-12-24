@@ -1,0 +1,33 @@
+{
+  "image": "assets/murals/byzantine_mosaics.webp",
+  "px": [
+    4096,
+    4096
+  ],
+  "sha256": "dd5201587f5e493a62b145a924f564b7d495e5ee64d1a895a33999df773b7ff2",
+  "sources": {
+    "daphni_archangel": "1c47c64b8af4db2711d76791e16740b8622849165627d587aafb9636841fab0d",
+    "daphni_nativity": "8cc15097936bbccd0ccf4ccc7695ef599ff7eb5a2983aa6230646cf2f35f8583",
+    "hl_anastasis": "6ff68ae8106987093a04016832f5aae29b7ff58e66daa3ba40070cf3cb34c985",
+    "hl_andrew": "549741d07bba6546d37b70da662b0491d345ac72ee9157c8f74e8adbb0aecc67",
+    "hl_baptism": "dc34f9ee621702221645e205b82231d468112b7a1f7b96abc0c969eee1be18cf",
+    "hl_bartholomew_bust": "d0614e2a975557a3f42bc56b6c6ef6ff1b060038c8dbb452123f227da806da62",
+    "hl_christ": "7e2b828a053cfd052940ef8939efb6bd1a29a8a5c460740b10e3a881a4f33dc1",
+    "hl_crucifixion": "1e2cc9d44edcaec641c91c2e31a0fb96934853b2159f323609863c5f3a6d1560",
+    "hl_james_bust": "e0a161f64f4dea122312fcfe37767916077a8d7b888a3430a75b513ae4790da4",
+    "hl_john": "e0250c28e8a71cda94d7187eba5f7bf8614092ee1f25818ce2ff87a9f8f359e6",
+    "hl_luke": "1a7a36245b4087b08d7f37a398eb3853474b2fe04f3c138c47af75d9014b9bbf",
+    "hl_mark_bust": "03ff102649ff434e04205a5fbabac99b2f59fb462485ca8f9073fc1d52ceaec9",
+    "hl_matthew": "5a17be931945521a66ff0de8a458961fdd9326fed2f8cbded9b9041d4071a0d4",
+    "hl_paul": "a87f26f2b22d090e9d8d42e6ee35d8cc080911c960d4f7624a108c2e3c5af571",
+    "hl_peter": "1dce5d8dd6c29ac81bc76cd8c5859fdc867d53e90890dd7140e1975a3c8f72e8",
+    "hl_philip": "7420ac7c8cac23ff1b1bb71c3ff449f4e138efd3406d09ab002b3a2128e7ab64",
+    "hl_simon_bust": "bb8c204eee1a7746cff3a7ddc807a1098adefd775ead72812dcef4e3acd4b1a1",
+    "hl_washing": "cf61d0e52fd9d625c7bfe2ee3bafef5e6be827c241f1466b439b42752cb2bba4",
+    "kyiv_bishops_left": "3ab531135af23a7c393d72bc5641a24b573a5d224a36b1bca33c49f2376fe2df",
+    "kyiv_dome": "7ebc790320160dd7e70d248adc4f96dbc7e10eabb7bf121ea4bc6942b9787098",
+    "nea_moni_anastasis": "a3dbf9126b90c767d3122d8ddb22d154a0ba11d86d7a74eae5ac3def3e55e883"
+  },
+  "layout": "5b5eb2b914c62dfff7dad06695e3c83f9455969c1830b15efbab0022a1bc4210",
+  "made_by": "tools/murals.py draw, byzantine_mosaics v1, WebP quality 90"
+}

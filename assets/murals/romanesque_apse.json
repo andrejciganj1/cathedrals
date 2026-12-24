@@ -1,0 +1,24 @@
+{
+  "image": "assets/murals/romanesque_apse.webp",
+  "px": [
+    2048,
+    2048
+  ],
+  "sha256": "53227343abae1a1dce82a94734cc2b3720657b91f64466e2a4b7e61e8feb8276",
+  "source": "assets/cc0/apse_taull_apostles/color.webp",
+  "source_sha256": "231a2fc5cdfa93e2978d8e1e1a22ca42a41d6423e11fa62e38e9b15fac0eb73f",
+  "layout": "3c5b286f43224cbcc956da2582ee74ab28403580c3d192b271bb18431cf480f4",
+  "plaster": [
+    [
+      166.2,
+      135.4,
+      126.1
+    ],
+    [
+      144.9,
+      120.6,
+      107.7
+    ]
+  ],
+  "made_by": "tools/murals.py draw romanesque_apse v1: the photograph thrown onto the apse wall's facets from the half dome's viewpoint and unrolled (bilinear, 2x supersampled), losses in the photograph's own plaster, WebP quality 90"
+}

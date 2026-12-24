@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cathedrals",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "tools/serve.py",
+        "8200"
+      ],
+      "port": 8200
+    },
+    {
+      "name": "cathedrals-dist",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "tools/serve.py",
+        "8201",
+        "dist"
+      ],
+      "port": 8201
+    }
+  ]
+}

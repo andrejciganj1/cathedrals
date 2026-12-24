@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cathedrals</title>
+<meta name="description" content="Walk through a history of European church architecture in the browser: eight periods from Early Christian to Baroque, by day or by night.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cathedrals">
+<meta property="og:description" content="Walk through a history of European church architecture in the browser: eight periods from Early Christian to Baroque, by day or by night.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#26231f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  /* touch-action: none: a finger on the canvas walks and looks; the browser neither scrolls nor zooms */
+  #game { display: block; width: 100vw; height: 100vh; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  /* above the overlay, so the settings button stays clickable over an open panel; the rest of the HUD ignores the pointer */
+  #hud { position: fixed; inset: 0; z-index: 2; pointer-events: none; font-family: system-ui, sans-serif; color: #fff; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 22px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 4px #000; pointer-events: none; }
+  #start[hidden] { display: none; }
+  /* black over the scene until the nearby churches have loaded (main.js); fade time: TUNING.veil.fade */
+  #veil { position: fixed; inset: 0; background: #000; pointer-events: none; }
+  #veil.lifted { opacity: 0; }
+  #prompt { position: absolute; font: 600 15px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; white-space: pre; }
+  #prompt { left: 0; right: 0; bottom: 22%; text-align: center; font-size: 20px; }
+  #prompt[hidden] { display: none; }
+  /* the playing music track (src/ui/hud.js), bottom right; the touch Jump button sits above it */
+  #nowPlaying { position: absolute; right: 16px; bottom: 15px; max-width: min(46vw, 520px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; opacity: 0.6; }
+  #nowPlaying[hidden] { display: none; }
+  /* period lettering (src/sim/lettering.js, src/ui/lettering.js): <html data-lettering="<period>"> carries
+     --display-font (headings, short labels), --body-font (long text), their size factors and the display
+     letter spacing; without a period the defaults below (Georgia) apply */
+  #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 8, 10, 0.62); font-family: var(--body-font, Georgia, "Times New Roman", serif); color: #f1ebde; }
+  #overlay[hidden] { display: none; }
+  #overlay .card { box-sizing: border-box; width: min(900px, 94vw); max-height: 92vh; overflow-y: auto; padding: 22px 30px 16px; background: #26231f; border: 1px solid #5a5247; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+  #overlay h1 { margin: 0; font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(34px * var(--display-scale, 1)); font-weight: 600; letter-spacing: var(--display-tracking, 0.01em); }
+  #overlay .dates { margin: 2px 0 12px; font-size: 17px; color: #c9b88f; }
+  #overlay .panel .dates.built { margin-top: -9px; }
+  #overlay .body { margin: 0 0 8px; font-size: calc(16px * var(--body-scale, 1)); line-height: 1.42; }
+  #overlay h2.section { margin: 14px 0 8px; font: 600 13px system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #a79c85; }
+  #overlay .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #overlay .example { background: #1d1b18; border: 1px solid #4a4339; border-radius: 4px; padding: 10px 14px 8px; }
+  #overlay .example h3 { margin: 0; font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(19px * var(--display-scale, 1)); font-weight: 600; letter-spacing: var(--display-tracking, 0); }
+  #overlay .place { margin: 1px 0 6px; font: 13px system-ui, sans-serif; color: #c9b88f; }
+  #overlay ul { margin: 0; padding-left: 18px; font-size: calc(14.5px * var(--body-scale, 1)); line-height: 1.36; }
+  #overlay li { margin-bottom: 4px; }
+  #overlay .actions { display: flex; gap: 10px; margin-top: 12px; }
+  #overlay .actions:empty { display: none; }
+  #overlay .hint { margin: 10px 0 0; text-align: right; font: 13px system-ui, sans-serif; color: #8d8574; }
+  #overlay .credits { margin: 12px 0 0; font: 12px system-ui, sans-serif; color: #8d8574; }
+  #overlay .credits a { color: #b8aa8f; }
+  #overlay .periods h1 { font-size: calc(28px * var(--display-scale, 1)); margin-bottom: 14px; }
+  /* period menu (ui/periods.js): a grid; each stop draws its track as its top border with a dot on it.
+     Branched: the trunk spans every row, its track at --trunk; a fork joins the stream tracks. */
+  #overlay .tree { display: grid; position: relative; padding-top: 6px; }
+  #overlay .tree.branched { padding-top: 26px; }
+  #overlay .stop { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 26px 8px 14px; background: none; border: none; border-top: 4px solid #5a5247; color: inherit; font-family: inherit; cursor: pointer; position: relative; text-align: center; }
+  #overlay .tree.branched .stop { padding-bottom: 34px; }
+  #overlay .stop .label { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #overlay .stop::before { content: ""; position: absolute; top: -11px; left: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: #5a5247; box-sizing: border-box; }
+  #overlay .stop.nav:hover, #overlay .stop.nav:focus-visible { background: #302c27; }
+  #overlay .stop.trunk { border-top: none; }
+  #overlay .stop.trunk::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--trunk) - 2px); height: 4px; background: #5a5247; }
+  #overlay .stop.trunk::before { top: calc(var(--trunk) - 9px); z-index: 1; }
+  #overlay .stop.trunk .label { position: absolute; left: 8px; right: 8px; top: calc(var(--trunk) + 24px); }
+  #overlay .stop.trunk.current::after { background: #d9b66a; }
+  #overlay .fork { justify-self: start; width: 0; margin-left: -2px; border-left: 4px solid #5a5247; pointer-events: none; }
+  #overlay .stream { justify-self: start; align-self: start; margin: -22px 0 0 10px; font: 600 11px system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #a79c85; pointer-events: none; }
+  #overlay .stop.planned { cursor: default; border-top-style: dashed; }
+  #overlay .stop.planned::before { background: #26231f; border: 3px solid #5a5247; }
+  #overlay .stop.planned .name { color: #8d8574; }
+  #overlay .stop .dates.soon { font-style: italic; color: #8d8574; }
+  #overlay .branch { margin: 10px 0 0; font: 14px/1.4 system-ui, sans-serif; color: #b8aa8f; }
+  #overlay .nav:focus-visible { outline: 2px solid #d9b66a; outline-offset: -2px; }
+  #overlay .stop.current { border-top-color: #d9b66a; }
+  #overlay .stop.current::before { background: #d9b66a; }
+  #overlay .stop .name { font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(21px * var(--display-scale, 1)); line-height: 1.15; letter-spacing: var(--display-tracking, 0); }
+  #overlay .stop.current .name { color: #e8c97d; }
+  #overlay .stop .dates { margin: 0; font: 14px system-ui, sans-serif; color: #c9b88f; }
+  #overlay .stop .here { font: 600 12px system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #d9b66a; }
+  #overlay .light { display: flex; align-items: center; gap: 8px; margin: -4px 0 16px; }
+  #overlay .light-label { font: 600 11px system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #a79c85; margin-right: 4px; }
+  #overlay button.light-choice { padding: 5px 16px; font: 15px system-ui, sans-serif; color: inherit; background: #1d1b18; border: 1px solid #4a4339; border-radius: 4px; cursor: pointer; }
+  #overlay button.light-choice:hover { background: #302c27; border-color: #8d7c5a; }
+  #overlay button.light-choice.on { color: #1d1b18; background: #d9b66a; border-color: #d9b66a; cursor: default; }
+  #overlay button.light-choice:focus-visible { outline: 2px solid #d9b66a; outline-offset: 2px; }
+  #overlay .churches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #overlay button.church { padding: 6px 14px; font: calc(16px * var(--display-scale, 1)) var(--display-font, Georgia, "Times New Roman", serif); letter-spacing: var(--display-tracking, 0); color: inherit; background: #1d1b18; border: 1px solid #4a4339; border-radius: 4px; cursor: pointer; }
+  #overlay button.church:hover { background: #302c27; border-color: #8d7c5a; }
+  #crosshair { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: rgba(255,255,255,0.8); box-shadow: 0 0 2px #000; }
+  #crosshair[hidden] { display: none; }
+  #subtitle { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: min(640px, 92vw); padding: 8px 16px; border-radius: 6px; background: rgba(18, 16, 14, 0.78); border: 1px solid rgba(217, 182, 106, 0.45); text-align: center; pointer-events: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+  #subtitle[hidden] { display: none; }
+  #subtitle .term { font: 600 16px system-ui, sans-serif; color: #ebd08c; letter-spacing: 0.02em; }
+  html[data-lettering] #subtitle .term { font: 400 calc(18px * var(--display-scale, 1)) var(--display-font, Georgia, "Times New Roman", serif); letter-spacing: var(--display-tracking, 0); }
+  #subtitle .gloss { margin-top: 2px; font: calc(14px * var(--body-scale, 1)) var(--body-font, Georgia, "Times New Roman", serif); color: #f1eadc; line-height: 1.35; }
+  #settingsButton { position: absolute; top: 8px; right: 14px; width: 36px; height: 34px; pointer-events: auto; touch-action: manipulation; font: 22px/1 system-ui, sans-serif; color: #fff; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px; padding: 0; cursor: pointer; opacity: 0.8; text-shadow: 0 1px 2px #000; }
+  #settingsButton:hover { opacity: 1; background: rgba(0, 0, 0, 0.45); }
+  #menuButton { position: absolute; top: 50px; right: 14px; pointer-events: auto; touch-action: manipulation; font: 600 15px system-ui, sans-serif; color: #fff; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 4px; padding: 7px 12px; text-shadow: 0 1px 2px #000; }
+  #menuButton[hidden] { display: none; }
+  #jumpButton { position: absolute; right: 18px; bottom: 64px; width: 74px; height: 74px; border-radius: 50%; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; font: 600 15px system-ui, sans-serif; color: #fff; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.45); text-shadow: 0 1px 2px #000; }
+  #jumpButton[hidden] { display: none; }
+  /* the touch walking stick (src/ui/hud.js): a ring where the left thumb landed, a knob under the thumb */
+  #stick { position: fixed; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.25); pointer-events: none; }
+  #stick[hidden] { display: none; }
+  /* the view readout (src/ui/hud.js setCoords): for reporting where a screenshot was taken */
+  #coords { position: absolute; top: 40px; left: 16px; padding: 4px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.45); font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #fff; white-space: pre; }
+  #coords[hidden] { display: none; }
+  #stick div { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+  /* settings menu (ui/settings.js): a narrow card of rows, key | name | state */
+  #overlay .card[data-kind="settings"] { width: min(460px, 94vw); }
+  #overlay .settings h1 { font-size: calc(28px * var(--display-scale, 1)); margin-bottom: 12px; }
+  #overlay .setting { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 9px 12px; font: calc(17px * var(--body-scale, 1)) var(--body-font, Georgia, "Times New Roman", serif); color: inherit; text-align: left; background: #1d1b18; border: 1px solid #4a4339; border-radius: 4px; }
+  #overlay button.setting { cursor: pointer; }
+  #overlay button.setting:hover { background: #302c27; border-color: #8d7c5a; }
+  #overlay .setting .key { flex: 0 0 18px; font: 600 13px system-ui, sans-serif; color: #a79c85; }
+  #overlay .setting .key:empty { display: none; }
+  #overlay .setting .name { flex: 1; font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(17px * var(--display-scale, 1)); letter-spacing: var(--display-tracking, 0); }
+  #overlay .setting .switch { flex: 0 0 34px; height: 18px; border-radius: 9px; background: #4a4339; position: relative; }
+  #overlay .setting .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #a79c85; transition: left 0.12s; }
+  #overlay .setting[aria-pressed="true"] .switch { background: #d9b66a; }
+  #overlay .setting[aria-pressed="true"] .switch::after { left: 18px; background: #26231f; }
+  #overlay .choices { display: flex; gap: 2px; }
+  #overlay button.choice { padding: 4px 12px; font: 600 14px system-ui, sans-serif; color: #f1ebde; background: transparent; border: 1px solid #8d7c5a; cursor: pointer; }
+  #overlay button.choice:first-child { border-radius: 4px 0 0 4px; }
+  #overlay button.choice:last-child { border-radius: 0 4px 4px 0; }
+  #overlay button.choice[aria-pressed="true"] { color: #26231f; background: #d9b66a; border-color: #d9b66a; }
+  #overlay button.choice.single { border-radius: 4px; }
+  #overlay button.choice:disabled { cursor: default; }
+  #overlay button.choice:disabled[aria-pressed="false"] { opacity: 0.7; }
+  #overlay .hint.left { text-align: left; }
+  #overlay .setting .more { flex: 0 0 auto; font: 600 20px/1 system-ui, sans-serif; color: #a79c85; }
+  /* credits page (ui/credits.js): sections of small lines, music under one heading per period */
+  #overlay .creditsPage h1 { font-size: calc(28px * var(--display-scale, 1)); margin-bottom: 6px; }
+  #overlay .creditsPage .intro { margin: 0 0 4px; font-size: calc(15px * var(--body-scale, 1)); line-height: 1.4; color: #d8d0bf; }
+  #overlay .creditsPage h3.period { margin: 8px 0 3px; font: 600 13px system-ui, sans-serif; color: #c9b88f; }
+  #overlay .creditsPage ul.works { padding-left: 16px; font: 13px/1.38 system-ui, sans-serif; color: #b8b0a0; }
+  #overlay .creditsPage ul.works li { margin-bottom: 2px; }
+  #overlay .creditsPage a { color: #d9c69a; }
+  #overlay .creditsPage .note { margin: 6px 0 0; font: 12px system-ui, sans-serif; color: #8d8574; }
+  /* lettered: each face has one weight (no synthetic bold); section titles in the period face, not capitals */
+  html[data-lettering] #overlay h1, html[data-lettering] #overlay .example h3 { font-weight: 400; }
+  html[data-lettering] #overlay h2.section { font: 400 calc(17px * var(--display-scale, 1)) var(--display-font, Georgia, "Times New Roman", serif); letter-spacing: var(--display-tracking, 0); text-transform: none; color: #c9b88f; }
+  #overlay .hint:empty { display: none; }
+  /* phones: a narrower card, one column of examples, smaller headings */
+  @media (max-width: 640px), (max-height: 500px) {
+    /* the settings button and the close button sit in the strip above the card */
+    #overlay { align-items: flex-end; }
+    #overlay .card, #overlay .card[data-kind="settings"] { width: 100vw; max-height: calc(100vh - 84px); padding: 16px 16px 12px; border-radius: 0; }
+    #overlay h1 { font-size: calc(26px * var(--display-scale, 1)); }
+    #overlay .examples { grid-template-columns: 1fr; }
+    #overlay .stop { padding: 22px 2px 10px; }
+    #overlay .tree.branched .stop { padding-bottom: 28px; }
+    #overlay .stop.trunk .label { left: 2px; right: 2px; top: calc(var(--trunk) + 20px); }
+    #overlay .stop .name { font-size: calc(16px * var(--display-scale, 1)); }
+    #overlay .stop .dates { font-size: 12px; }
+    #overlay .quiz h1 { font-size: calc(21px * var(--body-scale, 1)); }
+    #prompt { bottom: 18%; font-size: 18px; }
+  }
+  #score { position: absolute; top: 12px; left: 16px; font: 600 16px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; opacity: 0.85; }
+  #overlay button.action { padding: 8px 18px; font: 600 15px system-ui, sans-serif; color: #26231f; background: #d9b66a; border: none; border-radius: 4px; cursor: pointer; }
+  #overlay button.action:hover { background: #e8c97d; }
+  #overlay button.action.secondary { color: #d9b66a; background: transparent; border: 1px solid #d9b66a; }
+  #overlay button.action.secondary:hover { color: #26231f; background: #e8c97d; }
+  #overlay .quiz h1 { font-family: var(--body-font, Georgia, "Times New Roman", serif); font-size: calc(26px * var(--body-scale, 1)); letter-spacing: 0; line-height: 1.25; margin-bottom: 14px; }
+  #overlay .quiz .note { margin: 0 0 10px; font: 14px system-ui, sans-serif; color: #a79c85; }
+  #overlay .options { display: flex; flex-direction: column; gap: 8px; }
+  #overlay button.option { text-align: left; padding: 10px 14px; font: calc(17px * var(--body-scale, 1)) var(--body-font, Georgia, "Times New Roman", serif); color: inherit; background: #1d1b18; border: 1px solid #4a4339; border-radius: 4px; cursor: pointer; }
+  #overlay button.option:hover:not(:disabled) { background: #302c27; border-color: #8d7c5a; }
+  #overlay button.option:disabled { cursor: default; opacity: 0.6; }
+  #overlay button.option.right { opacity: 1; border-color: #7fb069; background: #233020; }
+  #overlay button.option.wrong { opacity: 1; border-color: #c0614d; background: #35211d; }
+  #overlay .result { margin-top: 14px; }
+  #overlay .result[hidden] { display: none; }
+  #overlay .verdict { margin: 0 0 6px; font: 600 18px system-ui, sans-serif; }
+  #overlay .verdict.right { color: #9fd08a; }
+  #overlay .verdict.wrong { color: #e48a76; }
+  #overlay .score { margin: 8px 0 0; font: 600 14px system-ui, sans-serif; color: #c9b88f; }
+
+  /* the lectern's book (src/ui/book.js, src/sim/book.js): the overlay as an open book in the period's manner.
+     The card is the binding (--cover), .book the two pages (--page, --ground), .pages the text block:
+     flowing text in two columns, one per page (turned with the corner buttons); the period menu spans the spread. */
+  #overlay.reading { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.5) 100%); }
+  #overlay .card.book { position: relative; width: var(--book-w, min(1100px, 94vw)); height: var(--book-h, 80vh); max-height: none; overflow: visible; padding: 0; background: var(--cover); border: none; border-radius: 7px; box-shadow: 0 16px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(0, 0, 0, 0.25); color: var(--ink); animation: bookIn 0.35s ease-out; }
+  @keyframes bookIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+  /* All of the book in the period's text face (sim/lettering.js bookLettering, set as --body-font on the
+     card): the labels, hints and buttons drawn in the plain UI face elsewhere too. */
+  #overlay .card.book { font-family: var(--body-font, Georgia, "Times New Roman", serif); }
+  #overlay .card.book :is(h2.section, .place, .hint, .credits, .stream, .branch, .stop .dates, .stop .here, .light-label,
+    button.light-choice, .setting .key, button.choice, .setting .more, .creditsPage h3.period, .creditsPage ul.works,
+    .creditsPage .note, button.action, .quiz .note, .verdict, .score) {
+    font-family: var(--body-font, Georgia, "Times New Roman", serif); font-weight: 400; text-transform: none; letter-spacing: 0.01em; }
+  #overlay .card.book .book { position: absolute; inset: 1.6% 1.2%; border-radius: 3px; background: var(--ground) center / 512px, var(--page); box-shadow: inset 0 0 30px rgba(80, 50, 20, 0.25); }
+  #overlay .card.book .gutter { position: absolute; top: 0; bottom: 0; left: 50%; width: 9%; transform: translateX(-50%); pointer-events: none; background: linear-gradient(90deg, rgba(60, 40, 15, 0) 0%, rgba(60, 40, 15, 0.16) 38%, rgba(40, 25, 10, 0.42) 50%, rgba(60, 40, 15, 0.16) 62%, rgba(60, 40, 15, 0) 100%); }
+  #overlay .card.book .pages { position: absolute; inset: 6% 5.5% 9.5% 5.5%; color: var(--ink); scrollbar-width: none; }
+  #overlay .card.book .pages.flow { columns: 2; column-gap: calc(var(--book-w, 1000px) * 0.115); column-fill: auto; overflow: hidden; }
+  #overlay .card.book .pages.spread { overflow-y: auto; }
+  #overlay .card.book .pages::-webkit-scrollbar { display: none; }
+  #overlay .card.book h1 { color: var(--rubric); margin-bottom: 4px; }
+  #overlay .card.book h1.title-gold, #overlay .card.book .stop.current .name { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #overlay .card.book h1.title-ink { color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; }
+  #overlay .card.book h1 .alt0 { color: var(--rubric); }
+  #overlay .card.book h1 .alt1 { color: var(--versal); }
+  #overlay .card.book .firstLine .opening::first-line { color: var(--rubric); }
+  #overlay .card.book .endDot .body::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.3em; border-radius: 50%; background: var(--rubric); vertical-align: 0.1em; }
+  #overlay .card.book .book.ruled::before, #overlay .card.book .book.ruled::after { content: ""; position: absolute; top: 4.4%; bottom: 7.6%; border: 4px double var(--ink); pointer-events: none; }
+  #overlay .card.book .book.ruled::before { left: 4.1%; right: 54.4%; }
+  #overlay .card.book .book.ruled::after { left: 54.4%; right: 4.1%; }
+  #overlay .card.book .bookHead { position: relative; margin: 0 0 8px; break-inside: avoid; }
+  #overlay .card.book .bookHead canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #overlay .card.book h1.framed { display: flex; align-items: center; justify-content: center; margin: 0; text-align: center; font-size: calc(26px * var(--display-scale, 1)); line-height: 1.05; }
+  #overlay .card.book .dates { color: var(--rubric); opacity: 0.85; font-style: italic; }
+  #overlay .card.book .body { color: var(--ink); text-align: justify; hyphens: auto; }
+  #overlay .card.book .initial { float: left; margin: 3px 9px 0 -3px; }
+  #overlay .card.book .initial canvas { display: block; width: 100%; height: 100%; }
+  #overlay .card.book .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #overlay .card.book h2.section, html[data-lettering] #overlay .card.book h2.section { color: var(--rubric); break-after: avoid; }
+  #overlay .card.book .examples { display: block; }
+  #overlay .card.book .example { background: none; border: none; padding: 0; margin: 0 0 10px; break-inside: avoid; }
+  #overlay .card.book .example h3 { color: var(--rubric); }
+  #overlay .card.book .place { color: var(--ink); opacity: 0.7; font-style: italic; }
+  #overlay .card.book .hint, #overlay .card.book .credits, #overlay .card.book .note { color: var(--ink); opacity: 0.6; }
+  #overlay .card.book .credits a, #overlay .card.book .creditsPage a { color: var(--rubric); }
+  #overlay .card.book .creditsPage .intro, #overlay .card.book .creditsPage ul.works { color: var(--ink); }
+  #overlay .card.book .creditsPage h3.period { color: var(--rubric); }
+  #overlay .card.book button.action { color: var(--page); background: var(--rubric); }
+  #overlay .card.book button.action.secondary { color: var(--rubric); background: transparent; border-color: var(--rubric); }
+  #overlay .card.book .setting { background: transparent; border: none; border-bottom: 1px dotted color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 0; break-inside: avoid; }
+  #overlay .card.book button.setting:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  #overlay .card.book .setting .key, #overlay .card.book .setting .more { color: var(--rubric); }
+  #overlay .card.book .setting .switch { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  #overlay .card.book .setting .switch::after { background: var(--page); }
+  #overlay .card.book .setting[aria-pressed="true"] .switch { background: var(--rubric); }
+  #overlay .card.book button.choice { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+  #overlay .card.book button.choice[aria-pressed="true"] { color: var(--page); background: var(--rubric); border-color: var(--rubric); }
+  #overlay .card.book .stop { border-top-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book .stop::before, #overlay .card.book .stop.trunk::after { background: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book .fork { border-left-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book .stop.current, #overlay .card.book .stop.trunk.current::after { border-top-color: var(--rubric); }
+  #overlay .card.book .stop.current::before, #overlay .card.book .stop.trunk.current::after { background: var(--rubric); }
+  #overlay .card.book .stop.planned::before { background: var(--page); border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book .stop.nav:hover, #overlay .card.book .stop.nav:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  #overlay .card.book .stop .dates, #overlay .card.book .stop.planned .name, #overlay .card.book .stop .dates.soon, #overlay .card.book .stream, #overlay .card.book .branch, #overlay .card.book .light-label { color: var(--ink); opacity: 0.7; }
+  #overlay .card.book .stop .here { color: var(--rubric); }
+  #overlay .card.book button.light-choice, #overlay .card.book button.church, #overlay .card.book button.option { color: var(--ink); background: transparent; border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book button.light-choice.on { color: var(--page); background: var(--rubric); border-color: var(--rubric); }
+  #overlay .card.book .nav:focus-visible { outline-color: var(--rubric); }
+  #overlay .card.book .quiz .note, #overlay .card.book .score { color: var(--ink); opacity: 0.75; }
+  /* silk ribbons hanging out of the book's foot: the tabs between its parts */
+  #overlay .card.book .ribbons { position: absolute; left: 50%; bottom: 1px; transform: translate(-50%, 100%); display: flex; gap: 12px; z-index: 1; }
+  #overlay .card.book .ribbon { min-width: 72px; padding: 7px 14px 20px; font: calc(15px * var(--display-scale, 1)) var(--display-font, Georgia, "Times New Roman", serif); letter-spacing: var(--display-tracking, 0); color: #f8efdc; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); border: none; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.12) 45%, rgba(0, 0, 0, 0.18)), var(--rubric); transition: padding 0.15s; }
+  #overlay .card.book .ribbon:nth-child(2) { background-color: color-mix(in srgb, var(--versal) 85%, #000); }
+  #overlay .card.book .ribbon:nth-child(3) { background-color: color-mix(in srgb, var(--cover) 85%, #fff); }
+  #overlay .card.book .ribbon:hover, #overlay .card.book .ribbon.on { padding-bottom: 30px; }
+  #overlay .card.book .ribbon.on { cursor: default; }
+  #overlay .card.book .ribbon:focus-visible { outline: 2px solid #f8efdc; outline-offset: -4px; }
+  #overlay .card.book .turn { position: absolute; bottom: 1.5%; width: 46px; height: 46px; padding: 0; font: 34px/1 Georgia, serif; color: var(--ink); background: none; border: none; opacity: 0.5; cursor: pointer; }
+  #overlay .card.book .turn:hover { opacity: 0.9; }
+  #overlay .card.book .turn.prev { left: 1.5%; }
+  #overlay .card.book .turn.next { right: 1.5%; }
+  #overlay .card.book .turn[hidden] { display: none; }
+  #settingsButton[hidden] { display: none; }
+  @media (max-width: 640px), (max-height: 500px) {
+    #overlay .card.book { width: 100vw; height: calc(100vh - 84px); border-radius: 0; }
+    #overlay .card.book .pages.flow { columns: 1; }
+    #overlay .card.book .gutter { display: none; }
+    #overlay .card.book .ribbons { bottom: auto; top: 0; transform: translate(-50%, -100%); }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="veil"></div>
+<div id="hud"></div>
+<div id="start">Loading...</div>
+<div id="overlay"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

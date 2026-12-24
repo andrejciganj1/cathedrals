@@ -1,0 +1,9 @@
+{
+  "id": "pre_romanesque",
+  "ground": { "size": 2000 },
+  "road": { "width": 4, "points": [[-52, -1.0], [-40, 0.8], [-28, -0.6], [-16, 0.4], [-6, 0], [-2, 0]] },
+  "churches": [
+    { "id": "pre_romanesque", "era": 6, "pos": [0, 0] }
+  ],
+  "start": { "pos": [-44, 0], "yaw": -1.5708, "pitch": 0.16 }
+}
