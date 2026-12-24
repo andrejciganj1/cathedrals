@@ -1987,7 +1987,7 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
         ob.hide_render = True
     t_bake = time.time()
     t0 = time.time()
-    hidden = hidden_faces(lit, c.interiors)
+    hidden = hidden_faces(lit, c.seen_from or c.interiors)
     log(f"hidden-face test {time.time() - t0:.1f} s")
     if full:
         night = {"church": c, "cid": cid} if c.night else None

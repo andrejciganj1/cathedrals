@@ -45,6 +45,8 @@ class Church:
     side_doors: list = field(default_factory=list)  # (x, y, width, (ix, iy)): other doorways, each with
     #                                                 the unit plan direction into the church (axis-aligned)
     door_z: float = 0.0  # height of the main door's threshold, when steps lead up to it
+    seen_from: list = field(default_factory=list)  # boxes of open air inside, for the never-visible test, when `interiors`
+    #                            reach over the vaults' haunches (every attic face then counts as seen); empty: interiors
     light_zone: object = None  # (centroid, normal) of a face -> the name of its light zone: every material is baked
     #                            as one object per zone, each with its own sharpness (None: one object, as ever)
     light_density: dict = field(default_factory=dict)  # zone -> lightmap texels per metre

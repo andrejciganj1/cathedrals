@@ -63,7 +63,6 @@ AISLE_WIN = (1.4, 3.6, 7.0)
 
 # --- crypt ---
 C_SPRING, C_RISE = 2.7, 2.3
-C_SHELL = 0.38
 C_SHAFT = 0.34
 C_WIN = (0.7, 1.3, 2.3)
 
@@ -127,14 +126,37 @@ def arch_band(span, rise, width, depth, n=14):
     return [merge(v) for v in out.values()]
 
 
+def underside(m):
+    """The faces of a vault shell that look down. The upper side lies in a sealed attic or under a floor, but
+    partly inside an interior box, so it would take a third of the baked light for nobody."""
+    keep = [i for i in range(len(m.faces)) if face_normal(m, i)[2] < -1e-6]
+    return Mesh(m.verts, [m.faces[i] for i in keep], m.material, m.tag)
+
+
+def roof_skin(m):
+    """A roof slab without the side that looks down into the sealed attic (no baked light for nobody)."""
+    keep = [i for i in range(len(m.faces)) if face_normal(m, i)[2] > -0.5]
+    return Mesh(m.verts, [m.faces[i] for i in keep], m.material, m.tag)
+
+
+def gable_roof(x0, x1, y0, y1, z_eave, z_ridge, overhang, material):
+    """kit.gable_roof as a skin, with the undersides of its eaves, which are seen from the ground."""
+    roof = roof_skin(kit.gable_roof(x0, x1, y0, y1, z_eave, z_ridge, overhang, material))
+    zo = z_eave - overhang * (z_ridge - z_eave) / ((y1 - y0) / 2)
+    return merge([roof] + [extrude([(y, z_eave - ROOF_T), (y + s * overhang, zo - ROOF_T), (y + s * overhang, zo - ROOF_T + 0.05),
+                                    (y, z_eave - ROOF_T + 0.05)], "x", x0, x1, material) for y, s in ((y0, -1), (y1, 1))])
+
+
+def groin_vault(*args, **kw):
+    return underside(kit.cross_vault(*args, **kw)[0])
+
+
 def crypt_hall(part, x0, x1, nx, y0, y1, ny):
     """Groin vaults on nx by ny bays with free columns between and transverse arches along both ways."""
     dx, dy = (x1 - x0) / nx, (y1 - y0) / ny
     for i in range(nx):
         for j in range(ny):
-            shell = kit.cross_vault(dy, dx, C_RISE, "round", PLASTER, n=10)[0]
-            shell = Mesh([(x, y, z if z <= kit.cross_vault_z(x, y, dy, dx, C_RISE, "round") + 1e-6 else z - 0.4 + C_SHELL)
-                          for x, y, z in shell.verts], shell.faces, PLASTER)
+            shell = groin_vault(dy, dx, C_RISE, "round", PLASTER, n=10)
             part.add(translate(shell, x0 + i * dx, y0 + (j + 0.5) * dy, C_SPRING), collide=False)
     w, d = 0.42, 0.16
     for i in range(1, nx):
@@ -291,13 +313,16 @@ def _aisle(p):
         p.solid(kit.box(x - 0.5, x + 0.5, Y_W - 0.05, Y_W + 0.35, NAVE_Z, AISLE_SPRING, PIER))
     for i in range(BAYS):
         bay = BAY if i < BAYS - 1 else X_TW - X_NAVE - i * BAY
-        shell = kit.cross_vault(Y_AI - Y_W, bay, AISLE_CROWN - AISLE_SPRING, "round", STONE, n=16)[0]
+        shell = groin_vault(Y_AI - Y_W, bay, AISLE_CROWN - AISLE_SPRING, "round", STONE, n=16)
         shell = translate(shell, X_NAVE + i * BAY, (Y_W + Y_AI) / 2, AISLE_SPRING)
         shell.tag = "groin-vault"
         p.add(shell, collide=False)
     ya, yb = Y_W - 0.2, Y_AO + 0.4
-    p.add(extrude([(ya, aisle_roof(ya)), (yb, aisle_roof(yb)), (yb, aisle_roof(yb) - ROOF_T), (ya, aisle_roof(ya) - ROOF_T)],
-                  "x", WEST_TOWER[1], X_TW + 0.1, TILE), collide=False)
+    slab = [(ya, aisle_roof(ya)), (yb, aisle_roof(yb)), (yb, aisle_roof(yb) - ROOF_T), (ya, aisle_roof(ya) - ROOF_T)]
+    p.add(roof_skin(extrude(slab, "x", WEST_TOWER[1], X_TW + 0.1, TILE)), collide=False)
+    yc = Y_AO - 0.05
+    eave = [(yc, aisle_roof(yc) - ROOF_T), (yb, aisle_roof(yb) - ROOF_T), (yb, aisle_roof(yb) - 0.25), (yc, aisle_roof(yc) - 0.25)]
+    p.add(extrude(eave, "x", WEST_TOWER[1], X_TW + 0.1, TILE), collide=False)
     for i in range(BAYS - 1):  # drapery painted at the foot of the aisle wall, a bench below it
         a, b = X_NAVE + i * BAY + (0.5 if i else 0.0), X_NAVE + (i + 1) * BAY - 0.5
         p.add(rp.wall_panel("drapery", a, b, NAVE_Z + 1.0, NAVE_Z + 2.7, Y_AI), collide=False)
@@ -349,7 +374,7 @@ def _transept(p):
     ops += _windows(p, "transept-n-e", (1.6, 4.4, 9.8), 0, [2.4], WALL, -90, o)
     ops += _windows(p, "transept-n-e", (1.6, 4.6, 24.4), 0, [2.4], WALL, -90, o)
     _wall(p, Y_T - Y_W, 0, WALL_TOP, WALL, ops, -90, (X_CHOIR, Y_T))
-    vault = translate(kit.cross_vault(Y_T - Y_W, X_CHOIR - X_CROSS, CROWN - SPRING, "round", STONE, n=20)[0],
+    vault = translate(groin_vault(Y_T - Y_W, X_CHOIR - X_CROSS, CROWN - SPRING, "round", STONE, n=20),
                       X_CROSS, (Y_T + Y_W) / 2, SPRING)
     p.add(vault, collide=False)
     # crossing: the arch into the arm
@@ -362,7 +387,7 @@ def _transept(p):
     gable = [(X_TW, WALL_TOP), (X_TE, WALL_TOP), ((X_TW + X_TE) / 2, RIDGE - 0.15)]
     p.add(extrude(gable, "y", Y_T, Y_T + WALL, STONE), collide=False)
     mid = (X_TW + X_TE) / 2
-    roof = kit.gable_roof(7.9, Y_T + WALL, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE)
+    roof = gable_roof(8.8, Y_T + WALL, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE)
     p.add(place(roof, 90, (mid, 0, 0)), collide=False)
     p.add(gallery_relief(X_TW, X_TE, Y_T + WALL, WALL_TOP - 3.2), collide=False)
     p.add(side_relief(X_TW, X_TE, Y_T + WALL, 0.0, WALL_TOP - 3.2, WALL_TOP - 3.25, 6.33), collide=False)
@@ -430,7 +455,7 @@ def _middle(c):
     _wall(p, 2 * HALF, NAVE_Z, WALL_TOP, WALL, ops, 90, (X_NAVE, -HALF))
     span = X_NAVE - 2 * WALL
     for z0, rise in ((NAVE_Z + 8.0, 5.0), (SPRING, 7.0)):
-        p.add(translate(kit.cross_vault(2 * HALF, span, rise, "round", STONE, n=16)[0], WALL, 0, z0), collide=False)
+        p.add(translate(groin_vault(2 * HALF, span, rise, "round", STONE, n=16), WALL, 0, z0), collide=False)
     p.add(kit.box(WALL, X_NAVE - WALL, -HALF, HALF, 20.2, 20.6, FLAG), collide=False)
     relief, cols = rr.portal(DOOR_W, DOOR_H, 0.0, PIER)
     for m in relief:
@@ -445,13 +470,13 @@ def _middle(c):
 
     # main vaults, transverse arches
     for k in range(6):
-        v = translate(kit.cross_vault(2 * HALF, 2 * BAY, CROWN - SPRING, "round", STONE, n=20)[0], X_NAVE + 2 * k * BAY, 0, SPRING)
+        v = translate(groin_vault(2 * HALF, 2 * BAY, CROWN - SPRING, "round", STONE, n=20), X_NAVE + 2 * k * BAY, 0, SPRING)
         v.tag = "nave-vault"
         p.add(v, collide=False)
         if k:
             for m in arch_band(2 * HALF + 0.08, CROWN - SPRING + 0.04, 1.2, 0.6, n=26):
                 p.add(translate(m, X_NAVE + 2 * k * BAY - 0.6, 0, SPRING), collide=False)
-    p.add(translate(kit.cross_vault(2 * HALF, X_APSE - X_CHOIR - 2.0, CROWN - SPRING, "round", STONE, n=20)[0], X_CHOIR + 2.0, 0, SPRING), collide=False)
+    p.add(translate(groin_vault(2 * HALF, X_APSE - X_CHOIR - 2.0, CROWN - SPRING, "round", STONE, n=20), X_CHOIR + 2.0, 0, SPRING), collide=False)
     # crossing: arches to nave and choir, squinches, drum, dome
     for x in (X_CROSS, X_CHOIR + 2.0):
         m, _ = placed_wall(2 * HALF, WALL_TOP - SPRING + 0.9, 2.0, [Opening(0.6, 12.8, 0, 0.9, "round")], STONE, 90, (x, -HALF, SPRING - 0.9))
@@ -465,8 +490,8 @@ def _middle(c):
     for x0, x1 in ((0.0, WALL), (X_APSE - 2.0, X_APSE)):
         p.add(extrude([(-Y_W, WALL_TOP), (Y_W, WALL_TOP), (0.0, RIDGE - 0.15)], "x", x0, x1, STONE), collide=False)
     mid = (X_CROSS + X_CHOIR) / 2
-    p.add(kit.gable_roof(0.0, mid - 7.9, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE), collide=False)
-    p.add(kit.gable_roof(mid + 7.9, X_APSE, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE), collide=False)
+    p.add(gable_roof(0.0, mid - 8.8, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE), collide=False)
+    p.add(gable_roof(mid + 8.8, X_APSE, -Y_W, Y_W, EAVE, RIDGE, 0.4, TILE), collide=False)
 
     # crypt: under the crossing, the wall to the choir crypt, the choir crypt, the wall to its apse
     crypt_hall(p, X_CROSS + PODIUM, X_CHOIR, 3, -7.5, 7.5, 3)
@@ -478,7 +503,7 @@ def _middle(c):
         m, fps = placed_wall(2 * half, OVER, t, doors, STONE, 90, (x, -half, 0.0))
         p.add(m, collide=False)
         p.colliders.extend((*f, OVER) for f in fps)
-    v = kit.apse_vault(HALF, abbey.APSE_FACETS, C_RISE, "round", PLASTER, n=8, thickness=0.28)[0]
+    v = underside(kit.apse_vault(HALF, abbey.APSE_FACETS, C_RISE, "round", PLASTER, n=8, thickness=0.28)[0])
     p.add(translate(v, X_APSE, 0, C_SPRING), collide=False)
     p.add(kit.box(X_CROSS, X_CHOIR, -Y_T, Y_T, -0.3, 0.02, FLAG), collide=False)
     p.add(kit.box(X_CHOIR, X_APSE + 7.0, -HALF, HALF, -0.3, 0.02, FLAG), collide=False)
@@ -494,7 +519,8 @@ def _middle(c):
 def crossing_tower(p):
     mid = (X_CROSS + X_CHOIR) / 2
     a, t, z0, z1 = 6.6, 1.6, 35.95, 51.0  # drum: inner apothem, wall, foot, top
-    for z, zt, reach in ((33.6, 34.9, 12.4), (34.8, 36.1, 10.8), (36.0, 37.2, a * math.sqrt(2))):  # corbelled squinches
+    for z, zt, reach in ((33.6, 34.9, 12.4), (34.8, 36.1, 10.8), (36.0, 42.7, a * math.sqrt(2))):  # corbelled squinches; the
+            # last also makes the square foot of the tower that the four roofs run against
         for sx in (-1, 1):
             for sy in (-1, 1):
                 tri = [(mid + sx * 9.2, sy * 9.2), (mid + sx * (reach - 9.2), sy * 9.2), (mid + sx * 9.2, sy * (reach - 9.2))]
@@ -632,7 +658,7 @@ def interiors():
            ((X_NAVE, -Y_AI, z), (X_TW, Y_AI, AISLE_CROWN)),
            ((X_TW, -Y_AI, 0.0), (X_CROSS, Y_AI, 14.2)),
            ((X_CROSS, -Y_T, 0.0), (X_CHOIR, Y_T, CROWN)),
-           ((X_CROSS - 1.9, -9.2, 33.6), (X_CHOIR + 1.9, 9.2, 37.0)), ((X_CROSS + 0.4, -6.6, CROWN), (X_CHOIR - 0.4, 6.6, 54.0)),
+           ((X_CROSS - 1.9, -9.2, 33.6), (X_CHOIR + 1.9, 9.1, 36.0)), ((X_CROSS + 0.4, -6.6, CROWN), (X_CHOIR - 0.4, 6.6, 54.0)),
            ((X_CHOIR, -HALF, 0.0), (X_APSE - 0.1, HALF, CROWN))]
     top = CHOIR_Z + abbey.APSE_CROWN * SCALE
     return out + [((X_APSE + 0.1, -HALF, 0.0), (X_APSE + 3.5, HALF, top)), ((X_APSE + 0.1, -5.5, 0.0), (X_APSE + HALF, 5.5, top))]
@@ -641,6 +667,20 @@ def interiors():
 # --- baked light: sharp near the eye, coarser where nobody comes close ---
 NEAR = 8.0  # m above the floor
 DENSITY = {"outside": 10.0, "high": 12.0, "near": 18.0, "crypt": 18.0}
+
+
+def seen_from():
+    """Open air inside, below the springing of every vault (Church.seen_from)."""
+    north = [((X_NAVE, Y_W, NAVE_Z), (X_TW, Y_AI, AISLE_SPRING)), ((X_TW, Y_W, 0.0), (X_CROSS, Y_AI, 10.0)),
+             ((X_CROSS, Y_W, CHOIR_Z), (X_CHOIR, Y_T, SPRING)), ((X_CROSS + PODIUM, 9.0, 0.0), (X_CHOIR, Y_T, C_SPRING))]
+    mid = (X_CROSS + X_CHOIR) / 2
+    top = CHOIR_Z + abbey.APSE_SPRING * SCALE
+    return north + [((x0, -y1, z0), (x1, -y0, z1)) for (x0, y0, z0), (x1, y1, z1) in north] + [
+        ((WALL, -HALF, NAVE_Z), (X_NAVE - WALL, HALF, NAVE_Z + 8.0)), ((WALL, -HALF, 20.6), (X_NAVE - WALL, HALF, SPRING)),
+        ((X_NAVE, -HALF, NAVE_Z), (X_CROSS, HALF, SPRING)), ((X_CROSS, -HALF, CHOIR_Z), (X_APSE, HALF, SPRING)),
+        ((mid - 4.5, -4.5, SPRING), (mid + 4.5, 4.5, 49.0)), ((X_APSE, -4.5, CHOIR_Z), (X_APSE + 5.0, 4.5, top)),
+        ((X_CROSS + PODIUM, -7.5, 0.0), (X_CHOIR, 7.5, C_SPRING)), ((X_CHOIR + 1.5, -HALF, 0.0), (X_APSE - 1.0, HALF, C_SPRING)),
+        ((X_APSE, -4.5, 0.0), (X_APSE + 5.0, 4.5, C_SPRING))]
 
 
 def light_zone(p, n):
@@ -672,6 +712,7 @@ def compose():
     c.artwork = {abbey.APSE_PAINT: abbey.APSE_PAINT_IMAGE, rp.MATERIAL: rp.IMAGE, abbey.ra.MATERIAL: abbey.ra.IMAGE,
                  abbey.ROOD.MATERIAL: abbey.ROOD.IMAGE}
     c.interiors = interiors()
+    c.seen_from = seen_from()
     c.light_zone, c.light_density, c.light_quality = light_zone, DENSITY, 80
     x = X_CROSS + 0.1
     c.rooms = [("crypt", [((X_CROSS, -Y_T, 0.0), (X_CHOIR, Y_T, OVER)), ((X_CHOIR, -HALF, 0.0), (X_APSE + HALF, HALF, OVER))],
