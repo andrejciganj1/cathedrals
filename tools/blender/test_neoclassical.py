@@ -141,6 +141,33 @@ class NeoclassicalTest(unittest.TestCase):
                     if x > 10.6 and x < N.CX + 12:
                         self.assertLess(math.hypot(x - N.CX, y), N.R + 1.2, (x, y, z))
 
+    def test_stair_passage(self):
+        """Over the gallery door the passage is painted up to its ceiling and the drum above the block's roof is
+        stone; the passage ends beside the door, with no dark corner behind it (2026-12-28)."""
+        seen = set()
+        for m in self.c.meshes:
+            if m.material in (N.STONE, N.WALL):
+                for i, (x, y, z) in enumerate(_centres(m)):
+                    n = geom.face_normal(m, i)
+                    r = math.hypot(x - N.CX, y)
+                    if abs(r - N.RO) < 0.02 and abs(n[2]) < 0.01 and x < 9 and N.PASS_Y < abs(y) < 9 and z > N.GAL + 2.3:
+                        self.assertEqual(m.material, N.WALL if z < N.PASS_TOP else N.STONE, (x, y, z))
+                        seen.add(m.material)
+        self.assertEqual(seen, {N.STONE, N.WALL})
+        gal = {p for p in self.walk.points_in(N.ST_X[1] + 0.35, 9.0, -N.IN, N.IN) if any(abs(f - N.GAL) < 0.1 for f in self.walk.floors(*p))}
+        for s in (1, -1):
+            self.assertTrue(any(s * y > 7.5 for _, y in gal))
+        self.assertFalse([p for p in gal if abs(p[1]) < N.PASS_Y and p[0] < 7.0])
+        # nothing invisible stands in the gallery doors, and the gallery beside them is indoors for the exposure
+        for a in N.AMB_DOORS:
+            for k in range(8):
+                x, y = N.pol(N.R + 0.05 + k * 0.2, a)
+                self.assertFalse([b for b in self.c.colliders if b[0] - 0.3 < x < b[1] + 0.3 and b[2] - 0.3 < y < b[3] + 0.3
+                                  and (len(b) < 5 or b[4] > N.GAL + 0.3) and (len(b) < 6 or b[5] < N.GAL + 1.7)], (a, x, y))
+        for s in (1, -1):
+            p = (9.8, s * 6.4, N.GAL + 1.65)
+            self.assertTrue(any(all(lo[k] <= p[k] <= hi[k] for k in range(3)) for lo, hi in self.c.interiors), p)
+
     def test_altarpieces(self):
         canv = [m for m in self.c.meshes if m.material == N.CANVAS]
         self.assertEqual({m.tag for m in canv}, set(N.AP.TAGS.values()))

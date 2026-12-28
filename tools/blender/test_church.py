@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import geom  # noqa: E402
 import kit  # noqa: E402
-from church import (Church, Window, extrude, half_lathe, interior_split, manifest,  # noqa: E402
+from church import (Church, Window, cut, extrude, half_lathe, interior_split, manifest,  # noqa: E402
                     mirror_window, opening_window, placed_wall)
 from kit import Opening  # noqa: E402
 from reach import STEP_UP, flood, reachable  # noqa: E402
@@ -136,6 +136,30 @@ class InteriorSplitTest(unittest.TestCase):
         self.assertEqual(len(out[0].faces), 6)
         out = interior_split([inside], box, {"stone": "plaster"}, tol=0.01)
         self.assertEqual([p.material for p in out], ["stone"])
+
+
+class CutTest(unittest.TestCase):
+    def test_a_wall_divided_twice_stays_closed(self):
+        """Every face lies on one side of the plane, edges still match, area, volume and uvs are kept."""
+        raw = kit.wall(6.0, 4.0, 0.5, [Opening(2.0, 1.5, 0.0, 2.0, "round")], "stone")
+        for m in (raw, geom.box_uv(raw, 2.0)):
+            c = cut(cut(m, 0, 2.6), 2, 2.4)
+            self.assertGreater(len(c.faces), len(m.faces))
+            for axis, at in ((0, 2.6), (2, 2.4)):
+                for f in c.faces:
+                    vals = [c.verts[k][axis] - at for k in f]
+                    self.assertFalse(min(vals) < -1e-6 and max(vals) > 1e-6)
+            edges = Counter((f[k], f[(k + 1) % len(f)]) for f in c.faces for k in range(len(f)))
+            self.assertTrue(all(n == 1 and edges[(b, a)] == 1 for (a, b), n in list(edges.items())))
+            self.assertAlmostEqual(geom.area(c), geom.area(m))
+            self.assertAlmostEqual(geom.signed_volume(c), geom.signed_volume(m))
+            self.assertEqual(geom.mesh_problems(c), [])
+            if m.uvs is not None:
+                want = geom.box_uv(cut(cut(raw, 0, 2.6), 2, 2.4), 2.0)
+                for a, b in zip(c.uvs, want.uvs):
+                    for p, q in zip(a, b):
+                        self.assertAlmostEqual(p[0], q[0])
+                        self.assertAlmostEqual(p[1], q[1])
 
 
 class HelperTest(unittest.TestCase):
