@@ -830,13 +830,13 @@ def _kliros(c):
     ya, yb = KLIROS_Y
     t, zt = 0.07, KLIROS_TOP
     for s in (1, -1):
-        parts = [kit.box(x0 - 0.05, x1, ya, yb, 0.0, KLIROS_FLOOR, WOOD)]
+        parts = [kit.box(x0 - 0.05, x1, ya, yb, -0.05, KLIROS_FLOOR, WOOD)]
         rails = [((x0 - 0.05, x1), (ya - 0.01, ya + t)), ((x1 - t, x1 + 0.01), (ya + 0.002, yb - 0.002)), ((x0 - 0.05, x0 + 0.62), (yb - t, yb + 0.01))]
         for (xa, xb), (y0, y1) in rails:                          # a panelled parapet: field, foot and hand rail
             parts.append(kit.box(xa, xb, y0, y1, 0.05, zt - 0.03, WOOD))
-            parts.append(kit.box(xa, xb + 0.03, y0 - 0.03, y1 + 0.03, zt - 0.05, zt + 0.03, WOOD))
+            parts.append(kit.box(xa - 0.02, xb + 0.03, y0 - 0.025, y1 + 0.025, zt - 0.05, zt + 0.03, WOOD))
         for xp, yp in ((x1 - t / 2, ya + t / 2), (x1 - t / 2, yb - t / 2), (x0 + 0.60, yb - t / 2)):   # turned knobs on the posts
-            parts.append(kit.box(xp - 0.065, xp + 0.065, yp - 0.065, yp + 0.065, 0.0, zt + 0.08, WOOD))
+            parts.append(kit.box(xp - 0.072, xp + 0.072, yp - 0.072, yp + 0.072, -0.05, zt + 0.08, WOOD))
             parts.append(kit.lathe([(0.0, zt + 0.05), (0.035, zt + 0.07), (0.035, zt + 0.1), (0.075, zt + 0.17), (0.05, zt + 0.24), (0.0, zt + 0.28)], 10, WOOD,
                                    center=(xp, yp)))
         for k in range(3):                                        # raised fields on the side seen from the middle

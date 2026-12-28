@@ -1156,7 +1156,7 @@ def side_candlesticks(deg, org):
 
 
 def _side_altars(c):
-    """Eight plain altars along the aisles and a bell tower beside the choir (added-furnishings.md). Six side altars against the transept walls, each with its painting (altarpiece_layout.RENAISSANCE)."""
+    """Six side altars against the transept walls, each with its painting (altarpiece_layout.RENAISSANCE)."""
     for slot, (xw, yc, deg) in SIDE_ALTARS.items():
         org = (xw, yc, 0.0)
         frame, _ = _altar_frame(slot)
@@ -1195,7 +1195,7 @@ def _aisle_altars(c):
             for m, p in side_candlesticks(deg, org):
                 c.add(m, collide=False)
                 c.lamps.append(p)
-            c.add(place(furnish.altar_cross(0.6), deg, (x, s * (Y_AISLE - 0.19), SIDE_MENSA)), collide=False)
+            c.add(place(furnish.altar_cross(0.6), deg, (x, s * (Y_AISLE - 0.19), SIDE_MENSA - 0.03)), collide=False)
             for x0, x1, y0, _, top in fps:
                 c.colliders.append((x + x0, x + x1, *sorted((org[1] + s * y0, s * Y_AISLE)), top))
 

@@ -723,7 +723,7 @@ FRONT_FIGURES = (
 
 
 def _front_figures(c):
-    """Carved figures on the front (added-furnishings.md F8 to F12): four scans of 17th-century church sculpture, each on a
+    """Carved figures on the front (added-furnishings.md F8 to F12): four scans of Baroque church sculpture, each on a
     console in a stone frame with an arched field and a small pediment. The grouping is ours."""
     e = EMBED
     for name, y, xf, z, height in FRONT_FIGURES:

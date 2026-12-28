@@ -70,7 +70,7 @@ export const TEXT = {
     musicConverted: "For the web, the recordings were trimmed, matched in loudness and converted to mono AAC (m4a).",
     assetCredit: "Images, scans and models",
     assetChanged: "For the game they were cropped, resized or baked into the textures of the church.",
-    assetShareAlike: "What is made from the works under CC BY-SA is shared under the same licence.",
+    assetShareAlike: "What is made from the works under CC BY-SA or CC BY-NC-SA is shared under the same licence.",
     churchLoadFailed: "A church could not be loaded. Without a connection, only periods you have already visited on this device can open.",
     close: "E or Esc  Close",
     score: "Quiz {correct}/{total}",

@@ -16,7 +16,7 @@ church goes stale when a figure changes.
         a scan from SMK Open (Statens Museum for Kunst, api.smk.dk): records it, downloads the
         decimated scan SMK offers ("_small.stl", else the smallest file) and derives it;
         <up> and <front> are axes of the scan ("+y", "-x", ...)
-  python3 -I tools/sculpture.py fetch-zenodo <name> <record> <file suffix> <up> <front> <height m|w<width m>> <tris> <period> <title> <date>
+  python3 -I tools/sculpture.py fetch-zenodo <name> <record> <file suffix> <up> <front> <height m|w<width m>> <tris> <period> <title> <date> <note>
         a scan from Zenodo (zenodo.org): the record's glb whose name ends in <file suffix>, under the record's
         licence (one of tools/cc0.py's); a licence that asks for a credit gets it from <title> and the record's
         authors, in the period that uses the figure (`cc0.py credits` afterwards)
@@ -127,7 +127,7 @@ def fetch_smk(name, number, up, front, size, tris, lock):
     derive([name], lock)
 
 
-def fetch_zenodo(name, record, suffix, up, front, size, tris, period, title, date, lock):
+def fetch_zenodo(name, record, suffix, up, front, size, tris, period, title, date, note, lock):
     rec = json.loads(_get(f"https://zenodo.org/api/records/{int(record)}"))
     meta = rec["metadata"]
     lic = (meta.get("license") or {}).get("id", "").upper()
@@ -145,7 +145,7 @@ def fetch_zenodo(name, record, suffix, up, front, size, tris, period, title, dat
     pose = {"up": up, "front": front, "tris": int(tris)}
     pose["widthM" if size.startswith("w") else "heightM"] = float(size.lstrip("w"))
     lock["assets"][name] = {
-        "source": "Zenodo (3DBigDataSpace), Scan the World",
+        "source": "Zenodo, " + ", ".join(c["name"].replace("-", " ") for c in meta["creators"]),
         "page": f"https://zenodo.org/records/{int(record)}",
         "licence": lic,
         "rights": cc0.LICENCES[lic][1],
@@ -155,7 +155,7 @@ def fetch_zenodo(name, record, suffix, up, front, size, tris, period, title, dat
         "work_date": date,
         "used_by": [period],
         "downloaded": datetime.date.today().isoformat(),
-        "work": {"title": meta["title"], "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md"},
+        "work": {"title": meta["title"], "note": note},
         "originals": {"scan": {"url": url, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "file": file}},
         "pose": pose,
     }
@@ -232,7 +232,7 @@ def main(argv):
     if len(argv) == 7 and argv[0] == "fetch-smk":
         fetch_smk(*argv[1:], load_lock())
         return 0
-    if len(argv) == 11 and argv[0] == "fetch-zenodo":
+    if len(argv) == 12 and argv[0] == "fetch-zenodo":
         fetch_zenodo(*argv[1:], load_lock())
         return 0
     if argv == ["stone"]:

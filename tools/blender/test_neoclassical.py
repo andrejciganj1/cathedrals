@@ -70,13 +70,13 @@ class NeoclassicalTest(unittest.TestCase):
 
     def test_stations_pulpit_belfry(self):
         """Seven stations a side, the first on the north by the altar; one climbs the pulpit; the belfry stands on the
-        chancel, clear of the round room's wall."""
+        chancel, clear of the round room's top cornice."""
         self.assertEqual(len(N.STATION_ANGLES), 14)
         self.assertEqual([360 - a for a in reversed(N.STATION_ANGLES)], list(N.STATION_ANGLES))
         self.assertLess(N.STATION_ANGLES[0], 45)
         self.assertTrue(any(abs(f - N.FL - 1.65) < 1e-6 for f in self.walk.floors(*N.PULPIT_C)))
-        self.assertGreater(N.BELFRY_X - N.BELFRY_HALF, N.CX + N.RO)
-        self.assertLess(N.BELFRY_X + N.BELFRY_HALF, N.AX)
+        self.assertGreater(N.BELFRY_X - N.BELFRY_HALF - 0.1, N.CX + N.RO + 0.62)
+        self.assertLess(N.BELFRY_X + N.BELFRY_HALF + 0.1, N.AX)
 
     def test_walk_gallery(self):
         """Both stairs lead to the gallery, and it can be walked from end to end."""

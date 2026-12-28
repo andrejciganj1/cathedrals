@@ -1017,13 +1017,15 @@ def _pulpit(c):
     """A wooden pulpit with its sounding board (F4), backed by a column of the ring, its steps to the west."""
     px, py = PULPIT_C
     stone, wood, cols = furnish.pulpit(px, py, height=1.65, radius=1.05, stone=WOOD, wood=WOOD)
+    # its foot and steps reach 5 cm into the floor
+    stone, wood = (Mesh([(x, y, -E if abs(z) < 1e-6 else z) for x, y, z in m.verts], m.faces, m.material) for m in (stone, wood))
     for m in (stone, wood):                                       # built facing +y with its steps to +x: turned half round
         c.add(_tag(place(translate(m, -px, -py, 0.0), 180, (px, py, FL)), None), collide=False)
     for x0, x1, y0, y1, *z in cols:
         c.colliders.append((2 * px - x1, 2 * px - x0, 2 * py - y1, 2 * py - y0, *(v + FL for v in z)))
 
 
-BELFRY_X, BELFRY_HALF = AX - 1.6, 1.25
+BELFRY_X, BELFRY_HALF = AX - 1.3, 1.1  # between the round room's top cornice and the apse
 
 
 def _belfry(c):

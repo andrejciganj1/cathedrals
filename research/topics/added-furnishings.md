@@ -48,6 +48,7 @@ Sources for parts added to five churches on 2026-12-28: a bell tower beside the 
 - F9: the photo agency dates the gift to 1714, after the sculptor's death; the year is left out. The anchor beside the figure belongs to the later change into Hope.
 - F10: the attribution is the museum's cautious one; the museum also thinks of St Florian.
 - F11 and F12 rest on the pages of the scanning project, not on the museums' own catalogues, which should be opened.
+- The Humility of F11 is a small terracotta (50 cm); on the front it is shown 2.0 m high in stone. That enlargement is the game's choice.
 - The figures of F9 to F12 come from four places; together on one front they are the game's choice.
 - F15 and F16: the sizes of the singers' places are not given.
 - The pages were read through a tool that returns extracts; a second model should check them.
