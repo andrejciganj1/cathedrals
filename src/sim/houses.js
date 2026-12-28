@@ -8,6 +8,8 @@
 // is a guess stands in research/topics/houses-and-surroundings.md (fact ids below as H#F...). Colours
 // are sRGB hex.
 
+import { TUNING } from "../tuning.js";
+
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -366,6 +368,44 @@ const RECIPES = {
       strings: b.stone ? [gh, ...(n > 1 ? [gh + up] : [])] : [], stringColor: dressed.color,
       cornice: b.stone ? { h: 0.2, out: 0.14, color: dressed.color } : null,
       roof: { kind: "gable", finish: "tile_town", tint: TOWN_ROOFS[(i * 5 + (i >> 1)) % TOWN_ROOFS.length], over: 0.4, along: b.rot ? "z" : "x" }, hatch: { color: wood },
+    };
+  },
+  // The canons' houses beside a Gothic cathedral, two storeys of dressed stone (H#F66, F67; stone as at F35 and
+  // F42). kind "hall": the great house, tall twin windows lighting its hall upstairs; "house"; "stable": a
+  // lower rubble range with cart doors and a hay door.
+  canon(b, r, i) {
+    const dressed = { w: 0.2, color: 0xcdc2a8 }, wood = 0x6a5139, stable = b.kind === "stable", hall = b.kind === "hall";
+    const gh = stable ? b.h * 0.6 : b.h * 0.45, up = b.h - gh;
+    const ground = (c) => {
+      if (stable) return c.side === "front" ? (c.k % 2 ? door(1.1, 1.7, { head: "arch", color: wood, frame: dressed }) : door(2.2, 1.8, { head: "segment", color: wood, frame: dressed })) : null;
+      if (c.side === "front" && c.mid) return door(1.5, 1.75, { head: "arch", color: wood, frame: { w: 0.3, color: dressed.color } });
+      return c.side === "front" ? win(0.9, 0.95, 1.35, { fill: "barred", frame: dressed }) : r() < 0.4 ? win(0.4, 0.8, 1.6, { fill: "barred", frame: { w: 0.14, color: dressed.color } }) : null;
+    };
+    const upper = (c) => {
+      if (stable) return c.side === "front" && c.k % 2 === 0 ? win(0.8, 0.8, 0.6, { fill: "shut", color: wood, frame: { w: 0.14, color: dressed.color } }) : null;
+      if (c.side === "back" && c.k % 2) return null;
+      return win(hall ? 1.75 : 1.4, up - (hall ? 2.5 : 2.4), 0.8, { head: "arch", fill: "bifora", frame: dressed });
+    };
+    return {
+      finish: stable ? "rubble" : "ashlar", tint: hall ? 0xf4ead6 : 0xeadfc8, plinth: { h: 0.5, out: 0.1, color: 0xb3a88f },
+      storeys: [{ h: gh, bay: 3.2, opening: ground }, { h: up, bay: hall ? 3.8 : 3.4, opening: upper }],
+      strings: stable ? [] : [gh], stringColor: dressed.color, cornice: { h: 0.2, out: 0.14, color: dressed.color },
+      chimneys: stable ? 0 : 2, sideChimneys: false, hatch: { color: dressed.color },
+      roof: { kind: "gable", finish: "tile_town", tint: [0xb08a78, 0xa08069, 0x8f867a][i % 3], over: 0.35 },
+    };
+  },
+  // The canons' house round the Renaissance cloister: plain pale plaster, doors and small windows in grey
+  // stone frames to each room below and above (the frames after H#F70; the rest is a guess).
+  canonica(b, r) {
+    const frame = { w: 0.18, color: PIETRA }, wood = 0x6a5a48, C = TUNING.surroundings.canonsCloister, gh = C.floor;
+    const small = (sill) => win(0.8, 1.15, sill, { frame, ...(r() < 0.3 ? { fill: "shut", color: wood } : {}) });
+    return {
+      finish: "plaster", tint: 0xf3ead6, plinth: { h: 0.35, out: 0.06, color: PIETRA },
+      storeys: [
+        { h: gh, bay: 3.2, opening: (c) => (c.side === "front" ? (c.k % 2 ? door(1.1, 2.3, { color: wood, frame }) : small(1.6)) : r() < 0.6 ? win(0.7, 0.8, 2.2, { fill: "barred", frame }) : null) },
+        { h: b.h - gh, bay: 3.2, opening: (c) => (c.side === "front" && c.k % 2 ? door(1, 2.05, { color: wood, frame }) : small(1.15)) },
+      ],
+      cornice: { h: 0.3, out: 0.3, color: PIETRA, steps: 2 }, chimneys: 2, roof: { kind: "hip", finish: "tile", over: 0.6 },
     };
   },
   // Post-war housing: plain blocks of flats, storeys of equal height with wide windows and rows of

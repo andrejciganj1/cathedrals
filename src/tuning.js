@@ -283,6 +283,10 @@ export const TUNING = {
     columnRadius: 0.2,
     colonnetteRadius: 0.16,
     cloisterParapet: { height: 1.0, thickness: 0.5 },
+    // the Renaissance canons' cloister: walk: its width; wall, parapet: the low wall's thickness and height;
+    // span: a bay; spring: where the arches start; floor, eaves: of the upper loggia, above the ground;
+    // rangeH: the houses round it; door: the way in
+    canonsCloister: { walk: 3.3, wall: 0.5, parapet: 0.7, columnRadius: 0.17, arch: 0.42, span: 2.9, spring: 3.05, floor: 5.0, eaves: 8.0, rangeH: 9.4, door: { w: 2.4, h: 2.7 } },
     cloisterArch: { span: 2.15, spring: 2.3, outerSpring: 3.2, eaves: 3.5, thickness: 0.36 },
   },
   // Grass (sim/grass.js, world/grass.js): five-bladed tufts on the open ground. half, cell: the

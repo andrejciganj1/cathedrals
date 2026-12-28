@@ -8,7 +8,7 @@ import { materialColor, uniform, uv, vec4 } from "three/tsl";
 import { applySkyLight } from "./ground.js";
 import { roofFactor, wallFactor } from "./ageing.js";
 import { headRise, housePlan } from "../sim/houses.js";
-import { buildApse, buildCloister, buildGate, buildPiece, buildTower } from "./precinct.js";
+import { buildApse, buildCloister, buildGate, buildLoggia, buildPiece, buildTower } from "./precinct.js";
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -844,7 +844,7 @@ function buildHouse(kit, b, i, lit) {
 }
 
 // Precinct walls: which finish a wall style of sim/surroundings.js has.
-const WALLS = { brick: ["brick", 0xffffff], stone: ["ashlar", 0xece2cc], rubble: ["rubble", 0xf0e6d4], kremlin: ["limewash", 0xf7f3ea], concrete: ["plain", 0xaaa79f] };
+const WALLS = { brick: ["brick", 0xffffff], stone: ["ashlar", 0xece2cc], rubble: ["rubble", 0xf0e6d4], kremlin: ["limewash", 0xf7f3ea], concrete: ["plain", 0xaaa79f], canons: ["plaster", 0xf3ead6] };
 
 // spec: the period's surroundings (buildings, walls, towers, gates, pieces); glow: the radiance of a
 // lit window at night, null by day; isLit(i): whether anyone is awake in house i.
@@ -855,7 +855,7 @@ export function createHouses(group, spec, { glow = null, isLit = () => false } =
     buildHouse(kit, b, i, !!glow && isLit(i));
   }
   for (const w of spec.walls) {
-    if (w.style === "cloister") { buildCloister(kit, w); continue; }
+    if (w.style === "cloister") { (w.storeys ? buildLoggia : buildCloister)(kit, w); continue; }
     const [finish, tint] = WALLS[w.style];
     kit.box(finish, w.x0, w.x1, 0, w.h, w.z0, w.z1, tint);
     kit.box("tile_flat", w.x0 - 0.12, w.x1 + 0.12, w.h, w.h + 0.2, w.z0 - 0.12, w.z1 + 0.12, 0xffffff); // coping

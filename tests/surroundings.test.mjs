@@ -23,7 +23,8 @@ test("every period produces deterministic surroundings with buildings, trees, hi
     assert.ok(a.hills.length >= 12, `${p.id} hills`);
     const columns = a.buildings.reduce((n, b) => n + (b.columns?.length ?? 0), 0);
     // A cloister walk collides as its parapet (counted with the walls) plus its colonnettes
-    const cloister = a.walls.reduce((n, w) => n + (w.parapet ? w.columns.length : 0), 0);
+    // (the Renaissance one has its low wall in two stretches, with the way into the garth between them)
+    const cloister = a.walls.reduce((n, w) => n + (w.parapet ? w.columns.length : w.low ? w.low.length - 1 + w.columns.length : 0), 0);
     assert.equal(a.colliders.length, a.buildings.length + columns + a.walls.length + cloister + (a.props?.length ?? 0) + a.trees.length + a.solids.length);
   }
 });
@@ -130,10 +131,12 @@ test("towers, gates, apses and yard pieces are solid, and each gate's passage is
     const apses = s.buildings.filter((b) => b.apse).length;
     assert.equal(s.solids.length, (s.towers?.length ?? 0) + 2 * (s.gates?.length ?? 0) + 2 * apses + (s.pieces?.length ?? 0), p.id);
     for (const g of s.gates ?? []) {
-      const q = moveCircle({ x: g.x0 - 3, z: 0 }, { x: g.x1 - g.x0 + 6, z: 0 }, TUNING.player.radius, s.colliders, 0, TUNING.player.stepUp);
-      assert.ok(Math.abs(q.x - g.x1 - 3) < 1e-6, `${p.id}: the gate stops the player at ${q.x}`);
+      // through the passage: along x, or along z for a turned gate
+      const [lo, hi, side, along] = g.turned ? [g.z0, g.z1, "x", "z"] : [g.x0, g.x1, "z", "x"], mid = (g[`${side}0`] + g[`${side}1`]) / 2;
+      const q = moveCircle({ [along]: lo - 3, [side]: mid }, { [along]: hi - lo + 6, [side]: 0 }, TUNING.player.radius, s.colliders, 0, TUNING.player.stepUp);
+      assert.ok(Math.abs(q[along] - hi - 3) < 1e-6, `${p.id}: the gate stops the player at ${q[along]}`);
       // and no way round it: the walls reach the gatehouse
-      for (const z of [g.z0, g.z1]) assert.ok(s.walls.some((w) => w.x0 < g.x1 && w.x1 > g.x0 && w.z0 <= z && w.z1 >= z), `${p.id}: a gap beside the gate at ${z}`);
+      for (const v of [g[`${side}0`], g[`${side}1`]]) assert.ok(s.walls.some((w) => w[`${along}0`] < hi && w[`${along}1`] > lo && w[`${side}0`] <= v + 1e-6 && w[`${side}1`] >= v - 1e-6), `${p.id}: a gap beside the gate at ${v}`);
     }
     for (const q of s.pieces ?? []) for (const b of s.buildings) {
       assert.equal(overlaps({ x0: q.x0 + 0.01, x1: q.x1 - 0.01, z0: q.z0 + 0.01, z1: q.z1 - 0.01 }, b), false, `${p.id}: a ${q.kind} at ${q.x0.toFixed(1)}, ${q.z0.toFixed(1)} stands in a house`);
@@ -148,5 +151,38 @@ test("the cloister's arches spring from supports on both sides and stay under th
       const [c, d] = [a.supports[i - 1], a.supports[i]], span = Math.hypot(d.x - c.x, d.z - c.z);
       assert.ok(span > 1.6 && span < 2.6 && a.spring + (span - 0.36) / 2 < a.top, `span ${span}`);
     }
+  }
+});
+
+test("the canons' close of the Gothic town is shut but for its gate, and holds three houses round a court", () => {
+  const { s } = load(PERIODS.find((q) => q.id === "gothic")), r = TUNING.player.radius, step = TUNING.player.stepUp;
+  const canon = s.buildings.filter((b) => b.style === "canon"), court = s.paved[0];
+  assert.deepEqual(canon.map((b) => b.kind).sort(), ["hall", "house", "stable"]);
+  // from the court, straight out in every direction but the gate's, something stops the player
+  const cx = (court.x0 + court.x1) / 2, cz = court.z0 + 4;
+  for (const [x, z] of [[cx - 40, cz], [cx + 40, cz], [cx, cz + 40]]) {
+    const q = moveCircle({ x: cx, z: cz }, { x: x - cx, z: z - cz }, r, s.colliders, 0, step);
+    assert.ok(Math.hypot(q.x - cx, q.z - cz) < 30, `left the close at ${q.x}, ${q.z}`);
+  }
+  for (const a of s.buildings) for (const b of canon) assert.ok(a === b || !overlaps(a, b), `a house at ${a.x}, ${a.z} stands in the close`);
+});
+
+test("the Renaissance canons' cloister: in by its doorway, round the walks and into the garth", () => {
+  const { s } = load(PERIODS.find((q) => q.id === "renaissance")), r = TUNING.player.radius;
+  const walks = s.walls.filter((w) => w.style === "cloister"), door = walks.find((w) => w.doorway).doorway;
+  assert.equal(walks.length, 4);
+  const [n, so, w, e] = walks, mid = (q, k) => (q[`${k}0`] + q[`${k}1`]) / 2;
+  let at = [door.x, door.z0 - 1.5];
+  for (const to of [[door.x, mid(n, "z")], [mid(w, "x"), mid(n, "z")], [mid(w, "x"), mid(so, "z")], [mid(e, "x"), mid(so, "z")], [mid(e, "x"), mid(n, "z")], [door.x, mid(n, "z")], [door.x, n.z1 + 2]]) {
+    const q = moveCircle({ x: at[0], z: at[1] }, { x: to[0] - at[0], z: to[1] - at[1] }, r, s.colliders, 0, TUNING.player.stepUp);
+    assert.ok(Math.hypot(q.x - to[0], q.z - to[1]) < 1e-6, `stopped at ${q.x}, ${q.z} on the way to ${to}`);
+    at = to;
+  }
+  // away from the opening the low wall keeps the player in the walk
+  const q = moveCircle({ x: door.x + 4.5, z: mid(n, "z") }, { x: 0, z: 5 }, r, s.colliders, 0, TUNING.player.stepUp);
+  assert.ok(q.z < n.z1, `through the low wall: ${q.z}`);
+  for (const k of walks) for (const a of k.arcades) for (let i = 1; i < a.supports.length; i++) {
+    const [c, d] = [a.supports[i - 1], a.supports[i]], span = Math.hypot(d.x - c.x, d.z - c.z);
+    assert.ok(a.spring + span / 2 - a.half < a.top - 0.2, `an arch of ${span} m breaks through the upper floor`);
   }
 });

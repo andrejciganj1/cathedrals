@@ -123,7 +123,12 @@ function solidsOf(spec) {
   };
   return [
     ...(spec.towers ?? []).map((t) => ({ ...towerBox(t), top: t.h })),
-    ...(spec.gates ?? []).flatMap((g) => [[g.z0, -g.open], [g.open, g.z1]].map(([z0, z1]) => ({ x0: g.x0, x1: g.x1, z0, z1, top: g.h }))),
+    ...(spec.gates ?? []).flatMap((g) => {
+      const c = g.turned ? (g.x0 + g.x1) / 2 : (g.z0 + g.z1) / 2; // the middle of the passage
+      return g.turned
+        ? [[g.x0, c - g.open], [c + g.open, g.x1]].map(([x0, x1]) => ({ x0, x1, z0: g.z0, z1: g.z1, top: g.h }))
+        : [[g.z0, c - g.open], [c + g.open, g.z1]].map(([z0, z1]) => ({ x0: g.x0, x1: g.x1, z0, z1, top: g.h }));
+    }),
     ...spec.buildings.filter((b) => b.apse).flatMap(apse),
     ...(spec.pieces ?? []).map(({ x0, x1, z0, z1, h }) => ({ x0, x1, z0, z1, top: h })),
   ];
@@ -207,9 +212,7 @@ function cloisterParts(w, garth, court, buildings) {
   }
   // The roof's eaves (low) and its upper edge (high), each from left to right as seen from the garth.
   const e = 0.15, G = { x0: garth.x0 + e, x1: garth.x1 - e, z0: garth.z0 + e, z1: garth.z1 - e };
-  const row = (q) => (alongX
-    ? (first ? [[q.x0, q.z0], [q.x1, q.z0]] : [[q.x1, q.z1], [q.x0, q.z1]])
-    : (first ? [[q.x0, q.z1], [q.x0, q.z0]] : [[q.x1, q.z0], [q.x1, q.z1]]));
+  const row = (q) => walkEdge(q, alongX, first);
   return {
     parapet: { ...parapet, h: ph }, columns, arcades,
     roof: { low: row(G), high: row(court), y0: arch.eaves, y1: w.h },
@@ -499,6 +502,35 @@ function romanesque(layout) {
   };
 }
 
+// The canons' close of the Gothic town, [x0, x1, z0, z1]: the houses of the cathedral's clergy round a paved
+// court with a stable range, behind a wall with a gate toward the cathedral. After the canons' houses at
+// 2 to 6, rue du Cloitre-Notre-Dame at Chartres (H#F66 to F68); the sizes, the stone walls and the place of
+// each range are ours, and Chartres walled its close only in 1327 (F68).
+const CLOSE = [15.4, 46, 28.2, 64];
+function canonsClose() {
+  const [x0, x1, , z1] = CLOSE, zw = 29.6, t = 0.7, gx = (x0 + x1) / 2;
+  const buildings = [], walls = [];
+  // the great house with its hall, at the far end of the court; a second house east; the stables west
+  addBuilding(buildings, { x: gx, z: z1 - 4.8, w: 23, d: 9.6, h: 8.4, roofH: 5.6, style: "canon", kind: "hall", front: 2 });
+  addBuilding(buildings, { x: x1 - 4.4, z: 42.5, w: 17, d: 8.8, h: 7.6, roofH: 5, style: "canon", kind: "house", rot: Math.PI / 2, front: 3 });
+  addBuilding(buildings, { x: x0 + 3.7, z: 42, w: 16, d: 7.4, h: 5.2, roofH: 4.2, style: "canon", kind: "stable", rot: Math.PI / 2, front: 1 });
+  const [hall, house, stable] = buildings, h = 3.2, half = 3.1;
+  addWall(walls, x0, gx - half, zw, zw + t, h, "stone");
+  addWall(walls, gx + half, x1, zw, zw + t, h, "stone");
+  for (const [a, b, r] of [[x0, x0 + t, stable], [x1 - t, x1, house]]) {
+    addWall(walls, a, b, zw + t, r.z0, h, "stone");
+    addWall(walls, a, b, r.z1, hall.z0 + t, h, "stone");
+  }
+  addWall(walls, x0 + t, hall.x0, hall.z0, hall.z0 + t, h, "stone");
+  addWall(walls, hall.x1, x1 - t, hall.z0, hall.z0 + t, h, "stone");
+  const gate = { x0: gx - half, x1: gx + half, z0: zw - 1.4, z1: zw + 2.6, turned: true, open: 1.7, spring: 2.1, h: 6.4, roofH: 3.4, style: "stone" };
+  // paved from wall to wall (the houses stand on it), and through the gate's passage
+  const court = { x0: x0 + t, x1: x1 - t, z0: zw + t, z1: hall.z0, paving: "rome" }, passage = { x0: gx - gate.open, x1: gx + gate.open, z0: gate.z0, z1: zw + t, paving: "rome" };
+  const wx = gx + 4, wz = 47;
+  const pieces = [{ kind: "well", x: wx, z: wz, r: 0.9, h: 0.86, x0: wx - 0.95, x1: wx + 0.95, z0: wz - 0.95, z1: wz + 0.95 }];
+  return { buildings, walls, gate, paved: [court, passage], pieces };
+}
+
 // Gothic: dense medieval cathedral town (Chartres / Reims) with an open parvis in front of the
 // sculpted west front, surrounded by steep-roofed half-timbered houses.
 function gothic(layout) {
@@ -556,10 +588,18 @@ function gothic(layout) {
     addBuilding(buildings, { x: 96 + rand() * 4, z, w: 9.5, d: 8.5, h: 7.5 + rand() * 3.5, roofH: 4.4, style: "timber", front: 3 });
   }
 
+  // The canons' close south of the cathedral takes the place of the houses that stood there
+  const close = canonsClose();
+  for (let i = buildings.length - 1; i >= 0; i--) if (overlapsBox(buildings[i].x0 - 1, buildings[i].x1 + 1, buildings[i].z0 - 1, buildings[i].z1 + 1, ...CLOSE)) buildings.splice(i, 1);
+
   // A few of the largest houses are built of stone throughout, with chimneys on the side walls, as at
   // Vitteaux (H#F42). How common chimneys were in the 13th century is not settled.
   const bySize = buildings.map((b, i) => [b.w * b.d, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   for (const [, i] of bySize.slice(0, 6)) buildings[i].stone = true;
+  buildings.push(...close.buildings);
+  walls.push(...close.walls);
+  for (let i = pieces.length - 1; i >= 0; i--) if (overlapsBox(pieces[i].x0, pieces[i].x1, pieces[i].z0, pieces[i].z1, ...CLOSE)) pieces.splice(i, 1);
+  pieces.push(...close.pieces);
 
   // Town wall with round towers (H#F37) and a gate where the road comes in
   const towers = [], gates = [];
@@ -568,8 +608,9 @@ function gothic(layout) {
     tower: { r: 4, sides: 14, h: 10, roofH: 5, out: 1 },
     gate: { half: 6.5, deep: 6, open: 2.8, spring: 2.8, h: 10, roofH: 4 },
   });
+  gates.push(close.gate);
 
-  const obstacles = [...buildings, ...walls, ...towers.map(towerBox), ...gates, ...pieces];
+  const obstacles = [...buildings, ...walls, ...towers.map(towerBox), ...gates, ...pieces, ...close.paved];
   const trees = scatterTrees({
     seed: 402, count: 65, rMin: 36, rMax: 210, kinds: ["oak", "lime"],
     keepOut, road: layout.road, obstacles, start: layout.start?.pos,
@@ -581,7 +622,7 @@ function gothic(layout) {
     roadTint: [0.22, 0.21, 0.19],
     fogColor: [0.65, 0.70, 0.76],
     fogDensity: 0.0012,
-    buildings, walls, towers, gates, pieces, trees,
+    buildings, walls, towers, gates, pieces, paved: close.paved, trees,
     hills: makeHills(403, 580, 880, 18, 20, 52),
     horizon: {
       seed: 403,
@@ -596,6 +637,63 @@ function gothic(layout) {
       },
     },
   };
+}
+
+// The canons' house of the Renaissance church, [x0, x1, z0, z1]: a square garth with a walk of arches on
+// columns and an open loggia over it, three plain ranges of rooms round it, and on the church's side a wall
+// with the way in. After San Lorenzo in Florence, about 1457 to 1461 (H#F69 to F71);
+// the plan, the sizes, the low wall and the rooms are ours.
+const CANONS = [4, 44.4, 24, 58];
+function canonsCloister() {
+  const [x0, x1, z0, z1] = CANONS, C = TUNING.surroundings.canonsCloister, d = 7, t = 0.6;
+  const court = { x0: x0 + d, x1: x1 - d, z0: z0 + t, z1: z1 - d };
+  const garth = { x0: court.x0 + C.walk, x1: court.x1 - C.walk, z0: court.z0 + C.walk, z1: court.z1 - C.walk };
+  const buildings = [], walls = [];
+  const range = (x, z, w, dd, more) => addBuilding(buildings, { x, z, w, d: dd, h: C.rangeH, roofH: 1.9, style: "canonica", ...more });
+  range((x0 + x1) / 2, z1 - d / 2, x1 - x0, d, { front: 2 });
+  range(x0 + d / 2, (z0 + z1 - d) / 2, z1 - d - z0, d, { rot: Math.PI / 2, front: 1 });
+  range(x1 - d / 2, (z0 + z1 - d) / 2, z1 - d - z0, d, { rot: Math.PI / 2, front: 3 });
+  // the wall toward the church, either side of its doorway (drawn over the opening by the north walk)
+  const mid = (court.x0 + court.x1) / 2, half = C.door.w / 2;
+  addWall(walls, court.x0, mid - half, z0, court.z0, C.rangeH, "canons");
+  addWall(walls, mid + half, court.x1, z0, court.z0, C.rangeH, "canons");
+  for (const [a, b, c, e] of [[court.x0, court.x1, court.z0, garth.z0], [court.x0, court.x1, garth.z1, court.z1], [court.x0, garth.x0, court.z0, court.z1], [garth.x1, court.x1, court.z0, court.z1]]) addWall(walls, a, b, c, e, C.eaves, "cloister");
+  walls.slice(-4).forEach((w, i) => Object.assign(w, loggiaParts(w, garth, court, i)));
+  walls.at(-4).doorway = { x: mid, z0, z1: court.z0, ...C.door, h: C.door.h, top: C.rangeH };
+  const wx = mid, wz = (garth.z0 + garth.z1) / 2;
+  const pieces = [{ kind: "well", x: wx, z: wz, r: 0.9, h: 0.86, x0: wx - 0.95, x1: wx + 0.95, z0: wz - 0.95, z1: wz + 0.95 }];
+  return { buildings, walls, pieces };
+}
+
+// One walk of the canons' cloister (side 0 north, 1 south, 2 west, 3 east): a low wall with an opening into
+// the garth in its middle bay, round arches on columns, the floor of the upper walk, a parapet with
+// columns under a level beam, and a lean-to roof. The arcades of the walks along x own the corner columns.
+function loggiaParts(w, garth, court, side) {
+  const C = TUNING.surroundings.canonsCloister, t = C.wall, alongX = side < 2, first = side % 2 === 0;
+  const fixed = alongX ? (first ? garth.z0 - t / 2 : garth.z1 + t / 2) : first ? garth.x0 - t / 2 : garth.x1 + t / 2;
+  const [a0, a1] = alongX ? [garth.x0 - t / 2, garth.x1 + t / 2] : [garth.z0 - t / 2, garth.z1 + t / 2];
+  const n = Math.round((a1 - a0) / C.span) | 1, step = (a1 - a0) / n; // an odd number of bays
+  const supports = Array.from({ length: n + 1 }, (_, i) => {
+    const u = a0 + i * step;
+    return { x: alongX ? u : fixed, z: alongX ? fixed : u, r: C.columnRadius, base: C.parapet, h: C.spring, alongX };
+  });
+  // the low wall's two stretches, clear of the opening
+  const lo = (n >> 1), end = alongX ? t / 2 : -t / 2;
+  const low = [[a0 - end, a0 + lo * step + C.columnRadius + 0.08], [a0 + (lo + 1) * step - C.columnRadius - 0.08, a1 + end]]
+    .map(([u0, u1]) => (alongX ? { x0: u0, x1: u1, z0: fixed - t / 2, z1: fixed + t / 2, h: C.parapet } : { x0: fixed - t / 2, x1: fixed + t / 2, z0: u0, z1: u1, h: C.parapet }));
+  const e = 0.35, G = { x0: garth.x0 + e, x1: garth.x1 - e, z0: garth.z0 + e, z1: garth.z1 - e };
+  return {
+    storeys: 2, low, columns: alongX ? supports : supports.slice(1, -1),
+    arcades: [{ alongX, fixed, spring: C.spring, top: C.floor, t: C.arch, supports, half: C.columnRadius + 0.03, end: C.arch / 2 }],
+    roof: { low: walkEdge(G, alongX, first), high: walkEdge(court, alongX, first), y0: C.eaves, y1: C.rangeH - 0.35 },
+    floor: { x0: w.x0, x1: w.x1, z0: w.z0, z1: w.z1 },
+  };
+}
+
+// The edge of the rectangle q where one walk's roof lies, from left to right as seen from the garth.
+function walkEdge(q, alongX, first) {
+  if (alongX) return first ? [[q.x0, q.z0], [q.x1, q.z0]] : [[q.x1, q.z1], [q.x0, q.z1]];
+  return first ? [[q.x0, q.z1], [q.x0, q.z0]] : [[q.x1, q.z0], [q.x1, q.z1]];
 }
 
 // Renaissance: a Florentine piazza before the church, closed by palaces of brown stone with shops and
@@ -630,6 +728,11 @@ function renaissance(layout) {
       });
     }
   }
+  // The canons' cloister beside the church's south side takes the place of the houses that stood there
+  const canons = canonsCloister();
+  for (let i = buildings.length - 1; i >= 0; i--) if (overlapsBox(buildings[i].x0 - 1.5, buildings[i].x1 + 1.5, buildings[i].z0 - 1.5, buildings[i].z1 + 1.5, ...CANONS)) buildings.splice(i, 1);
+  buildings.push(...canons.buildings);
+  walls.push(...canons.walls);
   // Low stone garden walls flanking the eastern apse
   addWall(walls, 52, 66, -24, -23.2, 2.2, "stone");
   addWall(walls, 52, 66, 23.2, 24, 2.2, "stone");
@@ -637,7 +740,7 @@ function renaissance(layout) {
   // The paved piazza meeting the west parvis cleanly at x = -5.0
   const piazza = { x0: -54, x1: -5.0, z0: -21.5, z1: 21.5, paving: "florence" };
 
-  const obstacles = [...buildings, ...walls];
+  const obstacles = [...buildings, ...walls, ...canons.pieces];
   const trees = [];
   trees.push(...scatterTrees({
     seed: 502, count: 75, rMin: 34, rMax: 185, kinds: ["cypress", "pine", "olive"],
@@ -650,7 +753,7 @@ function renaissance(layout) {
     roadTint: [0.34, 0.31, 0.25],
     fogColor: [0.70, 0.74, 0.78],
     fogDensity: 0.0010,
-    buildings, walls, piazza, trees,
+    buildings, walls, pieces: canons.pieces, piazza, trees,
     hills: makeHills(503, 540, 840, 20, 28, 68),
     horizon: {
       seed: 503,
@@ -1035,11 +1138,12 @@ export function surroundingsFor(periodId, layout) {
     ...solids,
     ...spec.buildings.map((b) => ({ x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, top: b.h })),
     ...spec.buildings.flatMap((b) => (b.columns || []).map(col)),
-    ...spec.walls.filter((w) => !w.parapet).map((w) => ({ x0: w.x0, x1: w.x1, z0: w.z0, z1: w.z1, top: w.h })),
+    ...spec.walls.filter((w) => !w.parapet && !w.low).map((w) => ({ x0: w.x0, x1: w.x1, z0: w.z0, z1: w.z1, top: w.h })),
     ...spec.walls.filter((w) => w.parapet).flatMap((w) => [
       { x0: w.parapet.x0, x1: w.parapet.x1, z0: w.parapet.z0, z1: w.parapet.z1, top: w.parapet.h },
       ...w.columns.map(col),
     ]),
+    ...spec.walls.filter((w) => w.low).flatMap((w) => [...w.low.map(({ h, ...q }) => ({ ...q, top: h })), ...w.columns.map(col)]),
     ...(spec.props || []).map((p) => ({ x0: p.x0, x1: p.x1, z0: p.z0, z1: p.z1, top: p.h })),
     ...spec.trees.map((t) => {
       const r = (trunk[t.kind] ?? 0.3) * t.scale;
