@@ -604,7 +604,8 @@ function buildFace(kit, plan, face, frame, lit, r) {
   }
 }
 
-// The roof over the rectangle b.x0..x1, b.z0..z1 at height b.h: its ridge along the longer side.
+// The roof over the rectangle b.x0..x1, b.z0..z1 at height b.h: its ridge along the longer side. plan.ends:
+// how far a gable roof reaches past its two ends (north and south, or east and west), where it joins another roof.
 function buildRoof(kit, b, plan) {
   const { quad, box } = kit;
   const { kind, over, thick = 0, lift = 0 } = plan.roof, finish = plan.roof.finish === "boards" ? "boards_roof" : plan.roof.finish;
@@ -631,15 +632,15 @@ function buildRoof(kit, b, plan) {
     }
     quad("plain", p(-l, e, -d), p(l, e, -d), p(l, e, d), p(-l, e, d), 0x7a6650, [[0, 0], [1, 0], [1, 1], [0, 1]]);
   } else {
-    const l = L + over * 0.8, under = finish === "thatch" ? 0x6e5d40 : 0x5a4734;
+    const l = L + over * 0.8, reach = plan.ends ?? [l - L, l - L], at = (s) => s * (L + reach[s > 0 ? 0 : 1]), under = finish === "thatch" ? 0x6e5d40 : 0x5a4734;
     const side = finish === "thatch" ? [finish, 0xcfc4ac] : ["plain", under], one = [[0, 0], [1, 0], [1, t], [0, t]];
     for (const s of [1, -1]) {
       const z = s * (D + over);
-      quad(finish, p(-s * l, eave, z), p(s * l, eave, z), p(s * l, y1, 0), p(-s * l, y1, 0), tint, [[-l, 0], [l, 0], [l, len], [-l, len]]);
-      quad("plain", p(s * l, eave - t, z), p(-s * l, eave - t, z), p(-s * l, y1 - t, 0), p(s * l, y1 - t, 0), under, one);
-      quad(side[0], p(-s * l, eave - t, z), p(s * l, eave - t, z), p(s * l, eave, z), p(-s * l, eave, z), side[1], [[-l, 0], [l, 0], [l, t], [-l, t]]);
-      quad(side[0], p(s * l, eave - t, z), p(s * l, y1 - t, 0), p(s * l, y1, 0), p(s * l, eave, z), side[1], [[0, 0], [len, 0], [len, t], [0, t]]);
-      quad(side[0], p(-s * l, y1 - t, 0), p(-s * l, eave - t, z), p(-s * l, eave, z), p(-s * l, y1, 0), side[1], [[0, 0], [len, 0], [len, t], [0, t]]);
+      quad(finish, p(at(-s), eave, z), p(at(s), eave, z), p(at(s), y1, 0), p(at(-s), y1, 0), tint, [[s * at(-s), 0], [s * at(s), 0], [s * at(s), len], [s * at(-s), len]]);
+      quad("plain", p(at(s), eave - t, z), p(at(-s), eave - t, z), p(at(-s), y1 - t, 0), p(at(s), y1 - t, 0), under, one);
+      quad(side[0], p(at(-s), eave - t, z), p(at(s), eave - t, z), p(at(s), eave, z), p(at(-s), eave, z), side[1], [[s * at(-s), 0], [s * at(s), 0], [s * at(s), t], [s * at(-s), t]]);
+      quad(side[0], p(at(s), eave - t, z), p(at(s), y1 - t, 0), p(at(s), y1, 0), p(at(s), eave, z), side[1], [[0, 0], [len, 0], [len, t], [0, t]]);
+      quad(side[0], p(at(-s), y1 - t, 0), p(at(-s), eave - t, z), p(at(-s), eave, z), p(at(-s), y1, 0), side[1], [[0, 0], [len, 0], [len, t], [0, t]]);
       // the gable wall under the slopes, and its small opening
       const g = s * L, top = p(g, b.h + H, 0), a = p(g, b.h, s * D), c = p(g, b.h, -s * D);
       const name = plan.finish === "log" ? "boards" : plan.finish, gt = plan.finish === "log" ? 0xa08a6e : plan.tint;

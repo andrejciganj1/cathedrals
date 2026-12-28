@@ -112,7 +112,7 @@ export function buildGate(kit, g, [finish, tint], buildRoof) {
   for (const s of [-1, 1]) kit.box("boards", x0 + 0.7, x0 + 0.7 + Math.min(a, deep - 1), 0.06, spring + 0.2, zc + s * (a - 0.07) - 0.05, zc + s * (a - 0.07) + 0.05, 0x7a6248);
   if (g.ridge) for (const [y, e, o] of [[h - 0.5, 0.25, 0.225], [h - 0.25, 0.25, 0.45], [g.string - 0.1, 0.2, 0.13]]) for (const [a0, a1] of [[x0 - o, x0], [x1, x1 + o]]) kit.box("plain", a0, a1, y, y + e, z0, z1, trim);
   else kit.box("plain", x0 - 0.16, x1 + 0.16, h - 0.3, h, z0 - 0.16, z1 + 0.16, trim);
-  buildRoof(kit, { x0, x1, z0, z1, x: (x0 + x1) / 2, z: zc, h }, { roof: g.ridge ? { kind: "gable", finish: g.roof, over: 0.65, along: g.ridge, lift: g.lift } : { kind: "hip", finish: g.roof ?? "tile_flat", over: 0.5 }, roofH: g.roofH, chimneys: 0, finish, tint });
+  buildRoof(kit, { x0, x1, z0, z1, x: (x0 + x1) / 2, z: zc, h }, { roof: g.ridge ? { kind: "gable", finish: g.roof, over: 0.65, along: g.ridge, lift: g.lift } : { kind: "hip", finish: g.roof ?? "tile_flat", over: 0.5 }, roofH: g.roofH, ends: g.ridge && [0, 0], chimneys: 0, finish, tint });
 }
 
 // The half-round apse at one end of a hall: b.apse = { face, w, h, roofH }.
@@ -264,7 +264,7 @@ const PIECES = {
     drum("plain", r + 0.12, r, 0.35, 0.42, PALE);
     drum("plain", r, r + 0.2, h - 0.3, h - 0.15, BRICK);
     drum("plain", r + 0.2, r + 0.2, h - 0.15, h, BRICK);
-    drum("plain", r + 0.5, r + 0.2, h - 0.01, h, 0x6b4a38);
+    drum("plain", r + 0.2, r + 0.5, h - 0.01, h, 0x6b4a38);
     drum("tile", r + 0.5, 0, h, h + roofH, 0xffffff);
     const low = 4.4, sill = 5.5, spring = h - 1.75, out = 0.14, strip = 0.42, m = 8;
     for (let i = 0; i < n; i++) {
@@ -297,7 +297,7 @@ const PIECES = {
         part("brick", apse, apse, 0, 3.2, WALL);
         part("plain", apse, apse + 0.14, 2.95, 3.2, BRICK);
         part("tile", apse + 0.28, 0, 3.2, 4.2, 0xffffff);
-        part("plain", apse + 0.28, apse, 3.18, 3.2, 0x6b4a38);
+        part("plain", apse, apse + 0.28, 3.18, 3.2, 0x6b4a38);
       } else if (i === 6) { // the door, toward the atrium
         plate(kit, p, 0, 0.1, 1.5, 2.2, PALE);
         kit.quad("boards", p(-0.72, 0.1, 0.07), p(0.72, 0.1, 0.07), p(0.72, 2.28, 0.07), p(-0.72, 2.28, 0.07), 0x75634e, [[0, 0], [1.44, 0], [1.44, 2.18], [0, 2.18]]);

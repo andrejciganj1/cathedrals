@@ -821,19 +821,21 @@ function renaissance(layout) {
 // sizes and what the ranges hold are ours.
 const ORDER = [3, 57, 25, 60];
 function orderHouse() {
-  const [x0, x1, z0, z1] = ORDER, d = 9, h = 13.4, half = 2.7, list = [], zm = (z0 + z1) / 2;
+  const [x0, x1, z0, z1] = ORDER, d = 9, e = 10.8, h = 13.4, half = 2.7, join = d / 2 - 0.6, list = [], zm = (z0 + z1) / 2;
+  // e: the depth of the side ranges, three whole bays of the long ones, so that no opening meets a corner;
+  // ends: how far their roofs run on into those of the long ranges
   const block = (X0, X1, Z0, Z1, more) => {
     const rot = more.front % 2 ? Math.PI / 2 : 0, w = X1 - X0, dd = Z1 - Z0;
     addBuilding(list, { x: (X0 + X1) / 2, z: (Z0 + Z1) / 2, w: rot ? dd : w, d: rot ? w : dd, h, roofH: X1 - X0 > 20 ? 2.2 : 1.9, style: "order_house", rot, ...more });
   };
   block(x0, x1, z0, z0 + d, { front: 2, quoins: [0, 1] });
   block(x0, x1, z1 - d, z1, { front: 0, quoins: [2, 3], kind: "arches" });
-  block(x1 - d, x1, z0 + d, z1 - d, { front: 1, quoins: [] });
-  block(x0, x0 + d, z0 + d, zm - half, { front: 3, quoins: [] });
-  block(x0, x0 + d, zm + half, z1 - d, { front: 3, quoins: [] });
+  block(x1 - e, x1, z0 + d, z1 - d, { front: 1, quoins: [], ends: [join, join] });
+  block(x0, x0 + e, z0 + d, zm - half, { front: 3, quoins: [], ends: [join, 0] });
+  block(x0, x0 + e, zm + half, z1 - d, { front: 3, quoins: [], ends: [0, join] });
   // the bay with the way in, as high as the rest
-  const gate = { x0, x1: x0 + d, z0: zm - half, z1: zm + half, open: 1.6, spring: 2.6, h, roofH: 1.9, lift: 0.28, rows: [5.9, 9], ridge: "z", string: 5, roof: "tile", trim: 0xd8cfbd, style: "order" };
-  const court = { x0: x0 + d, x1: x1 - d, z0: z0 + d, z1: z1 - d, paving: "rome" }, passage = { x0, x1: x0 + d, z0: zm - gate.open, z1: zm + gate.open, paving: "rome" };
+  const gate = { x0, x1: x0 + e, z0: zm - half, z1: zm + half, open: 1.6, spring: 2.6, h, roofH: 1.9, lift: 0.25, rows: [5.9, 9], ridge: "z", string: 5, roof: "tile", trim: 0xd8cfbd, style: "order" };
+  const court = { x0: x0 + e, x1: x1 - e, z0: z0 + d, z1: z1 - d, paving: "rome" }, passage = { x0, x1: x0 + e, z0: zm - gate.open, z1: zm + gate.open, paving: "rome" };
   const wx = (court.x0 + court.x1) / 2, wz = zm;
   const pieces = [{ kind: "well", x: wx, z: wz, r: 0.9, h: 0.86, x0: wx - 0.95, x1: wx + 0.95, z0: wz - 0.95, z1: wz + 0.95 }];
   return { buildings: list, gate, paved: [court, passage], pieces };

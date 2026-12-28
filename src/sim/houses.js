@@ -80,11 +80,11 @@ const RECIPES = {
   episcopium(b) {
     const f = { w: 0.16, color: BRICK }, wood = 0x75634e, hall = b.kind === "hall", gh = 3.7;
     const arch = (w, h, sill) => win(w, h, sill, { head: "arch", frame: f });
-    const ground = (c) => (c.side === "front" && c.mid ? door(hall ? 1.7 : 1.2, hall ? 2.05 : 2, { head: "arch", color: wood, frame: { w: 0.24, color: STONE } }) : c.side === "back" ? null : win(0.55, 0.6, 1.9, { fill: "barred", frame: f }));
+    const ground = (c) => (c.side === "front" && c.mid ? door(hall ? 1.7 : 1.2, hall ? 2.05 : 2, { head: "arch", color: wood, frame: { w: 0.24, color: STONE } }) : c.side === "back" || (hall && c.side !== "front") ? null : win(0.55, 0.6, 1.9, { fill: "barred", frame: f }));
     const storeys = [{ h: gh, bay: hall ? 4.2 : 3, opening: ground }];
     if (hall) {
       storeys.push({ h: 4.3, bay: 2.55, opening: (c) => (c.side === "front" ? (Math.abs(c.k - (c.n - 1) / 2) < 1.6 ? arch(1.75, 2, 0.75) : null) : null) });
-      storeys.push({ h: b.h - gh - 4.3, bay: 2.55, opening: (c) => (c.side === "back" ? null : arch(0.7, 0.65, 0.4)) });
+      storeys.push({ h: b.h - gh - 4.3, bay: 2.55, opening: (c) => (c.side === "front" ? arch(0.7, 0.65, 0.4) : null) });
     } else storeys.push({ h: b.h - gh, bay: 3, opening: (c) => (c.side === "back" ? null : arch(0.95, 1.2, 0.9)) });
     return {
       finish: "brick", tint: 0xfff0e2, plinth: { h: 0.35, out: 0.08, color: STONE }, storeys, strings: [gh], stringColor: BRICK,
@@ -295,7 +295,7 @@ const RECIPES = {
         { h: b.h - gh - mezz, bay, opening: () => win(1.2, 2.1, 1.3, { fill: "glazed", frame }) },
       ],
       strings: [gh], stringColor: TRAVERTINE, quoins: { color: TRAVERTINE }, cornice: { h: 0.5, out: 0.45, color: TRAVERTINE, steps: 2 },
-      roof: { kind: b.x1 - b.x0 > 20 ? "hip" : "gable", finish: "tile", over: 0.65, along: b.x1 - b.x0 > 20 ? "x" : "z", lift: 0.28 }, chimneys: b.x1 - b.x0 > 20 ? 2 : 0,
+      roof: { kind: b.x1 - b.x0 > 20 ? "hip" : "gable", finish: "tile", over: 0.65, along: b.x1 - b.x0 > 20 ? "x" : "z", lift: 0.25 }, ends: b.ends, chimneys: b.x1 - b.x0 > 20 ? 2 : 0,
     };
   },
   // One side of a planned square about 1800 to 1830: every house behind the same pale stone front, an
