@@ -4,6 +4,8 @@
 // colliders come from sim/surroundings.js, the evidence for them from
 // research/topics/houses-and-surroundings.md. `kit`: the triangle bins of world/houses.js.
 
+import { TUNING } from "../tuning.js";
+
 const DARK = 0x1b1713, WOOD = 0x5a4632, TRIM = 0xc9bea5, WATER = 0x2c4a52;
 const UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
@@ -47,9 +49,23 @@ export function buildTower(kit, t, [finish, tint]) {
   }
 }
 
+// A kit that draws everything a quarter turn round (cx, cz): east becomes north.
+function quarterTurn(kit, cx, cz) {
+  const turn = ([x, y, z]) => [cx + (z - cz), y, cz - (x - cx)];
+  return {
+    quad: (name, a, b, c, d, ...more) => kit.quad(name, turn(a), turn(b), turn(c), turn(d), ...more),
+    box: (name, x0, x1, y0, y1, z0, z1, color) => kit.box(name, cx + z0 - cz, cx + z1 - cz, y0, y1, cz - x1 + cx, cz - x0 + cx, color),
+  };
+}
+
 // g: { x0, x1, z0, z1, h, roofH, open (half the passage's width), spring, roof, trim }: a gatehouse
 // across a wall that runs north-south, with an arched passage along x and a room above.
+// turned: across a wall that runs east-west instead, drawn a quarter turn round its middle.
 export function buildGate(kit, g, [finish, tint], buildRoof) {
+  if (g.turned) {
+    const cx = (g.x0 + g.x1) / 2, cz = (g.z0 + g.z1) / 2, hx = (g.z1 - g.z0) / 2, hz = (g.x1 - g.x0) / 2;
+    return buildGate(quarterTurn(kit, cx, cz), { ...g, turned: false, x0: cx - hx, x1: cx + hx, z0: cz - hz, z1: cz + hz }, [finish, tint], buildRoof);
+  }
   const { x0, x1, z0, z1, h, open: a, spring } = g, zc = (z0 + z1) / 2, W = (z1 - z0) / 2, deep = x1 - x0, trim = g.trim ?? TRIM, n = 14;
   const arc = Array.from({ length: n + 1 }, (_, i) => { const t = Math.PI * (1 - i / n); return [Math.cos(t), Math.sin(t)]; });
   for (const east of [true, false]) {
@@ -102,6 +118,42 @@ export function buildApse(kit, b, plan) {
   }
 }
 
+// The wall over a row of round arches, A = { alongX, fixed, spring, top, t, supports, half, end }; half: half
+// the pier of wall over a support; end: how far it runs past its first and last support (their radius).
+function arcade(kit, A, finish, stone, trim) {
+  const { alongX, fixed, spring, top, t } = A, flip = !alongX;
+  const P = (u, y, d) => (alongX ? [u, y, fixed + d] : [fixed + d, y, u]);
+  const quad = (name, pts, color, uvs, back) => (back ? kit.quad(name, ...pts.slice().reverse(), color, uvs.slice().reverse()) : kit.quad(name, ...pts, color, uvs));
+  const wall = (u0, u1, a0, a1) => { // both faces of the strip from the line a0..a1 up to the top
+    for (const s of [1, -1]) quad(finish, [P(u0, a0, (s * t) / 2), P(u1, a1, (s * t) / 2), P(u1, top, (s * t) / 2), P(u0, top, (s * t) / 2)], stone, [[u0, a0], [u1, a1], [u1, top], [u0, top]], (s < 0) !== flip);
+  };
+  const half = (c) => A.half ?? (c.pier ? c.r : 0.18), S = A.supports, m = 10;
+  S.forEach((c, i) => {
+    const u = alongX ? c.x : c.z, u0 = i ? u - half(c) : u - (A.end ?? c.r), u1 = i + 1 < S.length ? u + half(c) : u + (A.end ?? c.r);
+    wall(u0, u1, spring, spring);
+    if (i + 1 === S.length) return;
+    const v = alongX ? S[i + 1].x : S[i + 1].z, L = u + half(c), R = v - half(S[i + 1]), rad = (R - L) / 2, mid = (L + R) / 2;
+    for (let k = 0; k < m; k++) {
+      const a = Math.PI * (1 - k / m), b = Math.PI * (1 - (k + 1) / m);
+      const [p0, p1] = [[mid + Math.cos(a) * rad, spring + Math.sin(a) * rad], [mid + Math.cos(b) * rad, spring + Math.sin(b) * rad]];
+      wall(p0[0], p1[0], p0[1], p1[1]);
+      quad("plain", [P(p0[0], p0[1], -t / 2), P(p1[0], p1[1], -t / 2), P(p1[0], p1[1], t / 2), P(p0[0], p0[1], t / 2)], trim, UNIT, flip);
+    }
+  });
+}
+
+// A walk's lean-to roof with its boards.
+function leanTo(kit, roof, finish) {
+  // the roof slopes from its high edge (against a building or on the outer arcade) down to the garth
+  const { low, high, y0, y1 } = roof, L = low.map(([x, z]) => [x, y0, z]), H = high.map(([x, z]) => [x, y1, z]);
+  const len = Math.hypot(L[1][0] - L[0][0], L[1][2] - L[0][2]), run = Math.hypot(H[0][0] - L[0][0], H[0][2] - L[0][2], y1 - y0), inset = Math.abs(len - Math.hypot(H[1][0] - H[0][0], H[1][2] - H[0][2])) / 2;
+  kit.quad(finish, L[0], L[1], H[1], H[0], 0xffffff, [[0, 0], [len, 0], [len + inset, run], [-inset, run]]);
+  const down = (p) => [p[0], p[1] - 0.12, p[2]];
+  kit.quad("boards", down(L[1]), down(L[0]), down(H[0]), down(H[1]), 0x9a8263, [[0, 0], [len, 0], [len, run], [0, run]]);
+  kit.quad("plain", down(L[0]), down(L[1]), L[1], L[0], WOOD, UNIT);
+  kit.quad("plain", down(H[1]), down(H[0]), H[0], H[1], WOOD, UNIT);
+}
+
 // An open cloister walk (cloisterParts in sim/surroundings.js): parapet, arcades of round arches on
 // colonnettes, some of them in pairs, piers at the corners (H#F25, F26), and a lean-to roof.
 export function buildCloister(kit, w) {
@@ -109,27 +161,7 @@ export function buildCloister(kit, w) {
   const q = w.parapet;
   kit.box("ashlar", q.x0, q.x1, 0, q.h - 0.12, q.z0, q.z1, STONE);
   kit.box("plain", q.x0 - 0.04, q.x1 + 0.04, q.h - 0.12, q.h, q.z0 - 0.04, q.z1 + 0.04, CAP);
-  for (const A of w.arcades) {
-    const { alongX, fixed, spring, top, t } = A, flip = !alongX;
-    const P = (u, y, d) => (alongX ? [u, y, fixed + d] : [fixed + d, y, u]);
-    const quad = (name, pts, color, uvs, back) => (back ? kit.quad(name, ...pts.slice().reverse(), color, uvs.slice().reverse()) : kit.quad(name, ...pts, color, uvs));
-    const wall = (u0, u1, a0, a1) => { // both faces of the strip from the line a0..a1 up to the top
-      for (const s of [1, -1]) quad("ashlar", [P(u0, a0, (s * t) / 2), P(u1, a1, (s * t) / 2), P(u1, top, (s * t) / 2), P(u0, top, (s * t) / 2)], STONE, [[u0, a0], [u1, a1], [u1, top], [u0, top]], (s < 0) !== flip);
-    };
-    const half = (c) => (c.pier ? c.r : 0.18), S = A.supports, m = 10;
-    S.forEach((c, i) => {
-      const u = alongX ? c.x : c.z, u0 = i ? u - half(c) : u - c.r, u1 = i + 1 < S.length ? u + half(c) : u + c.r;
-      wall(u0, u1, spring, spring);
-      if (i + 1 === S.length) return;
-      const v = alongX ? S[i + 1].x : S[i + 1].z, L = u + half(c), R = v - half(S[i + 1]), rad = (R - L) / 2, mid = (L + R) / 2;
-      for (let k = 0; k < m; k++) {
-        const a = Math.PI * (1 - k / m), b = Math.PI * (1 - (k + 1) / m);
-        const [p0, p1] = [[mid + Math.cos(a) * rad, spring + Math.sin(a) * rad], [mid + Math.cos(b) * rad, spring + Math.sin(b) * rad]];
-        wall(p0[0], p1[0], p0[1], p1[1]);
-        quad("plain", [P(p0[0], p0[1], -t / 2), P(p1[0], p1[1], -t / 2), P(p1[0], p1[1], t / 2), P(p0[0], p0[1], t / 2)], CAP, UNIT, flip);
-      }
-    });
-  }
+  for (const A of w.arcades) arcade(kit, A, "ashlar", STONE, CAP);
   for (const c of w.columns) {
     if (c.pier) { kit.box("ashlar", c.x - c.r, c.x + c.r, c.base, c.h, c.z - c.r, c.z + c.r, STONE); continue; }
     const pair = c.pair ? [-0.12, 0.12] : [0], r = c.pair ? 0.075 : 0.1;
@@ -142,16 +174,63 @@ export function buildCloister(kit, w) {
     }
     kit.box("plain", c.x - 0.19, c.x + 0.19, c.h - 0.07, c.h, c.z - 0.19, c.z + 0.19, CAP);
   }
-  // the roof slopes from its high edge (against a building or on the outer arcade) down to the garth
-  const { low, high, y0, y1 } = w.roof, L = low.map(([x, z]) => [x, y0, z]), H = high.map(([x, z]) => [x, y1, z]);
-  const len = Math.hypot(L[1][0] - L[0][0], L[1][2] - L[0][2]), run = Math.hypot(H[0][0] - L[0][0], H[0][2] - L[0][2], y1 - y0), inset = Math.abs(len - Math.hypot(H[1][0] - H[0][0], H[1][2] - H[0][2])) / 2;
-  kit.quad("tile_flat", L[0], L[1], H[1], H[0], 0xffffff, [[0, 0], [len, 0], [len + inset, run], [-inset, run]]);
-  const down = (p) => [p[0], p[1] - 0.12, p[2]];
-  kit.quad("boards", down(L[1]), down(L[0]), down(H[0]), down(H[1]), 0x9a8263, [[0, 0], [len, 0], [len, run], [0, run]]);
-  kit.quad("plain", down(L[0]), down(L[1]), L[1], L[0], WOOD, UNIT);
-  kit.quad("plain", down(H[1]), down(H[0]), H[0], H[1], WOOD, UNIT);
+  leanTo(kit, w.roof, "tile_flat");
   const f = w.floor;
   kit.quad("smooth", [f.x0, 0.02, f.z1], [f.x1, 0.02, f.z1], [f.x1, 0.02, f.z0], [f.x0, 0.02, f.z0], 0xc9bda6, [[f.x0, -f.z1], [f.x1, -f.z1], [f.x1, -f.z0], [f.x0, -f.z0]]);
+}
+
+// One walk of the canons' cloister (loggiaParts in sim/surroundings.js): grey stone columns and plaster arches
+// on a low wall, an upper loggia with a level beam, and a tiled lean-to roof.
+export function buildLoggia(kit, w) {
+  const C = TUNING.surroundings.canonsCloister, GREY = 0x98958c, PALE = 0xf3ead6, A = w.arcades[0], { alongX, fixed } = A;
+  const S = A.supports.map((c) => (alongX ? c.x : c.z)), first = w.columns[0], e = alongX ? 1 : -1; // the walks along x own the corners
+  // a bar along the walk between u0 and u1, `half` deep on both sides of its line
+  const bar = (name, u0, u1, y0, y1, half, color) => (alongX ? kit.box(name, u0, u1, y0, y1, fixed - half, fixed + half, color) : kit.box(name, fixed - half, fixed + half, y0, y1, u0, u1, color));
+  for (const q of w.low) {
+    kit.box("plaster", q.x0, q.x1, 0, q.h - 0.12, q.z0, q.z1, PALE);
+    kit.box("plain", q.x0 - 0.03, q.x1 + 0.03, q.h - 0.12, q.h, q.z0 - 0.03, q.z1 + 0.03, GREY);
+  }
+  arcade(kit, A, "plaster", PALE, GREY);
+  const column = (c, y0, y1, r) => {
+    const { x, z } = c, p = r + 0.07;
+    kit.box("plain", x - p, x + p, y0, y0 + 0.1, z - p, z + p, GREY);
+    kit.drum("plain", x, z, p, r, y0 + 0.1, y0 + 0.22, 14, GREY);
+    kit.drum("plain", x, z, r, r * 0.86, y0 + 0.22, y1 - 0.32, 14, GREY);
+    kit.drum("plain", x, z, r * 0.86, r + 0.06, y1 - 0.32, y1 - 0.12, 14, GREY);
+    // the capital's two rolls and its slab
+    for (const s of [-1, 1]) alongX ? kit.box("plain", x + s * (r + 0.02) - 0.05, x + s * (r + 0.02) + 0.05, y1 - 0.26, y1 - 0.1, z - r, z + r, GREY) : kit.box("plain", x - r, x + r, y1 - 0.26, y1 - 0.1, z + s * (r + 0.02) - 0.05, z + s * (r + 0.02) + 0.05, GREY);
+    kit.box("plain", x - p, x + p, y1 - 0.1, y1, z - p, z + p, GREY);
+  };
+  const half = C.wall / 2, a = S[0] - e * half, b = S.at(-1) + e * half, rail = C.floor + 0.2 + 0.85;
+  for (const c of w.columns) {
+    column(c, C.parapet, C.spring, first.r);
+    column(c, rail, C.eaves - 0.4, first.r * 0.8);
+  }
+  bar("plain", a, b, C.floor, C.floor + 0.2, half + 0.06, GREY); // the string at the upper floor
+  bar("plaster", a, b, C.floor + 0.2, rail - 0.1, 0.16, PALE);
+  bar("plain", a, b, rail - 0.1, rail, 0.2, GREY);
+  bar("plain", a, b, C.eaves - 0.4, C.eaves - 0.12, 0.2, 0x7a6248); // the beam under the rafters
+  // the upper floor between the arcade and the house: its boards above, plaster below
+  const f = w.floor, y = C.floor;
+  kit.quad("plaster", [f.x0, y - 0.02, f.z0], [f.x1, y - 0.02, f.z0], [f.x1, y - 0.02, f.z1], [f.x0, y - 0.02, f.z1], PALE, [[f.x0, f.z0], [f.x1, f.z0], [f.x1, f.z1], [f.x0, f.z1]]);
+  for (const [name, v, c] of [["smooth", 0.02, 0xb9a78c], ["brick", y + 0.1, 0xc09078]]) kit.quad(name, [f.x0, v, f.z1], [f.x1, v, f.z1], [f.x1, v, f.z0], [f.x0, v, f.z0], c, [[f.x0, -f.z1], [f.x1, -f.z1], [f.x1, -f.z0], [f.x0, -f.z0]]);
+  leanTo(kit, w.roof, "tile");
+  if (w.doorway) {
+    // the round-headed way in, through the wall toward the church, and the wall's coping over it
+    const { x, z0, z1, w: dw, h, top } = w.doorway, R = dw / 2, n = 14, o = R + 0.32;
+    kit.box("tile_flat", x - R + 0.12, x + R - 0.12, top, top + 0.2, z0 - 0.12, z1 + 0.12, 0xffffff);
+    const at = (k, r) => { const t = Math.PI * (1 - k / n); return [x + Math.cos(t) * r, h + Math.sin(t) * r]; };
+    for (const [z, s] of [[z0, -1], [z1, 1]]) {
+      const face = (name, q, color, off = 0) => kit.quad(name, ...(s > 0 ? q : q.slice().reverse()).map(([u, v]) => [u, v, z + s * off]), color, s > 0 ? q : q.slice().reverse());
+      for (let k = 0; k < n; k++) {
+        const [p, q, P, Q] = [at(k, R), at(k + 1, R), at(k, o), at(k + 1, o)];
+        face("plaster", [p, q, [q[0], top], [p[0], top]], PALE);
+        face("plain", [p, q, Q, P], GREY, 0.05);
+      }
+      for (const d of [-1, 1]) kit.box("plain", Math.min(x + d * R, x + d * o), Math.max(x + d * R, x + d * o), 0, h, Math.min(z, z + s * 0.05), Math.max(z, z + s * 0.05), GREY);
+    }
+    for (let k = 0; k < n; k++) { const [p, q] = [at(k, R), at(k + 1, R)]; kit.quad("plain", [p[0], p[1], z0 - 0.05], [q[0], q[1], z0 - 0.05], [q[0], q[1], z1 + 0.05], [p[0], p[1], z1 + 0.05], GREY, UNIT); }
+  }
 }
 
 const PIECES = {

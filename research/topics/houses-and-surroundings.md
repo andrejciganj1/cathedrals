@@ -60,6 +60,9 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F42: A house of the second half of the 13th century at Vitteaux in Burgundy had chimneys on both side walls, on the ground and first floors. [S21]
 - F43: According to Viollet-le-Duc, house windows were small in the south of France, and many and wide in the north. [S21]
 - F44: According to Rigord, King Philip Augustus ordered the streets of Paris to be paved with hard, strong stones, a work no earlier king had dared to begin. [S22]
+- F66: The canons' houses at 2, 4 and 6, rue du Cloître-Notre-Dame at Chartres stand round a paved court with outbuildings and stables; they are mainly of the 13th century, and tree rings date the felling of their timber to 1254. [S38]
+- F67: The canons' houses at 2 to 6, rue du Cloître-Notre-Dame at Chartres have two storeys, and no. 6 has a large hall lit by two windows with window seats. [S38]
+- F68: The canons' close round Chartres Cathedral was shut in by a wall in 1327, with nine gates. [S38]
 
 ### Renaissance piazza, Florence, 15th century
 - F45: The Medici palace in Florence has rough rusticated stone on the ground floor, flatter stonework on the first floor, a smooth top storey and a far-projecting cornice. [S23]
@@ -71,6 +74,9 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F51: In March 1434 the government of Florence ordered a whole block of houses beside San Lorenzo pulled down to make a piazza. [S26]
 - F52: Palladio (1570) advised that, where a street has no porticoes, its sides be paved with brick for walking and the middle with flint or other hard stone. [S27]
 - F53: Palladio (1570), citing Alberti, advised that buildings round a piazza be no higher than a third of its width and no lower than a sixth. [S27]
+- F69: The cloister and canons' house of San Lorenzo in Florence were built about 1457 to 1461, by the workshop of Antonio Manetti Ciaccheri according to von Fabriczy. [S39, S40]
+- F70: The cloister of San Lorenzo has door frames of pietra serena, the grey Florentine stone, of about 1457 to 1461. [S40]
+- F71: The cloister of San Lorenzo has two storeys: round arches on Ionic columns below and an architrave (a level beam) above. [S41, S42 for the Ionic capitals]
 
 ### Baroque piazza, Rome, 17th century
 - F54: Piazza Navona in Rome held a market from 1477, and its Fountain of the Four Rivers, commissioned in 1648, carries an ancient obelisk from the Circus of Maxentius. [S28]
@@ -126,6 +132,11 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - S35: R. Hellie, Izba, Encyclopedia of Russian History, https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/izba, accessed 2026-12-22
 - S36: Domus dei Tappeti di Pietra, official site, https://www.domusdeitappetidipietra.it/, accessed 2026-12-22
 - S37: Kaiserpfalz Ingelheim, Aula regia, https://kaiserpfalz-ingelheim.de/en/card-kaiserpfalz/aula-regia-en/, accessed 2026-12-22
+- S38: Ministère de la Culture, base Mérimée, notice PA28000018, Maisons canoniales, Chartres, https://pop.culture.gouv.fr/notice/merimee/PA28000018, accessed 2026-12-28
+- S39: Catalogo generale dei beni culturali (ICCD), record ICCD5106526, carved brackets, San Lorenzo, Florence, https://sigecweb.beniculturali.it/sigec/item/print/ICCD5106526, accessed 2026-12-28
+- S40: the same catalogue, record ICCD5106483, portal frame, San Lorenzo, Florence, https://sigecweb.beniculturali.it/sigec/item/print/ICCD5106483, accessed 2026-12-28
+- S41: Visit Florence, Church of San Lorenzo, https://visitflorence.com/florence-churches/san-lorenzo.html, accessed 2026-12-28
+- S42: the same catalogue as S39, record ICCD5105843, Ionic capitals, San Lorenzo, Florence, https://sigecweb.beniculturali.it/sigec/item/print/ICCD5105843, accessed 2026-12-28
 
 ## Open questions
 - Weak sources: F14 to F18, F29, F50 and F57 rest on Wikipedia, F6 and F11 on a specialist website. Replace them with the works those pages cite before any of these facts is shown to players.
@@ -144,6 +155,8 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - Rome, colours: whether 17th-century fronts were mostly pale, light blue-grey, brick-red or ochre is debated. F56 is one courtyard, not the city. A private website (romeartlover.it) reports light blue-grey in 18th-century views and dark red imitating brick in the 16th century.
 - Rome and Florence, trees: no source opened shows trees planted in a paved piazza, and none proves that there were none. Falda's prints (1665) should be looked at directly.
 - Rus' log houses: carved window frames are dated to the 18th and 19th centuries in search results only. F64 is a 19th-century observation, and F65 is not dated to the 16th century. S34 places houses well apart against fire, also from later observation.
+- Canons' houses at Chartres: S38 does not say what the walls are made of; stone in the game follows F35 and F42. The wall and gates of the close (F68) are some 75 years later than the game's date.
+- San Lorenzo, cloister: a picture site (buffaloah.com) gives it to Brunelleschi, from about 1420, against F69. F71's form rests on a tourism site; no source opened mentions a low wall under the arches, gives sizes, or says what the rooms round it looked like.
 
 ## Review log
 | Date | Reviewer | Result | Changes |
