@@ -372,13 +372,15 @@ function shopGoods(kit, p, block, a, b, y, r) {
 }
 
 // The timber frame of one bay of one storey: sill beam, wall plate, post, rail, studs and braces.
+// Timbers that cross, or meet at a corner, differ by a few millimetres in depth: their grain runs
+// different ways, and in one plane it would flicker.
 function frameCell(c, color, block, brace) {
   const { u0, u1, y0, y1, opening: o } = c, h = y1 - y0, mid = (u0 + u1) / 2, half = o ? o.w / 2 + (o.frame?.w ?? 0) : 0;
   const rail = y0 + (o && o.sill ? o.sill - 0.17 : h * 0.48), first = c.brace === 1;
   block(u0 - (first ? 0.07 : 0), u1 + (c.last ? 0.07 : 0), y0, y0 + 0.2, 0.08, color);
   block(u0 - (first ? 0.07 : 0), u1 + (c.last ? 0.07 : 0), y1 - 0.17, y1, 0.08, color);
-  block(u0 - (first ? 0.07 : 0.09), u0 + (first ? 0.16 : 0.09), y0 + 0.2, y1 - 0.17, 0.07, color);
-  if (c.last) block(u1 - 0.16, u1 + 0.07, y0 + 0.2, y1 - 0.17, 0.07, color);
+  block(u0 - (first ? 0.066 : 0.09), u0 + (first ? 0.16 : 0.09), y0 + 0.2, y1 - 0.17, 0.07, color);
+  if (c.last) block(u1 - 0.16, u1 + 0.066, y0 + 0.2, y1 - 0.17, 0.07, color);
   if (o && !o.sill) return;
   block(u0 + 0.1, u1 - 0.1, rail - 0.07, rail + 0.07, 0.055, color);
   if (!o) {
@@ -391,7 +393,7 @@ function frameCell(c, color, block, brace) {
   const n = Math.max(1, Math.round((u1 - u0) / 1.4)), w = (u1 - u0 - 0.2) / n;
   for (let i = 0; i < n; i++) {
     const a = u0 + 0.1 + i * w, b = a + w;
-    if (o.lights) { brace(a, y0 + 0.2, b, rail - 0.05); brace(b, y0 + 0.2, a, rail - 0.05); }
+    if (o.lights) { brace(a, y0 + 0.2, b, rail - 0.05); brace(b, y0 + 0.2, a, rail - 0.05, 0.006); }
     if (i) block(a - 0.06, a + 0.06, y0 + 0.2, rail, 0.05, color);
   }
   // a tall wall over the window: a rail on its head and short studs up to the plate
@@ -432,7 +434,7 @@ function buildFace(kit, plan, face, frame, lit, r) {
   for (const c of cells) {
     const o = c.opening;
     off = c.out;
-    if (c.framed) frameCell(c, plan.timber.color, (...q) => block(...q, "timber"), (u0, y0, u1, y1) => beam(p(u0, y0, 0), p(u1, y1, 0), 0.065, plan.timber.color, "timber"));
+    if (c.framed) frameCell(c, plan.timber.color, (...q) => block(...q, "timber"), (u0, y0, u1, y1, out = 0) => beam(p(u0, y0, out), p(u1, y1, out), 0.065, plan.timber.color, "timber"));
     if (!o) { wall(c, c.u0, c.u1, c.y0, c.y1); continue; }
     const mid = (c.u0 + c.u1) / 2, h2 = o.w / 2, sill = c.y0 + o.sill, spring = sill + o.h, rise = headRise(o);
     const R = rise ? (h2 * h2 + rise * rise) / (2 * rise) : 0, cy = spring + rise - R;
@@ -644,13 +646,13 @@ function buildRoof(kit, b, plan) {
       quad(name, a, c, top, top, gt, [[-D, b.h], [D, b.h], [0, b.h + H], [0, b.h + H]]);
       if (plan.timber) {
         // the gable's own frame: tie beam, collar, posts and the slopes' first rafters
-        const at = (d, y) => p(g + s * 0.02, b.h + y, d), bar = (d0, h0, d1, h1) => kit.beam(at(d0, h0), at(d1, h1), 0.07, plan.timber.color, "timber");
+        const at = (d, y) => p(g + s * 0.02, b.h + y, d), bar = (d0, h0, d1, h1, t = 0.07) => kit.beam(at(d0, h0), at(d1, h1), t, plan.timber.color, "timber");
         const room = (d) => H * (1 - Math.abs(d) / D);
         bar(-D * 0.97, 0.05, D * 0.97, 0.05);
         const half = Math.max(1.1, H * 0.62);
         bar(-D * (1 - half / H) * 0.98, half, D * (1 - half / H) * 0.98, half);
-        for (const e of [-1, 1]) { bar(e * D * 0.98, 0.02, 0, H * 0.98); for (const d of [0.3, 0.62]) bar(e * D * d, 0.05, e * D * d, room(D * d) - 0.05); }
-        bar(0, half, 0, H * 0.96);
+        for (const e of [-1, 1]) { bar(e * D * 0.98, 0.02, 0, H * 0.98, e > 0 ? 0.076 : 0.08); for (const d of [0.3, 0.62]) bar(e * D * d, 0.05, e * D * d, room(D * d) - 0.05, 0.064); }
+        bar(0, half, 0, H * 0.96, 0.064);
         if (H > 1.6) { const y = H * 0.22 - 0.16, d = D * (1 - y / H) * 0.98; bar(-d, y, d, y); } // under the small opening
       }
       if (plan.carved) {
