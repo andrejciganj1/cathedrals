@@ -134,7 +134,7 @@ const RECIPES = {
       // most houses of a Carolingian estate were wooden (H#F19); the framing is a guess
       const wood = 0x5a4632;
       return {
-        finish: "daub", tint: pick([0xf3e7cf, 0xe8d8b8, 0xefe0c4], r()), plinth: { h: 0.4, out: 0.08, color: 0xa1978a },
+        finish: "daub", tint: pick([0xf3e7cf, 0xe8d8b8, 0xefe0c4], r()), plinth: { h: 0.4, out: 0.11, color: 0xa1978a },
         storeys: [
           { h: b.h * 0.52, framed: true, bay: 3.1, opening: (c) => (c.side === "front" && c.mid ? door(1.5, 2.1, { color: wood, frame: { w: 0.16, color: wood } }) : r() < 0.4 ? win(0.7, 0.6, 1.4, { fill: r() < 0.5 ? "shut" : "open", color: 0x77664f, frame: { w: 0.1, color: wood } }) : null) },
           { h: b.h * 0.48, framed: true, bay: 3.1, opening: (c) => (r() < 0.55 && c.side !== "back" ? win(0.75, 0.7, 0.95, { fill: r() < 0.4 ? "shut" : "open", color: 0x77664f, frame: { w: 0.1, color: wood } }) : null) },

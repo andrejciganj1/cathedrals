@@ -173,6 +173,14 @@ const FINISHES = {
       g.fillRect((c / n) * s, 0, 3, s);
     }
   } },
+  timber: { metres: 1.6, draw: (g, s, r) => { // hewn beams, the grain along u: long streaks, checks and knots
+    g.fillStyle = "#e4dfd8";
+    g.fillRect(0, 0, s, s);
+    const streak = (color, y, x, w, h) => { g.fillStyle = color; for (const dx of [0, -s]) g.fillRect(x + dx, y, w, h); };
+    for (let k = 0; k < 900; k++) streak(r() < 0.35 ? `rgba(255,250,240,${0.1 + r() * 0.25})` : `rgba(52,38,26,${0.06 + r() * 0.2})`, r() * s, r() * s, 60 + r() * 320, 1 + r() * 2.5);
+    for (let k = 0; k < 46; k++) streak(`rgba(24,16,10,${0.45 + r() * 0.35})`, r() * s, r() * s, 50 + r() * 170, 1.5 + r() * 1.5);
+    for (let k = 0; k < 26; k++) { g.fillStyle = `rgba(40,26,16,${0.35 + r() * 0.3})`; g.beginPath(); g.ellipse(20 + r() * (s - 40), 10 + r() * (s - 20), 5 + r() * 7, 3 + r() * 3, 0, 0, 6.284); g.fill(); }
+  } },
   log: { metres: 2.24, draw: (g, s, r) => { // eight logs of 28 cm
     for (let row = 0; row < 8; row++) {
       const y = (row / 8) * s, h = s / 8, v = 0.88 + r() * 0.24;
@@ -285,9 +293,10 @@ function createBins() {
     const n = cross(s, t);
     const at = (p, i, j) => [0, 1, 2].map((k) => p[k] + s[k] * i + n[k] * j);
     const ring = [[1, -1], [1, 1], [-1, 1], [-1, -1]];
+    const o = name === "timber" ? (a[0] + a[2]) * 0.37 + a[1] : 0; // each beam its own piece of the grain
     ring.forEach(([i, j], k) => {
       const [i2, j2] = ring[(k + 1) % 4];
-      quad(name, at(a, i, j), at(b, i, j), at(b, i2, j2), at(a, i2, j2), color, [[0, 0], [len, 0], [len, h * 2], [0, h * 2]]);
+      quad(name, at(a, i, j), at(b, i, j), at(b, i2, j2), at(a, i2, j2), color, [[o, o], [o + len, o], [o + len, o + h * 2], [o, o + h * 2]]);
     });
     const uvs = [[0, 0], [h, 0], [h, h], [0, h]];
     quad(name, at(b, -1, -1), at(b, -1, 1), at(b, 1, 1), at(b, 1, -1), color, uvs);
@@ -322,16 +331,56 @@ function faceFrame(b, face) {
 }
 
 const OAKEN = 0x5a4632;
-const GOODS = [0xa9563c, 0xc9a24f, 0x6c7f4e, 0xb9a88a, 0x7d4a58, 0x50667a, 0xd8cbb0, 0x8a6a44];
+const CLOTHS = [0xa9563c, 0xc9a24f, 0x6c7f4e, 0xb9a88a, 0x7d4a58, 0x50667a, 0xd8cbb0];
+const CLAYS = [0xa8683f, 0xb98352, 0x8a5a3c, 0xc4a070], CRUSTS = [0xa8713a, 0x8f5a2c, 0xbd8a4c], FRUITS = [0xa53b2c, 0x8a9a45, 0xc89a3c, 0x7b3a4a];
+
+// The goods on a shop's board from u = a to b, its top at y: one trade a shop (bread, pots, folded
+// cloth, baskets of fruit; which trades is a guess).
+function shopGoods(kit, p, block, a, b, y, r) {
+  const { drum, ring } = kit, trade = Math.floor(r() * 4), any = (list) => list[Math.floor(r() * list.length)];
+  const N = 8, at = (u, out) => { const q = p(u, 0, out); return [q[0], q[2]]; };
+  // a round body: [radius, height] pairs from the foot up, closed on top
+  const turned = (u, out, foot, rings, color, lid = color) => {
+    const [x, z] = at(u, out);
+    for (let k = 0; k + 1 < rings.length; k++) drum("plain", x, z, rings[k][0], rings[k + 1][0], foot + rings[k][1], foot + rings[k + 1][1], N, color);
+    ring("plain", x, z, 0, rings.at(-1)[0], foot + rings.at(-1)[1], N, lid);
+  };
+  const step = [0.3, 0.32, 0.46, 0.48][trade], n = Math.max(1, Math.floor((b - a - 0.1) / step));
+  for (let k = 0; k < n; k++) {
+    const u = a + 0.05 + ((k + 0.5) / n) * (b - a - 0.1);
+    if (r() < 0.12) continue; // sold
+    if (trade === 2) {
+      let h = y;
+      for (let j = 3 + Math.floor(r() * 4); j > 0; j--) {
+        const w = 0.17 + r() * 0.03, t = 0.035 + r() * 0.025, d = 0.24 + r() * 0.05;
+        block(u - w, u + w, h, h + t - 0.004, d, any(CLOTHS), "plain", -0.16);
+        h += t;
+      }
+    } else if (trade === 3) {
+      const R = 0.2, fruit = any(FRUITS);
+      turned(u, 0.1, y, [[R * 0.78, 0], [R, 0.15], [R * 1.04, 0.17], [R * 0.9, 0.17], [R * 0.88, 0.13]], 0x9a7b4c, fruit);
+      for (let j = 0; j < 6; j++) {
+        const q = (j / 5) * 6.283, e = j < 5 ? 0.1 : 0;
+        turned(u + Math.cos(q) * e, 0.1 + Math.sin(q) * e, y + (j < 5 ? 0.12 : 0.16), [[0.045, 0], [0.055, 0.035], [0.03, 0.075]], fruit);
+      }
+    } else for (const out of [-0.14, 0.2]) {
+      const v = 0.85 + r() * 0.3, d = u + (r() - 0.5) * 0.05;
+      if (trade === 0) turned(d, out, y, [[0.115 * v, 0], [0.13 * v, 0.03], [0.1 * v, 0.075], [0.045 * v, 0.095]], any(CRUSTS));
+      else turned(d, out, y, [[0.06 * v, 0], [0.115 * v, 0.1 * v], [0.1 * v, 0.17 * v], [0.055 * v, 0.21 * v], [0.075 * v, 0.25 * v]], any(CLAYS), DARK);
+    }
+  }
+}
 
 // The timber frame of one bay of one storey: sill beam, wall plate, post, rail, studs and braces.
+// Timbers that cross, or meet at a corner, differ by a few millimetres in depth: their grain runs
+// different ways, and in one plane it would flicker.
 function frameCell(c, color, block, brace) {
   const { u0, u1, y0, y1, opening: o } = c, h = y1 - y0, mid = (u0 + u1) / 2, half = o ? o.w / 2 + (o.frame?.w ?? 0) : 0;
   const rail = y0 + (o && o.sill ? o.sill - 0.17 : h * 0.48), first = c.brace === 1;
   block(u0 - (first ? 0.07 : 0), u1 + (c.last ? 0.07 : 0), y0, y0 + 0.2, 0.08, color);
   block(u0 - (first ? 0.07 : 0), u1 + (c.last ? 0.07 : 0), y1 - 0.17, y1, 0.08, color);
-  block(u0 - (first ? 0.07 : 0.09), u0 + (first ? 0.16 : 0.09), y0 + 0.2, y1 - 0.17, 0.07, color);
-  if (c.last) block(u1 - 0.16, u1 + 0.07, y0 + 0.2, y1 - 0.17, 0.07, color);
+  block(u0 - (first ? 0.066 : 0.09), u0 + (first ? 0.16 : 0.09), y0 + 0.2, y1 - 0.17, 0.07, color);
+  if (c.last) block(u1 - 0.16, u1 + 0.066, y0 + 0.2, y1 - 0.17, 0.07, color);
   if (o && !o.sill) return;
   block(u0 + 0.1, u1 - 0.1, rail - 0.07, rail + 0.07, 0.055, color);
   if (!o) {
@@ -344,8 +393,14 @@ function frameCell(c, color, block, brace) {
   const n = Math.max(1, Math.round((u1 - u0) / 1.4)), w = (u1 - u0 - 0.2) / n;
   for (let i = 0; i < n; i++) {
     const a = u0 + 0.1 + i * w, b = a + w;
-    if (o.lights) { brace(a, y0 + 0.2, b, rail - 0.05); brace(b, y0 + 0.2, a, rail - 0.05); }
+    if (o.lights) { brace(a, y0 + 0.2, b, rail - 0.05); brace(b, y0 + 0.2, a, rail - 0.05, 0.006); }
     if (i) block(a - 0.06, a + 0.06, y0 + 0.2, rail, 0.05, color);
+  }
+  // a tall wall over the window: a rail on its head and short studs up to the plate
+  const head = y0 + o.sill + o.h + headRise(o) + (o.frame?.w ?? 0) + 0.07;
+  if (y1 - 0.17 - head > 0.6) {
+    block(u0 + 0.1, u1 - 0.1, head - 0.07, head + 0.07, 0.05, color);
+    for (let i = 1; i < n + 1; i++) { const u = u0 + ((u1 - u0) * i) / (n + 1); block(u - 0.06, u + 0.06, head + 0.07, y1 - 0.17, 0.045, color); }
   }
 }
 
@@ -360,8 +415,9 @@ function buildFace(kit, plan, face, frame, lit, r) {
   };
   // a box standing on the wall
   const block = (u0, u1, y0, y1, out, color, name = "plain", from = 0) => {
-    flat(name, u0, u1, y0, y1, out, color);
-    const s = (a, b, c, d) => quad(name, a, b, c, d, color, [[0, y0], [out - from, y0], [out - from, y1], [0, y1]]);
+    const up = name === "timber" && y1 - y0 > u1 - u0, turn = (uvs) => (up ? uvs.map(([u, v]) => [v, u]) : uvs); // the grain runs along a timber
+    quad(name, p(u0, y0, out), p(u1, y0, out), p(u1, y1, out), p(u0, y1, out), color, turn([[u0, y0], [u1, y0], [u1, y1], [u0, y1]]));
+    const s = (a, b, c, d) => quad(name, a, b, c, d, color, turn([[0, y0], [out - from, y0], [out - from, y1], [0, y1]]));
     s(p(u1, y0, out), p(u1, y0, from), p(u1, y1, from), p(u1, y1, out));
     s(p(u0, y0, from), p(u0, y0, out), p(u0, y1, out), p(u0, y1, from));
     s(p(u0, y1, out), p(u1, y1, out), p(u1, y1, from), p(u0, y1, from));
@@ -378,7 +434,7 @@ function buildFace(kit, plan, face, frame, lit, r) {
   for (const c of cells) {
     const o = c.opening;
     off = c.out;
-    if (c.framed) frameCell(c, plan.timber.color, block, (u0, y0, u1, y1) => beam(p(u0, y0, 0), p(u1, y1, 0), 0.065, plan.timber.color));
+    if (c.framed) frameCell(c, plan.timber.color, (...q) => block(...q, "timber"), (u0, y0, u1, y1, out = 0) => beam(p(u0, y0, out), p(u1, y1, out), 0.065, plan.timber.color, "timber"));
     if (!o) { wall(c, c.u0, c.u1, c.y0, c.y1); continue; }
     const mid = (c.u0 + c.u1) / 2, h2 = o.w / 2, sill = c.y0 + o.sill, spring = sill + o.h, rise = headRise(o);
     const R = rise ? (h2 * h2 + rise * rise) / (2 * rise) : 0, cy = spring + rise - R;
@@ -456,8 +512,8 @@ function buildFace(kit, plan, face, frame, lit, r) {
       for (let i = 1; i < k; i++) block(mid - h2 + (i / k) * o.w - 0.014, mid - h2 + (i / k) * o.w + 0.014, sill, spring + rise * 0.8, -0.06, IRON, "plain", -0.1);
     } else if (o.fill === "lights") {
       // posts between the lights, and a rail near the top
-      for (let i = 1; i < o.lights; i++) block(mid - h2 + (i / o.lights) * o.w - 0.055, mid - h2 + (i / o.lights) * o.w + 0.055, sill, spring, 0.03, o.frame.color, "plain", -0.12);
-      block(mid - h2, mid + h2, sill + o.h * 0.68, sill + o.h * 0.68 + 0.08, 0.01, o.frame.color, "plain", -0.12);
+      for (let i = 1; i < o.lights; i++) block(mid - h2 + (i / o.lights) * o.w - 0.055, mid - h2 + (i / o.lights) * o.w + 0.055, sill, spring, 0.03, o.frame.color, "timber", -0.12);
+      block(mid - h2, mid + h2, sill + o.h * 0.68, sill + o.h * 0.68 + 0.08, 0.01, o.frame.color, "timber", -0.12);
       // some lights shuttered from inside
       for (let i = 0; i < o.lights; i++) if (r() < 0.3) flat("boards", mid - h2 + (i / o.lights) * o.w, mid - h2 + ((i + 1) / o.lights) * o.w, sill, sill + o.h * 0.68, -0.1, 0x7a6850);
     } else if (o.fill === "shop") {
@@ -466,12 +522,7 @@ function buildFace(kit, plan, face, frame, lit, r) {
       block(a, b, 0, 0.82, 0.02, c.tint, c.finish, -0.3);
       block(a + 0.03, b - 0.03, 0.82, 0.88, 0.42, o.color ?? 0x7a6850, "boards", -0.34);
       for (const u of [a + 0.25, b - 0.25]) beam(p(u, 0.42, 0.02), p(u, 0.8, 0.36), 0.03, OAKEN);
-      let u = a + 0.12;
-      while (u < b - 0.35) {
-        const gw = 0.16 + r() * 0.3, gh = 0.07 + r() * 0.2, gu = Math.min(u + gw, b - 0.1), at = 0.02 + r() * 0.12;
-        if (r() < 0.8) block(u, gu, 0.88, 0.88 + gh, at + 0.2, GOODS[Math.floor(r() * GOODS.length)], "plain", at - 0.12);
-        u += gw + 0.06 + r() * 0.18;
-      }
+      shopGoods(kit, p, block, a, b, 0.88, r);
     } else if (o.fill === "bifora") {
       // two small arches under the big one, on a colonnette
       const q = h2 / 2 - 0.04, at = -0.1;
@@ -595,13 +646,14 @@ function buildRoof(kit, b, plan) {
       quad(name, a, c, top, top, gt, [[-D, b.h], [D, b.h], [0, b.h + H], [0, b.h + H]]);
       if (plan.timber) {
         // the gable's own frame: tie beam, collar, posts and the slopes' first rafters
-        const at = (d, y) => p(g + s * 0.02, b.h + y, d), bar = (d0, h0, d1, h1) => kit.beam(at(d0, h0), at(d1, h1), 0.07, plan.timber.color);
+        const at = (d, y) => p(g + s * 0.02, b.h + y, d), bar = (d0, h0, d1, h1, t = 0.07) => kit.beam(at(d0, h0), at(d1, h1), t, plan.timber.color, "timber");
         const room = (d) => H * (1 - Math.abs(d) / D);
         bar(-D * 0.97, 0.05, D * 0.97, 0.05);
         const half = Math.max(1.1, H * 0.62);
         bar(-D * (1 - half / H) * 0.98, half, D * (1 - half / H) * 0.98, half);
-        for (const e of [-1, 1]) { bar(e * D * 0.98, 0.02, 0, H * 0.98); for (const d of [0.3, 0.62]) bar(e * D * d, 0.05, e * D * d, room(D * d) - 0.05); }
-        bar(0, half, 0, H * 0.96);
+        for (const e of [-1, 1]) { bar(e * D * 0.98, 0.02, 0, H * 0.98, e > 0 ? 0.076 : 0.08); for (const d of [0.3, 0.62]) bar(e * D * d, 0.05, e * D * d, room(D * d) - 0.05, 0.064); }
+        bar(0, half, 0, H * 0.96, 0.064);
+        if (H > 1.6) { const y = H * 0.22 - 0.16, d = D * (1 - y / H) * 0.98; bar(-d, y, d, y); } // under the small opening
       }
       if (plan.carved) {
         // carved and painted boards along the slopes, and one hanging from the ridge
@@ -723,7 +775,7 @@ function buildHouse(kit, b, i, lit) {
       if (s.jetty) {
         const a = -face.w / 2, e = face.w / 2, n = Math.max(2, Math.round(face.w / 0.75)), to = out + s.jetty;
         kit.quad("plain", p(a, y, out), p(e, y, out), p(e, y, to), p(a, y, to), 0x6d5943, [[0, 0], [1, 0], [1, 1], [0, 1]]);
-        for (let k = 0; k <= n; k++) { const u = a + 0.09 + (k / n) * (face.w - 0.18); kit.beam(p(u, y - 0.09, out - 0.1), p(u, y - 0.09, to + 0.1), 0.085, plan.timber.color); }
+        for (let k = 0; k <= n; k++) { const u = a + 0.09 + (k / n) * (face.w - 0.18); kit.beam(p(u, y - 0.09, out - 0.1), p(u, y - 0.09, to + 0.1), 0.085, plan.timber.color, "timber"); }
         out = to;
       }
       y += s.h;
