@@ -75,6 +75,22 @@ const RECIPES = {
       cornice: { h: 0.16, out: 0.18, color: brick ? BRICK : 0xcdbb9c },
     };
   },
+  // The bishop's house of about 500 to 550 (H#F74, F75): brick like the church. kind "hall": three wide
+  // arches side by side upstairs and a row of small windows close under the roof; "wing": two plain storeys.
+  episcopium(b) {
+    const f = { w: 0.16, color: BRICK }, wood = 0x75634e, hall = b.kind === "hall", gh = 3.7;
+    const arch = (w, h, sill) => win(w, h, sill, { head: "arch", frame: f });
+    const ground = (c) => (c.side === "front" && c.mid ? door(hall ? 1.7 : 1.2, hall ? 2.05 : 2, { head: "arch", color: wood, frame: { w: 0.24, color: STONE } }) : c.side === "back" ? null : win(0.55, 0.6, 1.9, { fill: "barred", frame: f }));
+    const storeys = [{ h: gh, bay: hall ? 4.2 : 3, opening: ground }];
+    if (hall) {
+      storeys.push({ h: 4.3, bay: 2.55, opening: (c) => (c.side === "front" ? (Math.abs(c.k - (c.n - 1) / 2) < 1.6 ? arch(1.75, 2, 0.75) : null) : null) });
+      storeys.push({ h: b.h - gh - 4.3, bay: 2.55, opening: (c) => (c.side === "back" ? null : arch(0.7, 0.65, 0.4)) });
+    } else storeys.push({ h: b.h - gh, bay: 3, opening: (c) => (c.side === "back" ? null : arch(0.95, 1.2, 0.9)) });
+    return {
+      finish: "brick", tint: 0xfff0e2, plinth: { h: 0.35, out: 0.08, color: STONE }, storeys, strings: [gh], stringColor: BRICK,
+      roof: { kind: "gable", finish: "tile", over: 0.4, along: hall ? "z" : "x" }, cornice: { h: 0.22, out: 0.16, color: BRICK },
+    };
+  },
   // Byzantine: brick bands between rubble stone, plain rubble or plaster; brick arches, twin windows.
   byzantine(b, r, i) {
     if (b.kind === "refectory") {
@@ -261,6 +277,27 @@ const RECIPES = {
       roof: { kind: "hip", finish: "tile", over: 0.75 }, chimneys: 2,
     };
   },
+  // The order's house beside the Baroque church (H#F76 to F78): plain brick with rough stone corners and one
+  // string course, large windows below, a low storey of small square ones, one tall storey above. kind
+  // "arches": its court side opens in a row of arches.
+  order_house(b) {
+    const gh = 5, mezz = 2.7, bay = 3.7, wood = 0x5d4a38, frame = { w: 0.2, color: TRAVERTINE };
+    const ground = (c) => {
+      if (c.side === "back" && b.kind === "arches") return win(2.5, 2.35, 0, { head: "arch", frame: { w: 0.26, color: TRAVERTINE }, fill: "open", depth: 2.8, back: 0x9c8e78 });
+      if (c.mid && (c.side === "back" || (c.side === "front" && c.n > 5))) return door(1.9, 2.7, { head: "arch", color: wood, frame: { w: 0.4, color: TRAVERTINE } });
+      return win(1.15, 1.6, 1.7, { fill: "barred", frame });
+    };
+    return {
+      finish: "brick", tint: 0xe9cdb8, plinth: { h: 0.7, out: 0.14, color: TRAVERTINE },
+      storeys: [
+        { h: gh, bay, opening: ground },
+        { h: mezz, bay, opening: () => win(0.9, 0.9, 0.9, { fill: "glazed", frame: { w: 0.14, color: TRAVERTINE } }) },
+        { h: b.h - gh - mezz, bay, opening: () => win(1.2, 2.1, 1.3, { fill: "glazed", frame }) },
+      ],
+      strings: [gh], stringColor: TRAVERTINE, quoins: { color: TRAVERTINE }, cornice: { h: 0.5, out: 0.45, color: TRAVERTINE, steps: 2 },
+      roof: { kind: b.x1 - b.x0 > 20 ? "hip" : "gable", finish: "tile", over: 0.65, along: b.x1 - b.x0 > 20 ? "x" : "z", lift: 0.28 }, chimneys: b.x1 - b.x0 > 20 ? 2 : 0,
+    };
+  },
   // One side of a planned square about 1800 to 1830: every house behind the same pale stone front, an
   // arcade at street level, three storeys of regular windows with an iron-railed balcony line at the
   // first (research/periods/neoclassical.md F44, the rue de Rivoli's prescribed facade), a slate roof.
@@ -410,7 +447,8 @@ const RECIPES = {
   },
   // Post-war housing: plain blocks of flats, storeys of equal height with wide windows and rows of
   // balconies toward the road, blank end walls, flat roofs (H#F37, F38). kind "hall": the parish hall,
-  // one low storey (F32); "house": a small house of one or two storeys.
+  // one low storey (F32); "house": a small house of one or two storeys; "priest": the priest's house in the
+  // hall's brick, the parish office by the door and a balcony over the garden (H#F79, F80; its look is ours).
   flats(b, r, i) {
     const white = 0xe9e7e0, panel = pick([0xc9a13a, 0x5d7f96, 0xb4553a, 0x7f927a], (i % 4) / 4 + 0.1);
     const roof = { kind: "flat", over: 0.25 };
@@ -420,6 +458,15 @@ const RECIPES = {
         finish: "brick", tint: 0xe2c6b4, storeys: [{ h: b.h, bay: 3.4, opening: (c) => (c.side === "end" ? null : c.side === "front" && c.mid ? door(1.8, 2.3, { fill: "glazed", pane: pane(), frame: { w: 0.08, color: white } }) : win(2.6, 1.6, 0.8, { fill: "glazed", pane: pane(), frame: { w: 0.08, color: white } })) }],
         roof,
       };
+    }
+    if (b.kind === "priest") {
+      const f = { w: 0.07, color: white }, glass = (w, h, sill) => win(w, h, sill, { fill: "glazed", pane: 0x3a474f, frame: f });
+      const ground = (c) => {
+        if (c.side === "front") return c.k === 0 ? door(1.1, 2.15, { color: 0x5b5f60, frame: f }) : c.k === 1 ? glass(2.4, 1.45, 0.85) : glass(1.2, 0.7, 1.6);
+        return c.side === "back" ? glass(2.5, 2.15, 0.12) : c.mid ? glass(1.1, 1.2, 1) : null;
+      };
+      const upper = (c) => (c.side === "back" ? (c.k === 1 ? win(2.4, 2.15, 0.12, { fill: "balcony", pane: 0x3a474f, panel: 0xc4c1b8 }) : glass(1.9, 1.3, 0.95)) : c.side === "front" ? glass(c.k === 0 ? 0.9 : 1.9, 1.25, 0.95) : null);
+      return { finish: "brick", tint: 0xe2c6b4, plinth: { h: 0.3, out: 0.03, color: 0x8d8c88 }, storeys: [{ h: b.h / 2, bay: 3.6, opening: ground }, { h: b.h / 2, bay: 3.6, opening: upper }], roof };
     }
     if (b.kind === "house") {
       const n = b.h > 4 ? 2 : 1, h = b.h / n;

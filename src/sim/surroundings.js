@@ -130,7 +130,7 @@ function solidsOf(spec) {
         : [[g.z0, c - g.open], [c + g.open, g.z1]].map(([z0, z1]) => ({ x0: g.x0, x1: g.x1, z0, z1, top: g.h }));
     }),
     ...spec.buildings.filter((b) => b.apse).flatMap(apse),
-    ...(spec.pieces ?? []).map(({ x0, x1, z0, z1, h }) => ({ x0, x1, z0, z1, top: h })),
+    ...(spec.pieces ?? []).flatMap(({ boxes, ...p }) => (boxes ?? [p]).map(({ x0, x1, z0, z1 }) => ({ x0, x1, z0, z1, top: p.h }))),
   ];
 }
 
@@ -220,6 +220,39 @@ function cloisterParts(w, garth, court, buildings) {
   };
 }
 
+// Takes out the houses that stand in the rectangle q, or within 1.5 m of it: something else goes there.
+function clearHouses(buildings, q) {
+  for (let i = buildings.length - 1; i >= 0; i--) if (overlapsBox(buildings[i].x0 - 1.5, buildings[i].x1 + 1.5, buildings[i].z0 - 1.5, buildings[i].z1 + 1.5, ...q)) buildings.splice(i, 1);
+}
+
+// The baptistery beside the atrium (01-early-christian.md F180, F182), after that of Neon at Ravenna: eight
+// brick sides, plain and with a small apse by turns (H#F72, F73). r: to its corners. Its size, height and the
+// door toward the atrium are ours. boxes: what stands solid, close to the eight sides and the four apses.
+function baptistery(x, z) {
+  const r = 6.2, a = r * Math.cos(Math.PI / 8), t = r * Math.sin(Math.PI / 8), apse = 2, k = a * Math.SQRT1_2;
+  const box = (X0, X1, Z0, Z1) => ({ x0: x + X0, x1: x + X1, z0: z + Z0, z1: z + Z1 }), m = (a + t) / 2;
+  const boxes = [box(-a, a, -t, t), box(-t, t, -a, a), box(-m, m, -m, m)];
+  for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const span = (s) => [s * (k - 0.6), s * (k + apse * 0.85)].sort((p, q) => p - q);
+    boxes.push(box(...span(sx), ...span(sz)));
+  }
+  const e = k + apse;
+  return { kind: "baptistery", x, z, r, apse, h: 9.6, roofH: 2.7, boxes, ...box(-e, e, -e, e) };
+}
+
+// The bishop's house on the other side of the atrium, as at Poreč (H#F74, F75): a tall middle block with the
+// hall upstairs and an apse to the north, and a lower wing with a smaller apse on either side. It closes
+// the precinct there. The sizes, the brick and the wings' rooms are ours.
+const EPISCOPIUM = [-32.5, -1.5, -40, -22.2];
+function bishopsHouse() {
+  const [x0, x1, , z1] = EPISCOPIUM, mid = (x0 + x1) / 2, hall = 13, wing = (x1 - x0 - hall) / 2, list = [];
+  const block = (x, w, d, h, kind, apse) => addBuilding(list, { x, z: z1 - d / 2, w, d, h, roofH: kind === "hall" ? 2.6 : 2.1, style: "episcopium", kind, front: 0, apse: { face: 2, ...apse } });
+  block(mid, hall, 12, 10.2, "hall", { w: 7, h: 8.4, roofH: 1.6 });
+  block(x0 + wing / 2, wing, 10, 7.4, "wing", { w: 4.2, h: 6, roofH: 1.1 });
+  block(x1 - wing / 2, wing, 10, 7.4, "wing", { w: 4.2, h: 6, roofH: 1.1 });
+  return list;
+}
+
 // Early Christian: late Roman Mediterranean town (Ravenna / Rome), terracotta roofs, cypresses & stone pines.
 function earlyChristian(layout) {
   const rand = mulberry32(101);
@@ -248,11 +281,23 @@ function earlyChristian(layout) {
       addBuilding(buildings, { x, z, w, d, h: 5.5 + rand() * 3.0, roofH: 2.1, style: "roman", tint: rand() });
     }
   }
+  // The bishop's house north of the atrium and the baptistery south of it take the place of houses
+  const bay = [-22, -2, 22.2, 37.4]; // the precinct reaches out round the baptistery
+  clearHouses(buildings, EPISCOPIUM);
+  clearHouses(buildings, bay);
+  buildings.push(...bishopsHouse());
+  const pieces = [baptistery(-12, 28)];
   // Low precinct walls framing the approach to the atrium
-  addWall(walls, -36, 62, -23, -22.2, 2.2, "brick");
-  addWall(walls, -36, 62, 22.2, 23, 2.2, "brick");
+  const t = 0.8, wall = (x0, x1, z0, z1) => addWall(walls, x0, x1, z0, z1, 2.2, "brick");
+  wall(-36, EPISCOPIUM[0], -23, -22.2);
+  wall(EPISCOPIUM[1], 62, -23, -22.2);
+  wall(-36, bay[0], bay[2], bay[2] + t);
+  wall(bay[1], 62, bay[2], bay[2] + t);
+  wall(bay[0] - t, bay[0], bay[2] + t, bay[3]);
+  wall(bay[1], bay[1] + t, bay[2] + t, bay[3]);
+  wall(bay[0] - t, bay[1] + t, bay[3], bay[3] + t);
 
-  const obstacles = [...buildings, ...walls];
+  const obstacles = [...buildings, ...walls, ...pieces, { x0: bay[0], x1: bay[1], z0: bay[2], z1: bay[3] }, { x0: EPISCOPIUM[0], x1: EPISCOPIUM[1], z0: EPISCOPIUM[2], z1: EPISCOPIUM[3] }];
   const trees = [];
   trees.push(...scatterTrees({
     seed: 102, count: 70, rMin: 28, rMax: 160, kinds: ["cypress", "pine", "olive"],
@@ -265,7 +310,7 @@ function earlyChristian(layout) {
     roadTint: [0.30, 0.25, 0.17],
     fogColor: [0.68, 0.72, 0.76],
     fogDensity: 0.0011,
-    buildings, walls, trees,
+    buildings, walls, pieces, trees,
     hills: makeHills(103, 550, 820, 18, 22, 55),
     horizon: {
       seed: 103,
@@ -730,7 +775,7 @@ function renaissance(layout) {
   }
   // The canons' cloister beside the church's south side takes the place of the houses that stood there
   const canons = canonsCloister();
-  for (let i = buildings.length - 1; i >= 0; i--) if (overlapsBox(buildings[i].x0 - 1.5, buildings[i].x1 + 1.5, buildings[i].z0 - 1.5, buildings[i].z1 + 1.5, ...CANONS)) buildings.splice(i, 1);
+  clearHouses(buildings, CANONS);
   buildings.push(...canons.buildings);
   walls.push(...canons.walls);
   // Low stone garden walls flanking the eastern apse
@@ -768,6 +813,30 @@ function renaissance(layout) {
       },
     },
   };
+}
+
+// The house of the religious order that serves the Baroque church, [x0, x1, z0, z1]: one large plain block
+// of brick south of the church round a paved court with arches on its south side, after the Jesuits' Casa
+// Professa beside Il Gesù, 1599 to 1623 (H#F76 to F78). The way in from the west, the
+// sizes and what the ranges hold are ours.
+const ORDER = [3, 57, 25, 60];
+function orderHouse() {
+  const [x0, x1, z0, z1] = ORDER, d = 9, h = 13.4, half = 2.7, list = [], zm = (z0 + z1) / 2;
+  const block = (X0, X1, Z0, Z1, more) => {
+    const rot = more.front % 2 ? Math.PI / 2 : 0, w = X1 - X0, dd = Z1 - Z0;
+    addBuilding(list, { x: (X0 + X1) / 2, z: (Z0 + Z1) / 2, w: rot ? dd : w, d: rot ? w : dd, h, roofH: X1 - X0 > 20 ? 2.2 : 1.9, style: "order_house", rot, ...more });
+  };
+  block(x0, x1, z0, z0 + d, { front: 2, quoins: [0, 1] });
+  block(x0, x1, z1 - d, z1, { front: 0, quoins: [2, 3], kind: "arches" });
+  block(x1 - d, x1, z0 + d, z1 - d, { front: 1, quoins: [] });
+  block(x0, x0 + d, z0 + d, zm - half, { front: 3, quoins: [] });
+  block(x0, x0 + d, zm + half, z1 - d, { front: 3, quoins: [] });
+  // the bay with the way in, as high as the rest
+  const gate = { x0, x1: x0 + d, z0: zm - half, z1: zm + half, open: 1.6, spring: 2.6, h, roofH: 1.9, lift: 0.28, rows: [5.9, 9], ridge: "z", string: 5, roof: "tile", trim: 0xd8cfbd, style: "order" };
+  const court = { x0: x0 + d, x1: x1 - d, z0: z0 + d, z1: z1 - d, paving: "rome" }, passage = { x0, x1: x0 + d, z0: zm - gate.open, z1: zm + gate.open, paving: "rome" };
+  const wx = (court.x0 + court.x1) / 2, wz = zm;
+  const pieces = [{ kind: "well", x: wx, z: wz, r: 0.9, h: 0.86, x0: wx - 0.95, x1: wx + 0.95, z0: wz - 0.95, z1: wz + 0.95 }];
+  return { buildings: list, gate, paved: [court, passage], pieces };
 }
 
 // Baroque: a Roman piazza before the church, paved in small setts and closed by tall stuccoed palazzi,
@@ -809,6 +878,10 @@ function baroque(layout) {
       });
     }
   }
+  // The order's house takes the place of the palazzi south of the church
+  const order = orderHouse();
+  clearHouses(buildings, ORDER);
+  buildings.push(...order.buildings);
   // Garden walls behind the apse
   addWall(walls, 60, 72, -24, -23.2, 2.6, "stone");
   addWall(walls, 60, 72, 23.2, 24, 2.6, "stone");
@@ -820,13 +893,13 @@ function baroque(layout) {
   const piazza = { x0: -52, x1: -6.0, z0: -21.5, z1: 21.5, paving: "rome" };
 
   // Market stalls, as at Piazza Navona (H#F54)
-  const pieces = [];
+  const pieces = [...order.pieces];
   [[-43.5, -16.8], [-39.6, -17.2], [-35.7, -16.6], [-40.5, 17], [-36.4, 16.7], [-17.5, -16.4], [-16.5, 16.9]].forEach(([x, z], i) => {
     const goods = [[0xc8743a, 0xd9b04a, 0x7d8f45, 0xb8452f], [0x8a5a3a, 0xc9b48a, 0xa9823f], [0x6f8a4a, 0x9aa85a, 0xd0c06a, 0x8d3b45], [0xcfc6b0, 0x9c6b45, 0xb59a6a]][i % 4];
     pieces.push({ kind: "stall", x, z, w: 2.6, d: 1.5, s: z > 0 ? -1 : 1, h: 2.1, cloth: [0xa2503f, 0x6d7f86, 0xb78b42][i % 3], goods, x0: x - 1.3, x1: x + 1.3, z0: z - 0.75, z1: z + 0.75 });
   });
 
-  const obstacles = [...buildings, ...walls, ...props, ...pieces];
+  const obstacles = [...buildings, ...walls, ...props, ...pieces, order.gate, ...order.paved];
   const trees = [];
   trees.push(...scatterTrees({
     seed: 602, count: 80, rMin: 36, rMax: 190, kinds: ["pine", "pine", "cypress", "olive"],
@@ -839,7 +912,7 @@ function baroque(layout) {
     roadTint: [0.36, 0.33, 0.27],
     fogColor: [0.72, 0.74, 0.77],
     fogDensity: 0.0010,
-    buildings, walls, pieces, props, piazza, trees,
+    buildings, walls, gates: [order.gate], paved: order.paved, pieces, props, piazza, trees,
     hills: makeHills(603, 560, 860, 18, 22, 58),
     horizon: {
       seed: 603,
@@ -1004,6 +1077,9 @@ function modern(layout) {
   block(-24, 92, 21, 18, 45.6, { kind: "tower" });
   // small houses along the approach
   [[-68, -16, 11], [-84, -14, 10], [-70, 15, 10], [-100, 14, 11], [-104, -15, 10]].forEach(([x, z, w], i) => block(x, z, w, 8, i % 2 ? 3 : 5.7, { kind: "house" }));
+  // the priest's house beside the parish hall (H#F79, F80), and the wall that joins them
+  block(37, 25.5, 11, 9.4, 5.9, { kind: "priest" });
+  addWall(walls, 27, 31.5, 28.9, 29.2, 1.9, "concrete");
   // low walls of the forecourt
   addWall(walls, -44, -20, -19.2, -18.8, 0.55, "concrete");
   addWall(walls, -44, -4, 16.4, 16.8, 0.55, "concrete");

@@ -60,6 +60,8 @@ function quarterTurn(kit, cx, cz) {
 
 // g: { x0, x1, z0, z1, h, roofH, open (half the passage's width), spring, roof, trim }: a gatehouse
 // across a wall that runs north-south, with an arched passage along x and a room above.
+// rows: the sills of its windows, where there are more rows than one; string: the height of a string course;
+// ridge, lift: the way its roof's ridge runs and how far it is raised, for a gatehouse that is a bay of a longer house.
 // turned: across a wall that runs east-west instead, drawn a quarter turn round its middle.
 export function buildGate(kit, g, [finish, tint], buildRoof) {
   if (g.turned) {
@@ -82,7 +84,20 @@ export function buildGate(kit, g, [finish, tint], buildRoof) {
       kit.quad("plain", p(A[0] * o, spring + A[1] * o, e), p(B[0] * o, spring + B[1] * o, e), p(B[0] * o, spring + B[1] * o, 0), p(A[0] * o, spring + A[1] * o, 0), trim, UNIT);
       kit.quad("plain", p(A[0] * a, spring + A[1] * a, 0), p(B[0] * a, spring + B[1] * a, 0), p(B[0] * a, spring + B[1] * a, e), p(A[0] * a, spring + A[1] * a, e), trim, UNIT);
     }
-    for (const u of [-W * 0.55, 0, W * 0.55]) plate(kit, p, u, spring + a + 0.95, 0.55, 0.8, trim);
+    if (g.rows) {
+      const bar = (u0, u1, y0, y1, out, color) => { const A = p(u0, 0, 0), B = p(u1, 0, out); kit.box("plain", Math.min(A[0], B[0]), Math.max(A[0], B[0]), y0, y1, Math.min(A[2], B[2]), Math.max(A[2], B[2]), color); };
+      g.rows.forEach((y, i) => { // windows like those of the house on either side: a frame, a sill, glazing bars
+        const w = i ? 0.6 : 0.45, t = i ? 2.1 : 0.9, f = i ? 0.2 : 0.14;
+        kit.quad("plain", p(-w, y, 0.012), p(w, y, 0.012), p(w, y + t, 0.012), p(-w, y + t, 0.012), DARK, UNIT);
+        for (const s of [-1, 1]) bar(s * w, s * (w + f), y, y + t, 0.06, trim);
+        bar(-w - f, w + f, y + t, y + t + f, 0.06, trim);
+        bar(-w - f - 0.06, w + f + 0.06, y - 0.12, y, 0.12, trim);
+        bar(-0.03, 0.03, y, y + t, 0.03, 0x4a4038);
+        for (const k of i ? [1 / 3, 2 / 3] : [0.5]) bar(-w, w, y + t * k - 0.025, y + t * k + 0.025, 0.03, 0x4a4038);
+      });
+      for (const s of [-1, 1]) bar(s * a, s * W, 0, 0.7, 0.14, trim); // the plinth
+    }
+    else for (const u of [-W * 0.55, 0, W * 0.55]) plate(kit, p, u, spring + a + 0.95, 0.55, 0.8, trim);
   }
   // the passage: its walls and vault
   const line = [[-a, 0], ...arc.map(([c, s]) => [c * a, spring + s * a]), [a, 0]];
@@ -95,8 +110,9 @@ export function buildGate(kit, g, [finish, tint], buildRoof) {
   kit.quad(finish, [x1, 0, z0], [x0, 0, z0], [x0, h, z0], [x1, h, z0], tint, [[0, 0], [deep, 0], [deep, h], [0, h]]);
   // the two leaves of the gate stand open against the passage walls
   for (const s of [-1, 1]) kit.box("boards", x0 + 0.7, x0 + 0.7 + Math.min(a, deep - 1), 0.06, spring + 0.2, zc + s * (a - 0.07) - 0.05, zc + s * (a - 0.07) + 0.05, 0x7a6248);
-  kit.box("plain", x0 - 0.16, x1 + 0.16, h - 0.3, h, z0 - 0.16, z1 + 0.16, trim);
-  buildRoof(kit, { x0, x1, z0, z1, x: (x0 + x1) / 2, z: zc, h }, { roof: { kind: "hip", finish: g.roof ?? "tile_flat", over: 0.5 }, roofH: g.roofH, chimneys: 0, finish, tint });
+  if (g.ridge) for (const [y, e, o] of [[h - 0.5, 0.25, 0.225], [h - 0.25, 0.25, 0.45], [g.string - 0.1, 0.2, 0.13]]) for (const [a0, a1] of [[x0 - o, x0], [x1, x1 + o]]) kit.box("plain", a0, a1, y, y + e, z0, z1, trim);
+  else kit.box("plain", x0 - 0.16, x1 + 0.16, h - 0.3, h, z0 - 0.16, z1 + 0.16, trim);
+  buildRoof(kit, { x0, x1, z0, z1, x: (x0 + x1) / 2, z: zc, h }, { roof: g.ridge ? { kind: "gable", finish: g.roof, over: 0.65, along: g.ridge, lift: g.lift } : { kind: "hip", finish: g.roof ?? "tile_flat", over: 0.5 }, roofH: g.roofH, chimneys: 0, finish, tint });
 }
 
 // The half-round apse at one end of a hall: b.apse = { face, w, h, roofH }.
@@ -237,6 +253,57 @@ export function buildLoggia(kit, w) {
 }
 
 const PIECES = {
+  // The baptistery (baptistery() in sim/surroundings.js; H#F72, F73): eight brick sides, on the four
+  // slanting ones a low apse; above, flat strips at the corners carry two small blind arches a side over a
+  // round-headed window; a low tiled roof.
+  baptistery(kit, { x, z, r, apse, h, roofH }) {
+    const n = 8, a0 = -Math.PI / n, a1 = a0 + Math.PI * 2, BRICK = 0xa9614a, WALL = 0xfff0e2, PALE = 0xcfc3aa, side = r * Math.sin(Math.PI / n);
+    const drum = (name, r0, r1, y0, y1, color) => kit.drum(name, x, z, r0, r1, y0, y1, n, color, a0, a1);
+    drum("brick", r, r, 0, h, WALL);
+    drum("plain", r + 0.12, r + 0.12, 0, 0.35, PALE);
+    drum("plain", r + 0.12, r, 0.35, 0.42, PALE);
+    drum("plain", r, r + 0.2, h - 0.3, h - 0.15, BRICK);
+    drum("plain", r + 0.2, r + 0.2, h - 0.15, h, BRICK);
+    drum("plain", r + 0.5, r + 0.2, h - 0.01, h, 0x6b4a38);
+    drum("tile", r + 0.5, 0, h, h + roofH, 0xffffff);
+    const low = 4.4, sill = 5.5, spring = h - 1.75, out = 0.14, strip = 0.42, m = 8;
+    for (let i = 0; i < n; i++) {
+      const p = sideFrame(x, z, r, n, a0, i);
+      // a flat piece standing `out` in front of the wall: its face, its sides and its foot
+      const slab = (u0, u1, y0, y1) => {
+        kit.quad("brick", p(u0, y0, out), p(u1, y0, out), p(u1, y1, out), p(u0, y1, out), WALL, [[u0, y0], [u1, y0], [u1, y1], [u0, y1]]);
+        kit.quad("plain", p(u0, y0, 0), p(u0, y0, out), p(u0, y1, out), p(u0, y1, 0), BRICK, UNIT);
+        kit.quad("plain", p(u1, y0, out), p(u1, y0, 0), p(u1, y1, 0), p(u1, y1, out), BRICK, UNIT);
+        kit.quad("plain", p(u0, y0, 0), p(u1, y0, 0), p(u1, y0, out), p(u0, y0, out), BRICK, UNIT);
+      };
+      const edge = side + out * Math.tan(Math.PI / n); // where the strips of two sides meet
+      slab(-edge, -side + strip, low, spring);
+      slab(side - strip, edge, low, spring);
+      slab(-0.13, 0.13, spring - 0.3, spring); // the bracket between the two arches
+      const top = h - 0.3;
+      const face = (u0, y0, u1, y1) => kit.quad("brick", p(u0, y0, out), p(u1, y1, out), p(u1, top, out), p(u0, top, out), WALL, [[u0, y0], [u1, y1], [u1, top], [u0, top]]);
+      face(-edge, spring, -side + strip, spring);
+      face(-0.13, spring, 0.13, spring);
+      face(side - strip, spring, edge, spring);
+      const rad = (side - strip - 0.13) / 2;
+      for (const mid of [-0.13 - rad, 0.13 + rad]) for (let k = 0; k < m; k++) {
+        const [[u0, y0], [u1, y1]] = [k, k + 1].map((j) => { const t = Math.PI * (1 - j / m); return [mid + Math.cos(t) * rad, spring + Math.sin(t) * rad]; });
+        face(u0, y0, u1, y1);
+        kit.quad("plain", p(u0, y0, 0), p(u1, y1, 0), p(u1, y1, out), p(u0, y0, out), BRICK, UNIT);
+      }
+      plate(kit, p, 0, sill, 1.15, 1.15, BRICK);
+      if (i % 2) { // the apse
+        const c = p(0, 0), t = (i / n) * Math.PI * 2, part = (name, r0, r1, y0, y1, color) => kit.drum(name, c[0], c[2], r0, r1, y0, y1, 10, color, t - Math.PI / 2, t + Math.PI / 2);
+        part("brick", apse, apse, 0, 3.2, WALL);
+        part("plain", apse, apse + 0.14, 2.95, 3.2, BRICK);
+        part("tile", apse + 0.28, 0, 3.2, 4.2, 0xffffff);
+        part("plain", apse + 0.28, apse, 3.18, 3.2, 0x6b4a38);
+      } else if (i === 6) { // the door, toward the atrium
+        plate(kit, p, 0, 0.1, 1.5, 2.2, PALE);
+        kit.quad("boards", p(-0.72, 0.1, 0.07), p(0.72, 0.1, 0.07), p(0.72, 2.28, 0.07), p(-0.72, 2.28, 0.07), 0x75634e, [[0, 0], [1.44, 0], [1.44, 2.18], [0, 2.18]]);
+      }
+    }
+  },
   // A stone well head under a small frame with its roller.
   well(kit, { x, z, r }) {
     kit.drum("rubble", x, z, r, r, 0, 0.8, 12, 0xf0e4d0);

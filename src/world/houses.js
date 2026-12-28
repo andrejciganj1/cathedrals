@@ -607,12 +607,12 @@ function buildFace(kit, plan, face, frame, lit, r) {
 // The roof over the rectangle b.x0..x1, b.z0..z1 at height b.h: its ridge along the longer side.
 function buildRoof(kit, b, plan) {
   const { quad, box } = kit;
-  const { kind, over, thick = 0 } = plan.roof, finish = plan.roof.finish === "boards" ? "boards_roof" : plan.roof.finish;
+  const { kind, over, thick = 0, lift = 0 } = plan.roof, finish = plan.roof.finish === "boards" ? "boards_roof" : plan.roof.finish;
   const alongX = plan.roof.along ? plan.roof.along === "x" : b.x1 - b.x0 >= b.z1 - b.z0;
   const L = (alongX ? b.x1 - b.x0 : b.z1 - b.z0) / 2, D = (alongX ? b.z1 - b.z0 : b.x1 - b.x0) / 2, H = plan.roofH;
   // l along the ridge, d across it
   const p = (l, y, d) => (alongX ? [b.x + l, y, b.z + d] : [b.x + d, y, b.z - l]);
-  const t = 0.09 + thick, tint = plan.roof.tint ?? 0xffffff, slope = H / D, y1 = b.h + H + t;
+  const t = 0.09 + thick, tint = plan.roof.tint ?? 0xffffff, slope = H / D, y1 = b.h + H + t + lift; // lift: raises a gable roof's slopes, so that its eaves clear a deep cornice
   const len = Math.hypot(D + over, slope * (D + over));
   const eave = y1 - slope * (D + over);
   if (kind === "flat") {
@@ -796,7 +796,7 @@ function buildHouse(kit, b, i, lit) {
   if (plan.quoins) {
     // long and short stones in turn, 4 cm proud
     const n = Math.max(2, Math.round((b.h - (plan.cornice?.h ?? 0)) / 0.45)), h = (b.h - (plan.cornice?.h ?? 0)) / n;
-    for (const [x, z, sx, sz] of corners) for (let k = 0; k < n; k++) {
+    for (const [x, z, sx, sz] of corners.filter((_, j) => !b.quoins || b.quoins.includes(j))) for (let k = 0; k < n; k++) {
       const a = k % 2 ? 0.7 : 0.42, c = k % 2 ? 0.42 : 0.7, xs = [x + sx * 0.04, x - sx * a].sort((p, q) => p - q), zs = [z + sz * 0.04, z - sz * c].sort((p, q) => p - q);
       kit.box("plain", xs[0], xs[1], k * h + 0.012, (k + 1) * h - 0.012, zs[0], zs[1], plan.quoins.color);
     }
@@ -844,7 +844,7 @@ function buildHouse(kit, b, i, lit) {
 }
 
 // Precinct walls: which finish a wall style of sim/surroundings.js has.
-const WALLS = { brick: ["brick", 0xffffff], stone: ["ashlar", 0xece2cc], rubble: ["rubble", 0xf0e6d4], kremlin: ["limewash", 0xf7f3ea], concrete: ["plain", 0xaaa79f], canons: ["plaster", 0xf3ead6] };
+const WALLS = { brick: ["brick", 0xffffff], stone: ["ashlar", 0xece2cc], rubble: ["rubble", 0xf0e6d4], kremlin: ["limewash", 0xf7f3ea], concrete: ["plain", 0xaaa79f], canons: ["plaster", 0xf3ead6], order: ["brick", 0xe9cdb8] };
 
 // spec: the period's surroundings (buildings, walls, towers, gates, pieces); glow: the radiance of a
 // lit window at night, null by day; isLit(i): whether anyone is awake in house i.
