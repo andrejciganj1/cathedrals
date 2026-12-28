@@ -184,8 +184,9 @@ export function buildCloister(kit, w) {
 export function buildLoggia(kit, w) {
   const C = TUNING.surroundings.canonsCloister, GREY = 0x98958c, PALE = 0xf3ead6, A = w.arcades[0], { alongX, fixed } = A;
   const S = A.supports.map((c) => (alongX ? c.x : c.z)), first = w.columns[0], e = alongX ? 1 : -1; // the walks along x own the corners
-  // a bar along the walk between u0 and u1, `half` deep on both sides of its line
-  const bar = (name, u0, u1, y0, y1, half, color) => (alongX ? kit.box(name, u0, u1, y0, y1, fixed - half, fixed + half, color) : kit.box(name, fixed - half, fixed + half, y0, y1, u0, u1, color));
+  // a bar along the whole walk, `half` deep on both sides of its line; at a corner the walk along z stops
+  // at the face of the other's
+  const bar = (name, y0, y1, half, color, u0 = S[0] - e * half, u1 = S.at(-1) + e * half) => (alongX ? kit.box(name, u0, u1, y0, y1, fixed - half, fixed + half, color) : kit.box(name, fixed - half, fixed + half, y0, y1, u0, u1, color));
   for (const q of w.low) {
     kit.box("plaster", q.x0, q.x1, 0, q.h - 0.12, q.z0, q.z1, PALE);
     kit.box("plain", q.x0 - 0.03, q.x1 + 0.03, q.h - 0.12, q.h, q.z0 - 0.03, q.z1 + 0.03, GREY);
@@ -201,15 +202,15 @@ export function buildLoggia(kit, w) {
     for (const s of [-1, 1]) alongX ? kit.box("plain", x + s * (r + 0.02) - 0.05, x + s * (r + 0.02) + 0.05, y1 - 0.26, y1 - 0.1, z - r, z + r, GREY) : kit.box("plain", x - r, x + r, y1 - 0.26, y1 - 0.1, z + s * (r + 0.02) - 0.05, z + s * (r + 0.02) + 0.05, GREY);
     kit.box("plain", x - p, x + p, y1 - 0.1, y1, z - p, z + p, GREY);
   };
-  const half = C.wall / 2, a = S[0] - e * half, b = S.at(-1) + e * half, rail = C.floor + 0.2 + 0.85;
+  const rail = C.floor + 0.2 + 0.85;
   for (const c of w.columns) {
     column(c, C.parapet, C.spring, first.r);
     column(c, rail, C.eaves - 0.4, first.r * 0.8);
   }
-  bar("plain", a, b, C.floor, C.floor + 0.2, half + 0.06, GREY); // the string at the upper floor
-  bar("plaster", a, b, C.floor + 0.2, rail - 0.1, 0.16, PALE);
-  bar("plain", a, b, rail - 0.1, rail, 0.2, GREY);
-  bar("plain", a, b, C.eaves - 0.4, C.eaves - 0.12, 0.2, 0x7a6248); // the beam under the rafters
+  bar("plain", C.floor, C.floor + 0.2, C.wall / 2 + 0.06, GREY); // the string at the upper floor
+  bar("plaster", C.floor + 0.2, rail - 0.1, 0.16, PALE);
+  bar("plain", rail - 0.1, rail, 0.2, GREY);
+  bar("plain", C.eaves - 0.4, C.eaves - 0.12, 0.2, 0x7a6248); // the beam under the rafters
   // the upper floor between the arcade and the house: its boards above, plaster below
   const f = w.floor, y = C.floor;
   kit.quad("plaster", [f.x0, y - 0.02, f.z0], [f.x1, y - 0.02, f.z0], [f.x1, y - 0.02, f.z1], [f.x0, y - 0.02, f.z1], PALE, [[f.x0, f.z0], [f.x1, f.z0], [f.x1, f.z1], [f.x0, f.z1]]);
@@ -226,6 +227,8 @@ export function buildLoggia(kit, w) {
         const [p, q, P, Q] = [at(k, R), at(k + 1, R), at(k, o), at(k + 1, o)];
         face("plaster", [p, q, [q[0], top], [p[0], top]], PALE);
         face("plain", [p, q, Q, P], GREY, 0.05);
+        const edge = [[...P, z + s * 0.05], [...Q, z + s * 0.05], [...Q, z], [...P, z]]; // back to the wall
+        kit.quad("plain", ...(s > 0 ? edge : edge.reverse()), GREY, UNIT);
       }
       for (const d of [-1, 1]) kit.box("plain", Math.min(x + d * R, x + d * o), Math.max(x + d * R, x + d * o), 0, h, Math.min(z, z + s * 0.05), Math.max(z, z + s * 0.05), GREY);
     }

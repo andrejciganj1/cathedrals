@@ -524,10 +524,11 @@ function canonsClose() {
   addWall(walls, x0 + t, hall.x0, hall.z0, hall.z0 + t, h, "stone");
   addWall(walls, hall.x1, x1 - t, hall.z0, hall.z0 + t, h, "stone");
   const gate = { x0: gx - half, x1: gx + half, z0: zw - 1.4, z1: zw + 2.6, turned: true, open: 1.7, spring: 2.1, h: 6.4, roofH: 3.4, style: "stone" };
-  const court = { x0: stable.x1, x1: house.x0, z0: gate.z1, z1: hall.z0, paving: "rome" };
+  // paved from wall to wall (the houses stand on it), and through the gate's passage
+  const court = { x0: x0 + t, x1: x1 - t, z0: zw + t, z1: hall.z0, paving: "rome" }, passage = { x0: gx - gate.open, x1: gx + gate.open, z0: gate.z0, z1: zw + t, paving: "rome" };
   const wx = gx + 4, wz = 47;
   const pieces = [{ kind: "well", x: wx, z: wz, r: 0.9, h: 0.86, x0: wx - 0.95, x1: wx + 0.95, z0: wz - 0.95, z1: wz + 0.95 }];
-  return { buildings, walls, gate, court, pieces };
+  return { buildings, walls, gate, paved: [court, passage], pieces };
 }
 
 // Gothic: dense medieval cathedral town (Chartres / Reims) with an open parvis in front of the
@@ -609,7 +610,7 @@ function gothic(layout) {
   });
   gates.push(close.gate);
 
-  const obstacles = [...buildings, ...walls, ...towers.map(towerBox), ...gates, ...pieces, close.court];
+  const obstacles = [...buildings, ...walls, ...towers.map(towerBox), ...gates, ...pieces, ...close.paved];
   const trees = scatterTrees({
     seed: 402, count: 65, rMin: 36, rMax: 210, kinds: ["oak", "lime"],
     keepOut, road: layout.road, obstacles, start: layout.start?.pos,
@@ -621,7 +622,7 @@ function gothic(layout) {
     roadTint: [0.22, 0.21, 0.19],
     fogColor: [0.65, 0.70, 0.76],
     fogDensity: 0.0012,
-    buildings, walls, towers, gates, pieces, paved: [close.court], trees,
+    buildings, walls, towers, gates, pieces, paved: close.paved, trees,
     hills: makeHills(403, 580, 880, 18, 20, 52),
     horizon: {
       seed: 403,
@@ -642,7 +643,7 @@ function gothic(layout) {
 // columns and an open loggia over it, three plain ranges of rooms round it, and on the church's side a wall
 // with the way in. After San Lorenzo in Florence, about 1457 to 1461 (H#F69 to F71);
 // the plan, the sizes, the low wall and the rooms are ours.
-const CANONS = [4, 44.4, 24, 64.4];
+const CANONS = [4, 44.4, 24, 58];
 function canonsCloister() {
   const [x0, x1, z0, z1] = CANONS, C = TUNING.surroundings.canonsCloister, d = 7, t = 0.6;
   const court = { x0: x0 + d, x1: x1 - d, z0: z0 + t, z1: z1 - d };

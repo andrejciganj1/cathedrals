@@ -60,8 +60,8 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F42: A house of the second half of the 13th century at Vitteaux in Burgundy had chimneys on both side walls, on the ground and first floors. [S21]
 - F43: According to Viollet-le-Duc, house windows were small in the south of France, and many and wide in the north. [S21]
 - F44: According to Rigord, King Philip Augustus ordered the streets of Paris to be paved with hard, strong stones, a work no earlier king had dared to begin. [S22]
-- F66: The canons' houses at 2, 4 and 6, rue du Cloître-Notre-Dame at Chartres stand round a paved court with outbuildings and stables; they are mainly of the 13th century, and tree rings date the felling of their timber to 1254. [S38]
-- F67: The canons' houses at 2 to 6, rue du Cloître-Notre-Dame at Chartres have two storeys, and no. 6 has a large hall lit by two windows with window seats. [S38]
+- F66: The canons' houses at 2, 4 and 6, rue du Cloître-Notre-Dame at Chartres stand round a paved court with outbuildings and stables; they are mainly of the 13th century, and tree rings date timber in the hall of no. 6 to a felling in 1254. [S38]
+- F67: The canons' houses at 2 to 6, rue du Cloître-Notre-Dame at Chartres are described as rising "sur deux étages" (two storeys, or two floors above the ground floor), and no. 6 has a large hall lit by two windows with window seats. [S38]
 - F68: The canons' close round Chartres Cathedral was shut in by a wall in 1327, with nine gates. [S38]
 
 ### Renaissance piazza, Florence, 15th century
@@ -75,7 +75,7 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F52: Palladio (1570) advised that, where a street has no porticoes, its sides be paved with brick for walking and the middle with flint or other hard stone. [S27]
 - F53: Palladio (1570), citing Alberti, advised that buildings round a piazza be no higher than a third of its width and no lower than a sixth. [S27]
 - F69: The cloister and canons' house of San Lorenzo in Florence were built about 1457 to 1461, by the workshop of Antonio Manetti Ciaccheri according to von Fabriczy. [S39, S40]
-- F70: The cloister of San Lorenzo has door frames of pietra serena, the grey Florentine stone, of about 1457 to 1461. [S40]
+- F70: A door frame in the cloister of San Lorenzo is of pietra serena and dates from about 1457 to 1461. [S40]
 - F71: The cloister of San Lorenzo has two storeys: round arches on Ionic columns below and an architrave (a level beam) above. [S41, S42 for the Ionic capitals]
 
 ### Baroque piazza, Rome, 17th century
@@ -155,13 +155,14 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - Rome, colours: whether 17th-century fronts were mostly pale, light blue-grey, brick-red or ochre is debated. F56 is one courtyard, not the city. A private website (romeartlover.it) reports light blue-grey in 18th-century views and dark red imitating brick in the 16th century.
 - Rome and Florence, trees: no source opened shows trees planted in a paved piazza, and none proves that there were none. Falda's prints (1665) should be looked at directly.
 - Rus' log houses: carved window frames are dated to the 18th and 19th centuries in search results only. F64 is a 19th-century observation, and F65 is not dated to the 16th century. S34 places houses well apart against fire, also from later observation.
-- Canons' houses at Chartres: S38 does not say what the walls are made of; stone in the game follows F35 and F42. The wall and gates of the close (F68) are some 75 years later than the game's date.
-- San Lorenzo, cloister: a picture site (buffaloah.com) gives it to Brunelleschi, from about 1420, against F69. F71's form rests on a tourism site; no source opened mentions a low wall under the arches, gives sizes, or says what the rooms round it looked like.
+- Canons' houses at Chartres: S38 does not say what the walls are made of; stone in the game follows F35 and F42, and two storeys are our reading of F67. The wall and gates of the close (F68) are some 75 years later than the game's date.
+- San Lorenzo, cloister: a picture site (buffaloah.com) gives it to Brunelleschi, from about 1420, against F69. F71's form rests on a tourism site; no source opened mentions a low wall under the arches, gives the size of the cloister or its arches, or says what the rooms round it looked like.
 
 ## Review log
 | Date | Reviewer | Result | Changes |
 |------|----------|--------|---------|
 | 2026-12-22 | Claude Sonnet 5.6 (independent review) | reviewed, with corrections | 64 of 65 facts checked against their sources (F51 checked afterwards by Claude Opus 5.6 in the library copy). Corrected F2, F6, F9, F27, F28, F34, F37, F46, F52, F64 and the notes that leaned on them; S36 and S37 added; disputes recorded under Open questions. |
+| 2026-12-28 | Claude Sonnet 5.6 (independent review of F66 to F71) | reviewed, with corrections | Sources read as web extracts, not in full. Corrected F66 (which timber is dated), F67 (the count of storeys is ambiguous) and F70 (one door frame); two Open questions made narrower. |
 
 ## Notes for the model
 All of this is runtime code (`src/sim/surroundings.js`, `src/sim/houses.js`, `src/world/houses.js`, `src/world/surroundings.js`). None of it needs a bake, so all of it could be done now. Moving a building or wall also moves its collider, so the Node tests need updating. "Attested" means attested somewhere in the period, not everywhere.
