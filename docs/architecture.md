@@ -76,6 +76,15 @@ The menus are not in the HUD: they open in a book on a lectern inside each churc
 - Book: `world/book.js` lays the open book on the desk, its pages a canvas texture with the era's text in the current language; `sim/book.js` `BOOKS` gives each period's book its manner (page, ink and rubric colours, the kind of initial and headpiece drawn by `ui/illuminate.js`, columns, binding; `research/topics/book-illumination.md`). `E` at a lectern (within `TUNING.lectern.range`, looking at it within `lookCos`) leans the camera in over `TUNING.book.lean` seconds until the book fills `cover` of the screen's width, then the overlay opens as a two-page spread laid over it (`ui/book.js`), with ribbons between the era's panel, the period menu and the settings (with credits); closing it leans back. `T`, `O` and the touch menu button open the same book without the lean. All of the book's text is in the period's body face (`sim/lettering.js` `bookLettering`, else the display face), set as `--body-font` and `--body-scale` on the overlay.
 - HUD: no gear button and no standing key hints; the view readout shows only with `?coords` (it can be switched on in the settings menu for the visit).
 
+## Long plans: transept, crypt, ambulatory (2026-12-28)
+Design and sizes: `docs/superpowers/specs/2026-12-28-transepts-design.md`.
+- Romanesque (78 m): transept with an apse chapel on each arm, a tower over the crossing, and a choir raised 3.3 m over a walkable hall crypt. The choir floor is a collider with a `bottom`, so one walks on it and under it. Two ways at floor level, beside the choir stair, lead into the crypt.
+- Gothic (118 m): six nave bays, transept, three choir bays, an ambulatory and five radiating chapels, which hold the five museum glass panels.
+- Two light zones: a script's `c.light_zone` maps a point to a zone name with its texel density, and `build_church.split_zones` bakes a large material as `<name>` and `<name>_<zone>`, each with its own lightmap. Zone "" keeps the old object name.
+- Rooms: `c.rooms` boxes (the crypt) get an inside exposure of their own (`sim/exposure.js` `roomTarget`).
+- The cleric's and lectern's spots pass `maxFloor` where one floor lies above another (`sim/clergy.js`).
+- Parts with a label but no question are boxes in `sim/labels.js`; their numbers follow the church scripts.
+
 ## Weathering
 Weathering is light, as at the church's own date (a few decades of use, not centuries): `tools/blender/weather.py` gives a per-texel multiplier (soil splash at the foot of outside walls, rain trails, roof mottling, candle soot, dust at wall feet, grime on door jambs, trodden floor paths) that the full-light bake multiplies into each lightmap; preview builds show none.
 

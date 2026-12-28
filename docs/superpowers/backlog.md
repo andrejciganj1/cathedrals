@@ -157,8 +157,8 @@ project arhitekt (private; live light with an hour and season slider, small scen
 - Gothic: the turret's square flights are a gameplay simplification (13th-century tower stairs were
   usually spiral vis stairs; to be sourced); the triforium arch heads above the passage ceiling
   (19.25 m) read as blind tympana because the aisle roof leaves no room; richer rose tracery (owner
-  decision; medallions, borders and mosaic grounds are done). Glass figures: the five apse windows
-  hold real 13th-century panels (Met photos, CC0, 2026-12-05; `research/topics/glass.md`, draft, the
+  decision; medallions, borders and mosaic grounds are done). Glass figures: the axial windows of
+  the five choir chapels hold real 13th-century panels (Met photos, CC0, 2026-12-05; `research/topics/glass.md`, draft, the
   panels' original buildings still to be sourced); the nave, aisle and west windows keep the
   ornamental glass (more real panels, or narrative medallions from the same sources, would avoid
   repeating the five figures).

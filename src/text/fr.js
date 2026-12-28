@@ -562,6 +562,10 @@ export const TEXT = {
           text: "Dans les églises abbatiales et les cathédrales, le chœur était réservé au clergé, assis dans des stalles de bois, tandis que la plupart des laïcs restaient debout : les historiens ne voient apparaître des sièges fixes pour les laïcs que timidement, à la fin du Moyen Âge. Selon Viollet-le-Duc, certaines églises françaises avaient des bancs de pierre fixes le long des murs des bas-côtés et des chapelles, parfois sur une marche, comme la cathédrale de Poitiers à la fin du XIIe siècle. Un autel de la Sainte-Croix devant le chœur servait souvent aux laïcs, et une poutre à l'entrée du chœur pouvait porter une grande croix avec des luminaires. Une telle croix était un crucifix ; celle que l'on voit ici est une croix peinte italienne. Les autels contenaient en général des reliques ; selon l'historien de l'autel Joseph Braun, seuls les vases sacrés et l'évangéliaire y étaient d'abord posés, et les reliquaires vinrent plus tard.",
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
+        {
+          text: "Les églises abbatiales et les cathédrales suivent en général un plan en croix latine. Le transept croise la nef, de petites absides s'y ouvrent souvent, et une tour s'élevait souvent sur la croisée. Selon Thomas Poole, les cryptes, d'abord faites pour abriter des reliques, devinrent de grandes églises basses du XIe au XIIIe siècle, et une crypte de ce type supposait un chœur surélevé, précédé de marches.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+        },
       ],
       examples: [
         {
@@ -644,6 +648,10 @@ export const TEXT = {
         {
           text: "Une clôture surmontée d'une tribune, appelée pulpitum, jubé ou Lettner, séparait la nef du chœur du clergé ; selon l'historien de l'autel Joseph Braun, ces clôtures étaient très courantes dans les grandes églises de France, d'Angleterre, des anciens Pays-Bas et d'Allemagne à partir du XIIIe siècle. En Angleterre et en France, l'épître et l'évangile étaient parfois lus ou chantés depuis la tribune, et le grand crucifix s'y dressait. Des autels se trouvaient souvent contre la face ouest de la clôture et des piliers. Le clergé siégeait dans les stalles du chœur, tandis que dans de nombreuses églises paroissiales anglaises et, selon Viollet-le-Duc, en France, les simples laïcs se tenaient debout ou à genoux dans la nef.",
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
+        },
+        {
+          text: "Derrière le chœur, un passage, le déambulatoire, faisait souvent le tour de l'abside jusqu'à une couronne de chapelles, comme à Saint-Denis, Chartres et Amiens. Les pèlerins pouvaient ainsi gagner les autels des chapelles. Selon Thomas Poole, ce plan est surtout fréquent dans les églises françaises et gothiques, et très rare en Angleterre ; Amiens, Beauvais et Cologne ont sept chapelles de ce type, cette église en a cinq.",
+          source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
       examples: [
@@ -3404,6 +3412,41 @@ export const TEXT = {
       label: "Croix triomphale",
       gloss: "À partir du XIIe siècle, une grande croix pouvait se dresser sur une poutre à l'entrée du chœur. Celle-ci, peut-être d'un peintre pisan du XIIe siècle, montre le Christ vivant, les yeux ouverts.",
       source: [`${FUR}#F135`, `${PXC}#F1`, `${PXC}#F2`, `${PXC}#F4`],
+    },
+    "romanesque.transept": {
+      label: "Transept",
+      gloss: "Le transept croise la nef et donne à l'église la forme d'une croix. Dans les églises romanes, de petites absides s'y ouvraient souvent de chaque côté du chœur.",
+      source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F48`],
+    },
+    "romanesque.crossing-tower": {
+      label: "Tour de croisée",
+      gloss: "Cette tour s'élève là où se rejoignent la nef, le transept et le chœur. De grandes tours de pierre sur la croisée étaient courantes dans les cathédrales romanes.",
+      source: [`${ROM}#F48`, `${ROM}#F49`, `${ROM}#F41`],
+    },
+    "romanesque.crypt": {
+      label: "Crypte",
+      gloss: "Une église sous l'église. Les cryptes abritaient d'abord des reliques ; du XIe au XIIIe siècle, elles devinrent de grandes églises basses. Une crypte-halle comme celle-ci est un seul espace divisé par des colonnes.",
+      source: [`${ROM}#F43`, `${ROM}#F46`, `${ROM}#F44`],
+    },
+    "romanesque.raised-choir": {
+      label: "Chœur surélevé",
+      gloss: "Une crypte en partie seulement enterrée soulève le chœur au-dessus d'elle : des marches montent donc vers l'autel. Rochester, Cantorbéry et San Miniato à Florence en ont.",
+      source: [`${ROM}#F45`],
+    },
+    "gothic.transept": {
+      label: "Transept gothique",
+      gloss: "Le transept croise la nef et donne à l'église la forme d'une croix. Ses murs d'extrémité portaient couramment une rose.",
+      source: [`${GOT}#F72`, `${GOT}#F6`],
+    },
+    "gothic.ambulatory": {
+      label: "Déambulatoire",
+      gloss: "Ce passage fait le tour de l'abside, derrière le maître-autel. Il menait les pèlerins aux autels des chapelles. À Amiens, clôtures et tombeaux ne laissaient qu'entrevoir l'autel principal.",
+      source: [`${GOT}#F65`, `${GOT}#F70`, `${GOT}#F71`],
+    },
+    "gothic.radiating-chapel": {
+      label: "Chapelle rayonnante",
+      gloss: "Des chapelles comme celle-ci s'ouvrent sur le déambulatoire, et chacune a son autel. Elles sont surtout fréquentes dans les églises françaises et gothiques, et très rares en Angleterre.",
+      source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
 };

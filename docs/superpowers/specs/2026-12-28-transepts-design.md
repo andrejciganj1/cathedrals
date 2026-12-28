@@ -1,7 +1,6 @@
 # Transepts for the Romanesque and Gothic churches: design (2026-12-28)
 
-Status: draft, waiting for the owner to pick an option per church. Nothing in `models/` or on the live site has changed, and no bake is approved.
-Rough 3D models of all four options: `tools/blender/designs/` (`preview.py <romanesque|gothic> <short|long|now> <out dir>`). They have no colliders in the new parts and no baked light.
+Status: the owner chose the long version for both churches (2026-12-28). It is built in `tools/blender/churches/romanesque.py` and `gothic.py`; `docs/architecture.md` (Long plans) says how. The rough study models are gone (in git history: `tools/blender/designs/`). Final bakes and the merge wait for the owner's word.
 "Ours" marks a choice that no source supports.
 
 ## Why

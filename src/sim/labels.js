@@ -27,10 +27,31 @@ function romanesque() {
   out.push({ id: "holy-cross-altar", min: [38.3, 0, -0.8], max: [39.3, 1.05, 0.8] });
   out.push({ id: "rood-beam", min: [41.6, 6.65, -5], max: [42, 7.05, 5] });
   out.push({ id: "rood-beam", min: [41.6, 7.05, -1.2], max: [42, 9.8, 1.2] });
+  out.push(...both({ id: "transept", min: [42.7, 3, 17.95], max: [52.7, 4.4, 18] })); // the end walls, under the windows
+  out.push({ id: "crossing-tower", min: [40.9, 22, -6.8], max: [54.5, 27.5, 6.8] });
+  for (let k = 0; k < 15; k++) out.push({ id: "raised-choir", min: [48.2 + 0.3 * k, 0, -2.8], max: [48.5 + 0.3 * k, 0.22 * (k + 1), 2.8] }); // step by step
+  for (let k = 1; k <= 3; k++) out.push(...both({ id: "crypt", min: [54.14 + 3 * k, 0, 1.31], max: [54.86 + 3 * k, 1.45, 2.03] })); // its columns
   return out;
 }
 
-// Cimabue's cross on its post on the screen loft (gothic.py CROSS)
-const gothic = () => [{ id: "painted-cross", min: [68.9, 7.4, -1.33], max: [69.1, 10.76, 1.33] }];
+// Cimabue's cross on its post on the screen loft (gothic.py CROSS), and the parts of the long plan
+function gothic() {
+  const out = [{ id: "painted-cross", min: [68.9, 7.4, -1.33], max: [69.1, 10.76, 1.33] }];
+  for (const [x0, x1] of [[54.3, 58], [65, 68.7]]) out.push(...both({ id: "transept", min: [x0, 0.3, 22.85], max: [x1, 14, 22.95] })); // the end walls beside the portal
+  const X1 = 91.5; // centre of the apse
+  const RAD = Math.PI / 180;
+  for (const a of [18, 54]) { // the round piers between apse and walkway
+    const [x, z] = [X1 + 7.4 * Math.cos(a * RAD), 7.4 * Math.sin(a * RAD)];
+    out.push(...both({ id: "ambulatory", min: [x - 0.7, 0, z - 0.7], max: [x + 0.7, 7.6, z + 0.7] }));
+  }
+  const R = 14.9 * Math.cos(18 * RAD) + 0.95; // the walkway's outer face, where the chapels begin
+  for (const [a, deep] of [[-72, 0.6], [-36, 0.6], [0, 3.6], [36, 0.6], [72, 0.6]]) { // the chapels' altars
+    const r = R + deep + 1.45;
+    const [c, s] = [Math.cos(a * RAD), Math.sin(a * RAD)];
+    const [hx, hz] = [0.45 * c + Math.abs(s), 0.45 * Math.abs(s) + c];
+    out.push({ id: "radiating-chapel", min: [X1 + r * c - hx, 0, r * s - hz], max: [X1 + r * c + hx, 1.05, r * s + hz] });
+  }
+  return out;
+}
 
 export const LABEL_BOXES = { romanesque: romanesque(), gothic: gothic() };
