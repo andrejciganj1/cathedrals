@@ -315,12 +315,13 @@ Protestant (about 1670), Neoclassical (about 1825) and Modern (about 1965), live
 ## The next bake: one run, rarely (2026-12-22)
 Owner, 2026-12-22: bake as rarely as possible and collect many changes first. Nothing is baked without the
 owner's go-ahead. Add to this list whatever needs a bake:
-- after the bake, look again at (quick builds of 2026-12-23): Pre-Romanesque, a black corner triangle of the ambulatory vault
-  (`?view=22,1.65,1,31,1.5,0`, face near 32.8, 6.2, 2.2; its mirror twin is lit, nothing covers it); Rus', the south side
-  apse (`?view=22.8,1.65,-7.2,27,1.2,-7.2`) is gloomy under its dark blue frescoes; Renaissance, how dark the pietra serena reads
+- waiting for a full bake (fixed in the source 2026-12-28, seen on rough bakes): Early Christian, Rus', Neoclassical. After it,
+  look at the atrium arches (`?view=-15.2,3.5,-7,-15.2,5.6,-9.6`), the Rus' porch (`?view=-6,1.65,10,4.4,3,5.5`) and side
+  apse (`?view=22.8,1.65,7.2,27,5.2,7.2`), and the Neoclassical passage (`?view=5,11.24,-8.9,8.5,10.6,-6`)
+- Early Christian, thin black rings under the capitals of the atrium and the fountain canopy, seen on 2026-12-28, cause not looked for
+- Rus', the north side apse (`?view=22.8,1.65,-7.2,27,1.2,-7.2`) is gloomy under its dark blue frescoes; Renaissance, how
+  dark the pietra serena reads
 - interior changes per church, from the reviewed research: `2026-12-22-interior-changes.md`
-- Baroque: black specks at the foot of the first nave piers (seen from `?view=1,1.65,0,40,5,0`): the chapel floor's
-  front lay in the nave wall's plane; it is set forward now. Check the view after the bake.
 
 Where the time goes, from the logs of the last full batch with night light (2026-12-12/13, seven of the
 churches in one night and the Romanesque before it): 208 minutes for all eight. Indirect passes 102, direct

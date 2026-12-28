@@ -20,7 +20,7 @@ import kit
 from churches import baroque as BAR
 from churches import pre_romanesque as PRE
 from churches import renaissance as REN
-from church import Church, Window, extrude, half_lathe, interior_split, opening_window, place, placed_wall
+from church import Church, Window, cut, extrude, half_lathe, interior_split, opening_window, place, placed_wall
 from geom import Mesh, box_uv, merge, mirror_y, polygon_area, rotate_z, signed_volume, translate
 from kit import Opening, box
 
@@ -106,6 +106,8 @@ ST_W = 1.25                           # flight width
 RISE = (GAL - FL) / 50
 
 AMB_DOORS = (150.0, 210.0)            # doors from the stairs to the gallery
+PASS_Y = 6.62                         # the passage from the stairs to the gallery ends beside its door
+PASS_TOP = EAVE - 0.5                 # inside the ceiling slab over the passages
 GDOOR = (1.1, 2.3)
 WIN_ANGLES = (30.0, 60.0, 90.0, 120.0, 240.0, 270.0, 300.0, 330.0)
 WIN = (3.6, FL + 10.5, FL + 11.0)     # semicircular windows: width, sill, springing
@@ -424,8 +426,9 @@ def _round_wall(c, seed):
     ops = through + list(wins.values()) + list(lows.values())
     inner = kit.wall(L, WALL_TOP, LAYER, ops + list(niches.values()), STONE)
     outer = translate(kit.wall(L, WALL_TOP, RT - LAYER + E, ops, STONE), 0.0, LAYER - E, 0.0)
-    for m in (inner, outer):
-        c.add(bend(m, a0), collide=False)
+    # the outer layer is the stair passages' wall up to their ceiling and the drum over the block's roof above it
+    for m in (bend(inner, a0), cut(bend(outer, a0), 2, PASS_TOP)):
+        c.add(m, collide=False)
     # over the chancel arch
     La = math.radians(2 * a1) * R
     half = math.radians(CH_A) * R
@@ -1111,7 +1114,7 @@ def _block(c, seed):
     # side walls with the stair windows, plinth, string course
     xs1 = 10.42
     wst = Opening(1.55 + 0.6, 1.7, FL + 3.9, FL + 6.7, "round")   # above the flight that passes it
-    wup = Opening(6.9 + 0.6, 1.1, GAL + 0.15, GAL + 0.70, "round")
+    wup = Opening(6.6 + 0.6, 1.7, GAL + 0.15, GAL + 0.38, "round")   # wide: the passage has no other window
     LS = xs1 + 0.6
     for s in (1, -1):
         org = (-0.6, IN, 0.0)
@@ -1210,9 +1213,11 @@ def _stairs(c):
     # above the last landing the shaft of the second flight is closed off by a thin wall
     shut = box(cx1 - 0.12, cx1 + 0.01, cy1 - 0.02, Y1 + 0.02, GAL - 0.45, EAVE - 0.4, WALL)
     psl = _strips(X1 + 0.33, Y0 - 0.02, Y1 + 0.02, 6, GAL - 0.35, GAL + 0.004, FLOOR)   # 4 mm over the door sill
+    # the passage stops beside the gallery door: run on to the vestibule's wall, it ended in a dark corner
+    stop = box(X1 + 0.33, _drum_x(PASS_Y - 0.12, RO) + 0.3, PASS_Y - 0.12, PASS_Y, GAL - 0.1, PASS_TOP, WALL)
     x0d = X1 + 0.35
     for s in (1, -1):
-        for m, tag in ((stair, None), (rail, None), (end, None), (lin, None), (fl, None), (side, None), (shut, None), (psl, None)):
+        for m, tag in ((stair, None), (rail, None), (end, None), (lin, None), (fl, None), (side, None), (shut, None), (psl, None), (stop, None)):
             c.add(_tag(m if s > 0 else mirror_y(m), tag), collide=False)
         flip = lambda y0, y1: (y0, y1) if s > 0 else (-y1, -y0)
         for a, b, y0, y1, z in treads:
@@ -1222,6 +1227,7 @@ def _stairs(c):
         c.colliders.append((cx1 - 0.12, cx1, *flip(cy1, Y1), EAVE, GAL - 0.45))
         c.colliders += [(X1, x0d, *flip(Y0, Y0 + cy1 - Y0 + 0.1)), (X1, x0d, *flip(Y1 - 0.1, Y1)),
                         (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL - 0.05), (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL + 6, GAL + 2.3)]
+        c.colliders.append((X1, _drum_x(PASS_Y - 0.12, R), *flip(PASS_Y - 0.12, PASS_Y), EAVE, GAL - 0.05))
         for k in range(10):                                        # passage floor to the gallery door
             y0 = Y0 + (Y1 - Y0) * k / 10
             y1 = Y0 + (Y1 - Y0) * (k + 1) / 10
@@ -1370,7 +1376,7 @@ def compose():
     c.interiors += _round_boxes(CH, FL, GAL + CH, cx=AX, half=True)
     for s in (1, -1):
         c.interiors.append(((0.0, *sorted((s * ST_Y[0], s * ST_Y[1]))[:1], FL), (ST_X[1] + 0.35, sorted((s * ST_Y[0], s * ST_Y[1]))[1], EAVE - 0.6)))
-        c.interiors.append(((ST_X[1], sorted((s * ST_Y[0], s * ST_Y[1]))[0], GAL), (_drum_x(ST_Y[1], R), sorted((s * ST_Y[0], s * ST_Y[1]))[1], EAVE - 0.6)))
+        c.interiors.append(((ST_X[1], min(s * PASS_Y, s * ST_Y[1]), GAL), (_drum_x(ST_Y[1], R), max(s * PASS_Y, s * ST_Y[1]), EAVE - 0.6)))
         c.interiors.append(((3.9, min(s * VEST, s * ST_Y[0]), FL), (5.45, max(s * VEST, s * ST_Y[0]), FL + 2.3)))
     return c
 
