@@ -167,7 +167,7 @@ export const TEXT = {
     musicConverted: "Snimke su za web skraćene, ujednačene po glasnoći i pretvorene u mono AAC (m4a).",
     assetCredit: "Slike, skenovi i modeli",
     assetChanged: "Za igru su izrezani, smanjeni ili zapečeni u teksture crkve.",
-    assetShareAlike: "Ono što je izrađeno od djela pod licencom CC BY-SA ili CC BY-NC-SA dijeli se pod istom licencom.",
+    assetShareAlike: "Ono što je izrađeno od djela pod licencom CC BY-SA dijeli se pod istom licencom.",
     churchLoadFailed: "Crkva se nije mogla učitati. Bez internetske veze mogu se otvoriti samo razdoblja koja su već posjećena na ovom uređaju.",
     close: "E ili Esc  Zatvori",
     score: "Kviz {correct}/{total}",

@@ -174,7 +174,7 @@ export const TEXT = {
     musicConverted: "Per il web le registrazioni sono state accorciate, uniformate nel volume e convertite in AAC mono (m4a).",
     assetCredit: "Immagini, scansioni e modelli",
     assetChanged: "Per il gioco sono stati ritagliati, ridimensionati o incorporati nelle texture della chiesa.",
-    assetShareAlike: "Ciò che deriva dalle opere sotto CC BY-SA o CC BY-NC-SA è condiviso con la stessa licenza.",
+    assetShareAlike: "Ciò che deriva dalle opere sotto CC BY-SA è condiviso con la stessa licenza.",
     churchLoadFailed: "Non è stato possibile caricare una chiesa. Senza connessione si possono aprire solo le epoche già visitate su questo dispositivo.",
     close: "E o Esc  Chiudi",
     score: "Quiz {correct}/{total}",

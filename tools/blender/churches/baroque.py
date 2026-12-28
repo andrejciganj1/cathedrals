@@ -21,7 +21,6 @@ import baroque_vault as BV
 import church as ch
 import furnish
 import kit
-import statuary
 from churches import renaissance as REN
 from church import Church, extrude, half_lathe, interior_split, opening_window, place, placed_wall
 from geom import Mesh, box_uv, merge, mirror_y, rotate_z, translate
@@ -45,8 +44,6 @@ ALTAR_MAT = "altar"
 AP = altarpiece_layout.BAROQUE
 CANVAS = AP.MATERIAL                  # altarpiece canvases: public-domain paintings from one atlas (altarpiece_layout.py)
 DOOR = "wood_door"
-SCULPTURE = "sculpture"                  # the scanned figures of the front (Church.artwork)
-SCULPTURE_STONE = "assets/sculpture/stone.webp"
 RED = "marble_red"                    # frames on the chapels' marble walls
 
 # --- Plan ---
@@ -703,55 +700,11 @@ def _facade(c, seed):
     c.add(_tag(kit.box(fx0 - 0.16, fx0 + EMBED, -ww / 2 - 0.35, ww / 2 + 0.35, wsill - 0.35, wsill, FTRIM), "facade"), collide=False)
     c.add(_tag(kit.box(fx0 - 0.30, fx0 + EMBED, -ww / 2 - 0.55, ww / 2 + 0.55, wtop + 0.35, wtop + 0.65, FTRIM), "facade"), collide=False)
 
-    _front_figures(c)
     # Open door leaves folded inside the main portal
     for s in (-1, 1):
         y0, y1 = sorted((s * (pm_w / 2 + 0.05), s * (pm_w / 2 + 1.75)))
         c.add(kit.box(0.02, 0.14, y0, y1, 0.02, 4.0, DOOR), collide=False)
     return seed
-
-
-# (scanned figure, y, wall face x, foot z, height of the figure): saints over the side doors, allegories beside the
-# west window, as the niches of Santa Susanna in Rome hold two saints below and two above (added-furnishings.md F8).
-# y > 0 is north, on the left of a visitor facing the front.
-FRONT_FIGURES = (
-    ("regnaudin_catherine", SIDE_DOOR_Y, -FACADE_T, 7.3, 2.3),
-    ("quellinus_warrior_saint", -SIDE_DOOR_Y, -FACADE_T, 7.3, 2.3),
-    ("quellinus_humility", 2.9, -FACADE_T - FRONT_D, 18.0, 2.0),
-    ("church_allegory", -2.9, -FACADE_T - FRONT_D, 18.0, 2.2),
-)
-
-
-def _front_figures(c):
-    """Carved figures on the front (added-furnishings.md F8 to F12): four scans of Baroque church sculpture, each on a
-    console in a stone frame with an arched field and a small pediment. The grouping is ours."""
-    e = EMBED
-    for name, y, xf, z, height in FRONT_FIGURES:
-        depth, width, tall = statuary.size(name)
-        k = height / tall
-        half = max(0.62, k * width / 2 + 0.06)
-        d, deep = 0.34, k * depth + 0.12                  # the frame's and the console's depth
-        spring = z + height + 0.12
-        parts = []
-        for s in (-1, 1):                                 # jambs, imposts
-            y0, y1 = sorted((y + s * half, y + s * (half + 0.2)))
-            parts.append(kit.box(xf - d, xf + e, y0, y1, z - e, spring + e, FTRIM))
-            parts.append(kit.box(xf - d - 0.05, xf + e, y0 - 0.03, y1 + 0.03, spring - 0.14, spring, FTRIM))
-        n = 10
-        for i in range(n):                                # the arch over them, in one ring of blocks
-            a, b = math.pi * i / n, math.pi * (i + 1) / n
-            q = [(y + r * math.cos(t), spring - 0.02 + r * math.sin(t)) for r, t in ((half, a), (half + 0.2, a), (half + 0.2, b), (half, b))]
-            parts.append(extrude(q, "x", xf - d + 0.02, xf + e, FTRIM))
-        top = spring + half + 0.18
-        parts.append(kit.box(xf - d - 0.06, xf + e, y - half - 0.26, y + half + 0.26, top, top + 0.16, FTRIM))
-        parts.append(extrude([(y - half - 0.26, top + 0.14), (y + half + 0.26, top + 0.14), (y, top + 0.55)], "x", xf - d - 0.02, xf + e, FTRIM))
-        parts.append(kit.box(xf - deep, xf + e, y - half - 0.22, y + half + 0.22, z - 0.16, z, FTRIM))
-        parts.append(kit.box(xf - deep * 0.7, xf + e, y - half * 0.8, y + half * 0.8, z - 0.36, z - 0.16 + e, FTRIM))
-        parts.append(kit.box(xf - deep * 0.4, xf + e, y - half * 0.5, y + half * 0.5, z - 0.58, z - 0.36 + e, FTRIM))
-        for m in parts:
-            c.add(_tag(m, "facade"), collide=False)
-        c.add(_tag(statuary.figure(name, SCULPTURE, (xf - 0.02, y, z - 0.01), scale=k), "facade"), collide=False)
-        c.sculpture.append(name)
 
 
 BELFRY = (41.5, Y_WALL + 2.2)            # over the solid north-east crossing pier (x 40..43, y 9..13.5)
@@ -1344,7 +1297,7 @@ def compose():
     seed = _crossing(c, seed)
     seed = _choir_and_apse(c, seed)
     _belfry(c)
-    c.artwork = {CANVAS: AP.IMAGE, SCULPTURE: SCULPTURE_STONE, BV.VAULT.material: BV.VAULT.image}
+    c.artwork = {CANVAS: AP.IMAGE, BV.VAULT.material: BV.VAULT.image}
     _floors_and_furnishings(c)
     c.interiors = [
         ((0.0, -NAVE_HALF, 0.0), (X_NAVE1, NAVE_HALF, CROWN)),                       # nave

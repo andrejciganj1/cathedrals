@@ -317,6 +317,9 @@ Owner, 2026-12-22: bake as rarely as possible and collect many changes first. No
 owner's go-ahead. Add to this list whatever needs a bake:
 - waiting for a full bake (added parts, 2026-12-28): Renaissance, Baroque, Neoclassical, Rus', Modern. Labels for the new
   pieces (tag them, texts in five languages) could join before it.
+- Baroque, carved figures on the front: tried on 2026-12-28 with four scans and taken out again, as their licence (CC BY-NC-SA) does
+  not mix with the vault photographs' CC BY-SA in one model; the owner wants freely licensed scans or none
+  (facts: `research/topics/added-furnishings.md` F8 to F12)
 - waiting for a full bake (fixed in the source 2026-12-28, seen on rough bakes): Early Christian, Rus', Neoclassical. After it,
   look at the atrium arches (`?view=-15.2,3.5,-7,-15.2,5.6,-9.6`), the Rus' porch (`?view=-6,1.65,10,4.4,3,5.5`) and side
   apse (`?view=22.8,1.65,7.2,27,5.2,7.2`), and the Neoclassical passage (`?view=5,11.24,-8.9,8.5,10.6,-6`)

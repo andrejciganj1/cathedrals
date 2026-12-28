@@ -48,8 +48,8 @@ test("the committed credits name known periods and complete entries", () => {
       for (const k of ["title", "licence", "licenceUrl", "source"]) assert.ok(typeof e[k] === "string" && e[k].length, `${id}: ${k} missing`);
       assert.ok(e.authors.length, `${id}: ${e.title} has no authors`);
       assert.match(e.source, /^https:\/\//);
-      assert.match(e.licenceUrl, /^https:\/\/creativecommons\.org\/(licenses\/by(-nc)?(-sa)?|publicdomain\/(mark|zero))\//);
-      assert.equal(e.shareAlike, /-SA/.test(e.licence));
+      assert.match(e.licenceUrl, /^https:\/\/creativecommons\.org\/(licenses\/by(-sa)?|publicdomain\/(mark|zero))\//);
+      assert.equal(e.shareAlike, /BY-SA/.test(e.licence));
       assert.ok(!/—/.test(e.title + e.authors.join("")), `${id}: em dash in player-visible credit`);
     }
   }

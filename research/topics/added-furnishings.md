@@ -3,7 +3,7 @@ title: Bell towers, Stations of the Cross, church fronts with figures, confessio
 status: draft
 ---
 ## Summary
-Sources for parts added to five churches on 2026-12-28: a bell tower beside the Renaissance church, figures and a small belfry for the Baroque one, Stations of the Cross, a pulpit and bells for the Neoclassical one, Stations and confessionals for the modern one, and the singers' places (kliros) of the Muscovite one. The sources say that such things stood there and, for some, where; the forms and sizes in the models are the game's own.
+Sources for parts added to five churches on 2026-12-28: a bell tower beside the Renaissance church, a small belfry for the Baroque one, Stations of the Cross, a pulpit and bells for the Neoclassical one, Stations and confessionals for the modern one, and the singers' places (kliros) of the Muscovite one. The sources say that such things stood there and, for some, where; the forms and sizes in the models are the game's own.
 
 ## Facts
 - F1: The Stations of the Cross became common in churches from the late 17th century; in 1731 their number was fixed at fourteen and they were allowed in all churches. [S1]
@@ -48,8 +48,7 @@ Sources for parts added to five churches on 2026-12-28: a bell tower beside the 
 - F9: the photo agency dates the gift to 1714, after the sculptor's death; the year is left out. The anchor beside the figure belongs to the later change into Hope.
 - F10: the attribution is the museum's cautious one; the museum also thinks of St Florian.
 - F11 and F12 rest on the pages of the scanning project, not on the museums' own catalogues, which should be opened.
-- The Humility of F11 is a small terracotta (50 cm); on the front it is shown 2.0 m high in stone. That enlargement is the game's choice.
-- The figures of F9 to F12 come from four places; together on one front they are the game's choice.
+- F8 to F12 are not used in the game: the figures were left out of the Baroque front on 2026-12-28, as no scans under a free licence were found.
 - F15 and F16: the sizes of the singers' places are not given.
 - The pages were read through a tool that returns extracts; a second model should check them.
 

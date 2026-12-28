@@ -191,14 +191,14 @@ def credit_errors(lock=None, periods=None):
     return errs
 
 
-def credits(lock=None, sculpture=None):
+def credits(lock=None):
     """The game's asset credits (the content of src/world/credits.json): period id -> the assets with an
     attribution licence that its church or surroundings use, and the artworks shown in it, by title. shareAlike marks CC BY-SA and BY-NC-SA: what is
     made from the asset is shared under the same licence, and the panel says so."""
     lock = lock or load_lock()
-    sculpture = sculpture if sculpture is not None else load_lock(SCULPTURE_LOCK)
     out = {}
-    for a in [lk["assets"][n] for lk in (lock, sculpture) for n in credited(lk)]:
+    for n in credited(lock):
+        a = lock["assets"][n]
         lic = a["licence"]
         entry = {"title": a.get("title", ""), "authors": list(a.get("authors") or []),
                  "licence": LICENCE_NAMES[lic], "licenceUrl": LICENCES[lic][1], "source": a.get("page", ""),
@@ -209,7 +209,7 @@ def credits(lock=None, sculpture=None):
         out[p].sort(key=lambda e: (e["title"], e["source"]))
     return {"note": "Written by tools/cc0.py credits from assets/cc0/LOCK.json and the icon, sculpture and "
                     "people locks; do not edit by hand.",
-            "periods": dict(sorted(out.items())), "works": works(lock, sculpture=sculpture)}
+            "periods": dict(sorted(out.items())), "works": works(lock)}
 
 
 ICONS_LOCK = os.path.join(ROOT, "assets", "icons", "LOCK.json")

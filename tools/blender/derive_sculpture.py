@@ -2,9 +2,9 @@
 through the CPU queue, tools/cpu-run: it neither renders nor bakes):
 
     blender -b --factory-startup --python-exit-code 1 --python tools/blender/derive_sculpture.py -- \
-        <in.stl|in.glb> <out.mesh> '<json: up, front, heightM | widthM, tris>'
+        <in.stl> <out.mesh> '<json: up, front, heightM | widthM, tris>'
 
-Steps (DERIVE_VERSION in tools/sculpture.py): read the binary STL or glb, weld its corners, turn it so
+Steps (DERIVE_VERSION in tools/sculpture.py): read the binary STL, weld its corners, turn it so
 `up` becomes +z and `front` becomes -x (`up` and `front` are axes of the scan, e.g. "+y", "-x"),
 scale it to `heightM` (or `widthM`), put the base on z = 0, the back on x = 0 and the middle on
 y = 0, drop loose pieces smaller than 1% of the faces, fill the holes, remesh it at 3 mm voxels into one
@@ -31,32 +31,9 @@ def axis(s):
     return v
 
 
-def corners_stl(src):
-    """The triangles' corners of a binary STL, three rows a triangle."""
-    rec = np.fromfile(src, dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84)
-    return rec["v"].reshape(-1, 3).astype(np.float64)
-
-
-def corners_glb(src):
-    """The same of a glTF binary, in Blender's axes (+z up), its pictures left out."""
-    bpy.ops.wm.read_homefile(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=src)
-    out = []
-    for ob in bpy.context.scene.objects:
-        if ob.type != "MESH":
-            continue
-        me = ob.data
-        me.calc_loop_triangles()
-        v, t = np.empty(3 * len(me.vertices)), np.empty(3 * len(me.loop_triangles), dtype=np.int64)
-        me.vertices.foreach_get("co", v)
-        me.loop_triangles.foreach_get("vertices", t)
-        m = np.array(ob.matrix_world)
-        out.append((v.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3])[t])
-    return np.concatenate(out)
-
-
 def main(src, dst, spec):
-    pts = corners_glb(src) if src.endswith(".glb") else corners_stl(src)
+    rec = np.fromfile(src, dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]), offset=84)
+    pts = rec["v"].reshape(-1, 3).astype(np.float64)
     up, front = axis(spec["up"]), axis(spec["front"])
     # rows: new x (the back: opposite the front), new y, new z; a rotation when y = z cross x
     x = -front
