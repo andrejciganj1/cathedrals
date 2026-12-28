@@ -13,11 +13,11 @@ weakest part is what a visitor sees first: the outside.
 
 ## 1. Outside: the first impression
 Seen in every `*_outside_*` view: chalk-white or evenly tinted facades, bare grey ground between the grass,
-box houses with one flat wall pattern, a hard dark-blue sky.
+a hard dark-blue sky.
 - Done without a bake (2026-12-22): worn earth, softer sky with haze and
    clouds, weathered walls and roofs in every period, light streaks on church stone, and gabled houses
    with three framings in the Gothic town; houses with real windows, doors and roofs, varied by recipe,
-   in every other period (`sim/houses.js`). Left: the Gothic houses are still textured boxes.
+   in every period, the Gothic town included (`sim/houses.js`).
 
 Ideas: `docs/superpowers/2026-12-12-realism-tsl-sky-learnings.md`, `2026-12-13-tokyo-vivarium-cloudlab-learnings.md`.
 

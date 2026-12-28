@@ -19,8 +19,8 @@ src/world/daysky.js            the day's visible sky: SkyMesh softened, haze at 
 src/world/ageing.js            wear outdoors as colour factors: worn earth, road, house walls and roofs, streaks on church stone
 src/world/reflections.js       shine on marble, brass and gold: one capture of each loaded church's interior (sim/reflections.js)
 src/world/nightsky.js          the night's sky: gradient, stars, the moon (moon.webp, tools/sky.py)
-src/world/surroundings.js      period surroundings (Gothic timber houses, cloister, squares, vegetation, horizon hills)
-src/world/houses.js            every other house and the precinct walls as merged geometry from sim/houses.js: recessed windows and doors, trim, roofs; finish textures in metres
+src/world/surroundings.js      period surroundings (squares, vegetation, horizon hills)
+src/world/houses.js            every house and the precinct walls as merged geometry from sim/houses.js: recessed windows and doors, trim, roofs; finish textures in metres
 src/world/grass.js             grass tufts in tiles around the eye, lit like the ground under them, turf tint of the ground
 src/world/trees.js             card trees (models/trees/) by distance level, crown-rounded leaf shading, wind; procedural trees until loaded
 src/world/churches.js          manifest + glb loading, lightmaps, placeholders, occlusion BVHs
