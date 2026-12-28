@@ -21,16 +21,16 @@ function romanesque() {
     out.push(...both({ id: "blind-arcade", min: [x0, 7.55, 4.95], max: [x1, 9.6, 5.3] }));
   }
   out.push(...both({ id: "painted-drapery", min: [X0, 0.95, 11.76], max: [40.9, 2.65, 11.8] }));
-  for (const k of [6, 7]) {
-    out.push(...both({ id: "choir-hangings", min: [X0 + k * BAY + 0.9, 1.75, 5.85], max: [X0 + (k + 1) * BAY - 0.9, 4.2, 5.95] }));
-  }
-  out.push({ id: "holy-cross-altar", min: [29.4, 0, -0.8], max: [30.4, 1.05, 0.8] });
-  out.push({ id: "rood-beam", min: [30.7, 6.65, -5], max: [31.1, 7.05, 5] });
-  out.push({ id: "rood-beam", min: [30.7, 7.05, -1.2], max: [31.1, 9.8, 1.2] });
+  out.push(...both({ id: "painted-drapery", min: [42.7, 0.95, 17.95], max: [52.7, 2.65, 18] })); // the transept's end walls
+  out.push(...both({ id: "painted-frieze", min: [42.7, 8.3, 17.95], max: [52.7, 9, 18] }));
+  out.push(...both({ id: "choir-hangings", min: [41.75, 1.75, 7.4], max: [41.85, 4.2, 11.2] }));
+  out.push({ id: "holy-cross-altar", min: [38.3, 0, -0.8], max: [39.3, 1.05, 0.8] });
+  out.push({ id: "rood-beam", min: [41.6, 6.65, -5], max: [42, 7.05, 5] });
+  out.push({ id: "rood-beam", min: [41.6, 7.05, -1.2], max: [42, 9.8, 1.2] });
   return out;
 }
 
 // Cimabue's cross on its post on the screen loft (gothic.py CROSS)
-const gothic = () => [{ id: "painted-cross", min: [53.9, 7.4, -1.33], max: [54.1, 10.76, 1.33] }];
+const gothic = () => [{ id: "painted-cross", min: [68.9, 7.4, -1.33], max: [69.1, 10.76, 1.33] }];
 
 export const LABEL_BOXES = { romanesque: romanesque(), gothic: gothic() };

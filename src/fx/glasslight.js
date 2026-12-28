@@ -33,7 +33,7 @@ import { isFullLight } from "../sim/fulllight.js";
 import { disjointRects, patchPieces, windowPatch, projectWindow, polygonArea, shaftRays, backProject, windowUV } from "../sim/glass.js";
 
 const G = () => TUNING.glass;
-const MAX_BOXES = 24; // headroom: the Gothic has 12 (nave, aisles, 4 apse boxes, 3 per tower hall: hall, arch, rose strip)
+const MAX_BOXES = 48; // headroom: the Gothic has 37 (vessel, aisles, transept, apse, walkway, 3 per chapel, tower halls, triforia)
 
 // ---------- panes ----------
 

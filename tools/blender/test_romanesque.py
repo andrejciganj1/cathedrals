@@ -61,6 +61,12 @@ class RomanesqueTest(unittest.TestCase):
         cls.raw = R.compose()
         cls.walk = flood(cls.c.colliders, (-10, 0), 0.3)  # everywhere a player centre can reach
 
+    def on_floor(self, p, h):
+        """Is the floor at height h reached at plan point p?"""
+        g = self.walk._g
+        k = int((p[0] - g.gx0) / g.cell) * g.ny + int((p[1] - g.gy0) / g.cell)
+        return any(abs(f - h) < 1e-6 for f in g.seen.get(k, ()))
+
     # --- brief ---
 
     def test_identity(self):
@@ -86,9 +92,12 @@ class RomanesqueTest(unittest.TestCase):
                     if lo[2] <= z <= hi[2]:
                         hits = list(self.walk.points_in(lo[0], hi[0], lo[1], hi[1]))
                         self.assertEqual(hits[:3], [], (tag, lo, hi, z))
-        stand = (R.ALTAR[0] - 0.5, 0.0, 1.65)  # in front of the altar
+                    if lo[2] <= R.CHOIR_Z + z <= hi[2]:
+                        hits = [p for p in self.walk.points_in(lo[0], hi[0], lo[1], hi[1]) if self.on_floor(p, R.CHOIR_Z)]
+                        self.assertEqual(hits[:3], [], (tag, lo, hi, z))
+        stand = (R.ALTAR[0] - 0.5, 0.0, R.CHOIR_Z + 1.65)  # in front of the altar
         self.assertTrue(self.walk.reached(stand[0], stand[1]))
-        for p in [(-3, 0, 1.6), (-0.95, 0, 2.5), stand, (-10, 0, 1.65), (0, 0, 1.65), (44, 3, 1.65)]:
+        for p in [(-3, 0, 1.6), (-0.95, 0, 2.5), stand, (-10, 0, 1.65), (0, 0, 1.65), (44, 7, 1.65)]:
             for tag, boxes in self.c.quiz.items():
                 for b in boxes:
                     self.assertFalse(inside(p, b), (p, tag, b))
@@ -114,7 +123,7 @@ class RomanesqueTest(unittest.TestCase):
     def test_height(self):
         lo, hi = self.bounds()
         self.assertGreaterEqual(hi[2] - lo[2], 25)
-        self.assertLessEqual(hi[2] - lo[2], 32)
+        self.assertLessEqual(hi[2] - lo[2], 36)
 
     def test_door(self):
         self.assertEqual(self.c.door[2], 3)
@@ -126,20 +135,18 @@ class RomanesqueTest(unittest.TestCase):
             self.assertEqual(w.glass, "clear", w.id)
 
     def test_road_to_altar(self):
-        self.assertTrue(reachable(self.c.colliders, (-10, 0), (42, 0), 0.3))
+        self.assertTrue(reachable(self.c.colliders, (-10, 0), (R.ALTAR[0] - 0.5, 0), 0.3))
 
     def test_arcade_gaps(self):
-        """Each bay: nave centre line to aisle centre line, fenced off from the other bays. Bay 6 is
-        closed by the stalls by design (R.CLOSED_BAYS); bay 7 stays open east of the stall ends, the
-        aisles' way into the sanctuary (test_aisle_to_sanctuary)."""
+        """Each bay: nave centre line to aisle centre line, fenced off from the other bays."""
         for side in (1, -1):
             for i in range(R.BAYS):
                 xa, xb = R.X0 + i * R.BAY, R.X0 + (i + 1) * R.BAY
                 fences = [(xa - 0.05, xa + 0.05, -30, 30), (xb - 0.05, xb + 0.05, -30, 30)]
                 xm = (xa + xb) / 2
                 with self.subTest(side=side, bay=i):
-                    ok = reachable(self.c.colliders + fences, (xm, 0), (xm, side * R.AISLE_MID), 0.6)
-                    self.assertEqual(ok, i not in R.CLOSED_BAYS)
+                    ok = reachable(self.c.colliders + fences, (xm, side * 2), (xm, side * R.AISLE_MID), 0.6)
+                    self.assertTrue(ok)
 
     # --- furnishings (plan 2026-11-29, ruling R9 for the tags) ---
 
@@ -155,13 +162,32 @@ class RomanesqueTest(unittest.TestCase):
 
     def test_aisle_to_sanctuary(self):
         """With the choir axis and the slots behind the stalls fenced off, each aisle still reaches the
-        high altar round the east end of the stalls, by a passage at least 1.2 m wide (radius 0.6)."""
+        stair to the high altar round the east end of the stalls, by a passage 1.2 m wide."""
         sx0, sx1 = R.STALLS_X
         back = R.STALLS_Y + R.STALLS_DEPTH
         fence = [(sx0 - 3, sx1, -R.STALLS_Y, R.STALLS_Y),
                  (sx0, sx1, back - 0.01, R.NAVE_HALF), (sx0, sx1, -R.NAVE_HALF, -(back - 0.01))]
         for side in (1, -1):
-            self.assertTrue(reachable(self.c.colliders + fence, (20, side * R.AISLE_MID), (R.ALTAR[0] - 0.7, 0), 0.6), side)
+            self.assertTrue(reachable(self.c.colliders + fence, (20, side * R.AISLE_MID), (R.STAIR_X0 + 1, 0), 0.6), side)
+
+    def test_crypt(self):
+        """Both ways in lead from the arms to the crypt's altar, under the choir, by a way 1.2 m wide; the
+        choir floor above is reached by the stair only."""
+        for side in (1, -1):
+            fence = [(R.XC1, R.XE, min(0, -side * 9), max(0, -side * 9))]
+            self.assertTrue(reachable(self.c.colliders + fence, (45, side * 9), (R.CRYPT_ALTAR[0] - 0.7, 0), 0.6), side)
+        x = R.CRYPT_ALTAR[0] - 0.5
+        self.assertTrue(self.on_floor((x, 0), 0.0) and self.on_floor((R.XE + 1, 0), R.CHOIR_Z))
+        blocked = flood(self.c.colliders + [(R.STAIR_X0, R.STAIR_X0 + 0.3, -R.STAIR_HALF, R.STAIR_HALF)], (-10, 0), 0.3)
+        g = blocked._g
+        self.assertFalse(any(h > 3 for hs in g.seen.values() for h in hs))
+
+    def test_transept_walk(self):
+        """Each arm is walked from its aisle through the arch, to the end wall and to the chapel's altar."""
+        for side in (1, -1):
+            fence = [(R.X0, R.X1, -R.SUPPORT_Y, R.SUPPORT_Y), (R.X1, R.XE, -R.Y_NW, R.Y_NW)]
+            for p in ((R.XM, R.ARM_END - 0.7), (R.SIDE_ALTAR[0] - 0.7, R.CHAPEL_Y)):
+                self.assertTrue(reachable(self.c.colliders + fence, (20, side * R.AISLE_MID), (p[0], side * p[1]), 0.5), (side, p))
 
     def test_altar_standing_point(self):
         """The priest's place before the high altar is reachable and clear of the candlesticks."""
@@ -205,28 +231,30 @@ class RomanesqueTest(unittest.TestCase):
         self.assertIn("looks", m["night"])
 
     def test_candles_on_the_candlesticks_and_lamps_on_the_beam(self):
-        self.assertEqual(sorted((round(x, 6), round(y, 6)) for x, y, _ in self.c.candles), sorted(R.CANDLESTICKS))
+        self.assertEqual(sorted((round(x, 6), round(y, 6)) for x, y, _ in self.c.candles),
+                         sorted((round(x, 6), y) for x, y in R.CANDLESTICKS))
         for p in self.c.candles:
-            self.assertAlmostEqual(p[2], R.CANDLESTICK_H)
-        self.assertEqual(len(self.c.lamps), 3)
-        for x, y, z in self.c.lamps:
+            self.assertAlmostEqual(p[2], R.CHOIR_Z + R.CANDLESTICK_H)
+        self.assertEqual(len(self.c.lamps), 5)
+        self.assertEqual([(x, y) for x, y, _ in self.c.lamps[3:]], list(R.CRYPT_LIGHTS))
+        for x, y, z in self.c.lamps[:3]:
             self.assertLess(abs(x - R.BEAM_X), R.BEAM_W / 2)
             self.assertLess(abs(y), R.NAVE_HALF - 0.4)
             self.assertGreater(z, R.BEAM_Z)
             self.assertLess(z, R.BEAM_Z + 0.1)
         # the light in front of the rood stands on the west half of the beam, on the axis
-        front = min(self.c.lamps, key=lambda p: abs(p[1]))
+        front = min(self.c.lamps[:3], key=lambda p: abs(p[1]))
         self.assertAlmostEqual(front[1], 0.0)
         self.assertLess(front[0], R.BEAM_X)
 
-    def test_beam_rests_on_the_pilasters(self):
+    def test_beam_rests_in_the_jambs(self):
         (beam,) = [m for m in self.raw.meshes if m.material == "wood_furniture" and geom.bounds(m)[0][2] > 5]
         lo, hi = geom.bounds(beam)
         self.assertAlmostEqual(hi[2], R.BEAM_Z)
         self.assertAlmostEqual((lo[0] + hi[0]) / 2, R.BEAM_X)
-        self.assertGreater(hi[1], R.NAVE_HALF - 0.4)  # into the pilasters (y 4.6 to 5.0)
-        self.assertLess(hi[1], R.NAVE_HALF)
-        self.assertLess(lo[1], -(R.NAVE_HALF - 0.4))
+        self.assertGreater(hi[1], R.NAVE_HALF)  # into the arch's jambs
+        self.assertLess(hi[1], R.Y_NW)
+        self.assertLess(lo[1], -R.NAVE_HALF)
 
     def test_furniture_triangles(self):
         n = sum(furnish.triangles(m) for m in self.raw.meshes if not furnish.measures_ambient(m.material))
@@ -262,31 +290,26 @@ class RomanesqueTest(unittest.TestCase):
             self.assertFalse(furnish.measures_ambient(m.material))
 
     def test_wall_benches_leave_gaps(self):
-        """Each bench stops at the responds (no overlap with their colliders) and at least
-        BENCH_ALTAR_CLEAR short of the side altar's mensa; the player can stand in front of each."""
+        """Each bench stops at the responds (no overlap with their colliders); the player can stand in front of each."""
         benches = [geom.bounds(m) for m in self.wall_bench_meshes()]
         responds = [c for c in self.c.colliders if c[:4] not in [(lo[0], hi[0], lo[1], hi[1]) for lo, hi in benches]
                     and abs(abs((c[2] + c[3]) / 2) - R.Y_AI) < 0.5 and c[1] - c[0] < 1.0]
         self.assertGreaterEqual(len(responds), 2 * (R.BAYS - 1))
-        x0, _, y0, y1, _ = R.SIDE_ALTAR
-        mensa_x0 = x0 - furnish.MENSA_OVER
         d = furnish.wall_bench_depth()
         for lo, hi in benches:
             for c in responds:
                 self.assertFalse(lo[0] < c[1] - 1e-9 and c[0] + 1e-9 < hi[0] and lo[1] < c[3] and c[2] < hi[1],
                                  (lo, hi, c))
-            self.assertGreaterEqual(mensa_x0 - hi[0], R.BENCH_ALTAR_CLEAR - 1e-9)
             xm, s = (lo[0] + hi[0]) / 2, 1 if lo[1] > 0 else -1
             self.assertTrue(self.walk.reached(xm, s * (R.Y_AI - d - 0.35)), (xm, s))
 
     def test_aisles_walkable_beside_the_benches(self):
-        """With the nave fenced off, each aisle is walked from its west end to the side altar beside
+        """With the nave fenced off, each aisle is walked from its west end into the transept beside
         the benches on a way at least 1.2 m wide (radius 0.6)."""
         fence = [(R.X0, R.X1, -R.SUPPORT_Y, R.SUPPORT_Y)]
-        x0 = R.SIDE_ALTAR[0] - furnish.MENSA_OVER
         for s in (1, -1):
             start = (R.X0 + 0.8, s * R.AISLE_MID)
-            self.assertTrue(reachable(self.c.colliders + fence, start, (x0 - 0.7, s * R.AISLE_MID), 0.6), s)
+            self.assertTrue(reachable(self.c.colliders + fence, start, (R.XM, s * R.AISLE_MID), 0.6), s)
 
     def test_furniture_on_the_floor(self):
         """Floor-standing furniture starts at the floor (z 0, the floor top is 2 cm higher)."""
@@ -350,9 +373,9 @@ class RomanesqueTest(unittest.TestCase):
             n = geom.face_normal(m, i)
             if m.material not in ("stone_romanesque", "plaster_romanesque"):
                 return False
-            east = abs(p[0] - R.XA) < 1e-6 and n[0] > 0.99 and p[2] > R.apse_roof_underside(abs(p[1])) + 0.3
+            east = abs(p[0] - R.XA) < 1e-6 and n[0] > 0.99 and p[2] > R.CHOIR_Z + R.apse_roof_underside(abs(p[1])) + 0.3
             r = math.hypot(p[0] - R.XA, p[1])
-            apse_out = p[0] > R.XA + 0.01 and r > R.APSE_R + R.WALL_T - 0.2 and p[2] < R.APSE_WALL_TOP - 0.1 \
+            apse_out = p[0] > R.XA + 0.01 and r > R.APSE_R + R.WALL_T - 0.2 and p[2] < R.CHOIR_Z + R.APSE_WALL_TOP - 0.1 \
                 and abs(n[2]) < 0.1 and (n[0] * (p[0] - R.XA) + n[1] * p[1]) > 0
             west = abs(p[0] + R.X0) < 1e-6 and n[0] < -0.99
             return east or apse_out or west
@@ -399,7 +422,10 @@ class RomanesqueTest(unittest.TestCase):
             self.assertTrue(any(inside(mid, b) for b in self.c.interiors), w.id)
             self.assertAlmostEqual(abs(w.corners[2][2] - w.corners[0][2]),
                                    {"clerestory": R.CLERESTORY[1], "aisle": R.AISLE_WIN[1],
-                                    "apse": R.APSE_WIN[1], "west": R.WEST_WIN[1]}[w.id.split("-")[0]])
+                                    "apse": R.APSE_WIN[1], "west": R.WEST_WIN[1], "choir": R.CHOIR_WIN[1],
+                                    "crypt": R.CRYPT_WIN[1], "chapel": R.CHAPEL_WIN[1], "arm-w": R.ARM_WIN_W[1],
+                                    "arm-e": R.ARM_WIN_E[1] if w.id.startswith("arm-e-") else R.ARM_WIN_LOW[1]}[
+                                       w.id[:5] if w.id.startswith("arm") else w.id.split("-")[0]])
 
     def test_window_corner_order(self):
         """Every window: corner 0 bottom left seen from inside, c0->c1 runs left to right, c3 straight
@@ -425,7 +451,9 @@ class RomanesqueTest(unittest.TestCase):
             if w.id.startswith("aisle"):
                 self.assertLessEqual(top, R.AISLE_CROWN - 2.5)
             if w.id.startswith("apse"):
-                self.assertLessEqual(top, R.APSE_SPRING)
+                self.assertLessEqual(top, R.APSE_SPRING + R.CHOIR_Z)
+            if w.id.startswith("crypt"):
+                self.assertLess(top, R.CRYPT_SPRING + R.CRYPT_RISE)
 
     def test_quiz_boxes_leave_nave_axis_free(self):
         """Looking up from the nave centre line must not hit the arcade or aisle quiz boxes first."""
@@ -464,8 +492,8 @@ class RomanesqueTest(unittest.TestCase):
         h = rp.SIZE[1]
         bands = [(1 - (r0 + rows) / h, 1 - r0 / h) for r0, rows, _, _ in rp.STRIPS.values()]
         panels = [m for m in R.compose().meshes if m.material == rp.MATERIAL]
-        # per side: 4 masonry fields, 4 friezes, 8 dado bays, 2 hangings; and the apse dado
-        self.assertEqual(len(panels), 2 * (4 + 4 + R.BAYS + len(R.CHOIR_BAYS)) + 1)
+        # per side: 4 masonry fields, 4 friezes, 8 dado bays, a hanging, the transept end wall's dado and frieze; and the apse dado
+        self.assertEqual(len(panels), 2 * (4 + 4 + R.BAYS + 1 + 2) + 1)
         for m in panels:
             self.assertEqual(geom.mesh_problems(m), [])
             vs = [v for f in m.uvs for _, v in f]
@@ -541,8 +569,8 @@ class RomanesqueTest(unittest.TestCase):
             depth = [(v[0] - ax) * n[0] + (v[1] - ay) * n[1] for v in m.verts]
             self.assertAlmostEqual(min(depth), -ra.PROUD, places=9)
             self.assertAlmostEqual(max(depth), ra.EMBED, places=9)
-            self.assertAlmostEqual(min(v[2] for v in m.verts), ra.Z[0], places=9)
-            self.assertAlmostEqual(max(v[2] for v in m.verts), ra.Z[1], places=9)
+            self.assertAlmostEqual(min(v[2] for v in m.verts), R.CHOIR_Z + ra.Z[0], places=9)
+            self.assertAlmostEqual(max(v[2] for v in m.verts), R.CHOIR_Z + ra.Z[1], places=9)
             c = Counter()
             for f in m.faces:
                 for k in range(len(f)):
@@ -578,18 +606,20 @@ class RomanesqueTest(unittest.TestCase):
         for m in self.raw.meshes:
             lo, hi = geom.bounds(m)
             if m.tag == "barrel-vault":
-                lim = lambda x, y: R.nave_roof_underside(abs(y))  # noqa: E731
+                arm = R.XC0 - 0.7 <= lo[0] and hi[0] <= R.XC1 + 0.7  # the arms' roofs run north and south
+                lim = lambda x, y, arm=arm: R.nave_roof_underside(abs(x - R.XM) if arm else abs(y))  # noqa: E731
             elif m.tag == "groin-vault":
-                lim = lambda x, y: R.aisle_roof_underside(abs(y))  # noqa: E731
-            elif (m.tag == "apse" and m.material != "roof_tile" and lo[2] >= R.APSE_SPRING - 0.01
-                  and hi[2] > R.APSE_WALL_TOP + 0.5):  # the half dome (the set-back walls tuck into the roof)
-                lim = lambda x, y: R.apse_roof_underside(math.hypot(x - R.XA, y))  # noqa: E731
+                cross = lo[0] > R.X1  # the crossing's vault, under the tower
+                lim = lambda x, y, cross=cross: R.CTOWER_SOLID if cross else R.aisle_roof_underside(abs(y))  # noqa: E731
+            elif (m.tag == "apse" and m.material != "roof_tile" and lo[2] >= R.CHOIR_Z + R.APSE_SPRING - 0.01
+                  and hi[2] > R.CHOIR_Z + R.APSE_WALL_TOP + 0.5):  # the half dome (the set-back walls tuck into the roof)
+                lim = lambda x, y: R.CHOIR_Z + R.apse_roof_underside(math.hypot(x - R.XA, y))  # noqa: E731
             else:
                 continue
             checked[m.tag] += 1
             for x, y, z in m.verts:
                 self.assertLess(z, lim(x, y), (m.tag, x, y, z))
-        self.assertEqual(checked, {"barrel-vault": 4, "groin-vault": 2 * R.BAYS, "apse": 2})  # the dome and its painting
+        self.assertEqual(checked, {"barrel-vault": 9, "groin-vault": 2 * R.BAYS + 1, "apse": 2})  # the dome and its painting
 
     def test_apse_wall_clear_of_half_dome(self):
         """No apse wall vertex, and no sample point on an apse wall face, lies inside the half
@@ -598,15 +628,15 @@ class RomanesqueTest(unittest.TestCase):
         r_out = R.APSE_R + R.DOME_T
         walls = []
         for m in self.raw.meshes:
-            (x0, _, _), (_, _, z1) = geom.bounds(m)
-            if m.material == R.STONE and x0 > R.XA - 0.5 and z1 <= R.APSE_WALL_TOP + 1e-6:
+            (x0, _, z0), (_, _, z1) = geom.bounds(m)
+            if m.material == R.STONE and x0 > R.XA - 0.5 and R.CHOIR_Z - 1e-6 <= z0 and z1 <= R.CHOIR_Z + R.APSE_WALL_TOP + 1e-6:
                 walls.append(m)
         self.assertGreaterEqual(len(walls), 2 * R.APSE_FACETS)  # facet walls and wedges
 
         def bad(p):
             x, y, z = p
-            return (x > R.XA + 1e-6 and z > R.APSE_SPRING + 1e-6
-                    and math.dist(p, (R.XA, 0.0, R.APSE_SPRING)) < r_out - 1e-6)
+            return (x > R.XA + 1e-6 and z > R.CHOIR_Z + R.APSE_SPRING + 1e-6
+                    and math.dist(p, (R.XA, 0.0, R.CHOIR_Z + R.APSE_SPRING)) < r_out - 1e-6)
 
         def samples(m, f, k=6):
             p0 = m.verts[f[0]]
@@ -632,7 +662,8 @@ class RomanesqueTest(unittest.TestCase):
         self.assertEqual(m["door"], {"x": 0, "z": 0, "width": 3})
         self.assertEqual(m["panel"], [-12, 0, -6])
         self.assertEqual(len(m["candles"]), 2)
-        self.assertEqual(len(m["lamps"]), 3)
+        self.assertEqual(len(m["lamps"]), 5)
+        self.assertEqual([r["id"] for r in m["rooms"]], ["crypt"])
         self.assertEqual({q["id"] for q in m["quiz"]}, TAGS)
         self.assertEqual(len(m["quiz"]), sum(len(b) for b in self.c.quiz.values()))
 

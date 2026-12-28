@@ -1,14 +1,16 @@
 """High Gothic cathedral, c. 1250 (idealised): a three-storey elevation (pointed arcade on compound
 piers, triforium, tall clerestory), quadripartite rib vaults crowned at 32 m, rib-vaulted aisles,
-flying buttresses at every bay, a polygonal apse (half decagon) with tall windows, a west front
-with three portals, a rose window and two towers with octagonal spires. Stained glass everywhere,
+flying buttresses at every bay, a transept with a rose over each portal, a polygonal apse (half
+decagon) with a rib-vaulted walkway and five chapels round it, a west front with three portals, a
+rose window and two towers with octagonal spires. Stained glass everywhere,
 lead roofs, bare stone inside.
 
 Blender axes, metres; origin at the centre of the west door threshold at floor level; the nave
 runs toward +x (east). The north half is built once and mirrored to the south.
 
-Plan: the west front (x -1..1) and a tower bay (x 1..9) between the two towers, then 8 bays of
-7.5 m (x 9..69), then the apse centred on x = 69. The towers stand over the west ends of the aisles,
+Plan: the west front (x -1..1) and a tower bay (x 1..9) between the two towers, then 6 bays of
+7.5 m (x 9..54), the crossing (x 54..69) with the transept arms (|y| to 22.9), 3 bays of the choir
+(x 69..91.5), then the apse centred on x = 91.5. The towers stand over the west ends of the aisles,
 so the aisles start at the towers' east faces (x = 9). Each tower's ground storey is a rib-vaulted
 hall entered by the side portal and opening east into its aisle through an arch, so all three
 portals are ways in. A small stained rose in each tower's west wall, above the side portal's gable,
@@ -31,12 +33,17 @@ from kit import Opening
 
 # --- plan ---
 BAY = 7.5
-BAYS = 8
+BAYS = 6  # of the nave, from the towers to the crossing
 WALL_T = 0.9  # nave walls (clerestory level) and apse walls
 FACADE_T = 2.0  # west front, centred on the door threshold
 X0 = FACADE_T / 2  # facade inner face
 XB = 9.0  # tower bay east end: the towers' east faces and the first arcade bay line
-X1 = XB + BAYS * BAY  # last bay line = apse centre (69.0)
+XT = XB + BAYS * BAY  # last bay line of the nave = west side of the crossing (54.0)
+CROSS_W = 2 * BAY  # the crossing and the arms are two nave bays wide
+XC = XT + CROSS_W  # east side of the crossing: the choir begins (69.0)
+CHOIR_N = 3  # bays of the choir
+X1 = XC + CHOIR_N * BAY  # last bay line of the choir = apse centre (91.5)
+XM = (XT + XC) / 2  # the transept arms' axis
 NAVE_HALF = 7.0  # clear half-width of the nave (14 m)
 Y_NW = NAVE_HALF + WALL_T  # nave wall outer face (7.9)
 AISLE_W = 7.0
@@ -86,7 +93,7 @@ AISLE_WALL_TOP = AISLE_ROOF_HIGH - AISLE_SLOPE * (Y_AO - Y_NW) - ROOF_T + TUCK
 # --- windows: (width, height, sill) ---
 CLERESTORY = (4.0, 10.0, 21.0)  # brief 4 x 11 m; 10 m keeps the head under the 32 m crown
 AISLE_WIN = (3.0, 7.0, 3.5)
-APSE_WIN = (2.8, 20.0, 10.0)
+APSE_WIN = (2.7, 9.0, 21.0)  # over the arcade and the triforium
 WEST_WIN = (1.6, 6.0, 9.8)  # two lancets under the rose; tips (15.8) under the west gallery slab (16.25)
 WEST_WIN_Y = 5.0
 ROSE_D, ROSE_Z = 10.0, 24.0
@@ -117,14 +124,14 @@ TOWER_ROSE_RING = (1.27, 1.45)
 APSE_R = 7.0  # clear radius (inner polygon vertices lie on it)
 APSE_FACETS = 5
 # Real 13th-century panels (Metropolitan Museum photos, CC0; research/topics/glass.md F1 to F5) in the
-# apse windows, facet 0 (south) to 4 (north): seen from the nave, the Annunciation angel (north) turns
-# toward the Virgin (south of the axis); the Saint Vincent window (French, c. 1245) in the axial window.
+# axial windows of the chapels round the choir, 0 (south) to 4 (north): the Annunciation angel's chapel lies
+# north of the middle one, the Virgin's south of it; the Saint Vincent window (French, c. 1245) in the middle one.
 APSE_PANELS = ("glass_prophet_jesse", "glass_virgin_annunciation", "glass_saint_vincent",
                "glass_angel_annunciation", "glass_saint_figure")
 APSE_HALF = math.pi / (2 * APSE_FACETS)
 APSE_APOTHEM = APSE_R * math.cos(APSE_HALF)  # 6.657: the facets' inner faces
 APSE_ROOF_R = Y_NW + OVERHANG  # the half-cone roof's eave radius along the vertex rays (8.3)
-APSE_BUTTRESS = (7.5, 10.5, 0.6, 28.0)  # radial from, to, half width, top
+APSE_BUTTRESS = (15.7, 21.0, 0.7, 24.0)  # the walkway's radial piers: from, to, half width, top
 
 # --- towers, flying buttresses ---
 TOWER = (-X0, XB, NAVE_HALF, NAVE_HALF + 10.0)  # north tower footprint: 10 x 10 m
@@ -152,7 +159,7 @@ HALL_ARCH_MID = (HALL[2] + Y_AI) / 2  # 11.7: centred where the hall and the ais
 TOWER_TOP = 50.0
 SPIRE_TOP = 75.0
 BELFRY_T = 1.0
-FLYER_LINES = tuple(range(1, BAYS + 1))  # bay lines with flying buttresses
+FLYER_XS = (*(XB + k * BAY for k in range(1, BAYS)), *(XC + k * BAY for k in range(1, CHOIR_N + 1)))  # bay lines with flying buttresses
 FLYER_PIER = (1.5, 3.0, 24.0, 12.0)  # outer pier: width (x), depth (y), top, quiz split height
 FLYERS = ((18.0, 22.0, 1.0), (23.6, 27.7, 0.8))  # (z at the pier, z at the wall, rise) per flyer
 FLYER_W, FLYER_D = 0.8, 0.95
@@ -162,14 +169,33 @@ FLYER_PARTS = 3  # each flyer is built as three beams along its curve (one quiz 
 # The high altar stands on a stone footpace of two steps (research/topics/gothic-statues-textiles.md F20),
 # a carpet runs up them to the altar (F18, F19) and curtains (riddels) hang on rods between four brass
 # posts on either side of it (F13 to F17).
+# --- transept, choir walkway and chapels (docs/superpowers/specs/2026-12-28-transepts-design.md) ---
+ARM_END = 22.9  # inner face of the arms' end walls: one bay of 8 m beyond the aisles
+ARM_END_T = 1.0
+ARM_MID = (Y_AI + ARM_END) / 2  # 18.9
+AISLE_ARCH = (5.6, 8.0, 5.6)  # from the aisles into the arms: width, springing, rise
+ARM_PORTAL = (4.0, 8.0)
+ARM_LANCET = (1.6, 4.6, 15.4)
+ARM_ROSE_Z = 26.2
+FLECHE_TOP = 68.7
+HEMI_R = 7.4  # the apse's round piers stand on this radius
+HEMI_ARCH = (2.7, 9.0, 4.4)  # width, springing, rise
+ENCLOSURE_H, ENCLOSURE_T = 2.2, 0.3  # the low wall between the apse piers
+CHAPEL_ARCH = (6.4, 8.0, 5.2)
+CHAPEL_R, CHAPEL_T, CHAPEL_TOP = 3.5, 0.8, 14.0  # clear radius, wall, wall top
+CHAPEL_SHORT, CHAPEL_DEEP = 0.6, 3.6  # straight bay before the half decagon; the middle chapel's
+CHAPEL_SPRING, CHAPEL_RISE = 8.0, 5.2
+CHAPEL_WIN = (1.3, 7.4, 4.0)
+CHAPEL_ALTAR = (1.0, 1.9)  # from the half decagon's centre
+
 STEP_H = 0.15  # each step's rise (the player steps up 0.25)
-LOWER_STEP = (69.35, 72.75, 2.6)  # x0, x1, half width
-FOOTPACE = (69.75, 72.35, 2.2)  # the upper step, on which the altar and the riddel posts stand
+LOWER_STEP = (X1 + 0.35, X1 + 3.75, 2.6)  # x0, x1, half width
+FOOTPACE = (X1 + 0.75, X1 + 3.35, 2.2)  # the upper step, on which the altar and the riddel posts stand
 FOOTPACE_TOP = FLOOR_TOP + 2 * STEP_H  # 0.32
 ALTAR = (X1 + 1.6, X1 + 2.8, -1.3, 1.3, FOOTPACE_TOP + 1.03)  # high altar, table form: x0, x1, y0, y1, mensa top
-CARPET = (68.55, 70.5, 0.9)  # runner: west end on the floor, east end under the mensa (before the frontal), half width
+CARPET = (X1 - 0.45, X1 + 1.5, 0.9)  # runner: west end on the floor, east end under the mensa (before the frontal), half width
 CARPET_T = (0.015, 0.03)  # above and below the stone it lies on (sunk in it, never flush)
-RIDDEL_POSTS = ((70.0, 72.1), 2.0)  # x of the west and east posts, |y| (clear of the mensa, 1.38)
+RIDDEL_POSTS = ((X1 + 1.0, X1 + 3.1), 2.0)  # x of the west and east posts, |y| (clear of the mensa, 1.38)
 RIDDEL_POST = (0.035, 3.0)  # radius, top
 RIDDEL_ROD = (2.85, 0.012)  # rod centre height, half thickness
 RIDDEL_HANG = (0.42, 2.835)  # curtain bottom and top (just under the rod, as on rings)
@@ -178,7 +204,7 @@ RIDDEL = "frontal_gothic"  # silk-like (F16); the frontal's own cloth is the gam
 CARPET_CLOTH = "frontal_romanesque"
 PANEL = (-14.0, 9.0, 0.0)
 FRONTAL = "frontal_gothic"
-ALTAR_CANDLES = ((71.25, 1.1), (71.25, -1.1))  # two candlesticks flanking the retable carry the candle lights
+ALTAR_CANDLES = ((X1 + 2.25, 1.1), (X1 + 2.25, -1.1))  # two candlesticks flanking the retable carry the candle lights
 ALTAR_CANDLESTICK_H = 0.35  # the candle stands on the pan, 1.4 above the footpace
 # Low panel retables standing on the altar tables (research/topics/gothic-retables.md): the real
 # Crucifixion retable from Soest (about 1240) on the high altar, which shows the Crucifixion in place of
@@ -186,7 +212,7 @@ ALTAR_CANDLESTICK_H = 0.35  # the candle stands on the pan, 1.4 above the footpa
 # x of each panel; both are 6 cm boards, buried 5 cm in the mensa.
 AP = altarpiece_layout.GOTHIC
 CROSS = altarpiece_layout.GOTHIC_ROOD  # the painted cross on the screen loft
-RETABLE_X = {"high": 71.55, "side_n": 68.78, "side_s": 68.78}
+RETABLE_X = {"high": X1 + 2.55, "side_n": XC - 0.22, "side_s": XC - 0.22}
 RETABLE_DEPTH = 0.06
 # Top edge of the Crucifixion retable (image fractions, fy from the top): its two gables and the arch
 # over the Crucifixion, traced on the derivative (the first run of saturated pixels below the grey
@@ -202,8 +228,8 @@ RETABLE_HIGH_TOP = (
     (0.808, 0.158), (0.828, 0.16), (0.881, 0.16), (0.894, 0.135), (0.897, 0.12), (0.909, 0.1),
     (0.92, 0.094), (0.926, 0.076), (0.969, 0.043), (1.0, 0.037),
 )
-# choir screen (pulpitum) on pier line 6, its nave face at SCREEN_X; loft reached by north stair
-SCREEN_X = XB + 6 * BAY - 1.5  # 52.5
+# choir screen (pulpitum) on the crossing's east side, its west face at SCREEN_X; loft reached by north stair
+SCREEN_X = XC - 1.5  # 67.5
 SCREEN_DEPTH = 3.0
 SCREEN_HALF = 6.3  # to the pier shafts (|y| 6.3); the plinths (|y| 6.2) close the ends at the floor
 SCREEN_DOOR_W = 2.4
@@ -211,15 +237,14 @@ SCREEN_DOOR_SPRING = 2.52  # pointed head at about 4.6
 SCREEN_LOFT_Z = 5.0  # loft floor top
 SCREEN_PARAPET_H = 1.1  # open arcade to 6.1
 SCREEN_ENTRY = (0.0, 1.4)  # north-west stair landing gap in the front parapet (church y = 4.9..6.3)
-LOFT_STAIR_X = (44.85, SCREEN_X - furnish.LOFT_OVER)  # 25 steps of 0.30 m tread, 0.20 m rise
+LOFT_STAIR_X = (SCREEN_X - 7.65, SCREEN_X - furnish.LOFT_OVER)  # 25 steps of 0.30 m tread, 0.20 m rise
 LOFT_STAIR_Y = (4.82, 6.18)  # balustrades 4.82..5.00 and 6.00..6.18, clear tread 5.00..6.00
 ROOD_POST = (2.4, 0.22, 0.2)  # the painted cross stands on a wooden post on the loft: foot above it, width, thickness
 ROOD_LAMPS = (-2.0, 0.0, 2.0)  # y of the three lights on the front parapet (lamps)
-LAY_ALTAR = (51.5, SCREEN_X, 2.6, 4.6, 1.05)  # against the screen's west face, north; mirrored
+LAY_ALTAR = (SCREEN_X - 1.0, SCREEN_X, 2.6, 4.6, 1.05)  # against the screen's west face, north; mirrored
 LAY_PANEL = (1.2, 3.4)  # painted panel on the screen behind each lay altar: bottom, top
-# choir stalls in bays 7 and 8 (x 54 to 69): two rows a side, the back row with a high back and a canopy
-CHOIR_BAYS = (6, 7)
-STALLS_X = (56.0, 66.3)  # east end 1.45 m short of pier 8's plinth: the aisles reach the sanctuary there
+# choir stalls in the first two bays of the choir (x 69 to 84): two rows a side, the back row with a high back and a canopy
+STALLS_X = (XC + 2.0, XC + 12.3)  # east end 1.45 m short of the pier's plinth: the aisles reach the sanctuary there
 STALLS_Y = 3.9  # front row desk front; the back row from STALLS_Y + STALLS_ROW
 STALLS_ROW = 1.1  # depth of each row
 STALLS_SEATS = 15  # per row
@@ -230,11 +255,11 @@ TIPPED_FRONT = (2, 5, 8, 11, 14)  # every third seat tipped up, showing its mise
 TIPPED_BACK = (1, 4, 7, 10, 13)
 # sanctuary
 SEDILIA = (3, 0.8, 0.7, 3.0)  # seats, seat width, depth, height: against apse facet 0, south of the altar
-SEDILIA_ALONG = 0.4  # shifted from the facet centre toward the east, clear of pier 8's plinth
+SEDILIA_ALONG = 0.4  # shifted from the facet centre toward the east, clear of the last pier's plinth
 PISCINA = (0.5, 0.75, 1.35)  # width, height, offset along apse facet 1 from its centre toward facet 0
-SANCTUARY_LAMP = ((69.5, 0.0), 3.0)  # hanging lamp before the altar: centre, bowl bottom; hung from the vault
-SIDE_ALTAR = (67.9, 68.9, 10.4, 12.4, 1.0)  # north aisle, against the aisle east wall (x = X1); mirrored
-SIDE_CANDLES = ((68.5, 10.6), (68.5, 12.2))  # two candlesticks flanking the north side altar's retable; mirrored
+SANCTUARY_LAMP = ((X1 + 0.5, 0.0), 3.0)  # hanging lamp before the altar: centre, bowl bottom; hung from the vault
+SIDE_ALTAR = (XC - 1.1, XC - 0.1, ARM_MID - 1.0, ARM_MID + 1.0, 1.0)  # north arm, against its east wall (x = XC); mirrored
+SIDE_CANDLES = ((XC - 0.5, ARM_MID - 0.8), (XC - 0.5, ARM_MID + 0.8))  # two candlesticks flanking the north side altar's retable; mirrored
 # Figures on consoles under canopies on the nave piers of bay line 5 (F1 to F12), from casts: the angel
 # of Bamberg's east choir on the north pier, turned to face the axis at the pier's south-west corner
 # with its wing laid along the pier's west face, and St Kunigunde of Bamberg's Adam portal on the
@@ -247,15 +272,14 @@ STATUE_Z = 2.6  # console top
 STATUE_TAGS = {"bamberg_angel": "bamberg-angel", "bamberg_kunigunde": "kunigunde"}
 # Hangings above the back rows of the choir stalls, on a rod between two posts rising from the canopy
 # (F21 to F24): the Halberstadt Charlemagne tapestry to the north, a patterned cloth to the south.
-DORSAL = (57.75, 5.995, 5.62)  # centre x (the arcade bay between piers 6 and 7), front y, top z
-DORSAL_POSTS = ((56.86, 56.92), (58.58, 58.64), (6.0, 6.06), 5.75)  # post x ranges, y range, top
+DORSAL = (XC + 3.75, 5.995, 5.62)  # centre x (the choir's first arcade bay), front y, top z
+DORSAL_POSTS = ((XC + 2.86, XC + 2.92), (XC + 4.58, XC + 4.64), (6.0, 6.06), 5.75)  # post x ranges, y range, top
 DORSAL_CLOTH = CARPET_CLOTH
 FONT = ((5.0, -4.5), 0.5, 0.95)  # pedestal font in the tower bay, south of the axis: centre, radius, rim
-BENCHES = (((47.4, 2.4), 1.9), ((48.6, -5.5), 1.9))  # loose benches along y: (x, y0), length
-STOOLS = ((49.4, 3.6), (46.6, -4.2), (49.8, -3.4))
+BENCHES = (((62.4, 2.4), 1.9), ((63.6, -5.5), 1.9))  # loose benches along y: (x, y0), length
+STOOLS = ((64.4, 3.6), (61.6, -4.2), (64.8, -3.4))
 RESPOND_R = 0.25  # aisle wall responds: shafts centred on the wall face
 BENCH_ARCH_CLEAR = 1.0  # the west bench starts this far east of the aisle's west wall (the hall arch)
-BENCH_ALTAR_CLEAR = 1.0  # the east bench stops this far west of the side altar's mensa
 
 STONE = "stone_gothic"
 PIER = "stone_gothic_pier"
@@ -293,8 +317,11 @@ def apse_roof_underside(x, y):
 def _nave_bay(x):
     if x < XB:
         return X0, XB - X0
-    i = min(max(int((x - XB) // BAY), 0), BAYS - 1)
-    return XB + i * BAY, BAY
+    if XT < x < XC:
+        return XT, CROSS_W
+    x0, n = (XB, BAYS) if x <= XT else (XC, CHOIR_N)
+    i = min(max(int((x - x0) // BAY), 0), n - 1)
+    return x0 + i * BAY, BAY
 
 
 def vault_intrados(x, y):
@@ -479,22 +506,24 @@ def _shaft(x, y, z0, z1, r=SHAFT_R):
     return kit.lathe([(0, z0), (r, z0), (r, z1), (0, z1)], 12, PIER, center=(x, y))
 
 
-def _elevation(h):
-    """Arcade piers, pointed arcade, triforium, clerestory and vaulting shafts of the north nave wall."""
-    for k in range(BAYS + 1):
-        x = XB + k * BAY
+def _elevation(h, xa=XB, n=BAYS, part=""):
+    """Arcade piers, pointed arcade, triforium, clerestory and vaulting shafts of a north wall: n bays from
+    x = xa, the nave's or the choir's (`part`, before the windows' names)."""
+    xe = xa + n * BAY
+    for k in range(n + 1):
+        x = xa + k * BAY
         h.add(_pier(x, SUPPORT_Y))
         h.add(_shaft(x, NAVE_HALF - 0.05, ARCADE_SPRING, VAULT_SPRING), collide=False)
-    length = X1 - XB
+    length = xe - xa
     ops = [Opening(i * BAY + PIER_EXT, BAY - 2 * PIER_EXT, 0, ARCADE_SPRING - ARCADE_BAND_Z, "pointed")
-           for i in range(BAYS)]
-    band, _ = placed_wall(length, TRIFORIUM[0] - ARCADE_BAND_Z, WALL_T, ops, STONE, 0, (XB, NAVE_HALF, ARCADE_BAND_Z))
+           for i in range(n)]
+    band, _ = placed_wall(length, TRIFORIUM[0] - ARCADE_BAND_Z, WALL_T, ops, STONE, 0, (xa, NAVE_HALF, ARCADE_BAND_Z))
     h.add(_tag(band, "pointed-arch"))
 
     tw, tsill, tspring, offs = TRIFORIUM_OPS
-    ops = [Opening((i + 0.5) * BAY + d - tw / 2, tw, tsill, tspring, "pointed") for i in range(BAYS) for d in offs]
+    ops = [Opening((i + 0.5) * BAY + d - tw / 2, tw, tsill, tspring, "pointed") for i in range(n) for d in offs]
     tri, _ = placed_wall(length, TRIFORIUM[1] - TRIFORIUM[0], TRIFORIUM_DEPTH, ops, STONE, 0,
-                         (XB, NAVE_HALF, TRIFORIUM[0]))
+                         (xa, NAVE_HALF, TRIFORIUM[0]))
     h.add(_tag(tri, "triforium"))
     # Deep walkable triforium gallery behind the arcade (tucked under the lean-to aisle roof).
     # Floor starts at Y_NW (7.9) so it never overlaps the arcade wall top (7.0..7.9 at z = 16.6).
@@ -502,48 +531,42 @@ def _elevation(h):
     # the south side's 1.6 m gap is closed in _upper_levels().
     y_in = NAVE_HALF + TRIFORIUM_DEPTH
     y_out = TRIFORIUM_BACK + 0.4
-    h.add(kit.box(XB, X1, Y_NW, y_out, TRIFORIUM[0] - 0.3, TRIFORIUM[0], STONE), collide=False)
-    h.add(kit.box(XB + 1.6, X1, TRIFORIUM_BACK, y_out, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+    h.add(kit.box(xa, xe, Y_NW, y_out, TRIFORIUM[0] - 0.3, TRIFORIUM[0], STONE), collide=False)
+    h.add(kit.box(xa + (0.0 if part else 1.6), xe, TRIFORIUM_BACK, y_out, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
     # ceiling and the wall above it reach 5 cm into the arcade layer (never flush with its back face)
-    h.add(kit.box(XB, X1, y_in - gr.EMBED, y_out, TRIFORIUM_CEIL, TRIFORIUM_CEIL + 0.3, STONE), collide=False)
-    h.add(kit.box(XB, X1, y_in - gr.EMBED, Y_NW, TRIFORIUM_CEIL + 0.3, TRIFORIUM[1], STONE), collide=False)
-    h.add(kit.box(X1 - 0.35, X1, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+    h.add(kit.box(xa, xe, y_in - gr.EMBED, y_out, TRIFORIUM_CEIL, TRIFORIUM_CEIL + 0.3, STONE), collide=False)
+    h.add(kit.box(xa, xe, y_in - gr.EMBED, Y_NW, TRIFORIUM_CEIL + 0.3, TRIFORIUM[1], STONE), collide=False)
+    h.add(kit.box(xe - 0.35, xe, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+    if part:
+        h.add(kit.box(xa, xa + 0.35, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
     for z in TRIFORIUM:  # string courses
-        h.add(kit.box(XB, X1, NAVE_HALF - 0.15, NAVE_HALF, z - 0.2, z, STONE))
+        h.add(kit.box(xa, xe, NAVE_HALF - 0.15, NAVE_HALF, z - 0.2, z, STONE))
 
-    ops = [h.window(f"clerestory-n-{i}", CLERESTORY, CLERESTORY_Z, (i + 0.5) * BAY, WALL_T, 0,
-                    (XB, NAVE_HALF, CLERESTORY_Z)) for i in range(BAYS)]
-    upper, _ = placed_wall(length, NAVE_WALL_TOP - CLERESTORY_Z, WALL_T, ops, STONE, 0, (XB, NAVE_HALF, CLERESTORY_Z))
+    ops = [h.window(f"{part}clerestory-n-{i}", CLERESTORY, CLERESTORY_Z, (i + 0.5) * BAY, WALL_T, 0,
+                    (xa, NAVE_HALF, CLERESTORY_Z)) for i in range(n)]
+    upper, _ = placed_wall(length, NAVE_WALL_TOP - CLERESTORY_Z, WALL_T, ops, STONE, 0, (xa, NAVE_HALF, CLERESTORY_Z))
     h.add(_tag(upper, "clerestory"))
 
 
-def _aisle(h):
-    """Outer wall with windows, responds, rib vaults, lean-to roof and the east end wall."""
-    ops = [h.window(f"aisle-n-{i}", AISLE_WIN, 0.0, (i + 0.5) * BAY, AISLE_WALL_T, 0, (XB, Y_AI, 0.0))
-           for i in range(BAYS)]
-    outer, _ = placed_wall(X1 - XB, AISLE_WALL_TOP, AISLE_WALL_T, ops, STONE, 0, (XB, Y_AI, 0.0))
+def _aisle(h, xa=XB, n=BAYS, part=""):
+    """Outer wall with windows, responds and rib vaults of a north aisle: n bays from x = xa. (The lean-to
+    roofs are placed in _upper_levels.)"""
+    ops = [h.window(f"{part}aisle-n-{i}", AISLE_WIN, 0.0, (i + 0.5) * BAY, AISLE_WALL_T, 0, (xa, Y_AI, 0.0))
+           for i in range(n)]
+    outer, _ = placed_wall(n * BAY, AISLE_WALL_TOP, AISLE_WALL_T, ops, STONE, 0, (xa, Y_AI, 0.0))
     h.add(outer)
-    for k in range(1, BAYS):
-        h.add(_shaft(XB + k * BAY, Y_AI, 0.0, AISLE_SPRING, 0.25))
-    for i in range(BAYS):
+    for k in range(1, n):
+        h.add(_shaft(xa + k * BAY, Y_AI, 0.0, AISLE_SPRING, 0.25))
+    for i in range(n):
         for m in kit.cross_vault(AISLE_W, BAY, AISLE_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
-            h.add(_tag(translate(m, XB + i * BAY, AISLE_MID, AISLE_SPRING), "rib-vault"))
-    # Aisle lean-to roofs are placed in _upper_levels() so the north roof starts east of the
-    # triforium bridge (x = XB + 1.6) while the south roof spans the full aisle length.
-    # east end wall (the wall runs -y from the outer corner, so its front face looks west)
-    op = h.window("aisle-n-east", AISLE_WIN, 0.0, Y_AO - AISLE_MID, AISLE_WALL_T, -90, (X1, Y_AO, 0.0))
-    end, _ = placed_wall(Y_AO - Y_NW, AISLE_WALL_TOP, AISLE_WALL_T, [op], STONE, -90, (X1, Y_AO, 0.0))
-    h.add(end)
-    cap = [(Y_NW, AISLE_WALL_TOP), (Y_AO, AISLE_WALL_TOP), (Y_NW, AISLE_ROOF_HIGH - TUCK)]
-    h.add(extrude(cap, "x", X1, X1 + AISLE_WALL_T, STONE))
+            h.add(_tag(translate(m, xa + i * BAY, AISLE_MID, AISLE_SPRING), "rib-vault"))
 
 
 def _flyers(h):
     """At each bay line: an outer pier against the aisle wall (its upper part a quiz target) with a
     pinnacle, and two flyers (arc_beam) springing from it to the clerestory wall."""
     pw, pd, top, split = FLYER_PIER
-    for k in FLYER_LINES:
-        x = XB + k * BAY
+    for x in FLYER_XS:
         h.add(kit.box(x - pw / 2, x + pw / 2, Y_AO, Y_AO + pd, 0, split, STONE))
         h.add(kit.box(x - pw / 2, x + pw / 2, Y_AO, Y_AO + pd, split, top, STONE, tag="flying-buttress"))
         pin = translate(kit.spire(pw / 2, 5.0, STONE, sides=4), x, Y_AO + pd - pw / 2, top)
@@ -795,7 +818,10 @@ def _north_half():
     h = _Half()
     _elevation(h)
     _aisle(h)
+    _elevation(h, XC, CHOIR_N, "choir-")
+    _aisle(h, XC, CHOIR_N, "choir-")
     _flyers(h)
+    _arm(h)
     _tower(h)
     _door_leaf(h)
     return h
@@ -833,61 +859,6 @@ def _bbox(pts):
     return (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
 
 
-def _apse(c, seed):
-    """Polygonal apse: facet walls with tall windows (full-depth strip colliders), wedge fillers at
-    the joints, vaulting shafts, radial buttresses, rib vault with a boss, half-cone roof, floor."""
-    V, normals = _apse_plan()
-    wall_top = NAVE_RIDGE - NAVE_PITCH * (APSE_APOTHEM + WALL_T) / math.cos(APSE_HALF) - ROOF_T + TUCK
-    for i, nrm in enumerate(normals):
-        (ax, ay), (bx, by) = V[i + 1], V[i]  # clockwise, so local +y points outward
-        length = math.hypot(bx - ax, by - ay)
-        deg = math.degrees(math.atan2(by - ay, bx - ax))
-        w, ht, sill = APSE_WIN
-        op = Opening(length / 2 - w / 2, w, sill, sill + ht - kit.default_rise("pointed", w), "pointed")
-        win, pane = opening_window(f"apse-{i}", op, WALL_T, deg, (ax, ay, 0.0), "front", glass="stained", seed=seed,
-                                   panel=APSE_PANELS[i])
-        seed += 1
-        c.windows.append(win)
-        c.add(pane, collide=False)
-        m, _ = placed_wall(length, wall_top, WALL_T, [op], STONE, deg, (ax, ay, 0.0))
-        c.add(m, collide=False)
-        for t0, t1 in ((0, 1 / 3), (1 / 3, 2 / 3), (2 / 3, 1)):  # full-depth strips along the facet
-            pts = []
-            for t in (t0, t1):
-                p = (ax + t * (bx - ax), ay + t * (by - ay))
-                pts += [p, _out(p, nrm)]
-            c.colliders.append(_bbox(pts))
-    wedges = [[V[i], _out(V[i], normals[i - 1]), _out(V[i], normals[i])] for i in range(1, APSE_FACETS)]
-    for v, n in ((V[0], normals[0]), (V[-1], normals[-1])):
-        q = _out(v, n)
-        wedges.append([v, q, (q[0], math.copysign(Y_NW, v[1])), (X1, math.copysign(Y_NW, v[1]))])
-    for poly in wedges:
-        c.add(extrude(poly, "z", 0, wall_top, STONE), collide=False)
-        c.colliders.append(_bbox(poly))
-    r0, r1, bw, btop = APSE_BUTTRESS
-    for i in range(1, APSE_FACETS):
-        a = math.atan2(V[i][1], V[i][0] - X1)
-        d, p = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
-        poly = [(X1 + r * d[0] + s * bw * p[0], r * d[1] + s * bw * p[1]) for r, s in ((r0, -1), (r1, -1), (r1, 1), (r0, 1))]
-        c.add(extrude(poly, "z", 0, btop, STONE))
-        tip = r1 - bw  # pinnacle over the outer end
-        c.add(translate(kit.spire(bw, 4.0, STONE, sides=4), X1 + tip * d[0], tip * d[1], btop), collide=False)
-        c.add(gr.pyramid_trim(X1 + tip * d[0], tip * d[1], btop, bw, 4.0, CARVED), collide=False)
-        c.add(_shaft(V[i][0], V[i][1], 0.0, VAULT_SPRING))
-    for m in kit.apse_vault(APSE_R, APSE_FACETS, VAULT_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
-        c.add(_tag(translate(m, X1, 0, VAULT_SPRING), "rib-vault"))
-    boss = kit.lathe([(0, VAULT_CROWN - 0.45), (0.45, VAULT_CROWN - 0.45), (0.45, VAULT_CROWN + 0.2), (0, VAULT_CROWN + 0.2)],
-                     8, PIER, center=(X1, 0.0))
-    c.add(_tag(boss, "rib-vault"))
-    _rosette(c, X1, 0.0, VAULT_CROWN - 0.45, 0.45)
-    z_out = NAVE_RIDGE - NAVE_PITCH * APSE_ROOF_R
-    roof = half_lathe([(0, NAVE_RIDGE - ROOF_T), (APSE_ROOF_R, z_out - ROOF_T), (APSE_ROOF_R, z_out), (0, NAVE_RIDGE)],
-                      APSE_FACETS, LEAD, center=(X1, 0))
-    c.add(roof, collide=False)
-    c.add(extrude(V, "z", -0.3, FLOOR_TOP, "floor_flag"), collide=False)
-    return seed
-
-
 def _apse_boxes():
     """Interior boxes inscribed in the apse polygon, up to the crown. The slanted facets lie outside
     them; the build's hidden-face test sees those faces through the boxes in front of them (R21)."""
@@ -905,6 +876,381 @@ def _apse_boxes():
         hw = half_width(X1 + dx)
         out.append(((X1, -hw, 0.0), (X1 + dx, hw, VAULT_CROWN)))
     return out
+
+
+# --- transept, choir walkway and chapels (docs/superpowers/specs/2026-12-28-transepts-design.md) ---
+
+def _ring(radius):
+    """The vertices of the half decagon of `radius` round the apse centre, as _apse_plan's (whose radius is APSE_R)."""
+    V = [(X1 + radius * math.cos(a), radius * math.sin(a)) for a in (math.radians(-90 + 36 * i) for i in range(APSE_FACETS + 1))]
+    V[0], V[-1] = (X1, -radius), (X1, radius)
+    return V
+
+
+FACET_ANGLES = tuple(math.radians(-72 + 36 * i) for i in range(APSE_FACETS))  # outward normals of the facets
+
+
+def _edge(ring, i):
+    """(length, degrees, start) for placed_wall along facet i of a ring: local +y points outward."""
+    (ax, ay), (bx, by) = ring[i + 1], ring[i]
+    return math.hypot(bx - ax, by - ay), math.degrees(math.atan2(by - ay, bx - ax)), (ax, ay)
+
+
+def _strips(c, p, q, n, t, step=0.5, top=None):
+    """Colliders for a wall that stands askew: the wall from p to q, t thick along n, cut into short pieces."""
+    k = max(1, math.ceil(math.dist(p, q) / step))
+    for i in range(k):
+        ends = [(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u) for u in (i / k, (i + 1) / k)]
+        box = _bbox([*ends, *((x + n[0] * t, y + n[1] * t) for x, y in ends)])
+        c.colliders.append(box if top is None else (*box, top))
+
+
+
+def _arm(h):
+    """The north transept arm: an arch into the aisle, blind triforium, tall windows; the end wall with its
+    portal (shut), a row of lancets and a rose; two vault bays, shafts, buttresses, roof."""
+    end = ARM_END + ARM_END_T
+    length = end - Y_NW
+    for x, deg, y0, tag in ((XT, 90, Y_NW, "w"), (XC, -90, end, "e")):
+        u = (lambda y: y - Y_NW) if deg == 90 else (lambda y: end - y)
+        s = 1 if deg == 90 else -1  # the way into the arm
+        origin = (x, y0, 0.0)
+        w, spring, rise = AISLE_ARCH
+        ops = [Opening(u(AISLE_MID) - w / 2, w, 0, spring, "pointed", rise=rise)]
+        ops += [h.window(f"arm-{tag}-n-{i}", CLERESTORY, 0.0, u(y), WALL_T, deg, origin) for i, y in enumerate((AISLE_MID, ARM_MID))]
+        ops.append(h.window(f"arm-{tag}-low-n-0", AISLE_WIN, 0.0, u(ARM_MID), WALL_T, deg, origin))
+        m, fps = placed_wall(length, NAVE_WALL_TOP, WALL_T, ops, STONE, deg, origin)
+        h.add(m, collide=False)
+        h.colliders.extend(fps)
+        a, b = sorted((x, x + s * 0.15))
+        for z in TRIFORIUM:  # string courses
+            h.add(kit.box(a, b, Y_NW, ARM_END, z - 0.2, z, STONE), collide=False)
+        for y0_, y1_ in ((8.3, 14.6), (15.3, 22.5)):  # the triforium's band as a blind arcade (made for a -x face)
+            k = gr.blind_arcade(y0_, y1_, 4, TRIFORIUM[0], 19.2, 0.0, PIER)
+            h.add(translate(k, x, 0, 0) if s < 0 else translate(rotate_z(k, 180), x, y0_ + y1_, 0), collide=False)
+        h.add(_shaft(x + s * 0.05, Y_AI, 0, VAULT_SPRING, RESPOND_R))
+        h.add(_shaft(x + s * 0.05, ARM_END - 0.05, 0, VAULT_SPRING))
+        # outside: a buttress at the corner with a pinnacle
+        a, b = sorted((x - s * (WALL_T - 0.05), x - s * (WALL_T + 2.15)))
+        h.add(kit.box(a, b, ARM_END - 0.6, end - 0.05, 0, 27.0, STONE))
+        h.add(gr.pinnacle((a + b) / 2, ARM_END + 0.2, 26.95, 0.55, 2.2, 5.5, CARVED), collide=False)
+    for a, b in ((NAVE_HALF, Y_AI), (Y_AI, ARM_END)):
+        for m in kit.cross_vault(b - a, CROSS_W, VAULT_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
+            h.add(_tag(translate(m, XT, (a + b) / 2, VAULT_SPRING), "rib-vault"))
+        _boss(h, XM, (a + b) / 2, VAULT_CROWN, 0.42)
+    for y in (NAVE_HALF, Y_AI):  # transverse ribs
+        m = kit.barrel_vault(CROSS_W - 0.6, 0.5, 0.5, "pointed", PIER, n=16)
+        rise = (CROSS_W - 0.6) * math.sqrt(3) / 2
+        m.verts = [(p, q, z * (VAULT_RISE - 0.1) / rise) for p, q, z in m.verts]
+        h.add(_tag(translate(rotate_z(m, 90), XM, y - 0.25, VAULT_SPRING), "rib-vault"), collide=False)
+
+    # end wall
+    mid = CROSS_W / 2 + WALL_T
+    origin = (XT - WALL_T, ARM_END, 0.0)
+    dw, dh = ARM_PORTAL
+    ops = [Opening(mid - dw / 2, dw, 0, dh - kit.default_rise("pointed", dw), "pointed")]
+    rose = Opening(mid - ROSE_D / 2, ROSE_D, 0, ARM_ROSE_Z, "circle")
+    win, pane = opening_window("arm-rose-n-0", rose, ARM_END_T, 0, origin, "front", glass="stained", seed=h.seed, n=ROSE_N)
+    h.seed += 1
+    h.windows.append(win)
+    h.add(pane, collide=False)
+    ops.append(rose)
+    ops += [h.window(f"arm-lancet-n-{i}", ARM_LANCET, 0.0, mid + (i - 2) * 2.5, ARM_END_T, 0, origin, n=ROSE_N) for i in range(5)]
+    m, _ = placed_wall(2 * mid, NAVE_WALL_TOP, ARM_END_T, ops, STONE, 0, origin, n=ROSE_N)
+    h.add(m, collide=False)
+    h.colliders.append((XT - WALL_T, XC + WALL_T, ARM_END, end))  # the portal is shut
+    h.add(extrude([(XM - mid, NAVE_WALL_TOP), (XM + mid, NAVE_WALL_TOP), (XM, NAVE_RIDGE - ROOF_T + TUCK)], "y", ARM_END, end, STONE), collide=False)
+    roof = kit.gable_roof(4.0, end - OVERHANG, -mid, mid, NAVE_EAVE, NAVE_RIDGE, OVERHANG, LEAD, thickness=ROOF_T)
+    h.add(translate(rotate_z(roof, 90), XM, 0, 0), collide=False)
+
+    # its outer face, made for the west face x = -1 and turned to the north
+    f, rects = _Half(), []
+    _portal_surround(f, 0.0, dw + 2.0, dh + 3.4, 0.8, collide_list=rects, door_w=dw, door_h=dh, orders=3, finial=0.3, pinnacles=(0.22, 1.0, 1.4))
+    parts = [m for m, _ in f.meshes]
+    parts += [_rose_tracery(ROSE_D, ARM_ROSE_Z, 0.0, -0.5, ROSE_TRACERY_DEPTH), gr.ring(*ROSE_RING, 0.0, ARM_ROSE_Z, -1.0, CARVED, proud=0.25)]
+    parts += [gr.string_course(-6.2, 6.2, z, -1.0, CARVED) for z in (14.6, 20.45, 33.0)]
+    lw, lh, sill = ARM_LANCET
+    parts += [gr.hood(lw, sill + lh - kit.default_rise("pointed", lw), (i - 2) * 2.5, -1.0, CARVED) for i in range(5)]
+    for s in (1, -1):
+        a, b = sorted((s * 6.15, s * 7.75))
+        parts += gr.buttress(a, b, ((0, 12, 1.8), (12, 24, 1.3), (24, 38, 0.8)), -1.0, STONE)[0]
+        rects.append((-2.8, -1.0, a, b))
+        parts.append(gr.pinnacle(-1.4, (a + b) / 2, 37.95, 0.35, 2.0, 3.4, CARVED))
+    e = dw / 2 + 0.05
+    parts += [kit.box(-0.6, -0.45, -e, e, 0, LINTEL_Z, "wood_door"), kit.box(-0.75, -0.3, -e, e, LINTEL_Z - 0.05, LINTEL_Z + 0.4, CARVED),
+              extrude([(-e, LINTEL_Z + 0.35), (e, LINTEL_Z + 0.35), (1.3, 7.0), (0, 8.1), (-1.3, 7.0)], "x", -0.6, -0.4, STONE)]
+    for m in parts:
+        h.add(translate(rotate_z(m, -90), XM, end - 1.0, 0), collide=False)
+    h.colliders.extend((XM + r[2], XM + r[3], end - 1.0 - r[1], end - 1.0 - r[0], *r[4:]) for r in rects)
+    h.add(kit.box(XT - WALL_T, XC + WALL_T, Y_AI, end, -0.3, FLOOR_TOP, "floor_flag"), collide=False)
+
+
+def _crossing(c):
+    """The crossing's vault and the fleche over it."""
+    for m in kit.cross_vault(2 * NAVE_HALF, CROSS_W, VAULT_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
+        c.add(_tag(translate(m, XT, 0, VAULT_SPRING), "rib-vault"))
+    _boss(c, XM, 0, VAULT_CROWN, 0.55)
+    c.add(translate(kit.box(-1.5, 1.5, -1.5, 1.5, 0, 5.5, LEAD), XM, 0, NAVE_RIDGE - 1.8), collide=False)
+    c.add(translate(kit.spire(1.75, FLECHE_TOP - NAVE_RIDGE - 3.6, LEAD, sides=8), XM, 0, NAVE_RIDGE + 3.6), collide=False)
+
+
+def hemicycle_piers():
+    """(x, y) of the four round piers of the apse arcade."""
+    return [(X1 + HEMI_R * math.cos(a), HEMI_R * math.sin(a)) for a in (math.radians(-90 + 36 * i) for i in range(1, APSE_FACETS))]
+
+
+def _apse(c, seed):
+    """The apse in three storeys (arcade on round piers, triforium openings, windows) with its rib vault and
+    half-cone roof; the walkway round it, vaulted bay by bay, and five chapels. Returns the next seed."""
+    V, normals = _apse_plan()
+    wall_top = NAVE_RIDGE - NAVE_PITCH * (APSE_APOTHEM + WALL_T) / math.cos(APSE_HALF) - ROOF_T + TUCK
+    zb = ARCADE_BAND_Z
+    for i in range(APSE_FACETS):
+        ln, deg, (ax, ay) = _edge(V, i)
+        org = (ax, ay, zb)
+        w, spring, rise = HEMI_ARCH
+        ops = [Opening(ln / 2 - w / 2, w, 0, spring - zb, "pointed", rise=rise)]
+        ops += [Opening(ln / 2 + d - 0.5, 1.0, TRIFORIUM[0] + 0.4 - zb, 19.0 - zb, "pointed") for d in (-1.3, 0.0, 1.3)]
+        w, ht, sill = APSE_WIN
+        op = Opening(ln / 2 - w / 2, w, sill - zb, sill - zb + ht - kit.default_rise("pointed", w), "pointed")
+        win, pane = opening_window(f"apse-{i}", op, WALL_T, deg, org, "front", glass="stained", seed=seed)
+        seed += 1
+        c.windows.append(win)
+        c.add(pane, collide=False)
+        c.add(placed_wall(ln, wall_top - zb, WALL_T, [*ops, op], STONE, deg, org)[0], collide=False)
+        for z in TRIFORIUM:
+            c.add(place(kit.box(0, ln, -0.12, 0.02, z - 0.2, z, STONE), deg, (ax, ay, 0)), collide=False)
+        # a dark back wall behind the triforium's openings
+        q = [_out(p, normals[i], d) for p, d in ((V[i], WALL_T + 0.7), (V[i + 1], WALL_T + 0.7), (V[i + 1], WALL_T + 0.9), (V[i], WALL_T + 0.9))]
+        c.add(extrude(q, "z", TRIFORIUM[0], 19.6, STONE), collide=False)
+    for i, (px, py) in enumerate(hemicycle_piers(), 1):
+        c.add(extrude([V[i], _out(V[i], normals[i - 1]), _out(V[i], normals[i])], "z", zb, wall_top, STONE), collide=False)
+        c.add(kit.lathe([(0, 0), (0.95, 0), (0.95, 0.4), (0.62, 0.5), (0.62, 6.9), (0.72, 7.0), (0.98, 7.6), (0.98, 8.0), (0, 8.0)], 16, PIER, center=(px, py)))
+        c.add(_shaft(V[i][0], V[i][1], 7.9, VAULT_SPRING), collide=False)
+    for v, n in ((V[0], normals[0]), (V[-1], normals[-1])):  # between the last nave wall and the first facet
+        q = _out(v, n)
+        y = math.copysign(Y_NW, v[1])
+        c.add(extrude([v, q, (q[0], y), (X1, y)], "z", zb, wall_top, STONE), collide=False)
+    for m in kit.apse_vault(APSE_R, APSE_FACETS, VAULT_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
+        c.add(_tag(translate(m, X1, 0, VAULT_SPRING), "rib-vault"))
+    boss = kit.lathe([(0, VAULT_CROWN - 0.45), (0.45, VAULT_CROWN - 0.45), (0.45, VAULT_CROWN + 0.2), (0, VAULT_CROWN + 0.2)],
+                     8, PIER, center=(X1, 0.0))
+    c.add(_tag(boss, "rib-vault"))
+    _rosette(c, X1, 0.0, VAULT_CROWN - 0.45, 0.45)
+    z_out = NAVE_RIDGE - NAVE_PITCH * APSE_ROOF_R
+    roof = half_lathe([(0, NAVE_RIDGE - ROOF_T), (APSE_ROOF_R, z_out - ROOF_T), (APSE_ROOF_R, z_out), (0, NAVE_RIDGE)],
+                      APSE_FACETS, LEAD, center=(X1, 0))
+    c.add(roof, collide=False)
+    # the choir is closed off from the walkway by a low wall between the piers, open only behind the altar
+    for i in (0, 1, 3, 4):
+        ln, deg, (ax, ay) = _edge(V, i)
+        t = ENCLOSURE_T
+        c.add(place(kit.box(0.35, ln - 0.35, 0.02, 0.02 + t, 0, ENCLOSURE_H - 0.15, STONE), deg, (ax, ay, 0)), collide=False)
+        c.add(place(kit.box(0.35, ln - 0.35, -0.05, 0.09 + t, ENCLOSURE_H - 0.2, ENCLOSURE_H, CARVED), deg, (ax, ay, 0)), collide=False)
+        _strips(c, V[i + 1], V[i], normals[i], t, top=ENCLOSURE_H)
+    _walkway(c)
+    for i in range(APSE_FACETS):
+        seed = _chapel(c, i, seed)
+    return seed
+
+
+def _walkway(c):
+    """The walkway: one rib vault a facet between the apse piers and the outer wall, whose arches open into the
+    chapels; its roof; the radial piers outside with their flyers."""
+    inner, outer = _ring(SUPPORT_Y), _ring(Y_AI)
+    n = VAULT_N
+    us = [u for u, _ in kit._unit_arch("pointed", n)]
+    lift = lambda p: (p[0], p[1], p[2] + 0.4)  # noqa: E731
+    for i in range(APSE_FACETS):
+        def pt(s, t):  # s along the facet, t outward, both -1..1
+            a, b = (s + 1) / 2, (t + 1) / 2
+            p = [inner[i][k] * (1 - a) + inner[i + 1][k] * a for k in (0, 1)]
+            q = [outer[i][k] * (1 - a) + outer[i + 1][k] * a for k in (0, 1)]
+            z = AISLE_SPRING + AISLE_RISE * max(kit.arch_shape("pointed", s), kit.arch_shape("pointed", t))
+            return (p[0] * (1 - b) + q[0] * b, p[1] * (1 - b) + q[1] * b, z)
+        grid = [[pt(s, t) for t in us] for s in us]
+        b = kit.Builder()
+        for j in range(n):
+            for k in range(n):
+                quad = [grid[j][k], grid[j + 1][k], grid[j + 1][k + 1], grid[j][k + 1]]
+                for tri in ([(0, 1, 2), (0, 2, 3)] if (j < n / 2) == (k < n / 2) else [(0, 1, 3), (1, 2, 3)]):
+                    b.face([quad[m] for m in tri])
+                    b.face([lift(quad[m]) for m in reversed(tri)])
+        for j in range(n):
+            for p, q in ((grid[j + 1][0], grid[j][0]), (grid[j][n], grid[j + 1][n]), (grid[0][j], grid[0][j + 1]), (grid[n][j + 1], grid[n][j])):
+                b.face((p, q, lift(q), lift(p)))
+        c.add(_tag(_fix_orientation(b, STONE), "rib-vault"), collide=False)
+        lines = [[grid[j][j] for j in range(n + 1)], [grid[j][n - j] for j in range(n + 1)]] + ([[grid[0][j] for j in range(n + 1)]] if i else [])
+        ribs = []
+        for line in lines:
+            rb = kit.Builder()
+            d = kit._unit((line[-1][0] - line[0][0], line[-1][1] - line[0][1], 0.0))
+            kit._beam(rb, kit._beam_rings(line, (-d[1], d[0], 0.0), 0.3, 0.3, 0.1))
+            m = _fix_orientation(rb, PIER)
+            m.faces = [t for f in m.faces for t in ((f[0], f[k], f[k + 1]) for k in range(1, len(f) - 1))]  # twisted quads
+            ribs.append(m)
+        c.add(_tag(merge(ribs, PIER), "rib-vault"), collide=False)
+        _boss(c, *pt(0, 0)[:2], AISLE_CROWN, 0.3)
+        r0, r1 = _ring(7.7), _ring(16.5)  # roof: a flat slope per facet
+        hi = [(*r0[i], aisle_roof_top(7.7)), (*r0[i + 1], aisle_roof_top(7.7)), (*r1[i + 1], aisle_roof_top(16.5)), (*r1[i], aisle_roof_top(16.5))]
+        lo = [(x, y, z - ROOF_T) for x, y, z in hi]
+        rf = kit.Builder()
+        rf.face(hi)
+        rf.face(lo[::-1])
+        for j in range(4):
+            rf.face((hi[j], lo[j], lo[(j + 1) % 4], hi[(j + 1) % 4]))
+        c.add(_fix_orientation(rf, LEAD), collide=False)
+        ln, deg, (ax, ay) = _edge(outer, i)
+        w, spring, rise = CHAPEL_ARCH
+        c.add(placed_wall(ln, AISLE_WALL_TOP, AISLE_WALL_T, [Opening(ln / 2 - w / 2, w, 0, spring, "pointed", rise=rise)], STONE, deg,
+                          (ax, ay, 0.0), n=16)[0], collide=False)
+        c.add(extrude([outer[i], outer[i + 1], (X1, 0.0)], "z", -0.3, FLOOR_TOP, "floor_flag"), collide=False)
+        nrm = (math.cos(FACET_ANGLES[i]), math.sin(FACET_ANGLES[i]))
+        f = (ln - w) / 2 / ln
+        p, q = outer[i + 1], outer[i]
+        at = lambda u: (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)  # noqa: E731
+        _strips(c, at(0), at(f), nrm, AISLE_WALL_T)
+        _strips(c, at(1 - f), at(1), nrm, AISLE_WALL_T)
+    for i in range(APSE_FACETS + 1):
+        a = math.radians(-90 + 36 * i)
+        d, s = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        at = lambda r, o: (X1 + r * d[0] + o * s[0], r * d[1] + o * s[1])  # noqa: E731
+        if not 0 < i < APSE_FACETS:
+            continue  # (the choir's last bay line has its flyers from _flyers)
+        wedge = [outer[i], *((outer[i][0] + math.cos(q), outer[i][1] + math.sin(q)) for q in FACET_ANGLES[i - 1:i + 1])]
+        c.add(extrude(wedge, "z", 0, AISLE_WALL_TOP, STONE), collide=False)
+        c.colliders.append(_bbox(wedge))
+        c.add(kit.lathe([(0, 0), (0.3, 0), (0.3, 8.0), (0, 8.0)], 12, PIER, center=at(Y_AI - 0.05, 0)))
+        r0, r1, half, top = APSE_BUTTRESS
+        c.add(extrude([at(r0, -half), at(r1, -half), at(r1, half), at(r0, half)], "z", 0, 15.0, STONE), collide=False)
+        c.add(_tag(extrude([at(17.8, -half), at(r1, -half), at(r1, half), at(17.8, half)], "z", 14.95, top, STONE), "flying-buttress"), collide=False)
+        c.add(gr.pinnacle(*at(r1 - 0.8, 0), top - 0.05, 0.6, 1.4, 5.0, CARVED), collide=False)
+        _strips(c, at(r0, -half), at(r1, -half), s, 2 * half)
+        for z0, z1, rise in FLYERS:
+            for m in _flyer_segments((*at(18.0, 0), z0), (*at(Y_NW - 0.1, 0), z1), rise):
+                c.add(_tag(m, "flying-buttress"), collide=False)
+
+
+def chapel_frame(i):
+    """(depth of the straight bay, degrees, origin) of the chapel on facet i; local +x points outward from the
+    walkway's outer face. The middle one goes deeper."""
+    r = APSE_APOTHEM / APSE_R * Y_AI + AISLE_WALL_T - 0.05
+    a = FACET_ANGLES[i]
+    return CHAPEL_DEEP if i == 2 else CHAPEL_SHORT, math.degrees(a), (X1 + r * math.cos(a), r * math.sin(a), 0.0)
+
+
+def chapel_plan(i):
+    """The chapel's inner outline in the church, counter-clockwise."""
+    deep, deg, org = chapel_frame(i)
+    pts = [(-0.95, -CHAPEL_R)] + [(deep + CHAPEL_R * math.cos(a), CHAPEL_R * math.sin(a)) for a in (math.radians(-90 + 36 * j) for j in range(6))] + [(-0.95, CHAPEL_R)]
+    return [place_point((x, y, 0.0), deg, org)[:2] for x, y in pts]
+
+
+def _chapel(c, i, seed):
+    """One chapel on facet i: a short straight bay and a half decagon with three windows; the axial window
+    holds one of the museum panels, near the eye. An altar stands under it."""
+    deep, deg, base = chapel_frame(i)
+    r, t = CHAPEL_R, CHAPEL_T
+    put = lambda m: c.add(place(m, deg, base), collide=False)  # noqa: E731
+    turn = lambda x, y: place_point((x, y, 0.0), deg, base)[:2]  # noqa: E731
+    a0 = math.radians(deg)
+    turned = lambda x, y: (x * math.cos(a0) - y * math.sin(a0), x * math.sin(a0) + y * math.cos(a0))  # noqa: E731
+    for s in (1, -1):
+        a, b = sorted((s * r, s * (r + t)))
+        put(kit.box(0, deep + 0.02, a, b, 0, CHAPEL_TOP, STONE))
+        _strips(c, turn(0, s * r), turn(deep, s * r), turned(0, s), t)
+    put(kit.box(-1.0, deep, -r, r, -0.3, FLOOR_TOP - 0.004, "floor_flag"))
+    m = kit.barrel_vault(2 * r, deep + 0.05, 0.3, "pointed", STONE, n=12)
+    m.verts = [(x, y, z * CHAPEL_RISE / (r * math.sqrt(3))) for x, y, z in m.verts]
+    put(_tag(translate(m, 0, 0, CHAPEL_SPRING), "rib-vault"))
+    V = [(deep + r * math.cos(a), r * math.sin(a)) for a in (math.radians(-90 + 36 * j) for j in range(6))]
+    V[0], V[-1] = (deep, -r), (deep, r)
+    for j in range(5):
+        (ax, ay), (bx, by) = V[j + 1], V[j]
+        ln, fd = math.hypot(bx - ax, by - ay), math.degrees(math.atan2(by - ay, bx - ax))
+        gx, gy = turn(ax, ay)
+        ops = []
+        if 1 <= j <= 3:
+            w, ht, sill = CHAPEL_WIN
+            op = Opening(ln / 2 - w / 2, w, sill, sill + ht - kit.default_rise("pointed", w), "pointed")
+            win, pane = opening_window(f"chapel-{i}-{j - 1}", op, t, fd + deg, (gx, gy, 0.0), "front", glass="stained", seed=seed,
+                                       panel=APSE_PANELS[i] if j == 2 else "")
+            seed += 1
+            c.windows.append(win)
+            c.add(pane, collide=False)
+            ops = [op]
+        c.add(placed_wall(ln, CHAPEL_TOP, t, ops, STONE, fd + deg, (gx, gy, 0.0))[0], collide=False)
+        _strips(c, turn(ax, ay), turn(bx, by), turned(math.cos(FACET_ANGLES[j]), math.sin(FACET_ANGLES[j])), t)
+    for j in range(1, 5):
+        put(extrude([V[j], *((V[j][0] + t * math.cos(a), V[j][1] + t * math.sin(a)) for a in FACET_ANGLES[j - 1:j + 1])], "z", 0, CHAPEL_TOP, STONE))
+        a = math.radians(-90 + 36 * j)
+        d, s = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        at = lambda u, o: (deep + (r + u) * d[0] + o * s[0], (r + u) * d[1] + o * s[1])  # noqa: E731
+        put(extrude([at(0.6, -0.35), at(1.7, -0.35), at(1.7, 0.35), at(0.6, 0.35)], "z", 0, 12.0, STONE))
+        _strips(c, turn(*at(0.6, -0.35)), turn(*at(1.7, -0.35)), turned(*s), 0.7)
+        put(kit.lathe([(0, 0), (0.12, 0), (0.12, CHAPEL_SPRING), (0, CHAPEL_SPRING)], 10, PIER, center=V[j]))
+    for m in kit.apse_vault(r, 5, CHAPEL_RISE, "pointed", STONE, n=8, rib=(0.22, 0.25, PIER)):
+        put(_tag(translate(m, deep, 0, CHAPEL_SPRING), "rib-vault"))
+    put(extrude(V, "z", -0.3, FLOOR_TOP, "floor_flag"))
+    e = r + t + 0.3
+    put(half_lathe([(0, 17.6), (e, 13.9), (e, 14.15), (0, 17.9)], 5, LEAD, center=(deep, 0)))
+    put(extrude([(-e, 13.9), (e, 13.9), (0, 17.9)], "x", -1.5, deep + 0.01, LEAD))
+    for m in furnish.altar("block", deep + CHAPEL_ALTAR[0], deep + CHAPEL_ALTAR[1], -1.0, 1.0, 1.0, frontal=FRONTAL):
+        put(m)
+    _strips(c, turn(deep + CHAPEL_ALTAR[0], -1.0), turn(deep + CHAPEL_ALTAR[0], 1.0), turned(1, 0), CHAPEL_ALTAR[1] - CHAPEL_ALTAR[0], top=1.0)
+    return seed
+
+
+def chapel_roof_underside(x, y):
+    """The underside of the chapel roof over (x, y), or None where the walkway's roof covers it."""
+    for i in range(APSE_FACETS):
+        deep, deg, (ox, oy, _) = chapel_frame(i)
+        a = math.radians(deg)
+        u, v = (x - ox) * math.cos(a) + (y - oy) * math.sin(a), -(x - ox) * math.sin(a) + (y - oy) * math.cos(a)
+        e = CHAPEL_R + CHAPEL_T + 0.3
+        if u > 0.5 and abs(v) < e:
+            d = abs(v) if u <= deep else kit.apse_polygon_distance(u - deep, v, 1.0, 5) / math.cos(math.pi / 10)
+            return 13.9 + 3.7 * (1 - d / e)
+    return None
+
+
+def _slab_boxes(poly, n, z1):
+    """n boxes from the floor to z1 inscribed in a convex plan outline: cuts across x, each as deep as the outline at
+    both its ends."""
+    xs = [p[0] for p in poly]
+    x0, x1 = min(xs), max(xs)
+
+    def span(x):
+        ys = []
+        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+            if min(ax, bx) - 1e-9 <= x <= max(ax, bx) + 1e-9:
+                ys += [ay, by] if abs(ax - bx) < 1e-9 else [ay + (by - ay) * (x - ax) / (bx - ax)]
+        return min(ys), max(ys)
+
+    out = []
+    for k in range(n):
+        a, b = x0 + (x1 - x0) * k / n, x0 + (x1 - x0) * (k + 1) / n
+        (la, ha), (lb, hb) = span(a), span(b)
+        if min(ha, hb) - max(la, lb) > 0.2:
+            out.append(((a, max(la, lb), 0.0), (b, min(ha, hb), z1)))
+    return out
+
+
+def east_end_inside(p):
+    """Is p in the walkway or a chapel (their walls are askew, so no box can say it)?"""
+    x, y, z = p
+    if x > X1 - 0.05 and z < AISLE_CROWN + 0.05 and kit.apse_polygon_distance(x - X1, y, Y_AI, APSE_FACETS) < APSE_APOTHEM / APSE_R * Y_AI + 0.05:
+        return True
+    if z > CHAPEL_SPRING + CHAPEL_RISE + 0.05 or x < X1 - 2:
+        return False
+    for i in range(APSE_FACETS):
+        deep, deg, (ox, oy, _) = chapel_frame(i)
+        a = math.radians(deg)
+        u, v = (x - ox) * math.cos(a) + (y - oy) * math.sin(a), -(x - ox) * math.sin(a) + (y - oy) * math.cos(a)
+        if abs(v) < CHAPEL_R + 0.05 and (-1.05 < u <= deep or u > deep and
+                                         kit.apse_polygon_distance(u - deep, v, CHAPEL_R, 5) < CHAPEL_R * math.cos(math.pi / 10) + 0.05):
+            return True
+    return False
 
 
 def _west_front(c, seed):
@@ -1015,8 +1361,7 @@ def _gargoyles(c):
             c.add(_tag(gr.gargoyle(-X0 - BUTTRESS_STAGES[-1][2], sgn * (y0 + y1) / 2, COURSES[2] + 0.75, CARVED), "gargoyle"),
                   collide=False)
     pw, pd, top, _ = FLYER_PIER
-    for k in FLYER_LINES:
-        x = XB + k * BAY
+    for x in FLYER_XS:
         m = gr.gargoyle(0.0, 0.0, 0.0, CARVED, length=1.3)
         for sgn, deg in ((1, -90.0), (-1, 90.0)):  # thrown north and south
             g = translate(rotate_z(m, deg), x, sgn * (Y_AO + pd), top - 1.2)
@@ -1132,10 +1477,10 @@ def _against_facet(i, length, depth, along=0.0):
 def wall_benches():
     """(x0, x1) of the stone benches along the north aisle wall (mirrored to the south), one per bay
     between the responds: the first starting BENCH_ARCH_CLEAR east of the aisle's west wall, clear of
-    the arch from the tower hall, the last stopping BENCH_ALTAR_CLEAR short of the side altar's mensa."""
+    the arch from the tower hall, the last ending at the transept."""
     lines = [XB + k * BAY for k in range(1, BAYS)]
     starts = [XB + BENCH_ARCH_CLEAR] + [x + RESPOND_R for x in lines]
-    ends = [x - RESPOND_R for x in lines] + [SIDE_ALTAR[0] - furnish.MENSA_OVER - BENCH_ALTAR_CLEAR]
+    ends = [x - RESPOND_R for x in lines] + [XT - WALL_T]
     return list(zip(starts, ends))
 
 
@@ -1158,7 +1503,7 @@ def _furnish(c):
         c.candles.append(p)
     c.add(_retable("high", RETABLE_HIGH_TOP, 0.0, atop, (0.5, 0.99)))
 
-    # sedilia against apse facet 0 (south of the altar), piscina on facet 1 beside them
+    # sedilia against the low wall in apse facet 0 (south of the altar), piscina on facet 1's beside them
     seats, sw, sd, sh = SEDILIA
     deg, origin = _against_facet(0, seats * sw, sd, along=SEDILIA_ALONG)
     c.add(_tag(place(furnish.sedilia(seats, sw, sd, sh), deg, origin), "sedilia"))
@@ -1172,7 +1517,7 @@ def _furnish(c):
     c.add(m, collide=False)
     c.lamps.append(p)
 
-    # choir screen with its walkable loft across the nave on pier line 6; local +x runs toward -y,
+    # choir screen with its walkable loft across the nave east of the crossing; local +x runs toward -y,
     # the front (local -y) faces west
     span = 2 * SCREEN_HALF
     origin = (SCREEN_X, SCREEN_HALF, 0.0)
@@ -1245,7 +1590,7 @@ def _furnish(c):
     _dorsals(c)
     _pier_statues(c)
 
-    # side altars against the aisle east walls: the Mercy Seat retable on the north one, Margarito
+    # side altars against the transept arms' east walls: the Mercy Seat retable on the north one, Margarito
     # d'Arezzo's panel on the south one (a painting is never mirrored)
     x0, x1, y0, y1, top = SIDE_ALTAR
     (side,) = furnish.altar("block", x0, x1, y0, y1, top, against="x1")
@@ -1306,8 +1651,11 @@ def _upper_levels(c):
     ya, yb = Y_NW - 0.2, Y_AO + OVERHANG
     sec = [(ya, aisle_roof_top(ya)), (yb, aisle_roof_top(yb)), (yb, aisle_roof_underside(yb)),
            (ya, aisle_roof_underside(ya))]
-    c.add(mirror_y(extrude(sec, "x", XB - 0.2, X1 + AISLE_WALL_T + OVERHANG, LEAD)), collide=False)
-    c.add(extrude(sec, "x", XB + 1.6, X1 + AISLE_WALL_T + OVERHANG, LEAD), collide=False)
+    c.add(mirror_y(extrude(sec, "x", XB - 0.2, XT - 0.5, LEAD)), collide=False)
+    c.add(extrude(sec, "x", XB + 1.6, XT - 0.5, LEAD), collide=False)
+    choir = extrude(sec, "x", XC + 0.5, X1, LEAD)
+    c.add(choir, collide=False)
+    c.add(mirror_y(choir), collide=False)
     # Stone closure under the north bridge & gable end of the north aisle roof at x = XB + 1.6
     c.add(kit.box(XB, XB + 1.6, TRIFORIUM_BACK, Y_AO, AISLE_WALL_TOP, TRIFORIUM[0] - 0.3, STONE), collide=False)
     roof_end = [(TRIFORIUM_BACK + 0.4, AISLE_WALL_TOP), (Y_AO, AISLE_WALL_TOP),
@@ -1480,17 +1828,17 @@ def _upper_levels(c):
         (rx1, bx_in, 17.38, 17.6, tz + 1.15, 16.0),
         (bx_in - 0.2, bx_in, TRIFORIUM_BACK, 17.6, tz + 2.5, tz),  # tower east face along bridge
     ])
-    # Walkable north & south triforium 3D colliders (x = 9.0..69.0, |y| = 7.45..8.95, z = 16.6)
+    # Walkable north & south triforium 3D colliders (the nave's: x = 9.0..54.0, |y| = 7.45..8.95, z = 16.6)
     y_in = NAVE_HALF + TRIFORIUM_DEPTH
     for sgn in (1, -1):
         ya, yb = sorted((sgn * y_in, sgn * TRIFORIUM_BACK))
         pa, pb = sorted((sgn * NAVE_HALF, sgn * y_in))
         ba, bb = sorted((sgn * TRIFORIUM_BACK, sgn * (TRIFORIUM_BACK + 0.4)))
         c.colliders.extend([
-            (XB, X1, ya, yb, tz, tz - 0.3),
-            (XB, X1, pa, pb, TRIFORIUM[1], tz),  # arcade parapet overlooking nave
-            (XB + 1.6 if sgn > 0 else XB, X1, ba, bb, TRIFORIUM_CEIL, tz),  # outer back wall
-            (X1 - 0.35, X1, ya, yb, TRIFORIUM_CEIL, tz),  # east end wall
+            (XB, XT, ya, yb, tz, tz - 0.3),
+            (XB, XT, pa, pb, TRIFORIUM[1], tz),  # arcade parapet overlooking nave
+            (XB + 1.6 if sgn > 0 else XB, XT, ba, bb, TRIFORIUM_CEIL, tz),  # outer back wall
+            (XT - 0.35, XT, ya, yb, TRIFORIUM_CEIL, tz),  # east end wall
         ])
     # West rose gallery (x = 1.0..2.35, y = -7.0..+7.0, z = 16.6) + north/south tower-bay passages
     # connecting the north and south triforia directly beneath the great west rose window.
@@ -1553,11 +1901,13 @@ def _boss(c, x, y, crown, r):
 def _painted(c):
     """repaint()'s pick for the inside of the church."""
     boxes = [tuple(a - 0.05 for a in lo) + tuple(b + 0.05 for b in hi) for lo, hi in c.interiors]
-    piers = [(XB + k * BAY, s * SUPPORT_Y) for k in range(BAYS + 1) for s in (1, -1)]
+    piers = [(XB + k * BAY, s * SUPPORT_Y) for k in range(BAYS + 1) for s in (1, -1)] + [(XC + k * BAY, s * SUPPORT_Y) for k in range(CHOIR_N + 1) for s in (1, -1)]
     core = PIER_CORE * math.cos(math.pi / 16)
 
     def inside(p):
         if X1 - 0.05 < p[0] and abs(p[1]) < NAVE_HALF and p[2] < VAULT_CROWN + 0.05 and apse_distance(p[0], p[1]) < APSE_APOTHEM + 0.05:
+            return True
+        if p[0] > XC and east_end_inside(p):
             return True
         return any(b[0] <= p[0] <= b[3] and b[1] <= p[1] <= b[4] and b[2] <= p[2] <= b[5] for b in boxes)
 
@@ -1592,15 +1942,17 @@ def compose():
     _mirror_into(c, half)
     seed = len(half.windows)
 
-    # nave vault: tower bay and eight bays, ribbed
-    bays = [(X0, XB - X0)] + [(XB + i * BAY, BAY) for i in range(BAYS)]
+    # high vaults: tower bay, nave and choir, ribbed
+    aisle_bays = [XB + i * BAY for i in range(BAYS)] + [XC + i * BAY for i in range(CHOIR_N)]
+    bays = [(X0, XB - X0)] + [(x, BAY) for x in aisle_bays]
     for x0, length in bays:
         for m in kit.cross_vault(2 * NAVE_HALF, length, VAULT_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
             c.add(_tag(translate(m, x0, 0, VAULT_SPRING), "rib-vault"))
         _boss(c, x0 + length / 2, 0.0, VAULT_CROWN, 0.42)
-    for i in range(BAYS):
+    _crossing(c)
+    for x in aisle_bays:
         for s in (1, -1):
-            _boss(c, XB + (i + 0.5) * BAY, s * AISLE_MID, AISLE_CROWN, 0.32)
+            _boss(c, x + BAY / 2, s * AISLE_MID, AISLE_CROWN, 0.32)
     c.add(kit.gable_roof(-X0 + OVERHANG, X1 - OVERHANG, -Y_NW, Y_NW, NAVE_EAVE, NAVE_RIDGE, OVERHANG, LEAD,
                          thickness=ROOF_T), collide=False)
 
@@ -1618,15 +1970,20 @@ def compose():
     c.interiors = [
         ((X0, -NAVE_HALF, 0.0), (X1, NAVE_HALF, VAULT_CROWN)),  # nave and tower bay up to the crown
         ((XB, -Y_AI, 0.0), (X1, Y_AI, AISLE_CROWN)),  # nave and aisles up to the aisle crowns
+        ((XT, -ARM_END, 0.0), (XC, ARM_END, VAULT_CROWN)),  # crossing and transept arms
         *_apse_boxes(),
+        *_slab_boxes(_ring(Y_AI), 4, AISLE_CROWN),  # the walkway round the apse
+        *(b for i in range(APSE_FACETS) for b in _slab_boxes(chapel_plan(i), 3, CHAPEL_SPRING + CHAPEL_RISE)),  # chapels
         *hall_boxes(),  # the tower halls behind the side portals, north and south
         *[((x0, -y1, z0), (x1, -y0, z1)) for (x0, y0, z0), (x1, y1, z1) in hall_boxes()],
         # North stair turret, walkable north triforium, and belfry ceiling strip (above eye height
         # so the belfry keeps daylight exposure while its ceiling is visible to the hidden-face test)
         ((TURRET[0] + TURRET_WALL, TURRET[2] + TURRET_WALL, 0.0),
          (TURRET[1] - TURRET_WALL, TURRET[3] - TURRET_WALL, TURRET_TOP)),
-        ((XB, NAVE_HALF + TRIFORIUM_DEPTH, TRIFORIUM[0]), (X1, TRIFORIUM_BACK, TRIFORIUM_CEIL)),
-        ((XB, -TRIFORIUM_BACK, TRIFORIUM[0]), (X1, -(NAVE_HALF + TRIFORIUM_DEPTH), TRIFORIUM_CEIL)),
+        ((XB, NAVE_HALF + TRIFORIUM_DEPTH, TRIFORIUM[0]), (XT, TRIFORIUM_BACK, TRIFORIUM_CEIL)),
+        ((XB, -TRIFORIUM_BACK, TRIFORIUM[0]), (XT, -(NAVE_HALF + TRIFORIUM_DEPTH), TRIFORIUM_CEIL)),
+        ((XC, NAVE_HALF + TRIFORIUM_DEPTH, TRIFORIUM[0]), (X1, TRIFORIUM_BACK, TRIFORIUM_CEIL)),
+        ((XC, -TRIFORIUM_BACK, TRIFORIUM[0]), (X1, -(NAVE_HALF + TRIFORIUM_DEPTH), TRIFORIUM_CEIL)),
         # the passages in the tower bay that join the triforia to the west gallery (north, south):
         # without them the eye there counted as out of doors (exposure, 2026-12-13)
         ((X0, NAVE_HALF, TRIFORIUM[0]), (XB, HALL[2] - 0.25, TRIFORIUM_CEIL)),
@@ -1636,7 +1993,13 @@ def compose():
         ((TOWER[0] + BELFRY_T, TOWER[2] + BELFRY_T, TOWER_TOP - 2.0),
          (TOWER[1] - BELFRY_T, TOWER[3] - BELFRY_T, TOWER_TOP - 0.45)),
     ]
+    c.light_zone, c.light_density = light_zone, {"": 30.0, "east": 30.0}
     return c
+
+
+def light_zone(p, n):
+    """Two lightmaps a material instead of one, so the long church keeps its sharpness (Church.light_zone)."""
+    return "east" if p[0] > XT - WALL_T else ""
 
 
 # night: lanterns on the facade between the central portal and the buttresses (wall face x, y off
