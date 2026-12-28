@@ -836,7 +836,8 @@ def _chancel(c, seed):
         ros.append(rosette(p, tuple(q[k] - p[k] for k in range(3)), (0.0, 0.0, 1.0), 0.24 * math.cos(math.radians(b)) + 0.03))
     c.add(merge(ros, material=GILT), collide=False)
     # east wall over the apse, roofs, cornices
-    Le = 2 * (CH + CH_T)
+    # its ends stop inside the side walls: flush with their outer faces they baked as a black strip beside the apse
+    Le = 2 * (CH + CH_T - E)
     c.add(place(kit.wall(Le, top, 0.6, [Opening(Le / 2 - CH - 0.1, 2 * CH + 0.2, 0.0, zs, "round")], STONE), 90, (AX + 0.4, -Le / 2, 0.0)), collide=False)
     W = CH + CH_T
     gz = top + 1.7

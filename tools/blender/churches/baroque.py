@@ -792,6 +792,13 @@ def _arch_frame_x(c, yc, zc, r_in, r_out, x_face, tag, n=12):
         c.add(_tag(extrude(q, "x", x_face - 0.14, x_face + EMBED, FTRIM), tag), collide=False)
 
 
+def _roof(x0, x1, half):
+    """A tiled gable roof over walls whose outer faces are `half` from the ridge. Its edge stands 6 cm
+    before them: flush with the brick it baked as a black strip under the eaves."""
+    lip = 0.06
+    return kit.gable_roof(x0, x1, -half - lip, half + lip, EAVE - lip * (RIDGE - EAVE) / half, RIDGE, 0.0, ROOF, thickness=ROOF_T)
+
+
 def _nave(c, seed):
     """Nave walls with the chapel arches below and the lunette windows above, the wall-pillars
     with their coupled pilasters, the continuous entablature, and the barrel vault with lunettes
@@ -885,7 +892,7 @@ def _nave(c, seed):
         c.add(translate(m, 0.0, 0.0, SPRING), collide=False)
 
     # Nave roof (stops at the west crossing arch wall; the drum gables close it)
-    c.add(kit.gable_roof(-0.3, X_NAVE1 - ARCH_T - 0.05, -Y_WALL, Y_WALL, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T),
+    c.add(_roof(-0.3, X_NAVE1 - ARCH_T - 0.05, Y_WALL),
           collide=False)
     return seed
 
@@ -1009,7 +1016,7 @@ def _transepts(c, seed):
         # Transept roof, ridge along y from the drum to the end wall
         half_w = (PIER_E1 - (X_NAVE1 - 3.0)) / 2
         rl = OUT_Y + OVERHANG - (NAVE_HALF + ARCH_T + 0.05)
-        roof = kit.gable_roof(0.0, rl, -half_w, half_w, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T)
+        roof = _roof(0.0, rl, half_w)
         roof = rotate_z(roof, 90)
         if s > 0:
             c.add(translate(roof, (X_NAVE1 - 3.0 + PIER_E1) / 2, NAVE_HALF + ARCH_T + 0.05, 0.0), collide=False)
@@ -1177,7 +1184,7 @@ def _choir_and_apse(c, seed):
         _coupled(c, PIER_E1 + 1.2 - 0.5, s * NAVE_HALF, -s)
     cbv = kit.barrel_vault(CROSS, X_APSE - choir_x0, VAULT_T, "round", PLASTER, n=28)
     c.add(translate(cbv, choir_x0, 0.0, SPRING), collide=False)
-    c.add(kit.gable_roof(X_CROSS1 + ARCH_T + 0.05, X_APSE, -Y_WALL, Y_WALL, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T),
+    c.add(_roof(X_CROSS1 + ARCH_T + 0.05, X_APSE, Y_WALL),
           collide=False)
 
     # Apse: polygon of facets as high as the choir walls, two windows, half dome, half-cone roof
