@@ -158,6 +158,15 @@ class NeoclassicalTest(unittest.TestCase):
         for s in (1, -1):
             self.assertTrue(any(s * y > 7.5 for _, y in gal))
         self.assertFalse([p for p in gal if abs(p[1]) < N.PASS_Y and p[0] < 7.0])
+        # nothing invisible stands in the gallery doors, and the gallery beside them is indoors for the exposure
+        for a in N.AMB_DOORS:
+            for k in range(8):
+                x, y = N.pol(N.R + 0.05 + k * 0.2, a)
+                self.assertFalse([b for b in self.c.colliders if b[0] - 0.3 < x < b[1] + 0.3 and b[2] - 0.3 < y < b[3] + 0.3
+                                  and (len(b) < 5 or b[4] > N.GAL + 0.3) and (len(b) < 6 or b[5] < N.GAL + 1.7)], (a, x, y))
+        for s in (1, -1):
+            p = (9.8, s * 6.4, N.GAL + 1.65)
+            self.assertTrue(any(all(lo[k] <= p[k] <= hi[k] for k in range(3)) for lo, hi in self.c.interiors), p)
 
     def test_altarpieces(self):
         canv = [m for m in self.c.meshes if m.material == N.CANVAS]

@@ -1227,7 +1227,7 @@ def _stairs(c):
         c.colliders.append((cx1 - 0.12, cx1, *flip(cy1, Y1), EAVE, GAL - 0.45))
         c.colliders += [(X1, x0d, *flip(Y0, Y0 + cy1 - Y0 + 0.1)), (X1, x0d, *flip(Y1 - 0.1, Y1)),
                         (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL - 0.05), (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL + 6, GAL + 2.3)]
-        c.colliders.append((X1, _drum_x(PASS_Y - 0.12, R), *flip(PASS_Y - 0.12, PASS_Y), EAVE, GAL - 0.05))
+        c.colliders.append((X1, _drum_x(PASS_Y - 0.12, RO) + 0.3, *flip(PASS_Y - 0.12, PASS_Y), EAVE, GAL - 0.05))  # not into the doorway
         for k in range(10):                                        # passage floor to the gallery door
             y0 = Y0 + (Y1 - Y0) * k / 10
             y1 = Y0 + (Y1 - Y0) * (k + 1) / 10
@@ -1377,6 +1377,8 @@ def compose():
     for s in (1, -1):
         c.interiors.append(((0.0, *sorted((s * ST_Y[0], s * ST_Y[1]))[:1], FL), (ST_X[1] + 0.35, sorted((s * ST_Y[0], s * ST_Y[1]))[1], EAVE - 0.6)))
         c.interiors.append(((ST_X[1], min(s * PASS_Y, s * ST_Y[1]), GAL), (_drum_x(ST_Y[1], R), max(s * PASS_Y, s * ST_Y[1]), EAVE - 0.6)))
+        # the gallery beside that door, which the round room's boxes leave out
+        c.interiors.append(((8.6, min(s * ST_Y[0], s * PASS_Y), GAL), (_drum_x(ST_Y[1], R), max(s * ST_Y[0], s * PASS_Y), EAVE - 0.6)))
         c.interiors.append(((3.9, min(s * VEST, s * ST_Y[0]), FL), (5.45, max(s * VEST, s * ST_Y[0]), FL + 2.3)))
     return c
 
