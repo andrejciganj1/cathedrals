@@ -3,6 +3,26 @@
   "periods": {
     "baroque": [
       {
+        "title": "A warrior saint, perhaps by Artus Quellinus the Younger (Victoria and Albert Museum, London)",
+        "authors": [
+          "Scan the World"
+        ],
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/22010307",
+        "shareAlike": true
+      },
+      {
+        "title": "Allegory of the Roman Church (Bode Museum, Berlin)",
+        "authors": [
+          "Scan the World"
+        ],
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21680400",
+        "shareAlike": true
+      },
+      {
         "title": "Burial of St Petronilla",
         "authors": [
           "Guercino"
@@ -53,6 +73,16 @@
         "shareAlike": true
       },
       {
+        "title": "Humility by Thomas Quellinus (Royal Museums of Fine Arts of Belgium, Brussels)",
+        "authors": [
+          "Scan the World"
+        ],
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21645980",
+        "shareAlike": true
+      },
+      {
         "title": "Madonna di Loreto (Madonna of the Pilgrims)",
         "authors": [
           "Caravaggio"
@@ -71,6 +101,16 @@
         "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Martyrdom_of_St_Processo_and_St_Martiniano,_by_Valentin_de_Boulogne.jpg",
         "shareAlike": false
+      },
+      {
+        "title": "Saint Catherine by Thomas Regnaudin (Louvre, Paris)",
+        "authors": [
+          "Scan the World"
+        ],
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21172774",
+        "shareAlike": true
       },
       {
         "title": "The Entombment of Christ",
@@ -2238,6 +2278,17 @@
     ],
     "sculpture": [
       {
+        "title": "A warrior saint, perhaps by Artus Quellinus the Younger (Victoria and Albert Museum, London)",
+        "authors": [
+          "Scan the World"
+        ],
+        "date": "about 1670 to 1700",
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/22010307",
+        "provider": "Zenodo (3DBigDataSpace), Scan the World"
+      },
+      {
         "title": "Aaron with an almond rod and a jug, Golden Gate, Freiberg Cathedral (plaster cast)",
         "authors": [],
         "date": "c. 1200-1250",
@@ -2247,6 +2298,17 @@
         "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
       },
       {
+        "title": "Allegory of the Roman Church (Bode Museum, Berlin)",
+        "authors": [
+          "Scan the World"
+        ],
+        "date": "",
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21680400",
+        "provider": "Zenodo (3DBigDataSpace), Scan the World"
+      },
+      {
         "title": "Englen Gabriel? med due",
         "authors": [],
         "date": "",
@@ -2254,6 +2316,17 @@
         "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "source": "https://open.smk.dk/artwork/image/KAS1221",
         "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Humility by Thomas Quellinus (Royal Museums of Fine Arts of Belgium, Brussels)",
+        "authors": [
+          "Scan the World"
+        ],
+        "date": "1661 to 1709",
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21645980",
+        "provider": "Zenodo (3DBigDataSpace), Scan the World"
       },
       {
         "title": "Kejserinde Kunigunde med kirkemodel (ikke Bamberg)",
@@ -2281,6 +2354,17 @@
         "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "source": "https://open.smk.dk/artwork/image/KAS1964",
         "provider": "SMK Open (Statens Museum for Kunst, Copenhagen), Royal Cast Collection"
+      },
+      {
+        "title": "Saint Catherine by Thomas Regnaudin (Louvre, Paris)",
+        "authors": [
+          "Scan the World"
+        ],
+        "date": "before 1706",
+        "licence": "CC BY-NC-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "source": "https://zenodo.org/records/21172774",
+        "provider": "Zenodo (3DBigDataSpace), Scan the World"
       },
       {
         "title": "Standing woman with crown, sceptre and scroll, Ecclesia or Bathsheba, Golden Gate, Freiberg Cathedral (plaster cast)",

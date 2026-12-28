@@ -66,6 +66,26 @@ class BaroqueTest(unittest.TestCase):
             self.assertTrue(reachable(self.c.colliders, (-10, s * B.SIDE_DOOR_Y), (2.5, s * 11.0), 0.3), s)
         self.assertEqual(list(self.walk.drops(1.0))[:3], [])
 
+    def test_front_figures(self):
+        """Four scanned figures on the front, each inside its frame, clear of the orders beside it and of the window."""
+        self.assertEqual(sorted(self.c.sculpture), sorted(f[0] for f in B.FRONT_FIGURES))
+        self.assertEqual(self.c.artwork[B.SCULPTURE], B.SCULPTURE_STONE)
+        figures = [geom.bounds(m) for m in self.raw.meshes if m.material == B.SCULPTURE]
+        self.assertEqual(len(figures), 4)
+        for (name, y, xf, z, height), (lo, hi) in zip(B.FRONT_FIGURES, figures):
+            self.assertAlmostEqual(hi[2] - lo[2], height, places=2)
+            self.assertTrue(xf - 0.05 < hi[0] <= xf, name)
+            self.assertAlmostEqual((lo[1] + hi[1]) / 2, y, places=2)
+            half = (hi[1] - lo[1]) / 2 + 0.26
+            free = (9.1 + 0.31, 13.1 - 0.31) if abs(y) > 9 else (B.WEST_WIN[0] / 2 + 0.55, 4.35 - 0.48)
+            self.assertTrue(free[0] < abs(y) - half and abs(y) + half < free[1], (name, half))
+
+    def test_belfry_stands_on_the_solid_pier(self):
+        x, y = B.BELFRY
+        h = B.BELFRY_HALF + 0.08
+        self.assertTrue(B.X_CROSS1 < x - h and x + h < B.PIER_E1 and B.Y_WALL < y - h and y + h < B.CHAPEL_Y1)
+        self.assertGreater(math.hypot(x - h - B.CX, y - h), B.DRUM_R + B.DRUM_T + 1.5)
+
     def test_raw_meshes_closed(self):
         for m in self.raw.meshes:
             c = Counter()
@@ -249,7 +269,7 @@ class BaroqueTest(unittest.TestCase):
         canvases = [m for m in self.c.meshes if m.material == B.CANVAS]
         self.assertEqual(len(canvases), len(AP.SLOTS))
         self.assertEqual(set(AP.TAGS), set(AP.SLOTS))
-        self.assertEqual(self.c.artwork, {B.CANVAS: AP.IMAGE, B.BV.VAULT.material: B.BV.VAULT.image})
+        self.assertEqual(self.c.artwork, {B.CANVAS: AP.IMAGE, B.SCULPTURE: B.SCULPTURE_STONE, B.BV.VAULT.material: B.BV.VAULT.image})
         rects = {AP.uv_rect(slot) for slot in AP.SLOTS}
         self.assertEqual(len(rects), len(AP.SLOTS))
         seen = set()

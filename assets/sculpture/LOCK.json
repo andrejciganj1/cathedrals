@@ -122,6 +122,48 @@
       },
       "work_date": "c. 1240"
     },
+    "church_allegory": {
+      "authors": [
+        "Scan the World"
+      ],
+      "derivatives": {
+        "mesh": {
+          "bytes": 323868,
+          "file": "church_allegory.mesh",
+          "sha256": "ea14300ef6be36478d7f7a2ddcd9f95b3d702e8604506ece38135c69d24c6152"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-28",
+      "licence": "CC-BY-NC-SA-4.0",
+      "object": "21680400",
+      "originals": {
+        "scan": {
+          "bytes": 52268944,
+          "file": "church_allegory.glb",
+          "sha256": "ae84445ab61c22a86401f9ac28628cbb52fa23990e92115516999c837c0fab14",
+          "url": "https://zenodo.org/api/records/21680400/files/6b6c7a137e0e4ae9d306e20a8fba5a1e_normalized.glb/content"
+        }
+      },
+      "page": "https://zenodo.org/records/21680400",
+      "pose": {
+        "front": "-y",
+        "heightM": 2.25,
+        "tris": 18000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "Zenodo (3DBigDataSpace), Scan the World",
+      "title": "Allegory of the Roman Church (Bode Museum, Berlin)",
+      "used_by": [
+        "baroque"
+      ],
+      "work": {
+        "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md",
+        "title": "Allegory of the Roman Church"
+      },
+      "work_date": ""
+    },
     "freiberg_aaron": {
       "authors": [],
       "derivatives": {
@@ -331,6 +373,132 @@
         "title": "Kong Salomon med krone, scepter og skriftrulle"
       },
       "work_date": "c. 1200-1250"
+    },
+    "quellinus_humility": {
+      "authors": [
+        "Scan the World"
+      ],
+      "derivatives": {
+        "mesh": {
+          "bytes": 252084,
+          "file": "quellinus_humility.mesh",
+          "sha256": "ef17ea0017cf9367b03e9ace4ebb1ea901c0679f82e2699d46623bb05ea230dd"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-28",
+      "licence": "CC-BY-NC-SA-4.0",
+      "object": "21645980",
+      "originals": {
+        "scan": {
+          "bytes": 31668728,
+          "file": "quellinus_humility.glb",
+          "sha256": "81bdfb6e221fe9e84cbb3b28d33ca57df61bf7f4a41301aedf7dabbbb1af5b2c",
+          "url": "https://zenodo.org/api/records/21645980/files/1854bf4a6b9be5be638843095ba793a1_normalized.glb/content"
+        }
+      },
+      "page": "https://zenodo.org/records/21645980",
+      "pose": {
+        "front": "-x",
+        "heightM": 2.0,
+        "tris": 14000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "Zenodo (3DBigDataSpace), Scan the World",
+      "title": "Humility by Thomas Quellinus (Royal Museums of Fine Arts of Belgium, Brussels)",
+      "used_by": [
+        "baroque"
+      ],
+      "work": {
+        "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md",
+        "title": "De Nederigheid in the Royal Museum of Fine Arts of Belgium"
+      },
+      "work_date": "1661 to 1709"
+    },
+    "quellinus_warrior_saint": {
+      "authors": [
+        "Scan the World"
+      ],
+      "derivatives": {
+        "mesh": {
+          "bytes": 305952,
+          "file": "quellinus_warrior_saint.mesh",
+          "sha256": "2978dd0e6e55ba7e40aaf96661a39e2457a74c4ceff867cf7d47eeb4ed0dc4f5"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-28",
+      "licence": "CC-BY-NC-SA-4.0",
+      "object": "22010307",
+      "originals": {
+        "scan": {
+          "bytes": 56738168,
+          "file": "quellinus_warrior_saint.glb",
+          "sha256": "6bb27eddd93d250f454b1e7c71f50a5bc4516a61ffcfe30e9af464bc597f3050",
+          "url": "https://zenodo.org/api/records/22010307/files/3371d8f6074ec32b5e4a48b40a8549b5_normalized.glb/content"
+        }
+      },
+      "page": "https://zenodo.org/records/22010307",
+      "pose": {
+        "front": "+y",
+        "heightM": 2.3,
+        "tris": 17000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "Zenodo (3DBigDataSpace), Scan the World",
+      "title": "A warrior saint, perhaps by Artus Quellinus the Younger (Victoria and Albert Museum, London)",
+      "used_by": [
+        "baroque"
+      ],
+      "work": {
+        "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md",
+        "title": "A Warrior Saint"
+      },
+      "work_date": "about 1670 to 1700"
+    },
+    "regnaudin_catherine": {
+      "authors": [
+        "Scan the World"
+      ],
+      "derivatives": {
+        "mesh": {
+          "bytes": 287592,
+          "file": "regnaudin_catherine.mesh",
+          "sha256": "d5a97b73ad17e3bfcf541c9d0d316650fa7cf3c3354fa300b02c576e6c82c29a"
+        }
+      },
+      "derive": "tools/blender/derive_sculpture.py v1: welded, turned to +z up facing -x, scaled, loose pieces under 1% dropped, holes (a cast's open back) filled, 3 mm voxel remesh, edge-collapse decimation to the pose's triangle budget, cleaned to a closed shell",
+      "downloaded": "2026-12-28",
+      "licence": "CC-BY-NC-SA-4.0",
+      "object": "21172774",
+      "originals": {
+        "scan": {
+          "bytes": 29419204,
+          "file": "regnaudin_catherine.glb",
+          "sha256": "42c9455c1dfc293c409df5590638f625a09f7907ee65623164b63b9300b84cde",
+          "url": "https://zenodo.org/api/records/21172774/files/a19bcf1fa93e8f431b2b4cd2f2e8ba8b_normalized.glb/content"
+        }
+      },
+      "page": "https://zenodo.org/records/21172774",
+      "pose": {
+        "front": "-y",
+        "heightM": 2.3,
+        "tris": 16000,
+        "up": "+z"
+      },
+      "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "Zenodo (3DBigDataSpace), Scan the World",
+      "title": "Saint Catherine by Thomas Regnaudin (Louvre, Paris)",
+      "used_by": [
+        "baroque"
+      ],
+      "work": {
+        "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md",
+        "title": "Saint Catherine at the Louvre, Paris"
+      },
+      "work_date": "before 1706"
     }
   }
 }

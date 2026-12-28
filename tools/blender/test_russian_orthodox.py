@@ -66,6 +66,15 @@ class RussianOrthodoxTest(unittest.TestCase):
             self.assertFalse([c for c in self.c.colliders if c[0] <= xm <= c[1] and c[2] <= s * I.DEACON_Y <= c[3]
                               and (len(c) < 5 or c[4] > R.BEMA_Z + 0.4)], s)
 
+    def test_kliros(self):
+        """The singers' places stand against the western piers, open on the outer side: one walks in and stands there."""
+        self.assertEqual(R.KLIROS_X[0], R.X_P1)
+        self.assertLess(R.KLIROS_X[1] + 1.2, R.SOLEA_X[0])
+        for s in (1, -1):
+            y = s * sum(R.KLIROS_Y) / 2
+            floors = [f for p in self.walk.points_in(R.X_P1 + 0.7, R.KLIROS_X[1] - 0.7, min(y - 0.2, y + 0.2), max(y - 0.2, y + 0.2)) for f in self.walk.floors(*p)]
+            self.assertTrue(any(abs(f - R.KLIROS_FLOOR) < 1e-6 for f in floors), s)
+
     def test_no_falls(self):
         self.assertEqual(list(self.walk.drops(0.5))[:5], [])
 

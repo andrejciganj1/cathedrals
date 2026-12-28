@@ -14,6 +14,7 @@ import math
 from dataclasses import replace
 
 import altarpiece_layout
+import belltower as BT
 import church as ch
 import furnish
 import kit
@@ -995,6 +996,53 @@ def _altars(c):
             c.candles.append(ch.place_point((x, -0.85, STEP + 1.0 + p[2]), deg, org))
 
 
+# --- Stations, pulpit, bells (research/topics/added-furnishings.md) ---
+
+# On the pilasters of the wall, two between the altar side and the door left out on each side; the first on the
+# north, the Gospel side, beside the altar, and round by the west to the south (F1, F3)
+STATION_ANGLES = tuple(a for a in COL_ANGLES if min(abs(a - x) for x in ALTAR_ANGLES) >= 8 and 30 < a < 330 and abs(a - 180) > 10)
+PULPIT_C = (CX + 6.45, 6.85)           # before a column on the north side, facing the middle of the room
+
+
+def _stations(c):
+    """The fourteen Stations of the Cross: wooden crosses with gilt numbers (F1 to F3)."""
+    assert len(STATION_ANGLES) == 14
+    for n, a in enumerate(STATION_ANGLES, 1):
+        for m in BT.station(n, 0.62, WOOD, GILT, FL + 1.80, FL + 1.52, 0.11):
+            c.add(place(m, a - 90, (*pol(R - 0.12, a), 0.0)), collide=False)
+
+
+def _pulpit(c):
+    """A wooden pulpit with its sounding board (F4), backed by a column of the ring, its steps to the west."""
+    px, py = PULPIT_C
+    stone, wood, cols = furnish.pulpit(px, py, height=1.65, radius=1.05, stone=WOOD, wood=WOOD)
+    for m in (stone, wood):                                       # built facing +y with its steps to +x: turned half round
+        c.add(_tag(place(translate(m, -px, -py, 0.0), 180, (px, py, FL)), None), collide=False)
+    for x0, x1, y0, y1, *z in cols:
+        c.colliders.append((2 * px - x1, 2 * px - x0, 2 * py - y1, 2 * py - y0, *(v + FL for v in z)))
+
+
+BELFRY_X, BELFRY_HALF = AX - 1.6, 1.25
+
+
+def _belfry(c):
+    """A small belfry on the chancel's roof ridge, before the apse (F5); the form is ours."""
+    z0 = FL + 13.0
+    x, h = BELFRY_X, BELFRY_HALF
+    z1 = z0 + 3.0
+    for m in BT.shaft(x, 0.0, h, z0, z1, STONE, TRIM, pier=0.4):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, 0.0, h, z1, TRIM, steps=((0.10, 0.14), (0.22, 0.16)))
+    c.add(m, collide=False)
+    for m in BT.chamber(x, 0.0, h - 0.08, z - E, z + 3.2, STONE, TRIM, GILT, 1.0, 0.5, 1.9, t=0.35, pier=0.38, bell_r=0.42, beam=DOOR):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, 0.0, h - 0.08, z + 3.2, TRIM, steps=((0.11, 0.3), (0.24, 0.12), (0.34, 0.14)))
+    c.add(m, collide=False)
+    c.add(translate(kit.spire(h + 0.22, 0.95, ROOF, sides=4), x, 0.0, z - E), collide=False)
+    for m in BT.cross(x, 0.0, z + 0.8, 1.1, GILT):
+        c.add(m, collide=False)
+
+
 # --- Furnishings of the round room ---
 
 def candelabrum(h=2.1):
@@ -1360,6 +1408,9 @@ def compose():
     seed = _chancel(c, seed)
     _altars(c)
     _furnishings(c)
+    _stations(c)
+    _pulpit(c)
+    _belfry(c)
     _organ(c)
     seed = _block(c, seed)
     _portico(c)

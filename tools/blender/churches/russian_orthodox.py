@@ -817,6 +817,52 @@ def _candle_stand(x, y, h):
     return (wood, pan), (x, y, z + h)
 
 
+KLIROS_X = (X_P1, X_P1 + 2.6)
+KLIROS_Y = (Y_P0 + 0.04, Y_P1 - 0.04)  # |y|: as wide as the pier behind
+KLIROS_FLOOR, KLIROS_TOP = 0.17, 1.15
+
+
+def _kliros(c):
+    """The singers' two places (added-furnishings.md F15 to F17): low wooden enclosures on their own feet against
+    the east faces of the western piers, each with a step, a bench along the pier and a lectern in the middle; open
+    towards the side aisle. The sources give the place and the parts, not the sizes."""
+    x0, x1 = KLIROS_X
+    ya, yb = KLIROS_Y
+    t, zt = 0.07, KLIROS_TOP
+    for s in (1, -1):
+        parts = [kit.box(x0 - 0.05, x1, ya, yb, 0.0, KLIROS_FLOOR, WOOD)]
+        rails = [((x0 - 0.05, x1), (ya - 0.01, ya + t)), ((x1 - t, x1 + 0.01), (ya + 0.002, yb - 0.002)), ((x0 - 0.05, x0 + 0.62), (yb - t, yb + 0.01))]
+        for (xa, xb), (y0, y1) in rails:                          # a panelled parapet: field, foot and hand rail
+            parts.append(kit.box(xa, xb, y0, y1, 0.05, zt - 0.03, WOOD))
+            parts.append(kit.box(xa, xb + 0.03, y0 - 0.03, y1 + 0.03, zt - 0.05, zt + 0.03, WOOD))
+        for xp, yp in ((x1 - t / 2, ya + t / 2), (x1 - t / 2, yb - t / 2), (x0 + 0.60, yb - t / 2)):   # turned knobs on the posts
+            parts.append(kit.box(xp - 0.065, xp + 0.065, yp - 0.065, yp + 0.065, 0.0, zt + 0.08, WOOD))
+            parts.append(kit.lathe([(0.0, zt + 0.05), (0.035, zt + 0.07), (0.035, zt + 0.1), (0.075, zt + 0.17), (0.05, zt + 0.24), (0.0, zt + 0.28)], 10, WOOD,
+                                   center=(xp, yp)))
+        for k in range(3):                                        # raised fields on the side seen from the middle
+            xa = x0 + 0.12 + 0.81 * k
+            parts.append(kit.box(xa, xa + 0.68, ya - 0.035, ya, 0.3, zt - 0.17, WOOD))
+        for k in range(2):                                        # and on the front
+            y0 = ya + 0.12 + 0.56 * k
+            parts.append(kit.box(x1, x1 + 0.035, y0, y0 + 0.48, 0.3, zt - 0.17, WOOD))
+        parts.append(kit.box(x0 - 0.05, x0 + 0.36, ya + t - 0.01, yb - t - 0.02, KLIROS_FLOOR + 0.40, KLIROS_FLOOR + 0.46, WOOD))   # bench
+        for yp in (ya + 0.3, yb - 0.3):
+            parts.append(kit.box(x0 + 0.02, x0 + 0.31, yp - 0.03, yp + 0.03, KLIROS_FLOOR - 0.02, KLIROS_FLOOR + 0.42, WOOD))
+        lx, ly = x1 - 0.42, (ya + yb) / 2                         # lectern, its top sloping to the singers on the west
+        parts.append(kit.lathe([(0.0, KLIROS_FLOOR - 0.02), (0.2, KLIROS_FLOOR - 0.02), (0.2, KLIROS_FLOOR + 0.05), (0.06, KLIROS_FLOOR + 0.12), (0.05, 1.22), (0.0, 1.22)], 10,
+                               WOOD, center=(lx, ly)))
+        parts.append(extrude([(lx - 0.24, 1.18), (lx + 0.22, 1.36), (lx + 0.22, 1.40), (lx - 0.24, 1.22)], "y", ly - 0.3, ly + 0.3, WOOD))
+        m = merge(parts, material=WOOD)
+        c.add(m if s > 0 else mirror_y(m), collide=False)
+        sy = lambda a, b: sorted((s * a, s * b))
+        c.colliders.append((x0, x1, *sy(ya, yb), KLIROS_FLOOR))
+        c.colliders.append((x0, x1 + 0.05, *sy(ya - 0.05, ya + t + 0.03), zt + 0.08))
+        c.colliders.append((x1 - t - 0.04, x1 + 0.05, *sy(ya - 0.05, yb + 0.05), zt + 0.08))
+        c.colliders.append((x0, x0 + 0.67, *sy(yb - t - 0.03, yb + 0.05), zt + 0.08))
+        c.colliders.append((x0, x0 + 0.36, *sy(ya, yb), KLIROS_FLOOR + 0.46))
+        c.colliders.append((lx - 0.25, lx + 0.24, *sy(ly - 0.3, ly + 0.3), 1.4))
+
+
 def _iconostasis(c):
     """The high iconostasis (F29 to F32) on the solea, with the semicircular ambo, deacon doors open
     and Royal Doors closed; the sanctuary floor, holy table, candlesticks."""
@@ -1224,6 +1270,7 @@ def compose():
     c.add(kit.box(-X0, X_PORCH_E, -PORCH_HALF_IN - 0.05, PORCH_HALF_IN + 0.05, -0.3, FLOOR_TOP, FLOOR), collide=False)
     c.add(kit.box(X_PORCH_E, X_E, -Y_IN - 0.05, Y_IN + 0.05, -0.3, FLOOR_TOP, FLOOR), collide=False)
     _iconostasis(c)
+    _kliros(c)
     seed = _belfry(c, seed)
     c.interiors = [
         ((X0, -PORCH_HALF_IN, 0.0), (X_PORCH_E, PORCH_HALF_IN, PORCH_CROWN)),

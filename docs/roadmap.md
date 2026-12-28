@@ -28,6 +28,8 @@ collect changes first, speed-ups before the run. [The next bake; Lectern book]
 Fixed in the source on 2026-12-28, live only once these three are baked again: Early Christian (black notches over the
 atrium's arches), Rus' (stone strip beside the porch, zigzag in the side apses), Neoclassical (dark passages from the
 stairs to the gallery).
+Added in the source on 2026-12-28, live only with the same bake: towers, altars, Stations, figures, pulpit, confessionals and
+singers' places in Renaissance, Baroque, Neoclassical, Rus' and Modern (`docs/architecture.md`, Periods).
 
 ## 3. Cathedral versions, one period at a time (owner, 2026-12-23)
 Idea: replace the period churches with cathedral versions, not keep both. A cathedral is the bishop's church,

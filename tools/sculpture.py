@@ -16,6 +16,10 @@ church goes stale when a figure changes.
         a scan from SMK Open (Statens Museum for Kunst, api.smk.dk): records it, downloads the
         decimated scan SMK offers ("_small.stl", else the smallest file) and derives it;
         <up> and <front> are axes of the scan ("+y", "-x", ...)
+  python3 -I tools/sculpture.py fetch-zenodo <name> <record> <file suffix> <up> <front> <height m|w<width m>> <tris> <period> <title> <date>
+        a scan from Zenodo (zenodo.org): the record's glb whose name ends in <file suffix>, under the record's
+        licence (one of tools/cc0.py's); a licence that asks for a credit gets it from <title> and the record's
+        authors, in the period that uses the figure (`cc0.py credits` afterwards)
   python3 -I tools/sculpture.py derive [<name> ...]   remake derivatives from the cached originals
                                                       (Blender, through tools/cpu-run: no render, no bake)
   python3 -I tools/sculpture.py stone                 remake assets/sculpture/stone.webp, the figures' colour
@@ -123,6 +127,42 @@ def fetch_smk(name, number, up, front, size, tris, lock):
     derive([name], lock)
 
 
+def fetch_zenodo(name, record, suffix, up, front, size, tris, period, title, date, lock):
+    rec = json.loads(_get(f"https://zenodo.org/api/records/{int(record)}"))
+    meta = rec["metadata"]
+    lic = (meta.get("license") or {}).get("id", "").upper()
+    if lic not in cc0.LICENCES:
+        raise SystemExit(f"{record}: licence {lic!r} is not one we take")
+    files = [f for f in rec["files"] if f["key"].endswith(suffix)]
+    if len(files) != 1:
+        raise SystemExit(f"{record}: {len(files)} files end in {suffix}")
+    url = files[0]["links"]["self"]
+    data = _get(url)
+    os.makedirs(CACHE, exist_ok=True)
+    file = name + ".glb"
+    with open(os.path.join(CACHE, file), "wb") as fh:
+        fh.write(data)
+    pose = {"up": up, "front": front, "tris": int(tris)}
+    pose["widthM" if size.startswith("w") else "heightM"] = float(size.lstrip("w"))
+    lock["assets"][name] = {
+        "source": "Zenodo (3DBigDataSpace), Scan the World",
+        "page": f"https://zenodo.org/records/{int(record)}",
+        "licence": lic,
+        "rights": cc0.LICENCES[lic][1],
+        "authors": [c["name"].replace("-", " ") for c in meta["creators"]],
+        "object": str(record),
+        "title": title,
+        "work_date": date,
+        "used_by": [period],
+        "downloaded": datetime.date.today().isoformat(),
+        "work": {"title": meta["title"], "note": "title of the scan's record; the sculptor, date and place are in research/topics/added-furnishings.md"},
+        "originals": {"scan": {"url": url, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "file": file}},
+        "pose": pose,
+    }
+    save_lock(lock)
+    derive([name], lock)
+
+
 def derive(names, lock):
     for name in names or sorted(lock["assets"]):
         a = lock["assets"][name]
@@ -166,7 +206,8 @@ def stone(px=256, seed=41, tone=(206, 198, 180)):
 def verify(lock=None):
     """Errors (list of str): licences, and derivatives missing or different from the lock."""
     lock = lock or load_lock()
-    errs = []
+    errs = cc0.credit_errors({"assets": {n: lock["assets"][n] for n in cc0.needs_credit(lock)}}) + ([] if cc0.load_credits() == cc0.credits(sculpture=lock) else
+                                      ["src/world/credits.json differs from the lock: run `python3 -I tools/cc0.py credits`"])
     for name, a in sorted(lock["assets"].items()):
         errs.extend(cc0.licence_errors(name, a))
         d = (a.get("derivatives") or {}).get("mesh")
@@ -190,6 +231,9 @@ def main(argv):
         return 1 if errs else 0
     if len(argv) == 7 and argv[0] == "fetch-smk":
         fetch_smk(*argv[1:], load_lock())
+        return 0
+    if len(argv) == 11 and argv[0] == "fetch-zenodo":
+        fetch_zenodo(*argv[1:], load_lock())
         return 0
     if argv == ["stone"]:
         stone()

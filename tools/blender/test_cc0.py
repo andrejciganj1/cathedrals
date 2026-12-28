@@ -90,7 +90,7 @@ class TestLicences(unittest.TestCase):
                  a={"licence": "CC-BY-SA-3.0", "page": PAGE + "/a", "authors": ["X"], "title": "Altar frontal",
                     "used_by": ["romanesque"]},
                  c={"licence": "CC0-1.0", "page": PAGE, "used_by": ["gothic"]})
-        got = cc0.credits(l)["periods"]
+        got = cc0.credits(l, sculpture={"assets": {}})["periods"]
         self.assertEqual(list(got), ["gothic", "romanesque"])
         self.assertEqual([e["title"] for e in got["romanesque"]], ["Altar frontal", "Tapestry"])
         self.assertEqual(got["romanesque"][0], {

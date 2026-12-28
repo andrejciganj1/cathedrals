@@ -6,7 +6,7 @@ a domed crossing on pendentives with a 16-window drum, a double-shell dome with 
 lantern (F11, F26, F27), barrel-vaulted transepts and choir, a raised sanctuary with a plain altar
 and semicircular apse, a stone pulpit projecting from a nave column on corbels (F14), and a
 classical temple-front west facade with paired pilasters, triangular pediment and scroll volutes.
-Six side altars against the transept walls, each under a pietra serena frame with a public-domain
+Eight plain altars along the aisles and a bell tower beside the choir (added-furnishings.md). Six side altars against the transept walls, each under a pietra serena frame with a public-domain
 Florentine chapel altarpiece (research/topics/renaissance-altarpieces.md; altarpiece_layout.RENAISSANCE),
 as chapels with altars lined the transepts of San Lorenzo and Santo Spirito; each altar has a velvet
 frontal and two candlesticks (research/topics/renaissance-altar-furnishings.md). In the choir bay one row of
@@ -21,6 +21,7 @@ import math
 from dataclasses import replace
 
 import altarpiece_layout
+import belltower as BT
 import church as ch
 import furnish
 import geom
@@ -1075,6 +1076,8 @@ def _floors_and_furnishings(c):
     _stalls(c)
     _tabernacle(c)
     _side_altars(c)
+    _aisle_altars(c)
+    _bell_tower(c)
 
 
 # --- Side altars with altarpieces (research/topics/renaissance-altarpieces.md) ---
@@ -1153,7 +1156,7 @@ def side_candlesticks(deg, org):
 
 
 def _side_altars(c):
-    """Six side altars against the transept walls, each with its painting (altarpiece_layout.RENAISSANCE)."""
+    """Eight plain altars along the aisles and a bell tower beside the choir (added-furnishings.md). Six side altars against the transept walls, each with its painting (altarpiece_layout.RENAISSANCE)."""
     for slot, (xw, yc, deg) in SIDE_ALTARS.items():
         org = (xw, yc, 0.0)
         frame, _ = _altar_frame(slot)
@@ -1171,6 +1174,64 @@ def _side_altars(c):
             pts = [place_point((x, y, 0.0), deg, org) for x in (x0, x1) for y in (y0, y1)]
             xs, ys = [p[0] for p in pts], [p[1] for p in pts]
             c.colliders.append((min(xs), max(xs), min(ys), max(ys), top))
+
+
+# x of the plain altars under the aisle windows, on both sides; the first bay, inside the side doors, stays free
+AISLE_ALTARS = tuple(BAY * (i + 0.5) for i in range(1, N_BAYS))
+AISLE_ALTAR_BACK = 0.33               # the block's own back is 0.28 off its frame: 5 cm into the wall without one
+
+
+def _aisle_altars(c):
+    """Altars along both aisles, one in a bay under its window (renaissance-altarpieces.md F1 to F3): the same
+    altar, velvet frontal and two candlesticks as in the transepts, with a cross between them and the wall
+    behind left plain (choir file F38). Flames only: sixteen more live lights would cost too much frame time."""
+    for s in (1, -1):
+        for x in AISLE_ALTARS:
+            deg, org = (0 if s > 0 else 180), (x, s * (Y_AISLE + AISLE_ALTAR_BACK), 0.0)
+            parts, fps = _side_altar_block()
+            c.add(place(parts[0], deg, org), collide=False)
+            for m in parts[1:]:
+                c.add(_tag(place(m, deg, org), "side-altar"), collide=False)
+            for m, p in side_candlesticks(deg, org):
+                c.add(m, collide=False)
+                c.lamps.append(p)
+            c.add(place(furnish.altar_cross(0.6), deg, (x, s * (Y_AISLE - 0.19), SIDE_MENSA)), collide=False)
+            for x0, x1, y0, _, top in fps:
+                c.colliders.append((x + x0, x + x1, *sorted((org[1] + s * y0, s * Y_AISLE)), top))
+
+
+TOWER = (46.4, 10.6)                  # in the corner of north transept and choir, away from the cloister
+TOWER_HALF = 2.2
+
+
+def _bell_tower(c):
+    """A free-standing bell tower beside the choir, as Santo Spirito in Florence got one from 1503
+    (added-furnishings.md F6); rendered walls between grey stone piers and cornices, three stages, an open
+    bell chamber and a pyramid roof. The form is ours."""
+    x, y = TOWER
+    h = TOWER_HALF
+    c.add(kit.box(x - h - 0.2, x + h + 0.2, y - h - 0.2, y + h + 0.2, -0.3, 0.9, OUTER_TRIM))
+    z = 0.9
+    for k, z1 in enumerate((9.2, 16.8)):
+        for m in BT.shaft(x, y, h - 0.12 * k, z - E_T, z1, PLASTER, OUTER_TRIM, pier=0.6):
+            c.add(m, collide=False)
+        m, z = BT.cornice(x, y, h - 0.12 * k, z1, OUTER_TRIM)
+        c.add(m, collide=False)
+        for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1)):   # a slit in each face, blind
+            d, zs = h - 0.12 * k, (z1 - 3.4)
+            b = (x - 0.2, x + 0.2, *sorted((y + sy * (d - 0.1), y + sy * (d + 0.04)))) if sy else (*sorted((x + sx * (d - 0.1), x + sx * (d + 0.04))), y - 0.2, y + 0.2)
+            c.add(kit.box(*b, zs, zs + 1.5, OUTER_TRIM), collide=False)
+    h -= 0.24
+    for m in BT.chamber(x, y, h, z - E_T, z + 5.4, PLASTER, OUTER_TRIM, BRASS, 1.5, 0.9, 3.4, t=0.5, pier=0.6, bell_r=0.62, beam=DOOR):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, y, h, z + 5.4, OUTER_TRIM)
+    c.add(m, collide=False)
+    c.add(translate(kit.spire(h + 0.3, 3.6, ROOF, sides=4), x, y, z - E_T), collide=False)
+    for m in BT.cross(x, y, z + 3.4, 1.3, BRASS):
+        c.add(m, collide=False)
+
+
+E_T = BT.E
 
 
 # Pulpit on the north face of the south-west crossing pier, reached by a stair inside the pier, as

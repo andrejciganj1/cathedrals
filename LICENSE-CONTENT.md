@@ -42,7 +42,9 @@ is shared under CC BY-SA, as section 2 already provides.
 
 Works under a non-commercial licence (CC BY-NC, CC BY-NC-SA), if the lock files list any, may not be
 used commercially, whatever sections 1 and 2 allow for the rest. Check the lock files before reusing
-anything from this repository in a commercial product.
+anything from this repository in a commercial product. A model that contains a CC BY-NC-SA work is
+shared under CC BY-NC-SA instead of CC BY-SA: the Baroque church (`models/baroque`), for the four
+scanned figures on its front (`assets/sculpture/LOCK.json`).
 
 Reproductions of public-domain artworks are recorded as public domain with the reason (`pd_basis`);
 the law on such reproductions differs between countries.

@@ -113,7 +113,8 @@ class RenaissanceTest(unittest.TestCase):
         self.assertNotIn("balustrade", self.c.quiz)
         self.assertFalse(any(m.material == "floor_sectile" for m in self.raw.meshes))
         # Only the altar with its cross and candlesticks and the stalls stand east of the sanctuary steps' top
-        east = [m for m in self.raw.meshes if geom.bounds(m)[0][0] > R.X_CROSS1 + 0.9 and geom.bounds(m)[1][2] < 3.0]
+        east = [m for m in self.raw.meshes if geom.bounds(m)[0][0] > R.X_CROSS1 + 0.9 and geom.bounds(m)[1][2] < 3.0
+                and geom.bounds(m)[0][1] < R.NAVE_HALF]  # the bell tower stands outside
         self.assertEqual({m.material for m in east if m.tag != "choir-stalls"}, {R.MARBLE, R.ALTAR_MAT, R.LINEN, R.BRASS})
 
     def test_choir_stalls(self):
@@ -137,7 +138,26 @@ class RenaissanceTest(unittest.TestCase):
         self.assertLess(hi[2], R.TRANS_WIN[1])
         self.assertTrue(2.2 < hi[2] - lo[2] < 2.5)
         self.assertTrue(lo[1] < R.Y_TRANS < hi[1] < R.Y_TRANS + 0.1)
-        self.assertEqual(len(self.c.lamps), 1)
+        self.assertEqual(len(self.c.lamps), 1 + 2 * 2 * len(R.AISLE_ALTARS))  # its lamp and the aisle altars' candles
+
+    def test_aisle_altars(self):
+        """An altar under the window of every aisle bay but the first, its cross below the sill, the aisle open past it."""
+        self.assertEqual(len(R.AISLE_ALTARS), 4)
+        self.assertLess(R.SIDE_MENSA + 0.6, R.AISLE_WIN[1])
+        for x in R.AISLE_ALTARS:
+            for s in (1, -1):
+                self.assertFalse(self.walk.reached(x, s * 11.6))
+                self.assertTrue(self.walk.reached(x, s * 9.4))
+        self.assertEqual(len(self.c.candles), 2 + 2 * len(R.SIDE_ALTARS))  # no more live lights than before
+
+    def test_bell_tower_stands_free(self):
+        """Clear of the transept, the choir and the apse, and one walks round it."""
+        x, y = R.TOWER
+        h = R.TOWER_HALF + 0.65
+        self.assertGreater(x - h, R.X_CROSS1 + R.WALL_T)
+        self.assertGreater(y - h, R.NAVE_HALF + R.WALL_T)
+        top = max(geom.bounds(m)[1][2] for m in self.raw.meshes if abs(geom.bounds(m)[0][0] - x) < 3 and geom.bounds(m)[0][1] > 7.5)
+        self.assertTrue(28 < top < 34, top)
 
     def test_altarpieces(self):
         """Six canvases, one per slot and tagged with its painting, each a box whose front face maps its
@@ -229,7 +249,7 @@ class RenaissanceTest(unittest.TestCase):
         frontal image, every other face one texel; it reaches into the support, the step and the mensa."""
         rf = R.rf
         fronts = [m for m in self.c.meshes if m.material == R.FRONTAL]
-        self.assertEqual(len(fronts), len(R.SIDE_ALTARS))
+        self.assertEqual(len(fronts), len(R.SIDE_ALTARS) + 2 * len(R.AISLE_ALTARS))
         self.assertEqual({m.tag for m in fronts}, {"side-altar"})
         self.assertEqual(rf.SIZE[0], rf.SIZE[1])  # square: the lightmap unwrap follows the image's aspect
         m = rf.frontal(R.SIDE_FRONT)
@@ -250,6 +270,9 @@ class RenaissanceTest(unittest.TestCase):
         # the placed frontals face out of their walls, under their altars' mensas
         for fr in fronts:
             lo, hi = geom.bounds(fr)
+            if hi[0] < R.X_NAVE1:                               # an aisle altar: the mensa is as deep as the others
+                self.assertAlmostEqual(R.Y_AISLE + R.AISLE_ALTAR_BACK - abs(lo[1] + hi[1]) / 2, -(y0 + y1) / 2, places=6)
+                continue
             slot = self._slot_of(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0.0))
             ly = self._local(slot, ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0.0))[1]
             self.assertAlmostEqual(ly, (y0 + y1) / 2, places=6)
