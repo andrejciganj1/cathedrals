@@ -129,14 +129,14 @@ test("towers, gates, apses and yard pieces are solid, and each gate's passage is
   for (const p of PERIODS) {
     const { s } = load(p);
     const apses = s.buildings.filter((b) => b.apse).length;
-    assert.equal(s.solids.length, (s.towers?.length ?? 0) + 2 * (s.gates?.length ?? 0) + 2 * apses + (s.pieces?.length ?? 0), p.id);
+    assert.equal(s.solids.length, (s.towers?.length ?? 0) + 2 * (s.gates?.length ?? 0) + 2 * apses + (s.pieces ?? []).reduce((n, q) => n + (q.boxes?.length ?? 1), 0), p.id);
     for (const g of s.gates ?? []) {
       // through the passage: along x, or along z for a turned gate
       const [lo, hi, side, along] = g.turned ? [g.z0, g.z1, "x", "z"] : [g.x0, g.x1, "z", "x"], mid = (g[`${side}0`] + g[`${side}1`]) / 2;
       const q = moveCircle({ [along]: lo - 3, [side]: mid }, { [along]: hi - lo + 6, [side]: 0 }, TUNING.player.radius, s.colliders, 0, TUNING.player.stepUp);
       assert.ok(Math.abs(q[along] - hi - 3) < 1e-6, `${p.id}: the gate stops the player at ${q[along]}`);
       // and no way round it: the walls reach the gatehouse
-      for (const v of [g[`${side}0`], g[`${side}1`]]) assert.ok(s.walls.some((w) => w[`${along}0`] < hi && w[`${along}1`] > lo && w[`${side}0`] <= v + 1e-6 && w[`${side}1`] >= v - 1e-6), `${p.id}: a gap beside the gate at ${v}`);
+      for (const v of [g[`${side}0`], g[`${side}1`]]) assert.ok([...s.walls, ...s.buildings].some((w) => w[`${along}0`] < hi && w[`${along}1`] > lo && w[`${side}0`] <= v + 1e-6 && w[`${side}1`] >= v - 1e-6), `${p.id}: a gap beside the gate at ${v}`);
     }
     for (const q of s.pieces ?? []) for (const b of s.buildings) {
       assert.equal(overlaps({ x0: q.x0 + 0.01, x1: q.x1 - 0.01, z0: q.z0 + 0.01, z1: q.z1 - 0.01 }, b), false, `${p.id}: a ${q.kind} at ${q.x0.toFixed(1)}, ${q.z0.toFixed(1)} stands in a house`);
@@ -185,4 +185,42 @@ test("the Renaissance canons' cloister: in by its doorway, round the walks and i
     const [c, d] = [a.supports[i - 1], a.supports[i]], span = Math.hypot(d.x - c.x, d.z - c.z);
     assert.ok(a.spring + span / 2 - a.half < a.top - 0.2, `an arch of ${span} m breaks through the upper floor`);
   }
+});
+
+test("the Early Christian baptistery stands free in its corner of the precinct: a way round it, none out", () => {
+  const { s } = load(PERIODS.find((q) => q.id === "early_christian")), r = TUNING.player.radius, step = TUNING.player.stepUp;
+  const b = s.pieces.find((q) => q.kind === "baptistery"), d = b.x1 - b.x + 1.2;
+  let at = [b.x, b.z - d - 1];
+  for (const [sx, sz] of [[-1, -1], [-1, 1], [1, 1], [1, -1]]) {
+    const to = [b.x + sx * d, b.z + sz * d], q = moveCircle({ x: at[0], z: at[1] }, { x: to[0] - at[0], z: to[1] - at[1] }, r, s.colliders, 0, step);
+    assert.ok(Math.hypot(q.x - to[0], q.z - to[1]) < 1e-6, `stopped at ${q.x}, ${q.z} on the way to ${to}`);
+    at = to;
+  }
+  for (const [x, z] of [[-20, 0], [20, 0], [0, 20]]) {
+    const q = moveCircle({ x: b.x + Math.sign(x) * d, z: b.z + d }, { x, z }, r, s.colliders, 0, step);
+    assert.ok(Math.hypot(q.x - b.x, q.z - b.z) < 16, `out of the precinct at ${q.x}, ${q.z}`);
+  }
+  // what stands solid follows the drawn walls to half a metre, on the plain sides and at the apses
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2, wall = b.r * Math.cos(Math.PI / 8) + (i % 2 ? b.apse : 0);
+    let d = 12;
+    while (!s.solids.some((k) => contains(k, b.x + Math.cos(a) * d, b.z + Math.sin(a) * d))) d -= 0.05;
+    assert.ok(Math.abs(d - wall) < 0.5, `side ${i}: solid at ${d.toFixed(2)} m, drawn at ${wall.toFixed(2)} m`);
+  }
+});
+
+test("the bishop's house and the order's house: solid blocks that touch without a gap, the court open by its gate", () => {
+  const ec = load(PERIODS.find((q) => q.id === "early_christian")).s, r = TUNING.player.radius, step = TUNING.player.stepUp;
+  const house = ec.buildings.filter((b) => b.style === "episcopium");
+  assert.equal(house.length, 3);
+  for (const b of ec.buildings) for (const h of house) assert.ok(b === h || !overlaps(b, { x0: h.x0 + 1e-6, x1: h.x1 - 1e-6, z0: h.z0, z1: h.z1 }), `a house at ${b.x}, ${b.z} stands in the bishop's`);
+  const { s } = load(PERIODS.find((q) => q.id === "baroque")), order = s.buildings.filter((b) => b.style === "order_house"), [court] = s.paved;
+  assert.equal(order.length, 5);
+  const c = { x: court.x0 + 3, z: (court.z0 + court.z1) / 2 };
+  for (const [x, z] of [[60, 0], [0, 40], [0, -40], [-20, 6], [-20, -6]]) {
+    const from = z && x ? { x: c.x, z: c.z + z } : c, q = moveCircle(from, { x, z: z && x ? 0 : z }, r, s.colliders, 0, step);
+    assert.ok(q.x > court.x0 && q.x < court.x1 && q.z > court.z0 && q.z < court.z1, `left the court at ${q.x}, ${q.z}`);
+  }
+  const out = moveCircle(c, { x: -20, z: 0 }, r, s.colliders, 0, step);
+  assert.ok(out.x < s.gates[0].x0, `the gate's passage stops the player at ${out.x}`);
 });
