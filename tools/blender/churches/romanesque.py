@@ -691,9 +691,9 @@ def _crossing(c):
                              deg, (x, -o if deg == 90 else o, 0.0), n=24)
         c.add(m, collide=False)
         c.colliders.extend(fps)
-    # (its jambs stand 2 cm proud of the walls it runs into: two faces in one plane bake black)
-    side, _ = placed_wall(CROSS + 0.2, CTOWER_SOLID - 0.02, WALL_T, [Opening(0.12, CROSS - 0.04, 0, VAULT_SPRING, "round")], STONE,
-                          0, (XC0 - 0.1, NAVE_HALF, 0.0), n=24)
+    # (its jambs and faces stand 2 cm proud of the walls it runs into: two faces in one plane bake black)
+    side, _ = placed_wall(CROSS + 0.2, CTOWER_SOLID - 0.02, WALL_T + 0.04, [Opening(0.12, CROSS - 0.04, 0, VAULT_SPRING, "round")], STONE,
+                          0, (XC0 - 0.1, NAVE_HALF - 0.02, 0.0), n=24)
     c.add(side, collide=False)
     c.add(mirror_y(side), collide=False)
     c.add(_tag(translate(kit.cross_vault(span, CROSS, NAVE_HALF, "round", STONE, n=24)[0], XC0, 0, VAULT_SPRING), "groin-vault"))
@@ -791,7 +791,7 @@ def _crypt(c, seed):
         c.colliders.append((x - 0.36, x + 0.36, y - 0.36, y + 0.36, CRYPT_CEIL))
     # transverse arches from column to column, on flat responds where they meet the walls
     def arch(span, at, deg):
-        m = kit.barrel_vault(span, 0.44, 0.25, "round", PIER, n=12)
+        m = kit.barrel_vault(span, 0.44, 0.25, "round", PIER, n=20)
         m.verts = [(p, q, z * (CRYPT_RISE - 0.07) / (span / 2)) for p, q, z in m.verts]
         m = translate(m, -0.22, 0, 0)
         c.add(translate(rotate_z(m, deg), *at, CRYPT_SPRING), collide=False)
@@ -801,8 +801,8 @@ def _crypt(c, seed):
             arch(aisle - 0.4, (x, -NAVE_HALF + (j + 0.5) * aisle), 0)
         for s in (1, -1):
             arch(bay - 0.4, (x - bay / 2, s * aisle / 2), 90)
-            if x < XA:
-                c.add(kit.box(x - 0.3, x + 0.3, *sorted((s * (NAVE_HALF - 0.16), s * (NAVE_HALF + 0.05))), 0, CRYPT_SPRING + 0.02, PIER), collide=False)
+            c.add(kit.box(x - 0.3, x + 0.3, *sorted((s * (NAVE_HALF - 0.2), s * (NAVE_HALF + 0.05))), 0, CRYPT_SPRING + 0.02, PIER), collide=False)
+            c.add(kit.box(x - 0.24, x + 0.24, s * aisle / 2 - 0.24, s * aisle / 2 + 0.24, CRYPT_SPRING, CRYPT_SPRING + 0.35, PIER), collide=False)  # where the arches meet
     V, _ = _apse_plan()
     x = CRYPT_X1 - 0.05
     half = math.sqrt(APSE_R ** 2 - (x - XA) ** 2) - 0.02
