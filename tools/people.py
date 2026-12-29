@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Inputs of the built clerics (tools/blender/build_cleric.py), locked in assets/people/LOCK.json.
+"""Inputs of the built clerics (tools/blender/build_cleric.py) and lay people (build_people.py), locked in assets/people/LOCK.json.
 
   python3 -I tools/people.py fetch     download the inputs into .cache/mpfb/ (git-ignored), check their
                                        sha256 and unpack them where the build looks for them
   python3 -I tools/people.py verify    licences and records of the inputs, and that every built model
                                        (models/clergy/<id>.glb) is the one the lock names and was built by
                                        the current build script (a publish gate and CI step)
-  python3 -I tools/people.py stamp ID  record models/clergy/ID.glb in the lock (run it after each build)
+  python3 -I tools/people.py stamp ID  record models/clergy/ID.glb or models/people/ID.glb in the lock (after each build)
 
 Assets follow cc0.py's licence rules. A `tool` (the MPFB add-on, GPL) is used like Blender itself: it
 runs in the build, none of its code is shipped; its data and what it generates are CC0.
@@ -25,6 +25,10 @@ LOCK = os.path.join(ROOT, "assets", "people", "LOCK.json")
 CACHE = os.path.join(ROOT, ".cache", "mpfb")
 BUILD = os.path.join(ROOT, "tools", "blender", "build_cleric.py")
 MODELS = os.path.join(ROOT, "models", "clergy")
+BUILD_LAY = os.path.join(ROOT, "tools", "people_build", "build_people.py")   # the lay people: on top of build_cleric.py
+MODELS_LAY = os.path.join(ROOT, "models", "people")
+# lock key, folder of the models, what builds them
+KINDS = (("models", MODELS, (BUILD,)), ("people", MODELS_LAY, (BUILD, BUILD_LAY)))
 TOOL_LICENCES = ("GPL-3.0-or-later",)
 
 
@@ -39,12 +43,13 @@ def save(lock):
         fh.write("\n")
 
 
-def inputs_hash(lock):
-    """What a built model depends on: the build script and the locked inputs."""
+def inputs_hash(lock, builds=(BUILD,)):
+    """What a built model depends on: the build scripts and the locked inputs."""
     import hashlib
     h = hashlib.sha256()
-    with open(BUILD, "rb") as fh:
-        h.update(fh.read())
+    for build in builds:
+        with open(build, "rb") as fh:
+            h.update(fh.read())
     for name in sorted(lock["inputs"]):
         h.update(lock["inputs"][name]["sha256"].encode())
     return h.hexdigest()
@@ -89,24 +94,28 @@ def verify(lock):
         path = os.path.join(CACHE, a.get("file", ""))
         if a.get("file") and os.path.exists(path) and cc0.sha256_file(path) != a.get("sha256"):
             errs.append(f"{name}: .cache/mpfb/{a['file']} differs from the lock (fetch again)")
-    want = inputs_hash(lock)
-    built = sorted(f[:-4] for f in os.listdir(MODELS) if f.endswith(".glb")) if os.path.isdir(MODELS) else []
-    for mid in sorted(set(built) | set(lock["models"])):
-        m = lock["models"].get(mid)
-        path = os.path.join(MODELS, mid + ".glb")
-        if m is None:
-            errs.append(f"models/clergy/{mid}.glb is not in the lock (build it with build_cleric.py)")
-        elif not os.path.exists(path):
-            errs.append(f"models/clergy/{mid}.glb is in the lock but missing")
-        elif cc0.sha256_file(path) != m["sha256"]:
-            errs.append(f"models/clergy/{mid}.glb differs from the lock (rebuild it)")
-        elif m["inputs"] != want:
-            errs.append(f"models/clergy/{mid}.glb is stale: build_cleric.py or its inputs changed (rebuild it)")
+    for key, folder, builds in KINDS:
+        rel = os.path.relpath(folder, ROOT)
+        script = os.path.basename(builds[-1])
+        want = inputs_hash(lock, builds)
+        built = sorted(f[:-4] for f in os.listdir(folder) if f.endswith(".glb")) if os.path.isdir(folder) else []
+        for mid in sorted(set(built) | set(lock[key])):
+            m = lock[key].get(mid)
+            path = os.path.join(folder, mid + ".glb")
+            if m is None:
+                errs.append(f"{rel}/{mid}.glb is not in the lock (build it with {script})")
+            elif not os.path.exists(path):
+                errs.append(f"{rel}/{mid}.glb is in the lock but missing")
+            elif cc0.sha256_file(path) != m["sha256"]:
+                errs.append(f"{rel}/{mid}.glb differs from the lock (rebuild it)")
+            elif m["inputs"] != want:
+                errs.append(f"{rel}/{mid}.glb is stale: {script} or its inputs changed (rebuild it)")
     return errs
 
 
 def stamp(lock, mid):
-    lock["models"][mid] = {"inputs": inputs_hash(lock), "sha256": cc0.sha256_file(os.path.join(MODELS, mid + ".glb"))}
+    key, folder, builds = KINDS[1] if os.path.exists(os.path.join(MODELS_LAY, mid + ".glb")) else KINDS[0]
+    lock[key][mid] = {"inputs": inputs_hash(lock, builds), "sha256": cc0.sha256_file(os.path.join(folder, mid + ".glb"))}
     save(lock)
 
 

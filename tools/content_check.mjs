@@ -7,6 +7,7 @@ import { checkContent, checkTranslation } from "./content.mjs";
 import { TUNING } from "../src/tuning.js";
 import { clericId } from "../src/sim/clergy.js";
 import { LABEL_BOXES } from "../src/sim/labels.js";
+import { personId } from "../src/sim/people.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publish = process.argv.includes("--publish");
@@ -30,6 +31,8 @@ if (existsSync(modelsDir)) {
 for (const id of Object.keys(TUNING.clergy.spots)) quizIds.push(clericId(id));
 
 const labelIds = Object.entries(LABEL_BOXES).flatMap(([church, boxes]) => boxes.map((b) => `${church}.${b.id}`));
+// Lay people (TUNING.people.spots) have a label and no question.
+for (const [church, spots] of Object.entries(TUNING.people.spots)) labelIds.push(...spots.map((s) => personId(church, s.id)));
 
 // Every language: sources, quiz ids, no em dashes. Then every translation against English.
 const errors = [];

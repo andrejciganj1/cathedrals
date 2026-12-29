@@ -26,10 +26,10 @@ src/world/trees.js             card trees (models/trees/) by distance level, cro
 src/world/churches.js          manifest + glb loading, lightmaps, placeholders, occlusion BVHs
 src/world/bakedsun.js          materials of full-light churches (node material): no live sun, log lightmap decode, apron
 src/world/preview.js           live light for --preview builds (no lightmaps)
-src/world/lectern.js           the period's lectern (models/lecterns/) inside its church (TUNING.lectern.spots, sim/lectern.js; with collider), lit by a baked-interior capture, the book on its desk
+src/world/lectern.js           the period's lectern (models/lecterns/) inside its church (TUNING.lectern.spots, sim/lectern.js; with collider), lit by a baked-interior capture; also draws the townspeople (createPerson), the book on its desk
 src/world/book.js              the open book on a lectern in its period's manner: curved pages with the era's text, headpiece, initial (canvas textures)
 src/world/lampglow.js          electric lamps at night (Modern): real brightness while the clergy's and lectern's light is captured
-src/world/clergy.js            one cleric per church in period vestments: a built model (TUNING.clergy.models, models/clergy/) or the procedural figure (VESTMENTS registry), lit by a baked-interior capture
+src/world/clergy.js            one cleric per church in period vestments: a built model (TUNING.clergy.models, models/clergy/) or the procedural figure (VESTMENTS registry), lit by a baked-interior capture; also draws the townspeople (createPerson)
 src/client/input.js            keyboard (by code), pointer lock, drag-look fallback, touch mode
 src/client/offline.js          service worker registration
 src/client/device.js           touch screens: fullscreen and landscape on first tap, wake lock
@@ -49,7 +49,7 @@ src/ui/lettering.js            period lettering in the page (@font-face, CSS cus
 src/sim/                       pure logic (no three.js, no DOM):
   place.js collide.js player.js keys.js sun.js exposure.js glass.js pick.js labels.js quiz.js stream.js agx.js
   light.js (day or night per visit: pick, night light state, manifest as that light sees it)
-  timeline.js period.js aim.js ambient.js shadow.js preview.js lang.js touch.js fulllight.js audio.js surroundings.js houses.js settings.js clergy.js lectern.js credits.js candles.js grass.js noise.js reflections.js coords.js
+  timeline.js period.js aim.js ambient.js shadow.js preview.js lang.js touch.js fulllight.js audio.js surroundings.js houses.js settings.js clergy.js people.js lectern.js credits.js candles.js grass.js noise.js reflections.js coords.js
   lettering.js (period -> typefaces registry)
   book.js (period -> book style, reading pose and lean)
 tests/*.test.mjs               Node tests for src/sim and tools/content.mjs
@@ -71,6 +71,7 @@ assets/altarpieces/            <church>.webp (+ <church>.json): one atlas of eac
 audio/                         period music (m4a) and LOCK.json (source, licence, conversion, sha256)
 models/<id>/                   build output (committed): <id>.glb, manifest.json, lightmaps/, glass/
 models/clergy/<period>.glb     built clerics (committed; build_cleric.py)
+models/people/<church>-<person>.glb  built townspeople (committed; tools/people_build/build_people.py)
 models/lecterns/<period>.glb   built lecterns and their .json (committed; build_lectern.py)
 models-preview/                preview builds (git-ignored)
 .cache/                        git-ignored: downloads (models, sculpture, fonts, mpfb) and glass/ (stained-glass images every build reuses; `--no-glass-cache` redraws)
@@ -89,6 +90,7 @@ tools/blender/                 geom.py kit.py church.py churches/{early_christia
                                build_cleric.py (clerics: MakeHuman body, cloth-draped vestments)
                                lecterns.py build_lectern.py (the lectern of each period)
                                build_church.py check_build.py reach.py compare_lightmaps.py test_*.py
+tools/people_build/            townspeople: build_people.py and a README (use, licences, what went wrong)
 assets/cc0/                    committed third-party asset derivatives and LOCK.json (build inputs, not shipped)
 research/                      README.md, periods/*.md, churches/*.md, topics/*.md
 docs/                          architecture.md, superpowers/{backlog.md, specs/, plans/}

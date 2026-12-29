@@ -26,8 +26,9 @@ import { panelContent } from "./ui/panel.js";
 import { periodMenu } from "./ui/periods.js";
 import { createLectern, lecternReady } from "./world/lectern.js";
 import { createReflections } from "./world/reflections.js";
-import { createCleric } from "./world/clergy.js";
+import { createCleric, createPerson } from "./world/clergy.js";
 import { clericPlacement, clericId } from "./sim/clergy.js";
+import { personPlacement, personId } from "./sim/people.js";
 import { createHighlight } from "./fx/highlight.js";
 import { entries } from "./sim/timeline.js";
 import { pickPeriod, menuEntries, periodSearch, startPose, builtPeriods } from "./sim/period.js";
@@ -599,6 +600,7 @@ function targets(occ) {
     for (const c of loaded) {
       const cl = clerics.get(c.id);
       if (cl) list.push({ id: clericId(c.id), min: cl.place.box.min, max: cl.place.box.max });
+      for (const p of people.values()) if (p.id.startsWith(`${c.id}.`) && !p.failed) list.push({ id: p.id, min: p.place.box.min, max: p.place.box.max });
     }
     quizTargets = { key, list: list.filter((t) => labelOf(t.id)) };
   }
@@ -648,14 +650,26 @@ function updateClergy(t) {
       { procedural: params.has("debug") && params.get("cleric") === "procedural" });
     if (cl) clerics.set(c.id, cl);
   }
-  for (const cl of clerics.values()) {
-    const c = churches.all().find((k) => k.id === cl.id);
-    cl.group.visible = c?.status === "loaded";
-    if (cl.group.visible) cl.update(t);
+  // the lay people of a church (TUNING.people), once its manifest has arrived
+  for (const c of churches ? churches.all() : []) {
+    for (const spot of c.manifest ? TUNING.people.spots[c.id] ?? [] : []) {
+      const id = personId(c.id, spot.id);
+      if (people.has(id)) continue;
+      const place = personPlacement(spot, c.placement, c.colliders, TUNING.people);
+      people.set(id, createPerson(scene, id, place, `${TUNING.people.folder}/${c.id}-${spot.id}.glb`));
+    }
+  }
+  for (const f of [...clerics.values(), ...people.values()]) {
+    const c = churches.all().find((k) => k.id === f.id.split(".")[0]);
+    f.group.visible = c?.status === "loaded" && !f.failed;
+    if (f.group.visible) f.update(t);
   }
 }
+const people = new Map(); // "<church>.<person>" -> figure
+const unlit = () => [...clerics.values(), ...people.values()].filter((f) => f.group.visible && !f.lit);
+// one capture a frame: each draws the church six times
 function lightClergy() {
-  for (const cl of clerics.values()) if (cl.group.visible && !cl.lit) cl.light(renderer, scene);
+  unlit()[0]?.light(renderer, scene);
 }
 const lookDir = new THREE.Vector3();
 
@@ -665,12 +679,12 @@ let colliders = [];
 let colliderRefs = [];
 function walkColliders() {
   const list = churches ? churches.all() : [];
-  const stale = colliderRefs.length !== list.length + lecterns.size + clerics.size ||
+  const stale = colliderRefs.length !== list.length + lecterns.size + clerics.size + people.size ||
     list.some((c, i) => colliderRefs[i] !== c.colliders);
   if (stale) {
     colliders = [...list.flatMap((c) => c.colliders), ...[...lecterns.values()].map((l) => l.collider),
-      ...[...clerics.values()].map((cl) => cl.place.collider), ...surroundings.colliders];
-    colliderRefs = [...list.map((c) => c.colliders), ...lecterns.keys(), ...clerics.keys()];
+      ...[...clerics.values(), ...people.values()].map((f) => f.place.collider), ...surroundings.colliders];
+    colliderRefs = [...list.map((c) => c.colliders), ...lecterns.keys(), ...clerics.keys(), ...people.keys()];
   }
   return colliders;
 }
@@ -885,7 +899,7 @@ function liftVeil(now) {
   const lecternDue = (churches ? churches.all() : []).some((c) => hasLectern(c) &&
     (!lecterns.has(c.id) || (lecterns.get(c.id).group.visible && !lecterns.get(c.id).lit)));
   settled = settledFrames(settled, sunlight.warming() || lecternDue || reflectionsDue ||
-    [...clerics.values()].some((cl) => cl.group.visible && !cl.lit));
+    unlit().length > 0);
   if (settled < TUNING.veil.settle && t - churchesAt < TUNING.veil.settleWait) return;
   veilUp = false;
   veil.style.transition = `opacity ${TUNING.veil.fade}s ease-out`;
@@ -983,6 +997,8 @@ renderer.setAnimationLoop((now) => {
       ? { key: `lectern:${aimed}`, root: lecterns.get(aimed)?.group }
       : picked && clerics.has(picked.split(".")[0]) && picked === clericId(picked.split(".")[0])
         ? { key: `quiz:${picked}`, root: clerics.get(picked.split(".")[0]).group, soft: clerics.get(picked.split(".")[0]).built }
+      : picked && people.has(picked)
+        ? { key: `quiz:${picked}`, root: people.get(picked).group, soft: true }
       : picked
         ? { key: `quiz:${picked}`, root: churches.models().get(picked.split(".")[0]), boxes: lastPick.boxes }
         : null;
@@ -1029,7 +1045,7 @@ else if (debug && questions.has(params.get("quiz"))) openQuestion(params.get("qu
 if (debug) {
   window.game = {
     glare,
-    scene, camera, renderer, state, period: periodId, light, night, periods, layout, churches, input, sunlight, glassLight, overlay, lecterns, clerics, trees,
+    scene, camera, renderer, state, period: periodId, light, night, periods, layout, churches, input, sunlight, glassLight, overlay, lecterns, clerics, people, trees,
     quiz: { state: () => quiz, picked: () => pickedTarget(), open: openQuestion },
   };
 }

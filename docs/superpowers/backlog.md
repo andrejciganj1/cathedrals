@@ -68,7 +68,9 @@ sourced). Each needs a research pass and a design before work starts.
    windows, to show why churches face east; a first step toward a moving sun (about 16 MB more
    lightmaps, not eight times as much). See the WebGPU entry for the longer path.
 4. **A living liturgy:** at one moment per period the clergy celebrate: chant from the playlist at the
-   altar, candles, incense, bells. Needs the furnishings and clergy items first.
+   altar, candles, incense, bells. Needs the furnishings and clergy items first. Still townspeople stand in the
+   Gothic nave (2026-12-29, `tools/people_build/`); other periods, and people who walk (their models have no
+   skeleton), are open.
 5. **VR mode (WebXR):** three.js supports it; baked light is cheap to draw, so a headset should hold
    its frame rate (to be measured). A Gothic nave at full scale is the strongest way to show height.
 6. **Floor plans at the same scale:** the idealised church overlaid with real buildings (Old St Peter's,
