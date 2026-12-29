@@ -664,8 +664,7 @@ def _arm(h, seed):
         h.add(translate(rotate_z(m, -90), XM, 0, 0), collide=False)
     # chapel: round wall, half dome, half-cone roof, floor
     cx = XE - 0.05
-    # (above the springing the wall steps back behind the dome, as in the apse: facets cutting into it bake dark notches;
-    # the dome starts on the wall's face, not 5 cm inside it, or its small first facets bake dark)
+    # (above the springing the wall steps back behind the dome, as in the apse: facets cutting into it bake dark notches)
     seed = _round_wall(h, seed, _round_plan(cx, CHAPEL_Y, CHAPEL_R, CHAPEL_FACETS), CHAPEL_T, CHAPEL_SPRING + 0.02,
                        {CHAPEL_FACETS // 2: ("chapel-n-0", CHAPEL_WIN)})
     apothem = math.cos(math.pi / (2 * CHAPEL_FACETS))
@@ -674,7 +673,7 @@ def _arm(h, seed):
     _round_wall(upper, 0, _round_plan(cx, CHAPEL_Y, (CHAPEL_R + 0.32) / apothem, CHAPEL_FACETS), CHAPEL_T - back, CHAPEL_TOP - CHAPEL_SPRING - 0.02, {})
     for m, _ in upper.meshes:
         h.add(translate(m, 0, 0, CHAPEL_SPRING + 0.02), collide=False)
-    h.add(translate(kit.half_dome(CHAPEL_R + 0.3, STONE, n=18, thickness=0.3), XE, CHAPEL_Y, CHAPEL_SPRING), collide=False)
+    h.add(translate(kit.half_dome(CHAPEL_R + 0.3, STONE, n=18, thickness=0.3), cx, CHAPEL_Y, CHAPEL_SPRING), collide=False)
     h.add(half_lathe([(0, 7.0), (3.2, 5.4), (3.2, 5.7), (0, 7.3)], 18, "roof_tile", center=(cx, CHAPEL_Y)), collide=False)
     h.add(extrude([(cx + 2.05 * math.cos(a), CHAPEL_Y + 2.05 * math.sin(a))
                    for a in (math.pi * (i / 18 - 0.5) for i in range(19))], "z", -0.3, FLOOR_TOP, "floor_flag"), collide=False)
@@ -794,7 +793,7 @@ def _crypt(c, seed):
             c.add(translate(shell, XE + i * bay, -NAVE_HALF + (j + 0.5) * aisle, CRYPT_SPRING), collide=False)
     # each way in opens under an arch: between the vault's edge and the passage's flat ceiling one saw into the dark
     # (one wall with one opening: loose strips over the arch bake in stripes)
-    m, _ = placed_wall(aisle + 0.2, CRYPT_CEIL + 0.05, 0.24, [Opening(0.1, aisle - 0.05, 0, CRYPT_SPRING - 0.03, "round", rise=CRYPT_RISE)],
+    m, _ = placed_wall(aisle + 0.12, CRYPT_CEIL + 0.015, 0.24, [Opening(0.1, aisle - 0.02, 0, CRYPT_SPRING - 0.03, "round", rise=CRYPT_RISE - 0.05)],
                        STONE, 90, (XE + 0.12, NAVE_HALF - aisle - 0.1, 0.0), n=20)
     c.add(m, collide=False)
     c.add(mirror_y(m), collide=False)
@@ -972,7 +971,7 @@ def compose():
         ((X1, -NAVE_HALF, 0.0), (XC0, NAVE_HALF, VAULT_CROWN)),  # the crossing's west arch
         ((X1, Y_NW, 0.0), (XC0, Y_AI, AISLE_CROWN)), ((X1, -Y_AI, 0.0), (XC0, -Y_NW, AISLE_CROWN)),  # aisle arches
         ((XC0, -ARM_END, 0.0), (XC1, ARM_END, VAULT_CROWN)),  # crossing and arms
-        *(((XC1, s * CHAPEL_Y - 1.8, 0.0), (XE + CHAPEL_R, s * CHAPEL_Y + 1.8, CHAPEL_TOP)) for s in (1, -1)),
+        *(((XC1, s * CHAPEL_Y - CHAPEL_R, 0.0), (XE + CHAPEL_R, s * CHAPEL_Y + CHAPEL_R, CHAPEL_SPRING + CHAPEL_R)) for s in (1, -1)),  # (as wide and high as the dome, or parts of it stay bare stone)
         ((XC1, -NAVE_HALF, 0.0), (X2, NAVE_HALF, VAULT_CROWN)),  # choir bay and the crypt under it
         # apse arch and apse; kept 0.1 m off the plane x = XA so the east wall's exterior face
         # above the aisle roofs stays stone; the two apse boxes cover the half disc but stay
