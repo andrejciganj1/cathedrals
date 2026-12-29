@@ -1115,12 +1115,12 @@ def _walkway(c):
         a = math.radians(-90 + 36 * i)
         d, s = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
         at = lambda r, o: (X1 + r * d[0] + o * s[0], r * d[1] + o * s[1])  # noqa: E731
+        c.add(kit.lathe([(0, 0), (0.3, 0), (0.3, 8.0), (0, 8.0)], 12, PIER, center=at(Y_AI - 0.05, 0)))
         if not 0 < i < APSE_FACETS:
             continue  # (the choir's last bay line has its flyers from _flyers)
         wedge = [outer[i], *((outer[i][0] + math.cos(q), outer[i][1] + math.sin(q)) for q in FACET_ANGLES[i - 1:i + 1])]
         c.add(extrude(wedge, "z", 0, AISLE_WALL_TOP, STONE), collide=False)
         c.colliders.append(_bbox(wedge))
-        c.add(kit.lathe([(0, 0), (0.3, 0), (0.3, 8.0), (0, 8.0)], 12, PIER, center=at(Y_AI - 0.05, 0)))
         r0, r1, half, top = APSE_BUTTRESS
         c.add(extrude([at(r0, -half), at(r1, -half), at(r1, half), at(r0, half)], "z", 0, 15.0, STONE), collide=False)
         c.add(_tag(extrude([at(17.8, -half), at(r1, -half), at(r1, half), at(17.8, half)], "z", 14.95, top, STONE), "flying-buttress"), collide=False)
@@ -1194,7 +1194,9 @@ def _chapel(c, i, seed):
     put(extrude(V, "z", -0.3, FLOOR_TOP, "floor_flag"))
     e = r + t + 0.3
     put(half_lathe([(0, 17.6), (e, 13.9), (e, 14.15), (0, 17.9)], 5, LEAD, center=(deep, 0)))
-    put(extrude([(-e, 13.9), (e, 13.9), (0, 17.9)], "x", -1.5, deep + 0.01, LEAD))
+    put(extrude([(-e, 13.9), (e, 13.9), (0, 17.9)], "x", -0.6, deep + 0.01, LEAD))
+    k = e * (17.9 - 14.8) / 4.0  # over the walkway only above its vault
+    put(extrude([(-k, 14.8), (k, 14.8), (0, 17.9)], "x", -1.5, -0.55, LEAD))
     for m in furnish.altar("block", deep + CHAPEL_ALTAR[0], deep + CHAPEL_ALTAR[1], -1.0, 1.0, 1.0, frontal=FRONTAL):
         put(m)
     _strips(c, turn(deep + CHAPEL_ALTAR[0], -1.0), turn(deep + CHAPEL_ALTAR[0], 1.0), turned(1, 0), CHAPEL_ALTAR[1] - CHAPEL_ALTAR[0], top=1.0)
