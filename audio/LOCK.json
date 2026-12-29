@@ -127,8 +127,8 @@
         "license": "Public domain",
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Breves_dies_hominis.ogg",
-        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
-        "sha256": "eec4db8077ac973d1d54553ad5aa2755f9dff9e827b8b2842dabd1d549106fbf"
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py; applause after the last note removed (fade from 174 s to 176.4 s, encoded again at 96 kbps) with tools/music_cut.py",
+        "sha256": "284e234d04ec1944dfa1a6ba013586fccb432a08b23b97db677fe04859bb6bb0"
       },
       {
         "file": "gothic_veni_sancte_spiritus.m4a",
@@ -189,8 +189,8 @@
         "license": "CC BY 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "source": "https://commons.wikimedia.org/wiki/File:The_Tudor_Consort_-_06_-_Palestrina_-_Agnus_dei_-_Missa_Sicut_lilium_inter_spinas.ogg",
-        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
-        "sha256": "9e69e99e442df3ecc6b85ac7295048ca4d9583d2a2cf8f648c3057393442525e"
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py; applause after the last note removed (fade from 132.8 s to 135.8 s, encoded again at 96 kbps) with tools/music_cut.py",
+        "sha256": "606e0b5055a1b915fe4e5f7e3dd7150d113b8b681942342dd94b0a3676f09062"
       }
     ],
     "baroque": [
@@ -211,8 +211,8 @@
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "source": "https://commons.wikimedia.org/wiki/File:09_-_Gloria.ogg",
-        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
-        "sha256": "ac006092731607aaebedd7ef5e21057af325e7c4ce24a22bb9af962eb69940e2"
+        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py; applause after the last note removed (fade from 123.5 s to 123.86 s, encoded again at 96 kbps) with tools/music_cut.py",
+        "sha256": "b32cae1e1c581ad200ed01557c0fca9808ccc50e51b12e9b391ca8b92095eda6"
       },
       {
         "file": "baroque_vivaldi_domine_deus.m4a",
