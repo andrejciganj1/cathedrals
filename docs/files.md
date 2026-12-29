@@ -81,6 +81,7 @@ tools/altarpieces.py           altarpiece atlases per church (paintings from the
 tools/icons.py                 iconostasis icons (assets/icons/LOCK.json, cc0.py's licence rules): derive, atlas, verify
 tools/fonts.py, fonts_check.mjs   lettering fonts: build (subset, rename) / check (licences, hashes, WOFF2 glyph coverage)
 tools/music.py                 period music: decode, trim, loudness, mono AAC
+tools/music_cut.py             period music: end a shipped file earlier with a fade (applause)
 tools/publish.mjs              publish gates, dist/ from HEAD (offline.json, stamped sw.js), optional Cloudflare deploy
 tools/pwa.mjs                  service worker shell list, data hashes and stamping (pure)
 tools/precompress.mjs          brotli copies <file>.glb.br in dist/ for worker/index.js
