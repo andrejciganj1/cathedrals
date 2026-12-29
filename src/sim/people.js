@@ -11,7 +11,7 @@ export const personId = (churchId, person) => `${churchId}.${person}`;
 // lower, and their feet lie behind them, so the collider and box reach back from the knees.
 export function personPlacement(spot, placement, colliders, P) {
   const [x, , z] = toWorld(placement, [spot.at[0], 0, spot.at[1]]);
-  const y = floorAt(x, z, colliders, P.maxFloor);
+  const y = floorAt(x, z, colliders, P.maxFloor) + P.paving;
   const back = spot.kneels ? P.kneelBack : 0;
   // yaw 0 faces -z and turns left, so behind is (sin yaw, cos yaw)
   const bx = Math.sin(spot.yaw) * back;

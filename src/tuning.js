@@ -469,7 +469,8 @@ export const TUNING = {
     maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8,
     light: 1.5, // on the captured light: dyed wool and faces turned from the windows read too dark without it
     kneelBack: 0.4, kneelHeight: 1.35,
-    shadow: 0.55, shadowWidth: 1.15,
+    paving: 0.02, // the flags lie this far above the floor the colliders know
+    shadow: 0.7, shadowWidth: 1.3,
     idle: { breathDepth: 0.01, headYaw: 0.04, swayShift: 0.008, swayAngle: 0.007 },
   },
 };

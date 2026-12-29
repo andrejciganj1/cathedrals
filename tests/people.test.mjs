@@ -11,7 +11,7 @@ test("personPlacement: a standing person has a square round them, a kneeling one
   const at = { at: [3, 1], yaw: -Math.PI / 2 }; // facing east
   const placement = { pos: [10, -2] };
   const stand = personPlacement(at, placement, [], P);
-  assert.deepEqual(stand.pos, [13, 0, -1]);
+  assert.deepEqual(stand.pos, [13, P.paving, -1]);
   assert.ok(Math.abs(stand.collider.x1 - stand.collider.x0 - 2 * P.radius) < 1e-9);
   const kneel = personPlacement({ ...at, kneels: true }, placement, [], P);
   assert.ok(Math.abs(kneel.collider.x0 - (13 - P.kneelBack - P.radius)) < 1e-9, "the feet are west of the knees");
