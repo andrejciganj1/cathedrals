@@ -4,7 +4,7 @@
   python3 -I tools/music_cut.py <audio/name.m4a> <fade start s> <end s> <out.m4a>
 
 Decodes the file, keeps 0 to <end>, fades from <fade start> to silence at <end>, and encodes mono AAC-LC
-at 96 kbps: twice the rate of tools/music.py, so that this second encoding adds no audible loss. Level
+at 96 kbps: twice the rate of tools/music.py, so that this second encoding adds little loss. Level
 and start stay as they were. Then update the sha256 and `conversion` in audio/LOCK.json. Needs ffmpeg.
 """
 import subprocess, sys
