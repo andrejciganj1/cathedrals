@@ -164,7 +164,7 @@ class GothicTest(unittest.TestCase):
             ys = [(lo[1] + hi[1]) / 2 for lo, hi in q[tag]]
             off = 1 if tag in ("jamb-statue", "riddels") else 3  # the portal's jambs and the riddels are close to the axis
             self.assertTrue(any(y > off for y in ys) and any(y < -off for y in ys), tag)
-        self.assertEqual(len(q["rose-window"]), 1)
+        self.assertEqual(len(q["rose-window"]), 3)  # the west front and both transept fronts
         (sed,) = q["sedilia"]  # south of the high altar
         self.assertLess(sed[1][1], G.ALTAR[2])
 
