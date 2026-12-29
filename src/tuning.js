@@ -453,4 +453,25 @@ export const TUNING = {
       headYaw: 0.07, headPitch: 0.025, headPeriods: [17, 7.3],
     },
   },
+  // Lay people (sim/people.js, world/clergy.js createPerson): per church, a built model
+  // (tools/people_build/build_people.py) at a church-local [x, z]; yaw -PI/2 faces east, to the altar. In the Gothic nave
+  // the men are in front and the women behind (research/topics/lay-people.md F9); the middle stays open to walk.
+  people: {
+    spots: {
+      gothic: [
+        { id: "kneeling-man", at: [50.35, -2.75], yaw: -1.6, kneels: true },
+        { id: "old-man", at: [45.6, 2.5], yaw: -1.5 },
+        { id: "craftsman", at: [43.6, -2.4], yaw: -1.68 },
+        { id: "widow", at: [37.2, -3.1], yaw: -1.62 },
+        { id: "kneeling-woman", at: [36.1, 2.3], yaw: -1.5, kneels: true },
+      ],
+    },
+    folder: "models/people",
+    maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8,
+    light: 1.5, // on the captured light: dyed wool and faces turned from the windows read too dark without it
+    kneelBack: 0.4, kneelHeight: 1.35,
+    paving: 0.02, // the flags lie this far above the floor the colliders know
+    shadow: 0.7, shadowWidth: 1.3,
+    idle: { breathDepth: 0.01, headYaw: 0.04, swayShift: 0.008, swayAngle: 0.007 },
+  },
 };

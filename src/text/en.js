@@ -17,6 +17,7 @@ const DURHAM = `${C}durham-cathedral.md`;
 const DENIS = `${C}basilica-of-saint-denis.md`;
 const CHARTRES = `${C}chartres-cathedral.md`;
 const FUR = "research/topics/furnishings.md";
+const LAY = "research/topics/lay-people.md";
 const PXC = "research/topics/painted-crosses.md";
 const ALT = "research/topics/altarpieces.md";
 const RAL = "research/topics/renaissance-altarpieces.md";
@@ -3307,6 +3308,31 @@ export const TEXT = {
       label: "Painted Cross",
       gloss: "This is Cimabue's cross in San Domenico, Arezzo, of about 1260 to 1270 (the date is debated). Christ is dead; older Italian painted crosses mostly show him alive. Such crosses could hang from the screen.",
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
+    },
+    "gothic.kneeling-man": {
+      label: "Man Kneeling at Prayer",
+      gloss: "There are no pews to sit in: ordinary people stood or knelt on the floor. St Francis urged them to kneel when the priest raised the Host.",
+      source: [`${FUR}#F155`, `${LAY}#F12`],
+    },
+    "gothic.old-man": {
+      label: "Old Man with a Stick",
+      gloss: "His white cap, tied under the chin, is a coif. For tired legs there are stone benches along the aisle walls, as some French churches had.",
+      source: [`${LAY}#F2`, `${FUR}#F156`],
+    },
+    "gothic.craftsman": {
+      label: "Craftsman",
+      gloss: "He wears a belted tunic, hose, and a hood pushed back on his shoulders. A 13th-century writer put men on a church's south side and women on the north; others, he said, wanted men in front.",
+      source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
+    },
+    "gothic.widow": {
+      label: "Widow with Prayer Beads",
+      gloss: "The veil and wimple were by now worn mainly by older women and widows. In 1260, Paris had three separate trades making prayer beads.",
+      source: [`${LAY}#F5`, `${LAY}#F13`],
+    },
+    "gothic.kneeling-woman": {
+      label: "Woman Kneeling at Prayer",
+      gloss: "Her tunic, worn over a shirt, reaches her ankles. In the 13th century bells began to mark the raising of the Host; kneeling at this part of the Mass had long been spreading.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Triumphal Cross",

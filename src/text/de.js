@@ -104,6 +104,7 @@ const DURHAM = `${C}durham-cathedral.md`;
 const DENIS = `${C}basilica-of-saint-denis.md`;
 const CHARTRES = `${C}chartres-cathedral.md`;
 const FUR = "research/topics/furnishings.md";
+const LAY = "research/topics/lay-people.md";
 const PXC = "research/topics/painted-crosses.md";
 const ALT = "research/topics/altarpieces.md";
 const RAL = "research/topics/renaissance-altarpieces.md";
@@ -3410,6 +3411,31 @@ export const TEXT = {
       label: "Gemaltes Kreuz",
       gloss: "Cimabues Kreuz in San Domenico in Arezzo, um 1260 bis 1270 (Datierung umstritten). Christus ist tot; ältere gemalte Kreuze Italiens zeigen ihn meist lebend. Solche Kreuze konnten am Lettner hängen.",
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
+    },
+    "gothic.kneeling-man": {
+      label: "Kniender Mann im Gebet",
+      gloss: "Kirchenbänke gibt es nicht: Einfache Leute standen oder knieten auf dem Boden. Der heilige Franziskus hielt sie an, bei der Erhebung der Hostie zu knien.",
+      source: [`${FUR}#F155`, `${LAY}#F12`],
+    },
+    "gothic.old-man": {
+      label: "Alter Mann mit Stock",
+      gloss: "Die weiße, unter dem Kinn gebundene Haube heißt Bundhaube. Für müde Beine gibt es Steinbänke an den Wänden der Seitenschiffe, wie in manchen französischen Kirchen.",
+      source: [`${LAY}#F2`, `${FUR}#F156`],
+    },
+    "gothic.craftsman": {
+      label: "Handwerker",
+      gloss: "Er trägt eine gegürtete Tunika, Beinlinge und eine auf die Schultern geschobene Kapuze. Ein Autor des 13. Jahrhunderts wies Männern die Süd- und Frauen die Nordseite zu; andere wollten die Männer vorn.",
+      source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
+    },
+    "gothic.widow": {
+      label: "Witwe mit Gebetsperlen",
+      gloss: "Schleier und Kinntuch trugen nun vor allem ältere Frauen und Witwen. 1260 gab es in Paris drei eigene Gewerbe, die Gebetsperlen herstellten.",
+      source: [`${LAY}#F5`, `${LAY}#F13`],
+    },
+    "gothic.kneeling-woman": {
+      label: "Kniende Frau im Gebet",
+      gloss: "Ihre Tunika reicht über einem Hemd bis zu den Knöcheln. Im 13. Jahrhundert begannen Glocken die Erhebung der Hostie anzuzeigen; das Knien dabei verbreitete sich schon lange.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Triumphkreuz",

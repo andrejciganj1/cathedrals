@@ -96,6 +96,7 @@ const DURHAM = `${C}durham-cathedral.md`;
 const DENIS = `${C}basilica-of-saint-denis.md`;
 const CHARTRES = `${C}chartres-cathedral.md`;
 const FUR = "research/topics/furnishings.md";
+const LAY = "research/topics/lay-people.md";
 const PXC = "research/topics/painted-crosses.md";
 const ALT = "research/topics/altarpieces.md";
 const RAL = "research/topics/renaissance-altarpieces.md";
@@ -3400,6 +3401,31 @@ export const TEXT = {
       label: "Oslikani križ",
       gloss: "Ovo je Cimabueov križ iz crkve San Domenico u Arezzu, oko 1260. do 1270. (datum je sporan). Krist je mrtav; na starijim talijanskim slikanim križevima većinom je živ. Takvi su križevi mogli visjeti s pregrade.",
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
+    },
+    "gothic.kneeling-man": {
+      label: "Muškarac kleči u molitvi",
+      gloss: "Nema klupa za sjedenje: obični su ljudi stajali ili klečali na podu. Sveti Franjo poticao ih je da kleknu kad svećenik podigne hostiju.",
+      source: [`${FUR}#F155`, `${LAY}#F12`],
+    },
+    "gothic.old-man": {
+      label: "Starac sa štapom",
+      gloss: "Nosi bijelu kapu vezanu pod bradom. Za umorne noge tu su kamene klupe uz zidove bočnih brodova, kakve su imale neke francuske crkve.",
+      source: [`${LAY}#F2`, `${FUR}#F156`],
+    },
+    "gothic.craftsman": {
+      label: "Obrtnik",
+      gloss: "Nosi tuniku s pojasom, uske nogavice i kapuljaču spuštenu na ramena. Pisac 13. stoljeća smjestio je muškarce na južnu, a žene na sjevernu stranu crkve; drugi su, kaže, htjeli muškarce sprijeda.",
+      source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
+    },
+    "gothic.widow": {
+      label: "Udovica s molitvenim zrncima",
+      gloss: "Veo i podbradnik tada su nosile uglavnom starije žene i udovice. Godine 1260. u Parizu su molitvena zrnca izrađivala tri zasebna obrta.",
+      source: [`${LAY}#F5`, `${LAY}#F13`],
+    },
+    "gothic.kneeling-woman": {
+      label: "Žena kleči u molitvi",
+      gloss: "Tunika preko košulje seže joj do gležnjeva. U 13. stoljeću zvona su počela označavati podizanje hostije; klečanje u tom dijelu mise već se dugo širilo.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Trijumfalni križ",

@@ -103,6 +103,7 @@ const DURHAM = `${C}durham-cathedral.md`;
 const DENIS = `${C}basilica-of-saint-denis.md`;
 const CHARTRES = `${C}chartres-cathedral.md`;
 const FUR = "research/topics/furnishings.md";
+const LAY = "research/topics/lay-people.md";
 const PXC = "research/topics/painted-crosses.md";
 const ALT = "research/topics/altarpieces.md";
 const RAL = "research/topics/renaissance-altarpieces.md";
@@ -3409,6 +3410,31 @@ export const TEXT = {
       label: "Croce dipinta",
       gloss: "È la croce di Cimabue in San Domenico ad Arezzo, del 1260-1270 circa (data discussa). Cristo è morto; le croci dipinte italiane più antiche lo mostrano per lo più vivo. Potevano pendere dal tramezzo.",
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
+    },
+    "gothic.kneeling-man": {
+      label: "Uomo in ginocchio",
+      gloss: "Non ci sono banchi: la gente comune stava in piedi o in ginocchio sul pavimento. San Francesco la esortava a inginocchiarsi quando il sacerdote alzava l'ostia.",
+      source: [`${FUR}#F155`, `${LAY}#F12`],
+    },
+    "gothic.old-man": {
+      label: "Vecchio col bastone",
+      gloss: "La cuffia bianca è legata sotto il mento. Per le gambe stanche ci sono panche di pietra lungo le pareti delle navate laterali, come in alcune chiese francesi.",
+      source: [`${LAY}#F2`, `${FUR}#F156`],
+    },
+    "gothic.craftsman": {
+      label: "Artigiano",
+      gloss: "Porta una tunica con cintura, calze e un cappuccio abbassato sulle spalle. Un autore del Duecento metteva in chiesa gli uomini a sud e le donne a nord; altri, notava, volevano gli uomini davanti.",
+      source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
+    },
+    "gothic.widow": {
+      label: "Vedova con i grani da preghiera",
+      gloss: "Velo e soggolo erano ormai portati soprattutto da donne anziane e vedove. Nel 1260 a Parigi tre mestieri distinti fabbricavano grani da preghiera.",
+      source: [`${LAY}#F5`, `${LAY}#F13`],
+    },
+    "gothic.kneeling-woman": {
+      label: "Donna in ginocchio",
+      gloss: "La tunica, sopra una camicia, arriva alle caviglie. Nel Duecento le campane cominciarono a segnalare l'elevazione dell'ostia; inginocchiarsi in questa parte della messa si diffondeva da tempo.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Croce trionfale",

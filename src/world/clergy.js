@@ -22,7 +22,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // A built figure (tools/blender/build_cleric.py: a MakeHuman body under cloth-draped vestments) replaces
 // the procedural one for the periods listed in TUNING.clergy.models. Blender's front (-Y) arrives as +z,
 // the figure's front is -z, so the model is turned half round.
-function loadFigure(url, body, mats, onLoad, onError) {
+function loadFigure(url, body, mats, onLoad, onError, light = 1) {
   new GLTFLoader().load(url, (gltf) => {
     gltf.scene.rotation.y = Math.PI;
     const baked = new Map(); // glTF material -> its BakedSunMaterial (shared like the original)
@@ -38,7 +38,7 @@ function loadFigure(url, body, mats, onLoad, onError) {
           m.depthWrite = false;
           m.alphaTest = 0.02;
         }
-        m.envMapIntensity = 1;
+        m.envMapIntensity = light;
         const b = bakedSunMaterial(m);
         baked.set(m, b);
         mats.push(b);
@@ -764,7 +764,42 @@ function buildFigure(spec) {
 export function createCleric(scene, periodId, churchId, place, { procedural = false } = {}) {
   const spec = VESTMENTS[periodId];
   if (!spec) return null;
-  const model = procedural ? null : TUNING.clergy.models[periodId];
+  return createFigure(scene, churchId, place, { model: procedural ? null : TUNING.clergy.models[periodId], spec });
+}
+
+// A standing or kneeling lay person (TUNING.people, sim/people.js personPlacement): a built model only, lit
+// and idling as the clergy are. `id` is "<church>.<person>".
+export function createPerson(scene, id, place, model) {
+  const person = createFigure(scene, id, place, { model, light: TUNING.people.light, idle: { ...TUNING.clergy.idle, ...TUNING.people.idle } });
+  person.group.add(floorShadow(place.shadow));
+  return person;
+}
+
+// The soft dark patch where a figure meets the floor: the baked floor knows nothing of him, and nothing indoors
+// casts a live shadow. `size` is [width, depth] in metres, `z` how far it lies behind the figure's centre.
+let shadowTexture = null;
+function floorShadow({ size, z }) {
+  if (!shadowTexture) {
+    const n = 64;
+    const data = new Uint8Array(n * n * 4);
+    for (let i = 0; i < n * n; i++) {
+      const r = Math.min(1, Math.hypot((i % n) + 0.5 - n / 2, Math.floor(i / n) + 0.5 - n / 2) / (n / 2));
+      data[i * 4 + 3] = Math.round(255 * TUNING.people.shadow * (1 - r * r) ** 2);
+    }
+    shadowTexture = new THREE.DataTexture(data, n, n);
+    shadowTexture.magFilter = shadowTexture.minFilter = THREE.LinearFilter;
+    shadowTexture.needsUpdate = true;
+  }
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...size).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  mesh.material.name = "shadow_cutout"; // fx/highlight.js draws no outline round a cutout
+  mesh.position.set(0, 0.006, z);
+  return mesh;
+}
+
+// The figure itself: `model` (a glb) or, for a cleric, the procedural one from `spec`, which also stands in when
+// the model does not arrive. Its group is named "cleric_...": the captures of the baked light leave those out.
+function createFigure(scene, churchId, place, { model = null, spec = null, light = 1, idle = TUNING.clergy.idle }) {
   const C = TUNING.clergy;
   const root = new THREE.Group();
   root.name = `cleric_${churchId}`;
@@ -786,17 +821,20 @@ export function createCleric(scene, periodId, churchId, place, { procedural = fa
       }
     };
     loadFigure(new URL(`../../${model}`, import.meta.url).href, body, mats, (headNode) => {
+      cleric.ready = true;
       if (headNode) head = headNode; // the model's own head node (head, hair, headgear) takes the idle turn
       relight();
     }, () => {
       // the model did not arrive (offline and not saved): the procedural figure stands in
+      if (!spec) return void (root.visible = false, cleric.failed = true);
       const f = buildFigure(spec);
       body.add(f.body);
       mats.push(...f.mats);
       head = f.head;
       cleric.built = false;
+      cleric.ready = true;
       relight();
-    });
+    }, light);
   }
   // his own phase, from the church id, so two clerics never move in step
   const offset = [...churchId].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7) / 997 * TAU;
@@ -806,9 +844,10 @@ export function createCleric(scene, periodId, churchId, place, { procedural = fa
     built: !!model, // a dense draped model: the aim highlight draws its outlines, not every fold
     place,
     lit: false,
+    ready: !model, // drawn: its model has arrived (or the procedural figure stands)
     update(t) {
-      const p = idlePose(t, offset, C.idle);
-      const d = C.idle.breathDepth * p.breath;
+      const p = idlePose(t, offset, idle);
+      const d = idle.breathDepth * p.breath;
       body.scale.set(1 + 0.5 * d, 1 + 0.2 * d, 1 + d);
       sway.rotation.z = p.lean;
       sway.position.x = p.shift;

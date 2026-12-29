@@ -68,5 +68,27 @@
       "inputs": "9ee8de7ec33840213777b3be4f2b5aaf6bc8c3814b6ca0923abd5b4748798575",
       "sha256": "835a7de30f4faf962f776f2e1f30b16133d0668b43e00857a77b87241ef1c2a1"
     }
+  },
+  "people": {
+    "gothic-craftsman": {
+      "inputs": "6c909350db8c028b98499b55bbe293976d63753be8bc78d08f3b73a4bed55ae9",
+      "sha256": "b4c7b866e0deeb4fe2f7493ebc17d3733319cc158000d784b817c360e283b98c"
+    },
+    "gothic-kneeling-man": {
+      "inputs": "6c909350db8c028b98499b55bbe293976d63753be8bc78d08f3b73a4bed55ae9",
+      "sha256": "f0628d4bf8860760289f6299dd3a3a6fc19a56fa1b16c7221737c1a6f870a9c8"
+    },
+    "gothic-kneeling-woman": {
+      "inputs": "6c909350db8c028b98499b55bbe293976d63753be8bc78d08f3b73a4bed55ae9",
+      "sha256": "194323ca69339f39b14922eb763fe2943d7acecdba664a5a53e639af4034d926"
+    },
+    "gothic-old-man": {
+      "inputs": "6c909350db8c028b98499b55bbe293976d63753be8bc78d08f3b73a4bed55ae9",
+      "sha256": "952bd64438a103b978204d51bf2c6582a0cfdf58ac450b55704863924e74d607"
+    },
+    "gothic-widow": {
+      "inputs": "6c909350db8c028b98499b55bbe293976d63753be8bc78d08f3b73a4bed55ae9",
+      "sha256": "d304b48085a31d174364580a40891ef0303182b42036a5a9caf7dbfaa5595c91"
+    }
   }
 }
