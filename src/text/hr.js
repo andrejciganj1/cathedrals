@@ -3401,12 +3401,12 @@ export const TEXT = {
     },
     "gothic.old-man": {
       label: "Starac sa štapom",
-      gloss: "Bijela kapa vezana pod bradom zove se coif. Za umorne noge tu su kamene klupe uz zidove bočnih brodova, kakve su imale neke francuske crkve.",
+      gloss: "Nosi bijelu kapu vezanu pod bradom. Za umorne noge tu su kamene klupe uz zidove bočnih brodova, kakve su imale neke francuske crkve.",
       source: [`${LAY}#F2`, `${FUR}#F156`],
     },
     "gothic.craftsman": {
       label: "Obrtnik",
-      gloss: "Nosi tuniku s pojasom, uske nogavice i kapuljaču spuštenu na ramena. Jedan pisac 13. stoljeća tražio je da u crkvi muškarci budu sprijeda, a žene iza njih.",
+      gloss: "Nosi tuniku s pojasom, uske nogavice i kapuljaču spuštenu na ramena. Pisac 13. stoljeća smjestio je muškarce na južnu, a žene na sjevernu stranu crkve; drugi su, kaže, htjeli muškarce sprijeda.",
       source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
     },
     "gothic.widow": {
@@ -3416,8 +3416,8 @@ export const TEXT = {
     },
     "gothic.kneeling-woman": {
       label: "Žena kleči u molitvi",
-      gloss: "Tunika joj seže do poda preko lanene košulje. U 13. stoljeću zvono je počelo označavati trenutak podizanja hostije, a ljudi bi tada kleknuli.",
-      source: [`${LAY}#F4`, `${LAY}#F8`],
+      gloss: "Tunika preko košulje seže joj do gležnjeva. U 13. stoljeću zvona su počela označavati podizanje hostije; klečanje u tom dijelu mise već se dugo širilo.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Trijumfalni križ",

@@ -821,6 +821,7 @@ function createFigure(scene, churchId, place, { model = null, spec = null, light
       }
     };
     loadFigure(new URL(`../../${model}`, import.meta.url).href, body, mats, (headNode) => {
+      cleric.ready = true;
       if (headNode) head = headNode; // the model's own head node (head, hair, headgear) takes the idle turn
       relight();
     }, () => {
@@ -831,6 +832,7 @@ function createFigure(scene, churchId, place, { model = null, spec = null, light
       mats.push(...f.mats);
       head = f.head;
       cleric.built = false;
+      cleric.ready = true;
       relight();
     }, light);
   }
@@ -842,6 +844,7 @@ function createFigure(scene, churchId, place, { model = null, spec = null, light
     built: !!model, // a dense draped model: the aim highlight draws its outlines, not every fold
     place,
     lit: false,
+    ready: !model, // drawn: its model has arrived (or the procedural figure stands)
     update(t) {
       const p = idlePose(t, offset, idle);
       const d = idle.breathDepth * p.breath;

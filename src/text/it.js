@@ -3415,7 +3415,7 @@ export const TEXT = {
     },
     "gothic.craftsman": {
       label: "Artigiano",
-      gloss: "Porta una tunica con cintura, calze e un cappuccio abbassato sulle spalle. Un autore del Duecento voleva in chiesa gli uomini davanti e le donne dietro.",
+      gloss: "Porta una tunica con cintura, calze e un cappuccio abbassato sulle spalle. Un autore del Duecento metteva in chiesa gli uomini a sud e le donne a nord; altri, notava, volevano gli uomini davanti.",
       source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
     },
     "gothic.widow": {
@@ -3425,8 +3425,8 @@ export const TEXT = {
     },
     "gothic.kneeling-woman": {
       label: "Donna in ginocchio",
-      gloss: "La tunica arriva a terra sopra una camicia di lino. Nel Duecento una campana cominciò a segnalare l'elevazione dell'ostia, e la gente si inginocchiava.",
-      source: [`${LAY}#F4`, `${LAY}#F8`],
+      gloss: "La tunica, sopra una camicia, arriva alle caviglie. Nel Duecento le campane cominciarono a segnalare l'elevazione dell'ostia; inginocchiarsi in questa parte della messa si diffondeva da tempo.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Croce trionfale",

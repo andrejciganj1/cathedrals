@@ -26,7 +26,7 @@ src/world/trees.js             card trees (models/trees/) by distance level, cro
 src/world/churches.js          manifest + glb loading, lightmaps, placeholders, occlusion BVHs
 src/world/bakedsun.js          materials of full-light churches (node material): no live sun, log lightmap decode, apron
 src/world/preview.js           live light for --preview builds (no lightmaps)
-src/world/lectern.js           the period's lectern (models/lecterns/) inside its church (TUNING.lectern.spots, sim/lectern.js; with collider), lit by a baked-interior capture; also draws the townspeople (createPerson), the book on its desk
+src/world/lectern.js           the period's lectern (models/lecterns/) inside its church (TUNING.lectern.spots, sim/lectern.js; with collider), lit by a baked-interior capture, the book on its desk
 src/world/book.js              the open book on a lectern in its period's manner: curved pages with the era's text, headpiece, initial (canvas textures)
 src/world/lampglow.js          electric lamps at night (Modern): real brightness while the clergy's and lectern's light is captured
 src/world/clergy.js            one cleric per church in period vestments: a built model (TUNING.clergy.models, models/clergy/) or the procedural figure (VESTMENTS registry), lit by a baked-interior capture; also draws the townspeople (createPerson)

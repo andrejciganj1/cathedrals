@@ -589,7 +589,7 @@ const labelOf = (id) => TEXT.quiz[id] ?? TEXT.labels[id];
 let quizTargets = { key: "", list: [] };
 function targets(occ) {
   const loaded = churches ? churches.all().filter((c) => c.status === "loaded" && occ.has(c.id)) : [];
-  const key = loaded.map((c) => c.id).join(",");
+  const key = [...loaded.map((c) => c.id), ...[...people.values()].filter((p) => p.failed).map((p) => p.id)].join(",");
   if (key !== quizTargets.key) {
     const list = loaded.flatMap((c) => c.quiz.map((b) => ({ id: `${c.id}.${b.id}`, min: b.min, max: b.max })));
     // things with a label but no question (sim/labels.js)
@@ -666,7 +666,8 @@ function updateClergy(t) {
   }
 }
 const people = new Map(); // "<church>.<person>" -> figure
-const unlit = () => [...clerics.values(), ...people.values()].filter((f) => f.group.visible && !f.lit);
+const shown = () => [...clerics.values(), ...people.values()].filter((f) => f.group.visible);
+const unlit = () => shown().filter((f) => !f.lit);
 // one capture a frame: each draws the church six times
 function lightClergy() {
   unlit()[0]?.light(renderer, scene);
@@ -679,12 +680,13 @@ let colliders = [];
 let colliderRefs = [];
 function walkColliders() {
   const list = churches ? churches.all() : [];
-  const stale = colliderRefs.length !== list.length + lecterns.size + clerics.size + people.size ||
+  const lay = [...people.values()].filter((p) => !p.failed); // no wall where nobody stands
+  const stale = colliderRefs.length !== list.length + lecterns.size + clerics.size + lay.length ||
     list.some((c, i) => colliderRefs[i] !== c.colliders);
   if (stale) {
     colliders = [...list.flatMap((c) => c.colliders), ...[...lecterns.values()].map((l) => l.collider),
-      ...[...clerics.values(), ...people.values()].map((f) => f.place.collider), ...surroundings.colliders];
-    colliderRefs = [...list.map((c) => c.colliders), ...lecterns.keys(), ...clerics.keys(), ...people.keys()];
+      ...[...clerics.values(), ...lay].map((f) => f.place.collider), ...surroundings.colliders];
+    colliderRefs = [...list.map((c) => c.colliders), ...lecterns.keys(), ...clerics.keys(), ...lay.map((p) => p.id)];
   }
   return colliders;
 }
@@ -899,7 +901,7 @@ function liftVeil(now) {
   const lecternDue = (churches ? churches.all() : []).some((c) => hasLectern(c) &&
     (!lecterns.has(c.id) || (lecterns.get(c.id).group.visible && !lecterns.get(c.id).lit)));
   settled = settledFrames(settled, sunlight.warming() || lecternDue || reflectionsDue ||
-    unlit().length > 0);
+    shown().some((f) => !f.lit || !f.ready));
   if (settled < TUNING.veil.settle && t - churchesAt < TUNING.veil.settleWait) return;
   veilUp = false;
   veil.style.transition = `opacity ${TUNING.veil.fade}s ease-out`;
@@ -995,6 +997,8 @@ renderer.setAnimationLoop((now) => {
     ? null
     : aimed
       ? { key: `lectern:${aimed}`, root: lecterns.get(aimed)?.group }
+      : picked && [...clerics.values(), ...people.values()].some((f) => !f.ready && (f.id === picked || clericId(f.id) === picked))
+        ? null // still loading: the outline is drawn once, from the whole figure
       : picked && clerics.has(picked.split(".")[0]) && picked === clericId(picked.split(".")[0])
         ? { key: `quiz:${picked}`, root: clerics.get(picked.split(".")[0]).group, soft: clerics.get(picked.split(".")[0]).built }
       : picked && people.has(picked)

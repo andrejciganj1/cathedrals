@@ -3313,7 +3313,7 @@ export const TEXT = {
     },
     "gothic.craftsman": {
       label: "Craftsman",
-      gloss: "He wears a belted tunic, hose, and a hood pushed back on his shoulders. One 13th-century writer wanted the men in front in church and the women behind.",
+      gloss: "He wears a belted tunic, hose, and a hood pushed back on his shoulders. A 13th-century writer put men on a church's south side and women on the north; others, he said, wanted men in front.",
       source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
     },
     "gothic.widow": {
@@ -3323,8 +3323,8 @@ export const TEXT = {
     },
     "gothic.kneeling-woman": {
       label: "Woman Kneeling at Prayer",
-      gloss: "Her tunic reaches the ground over a linen shirt. In the 13th century a bell began to mark the moment when the Host was raised, and people knelt.",
-      source: [`${LAY}#F4`, `${LAY}#F8`],
+      gloss: "Her tunic, worn over a shirt, reaches her ankles. In the 13th century bells began to mark the raising of the Host; kneeling at this part of the Mass had long been spreading.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Triumphal Cross",

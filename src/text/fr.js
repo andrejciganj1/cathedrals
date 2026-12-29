@@ -3402,7 +3402,7 @@ export const TEXT = {
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
     },
     "gothic.kneeling-man": {
-      label: "Homme en prière",
+      label: "Homme priant à genoux",
       gloss: "Il n'y a pas de bancs dans la nef : les gens du peuple restaient debout ou à genoux sur le sol. Saint François les exhortait à s'agenouiller à l'élévation de l'hostie.",
       source: [`${FUR}#F155`, `${LAY}#F12`],
     },
@@ -3413,7 +3413,7 @@ export const TEXT = {
     },
     "gothic.craftsman": {
       label: "Artisan",
-      gloss: "Il porte une tunique ceinturée, des chausses et un chaperon rabattu sur les épaules. Un auteur du XIIIe siècle voulait les hommes devant et les femmes derrière.",
+      gloss: "Il porte une tunique ceinturée, des chausses et un chaperon rabattu sur les épaules. Un auteur du XIIIe siècle plaçait à l'église les hommes au sud et les femmes au nord ; d'autres voulaient les hommes devant.",
       source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
     },
     "gothic.widow": {
@@ -3422,9 +3422,9 @@ export const TEXT = {
       source: [`${LAY}#F5`, `${LAY}#F13`],
     },
     "gothic.kneeling-woman": {
-      label: "Femme en prière",
-      gloss: "Sa tunique tombe jusqu'au sol sur une chemise de lin. Au XIIIe siècle, une cloche commença à signaler l'élévation de l'hostie, et les gens s'agenouillaient.",
-      source: [`${LAY}#F4`, `${LAY}#F8`],
+      label: "Femme priant à genoux",
+      gloss: "Sa tunique, portée sur une chemise, descend aux chevilles. Au XIIIe siècle, des cloches commencèrent à signaler l'élévation ; s'agenouiller à ce moment de la messe se répandait depuis longtemps.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Croix triomphale",

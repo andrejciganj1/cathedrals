@@ -3411,12 +3411,12 @@ export const TEXT = {
     },
     "gothic.old-man": {
       label: "Alter Mann mit Stock",
-      gloss: "Die weiße, unter dem Kinn gebundene Haube heißt Coif. Für müde Beine gibt es Steinbänke an den Wänden der Seitenschiffe, wie in manchen französischen Kirchen.",
+      gloss: "Die weiße, unter dem Kinn gebundene Haube heißt Bundhaube. Für müde Beine gibt es Steinbänke an den Wänden der Seitenschiffe, wie in manchen französischen Kirchen.",
       source: [`${LAY}#F2`, `${FUR}#F156`],
     },
     "gothic.craftsman": {
       label: "Handwerker",
-      gloss: "Er trägt eine gegürtete Tunika, Beinlinge und eine auf die Schultern geschobene Kapuze. Ein Autor des 13. Jahrhunderts wollte in der Kirche die Männer vorn und die Frauen hinten.",
+      gloss: "Er trägt eine gegürtete Tunika, Beinlinge und eine auf die Schultern geschobene Kapuze. Ein Autor des 13. Jahrhunderts wies Männern die Süd- und Frauen die Nordseite zu; andere wollten die Männer vorn.",
       source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
     },
     "gothic.widow": {
@@ -3426,8 +3426,8 @@ export const TEXT = {
     },
     "gothic.kneeling-woman": {
       label: "Kniende Frau im Gebet",
-      gloss: "Ihre Tunika reicht über einem Leinenhemd bis zum Boden. Im 13. Jahrhundert begann eine Glocke die Erhebung der Hostie anzuzeigen, und die Leute knieten nieder.",
-      source: [`${LAY}#F4`, `${LAY}#F8`],
+      gloss: "Ihre Tunika reicht über einem Hemd bis zu den Knöcheln. Im 13. Jahrhundert begannen Glocken die Erhebung der Hostie anzuzeigen; das Knien dabei verbreitete sich schon lange.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Triumphkreuz",
