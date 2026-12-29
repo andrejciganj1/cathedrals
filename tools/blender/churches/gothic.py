@@ -172,8 +172,11 @@ FLYER_PARTS = 3  # each flyer is built as three beams along its curve (one quiz 
 # --- transept, choir walkway and chapels (docs/superpowers/specs/2026-12-28-transepts-design.md) ---
 ARM_END = 22.9  # inner face of the arms' end walls: one bay of 8 m beyond the aisles
 ARM_END_T = 1.0
+IN_ARM = 0.3  # the aisles' walls and vaults and the triforium stop this deep inside the arms' side walls: an end
+# face in the plane of the arm's own wall bakes black
 ARM_MID = (Y_AI + ARM_END) / 2  # 18.9
-AISLE_ARCH = (5.6, 8.0, 5.6)  # from the aisles into the arms: width, springing, rise
+AISLE_ARCH = (5.6, 8.0, 5.4)  # from the aisles into the arms: width, springing, rise (its soffit stays 14 cm clear
+# under the aisle vault's first rib: at 5.6 the two met in one plane and baked black)
 ARM_PORTAL = (4.0, 8.0)
 ARM_LANCET = (1.6, 4.6, 15.4)
 ARM_ROSE_Z = 26.2
@@ -531,14 +534,15 @@ def _elevation(h, xa=XB, n=BAYS, part=""):
     # the south side's 1.6 m gap is closed in _upper_levels().
     y_in = NAVE_HALF + TRIFORIUM_DEPTH
     y_out = TRIFORIUM_BACK + 0.4
-    h.add(kit.box(xa, xe, Y_NW, y_out, TRIFORIUM[0] - 0.3, TRIFORIUM[0], STONE), collide=False)
-    h.add(kit.box(xa + (0.0 if part else 1.6), xe, TRIFORIUM_BACK, y_out, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+    ga, ge = _inside_arm(xa, xe)
+    h.add(kit.box(ga, ge, Y_NW, y_out, TRIFORIUM[0] - 0.3, TRIFORIUM[0], STONE), collide=False)
+    h.add(kit.box(ga + (0.0 if part else 1.6), ge, TRIFORIUM_BACK, y_out, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
     # ceiling and the wall above it reach 5 cm into the arcade layer (never flush with its back face)
-    h.add(kit.box(xa, xe, y_in - gr.EMBED, y_out, TRIFORIUM_CEIL, TRIFORIUM_CEIL + 0.3, STONE), collide=False)
-    h.add(kit.box(xa, xe, y_in - gr.EMBED, Y_NW, TRIFORIUM_CEIL + 0.3, TRIFORIUM[1], STONE), collide=False)
-    h.add(kit.box(xe - 0.35, xe, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+    h.add(kit.box(ga, ge, y_in - gr.EMBED, y_out, TRIFORIUM_CEIL, TRIFORIUM_CEIL + 0.3, STONE), collide=False)
+    h.add(kit.box(ga, ge, y_in - gr.EMBED, Y_NW, TRIFORIUM_CEIL + 0.3, TRIFORIUM[1], STONE), collide=False)
+    h.add(kit.box(xe - 0.35, ge, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
     if part:
-        h.add(kit.box(xa, xa + 0.35, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
+        h.add(kit.box(ga, xa + 0.35, y_in, TRIFORIUM_BACK, TRIFORIUM[0], TRIFORIUM_CEIL, STONE), collide=False)
     for z in TRIFORIUM:  # string courses
         h.add(kit.box(xa, xe, NAVE_HALF - 0.15, NAVE_HALF, z - 0.2, z, STONE))
 
@@ -548,18 +552,25 @@ def _elevation(h, xa=XB, n=BAYS, part=""):
     h.add(_tag(upper, "clerestory"))
 
 
+def _inside_arm(a, b):
+    """The run a to b along x, drawn back where it ends on an arm's inner wall face (IN_ARM)."""
+    return (a + IN_ARM if a == XC else a), (b - IN_ARM if b == XT else b)
+
+
 def _aisle(h, xa=XB, n=BAYS, part=""):
     """Outer wall with windows, responds and rib vaults of a north aisle: n bays from x = xa. (The lean-to
     roofs are placed in _upper_levels.)"""
-    ops = [h.window(f"{part}aisle-n-{i}", AISLE_WIN, 0.0, (i + 0.5) * BAY, AISLE_WALL_T, 0, (xa, Y_AI, 0.0))
+    x0, x1 = _inside_arm(xa, xa + n * BAY)
+    ops = [h.window(f"{part}aisle-n-{i}", AISLE_WIN, 0.0, xa + (i + 0.5) * BAY - x0, AISLE_WALL_T, 0, (x0, Y_AI, 0.0))
            for i in range(n)]
-    outer, _ = placed_wall(n * BAY, AISLE_WALL_TOP, AISLE_WALL_T, ops, STONE, 0, (xa, Y_AI, 0.0))
+    outer, _ = placed_wall(x1 - x0, AISLE_WALL_TOP, AISLE_WALL_T, ops, STONE, 0, (x0, Y_AI, 0.0))
     h.add(outer)
     for k in range(1, n):
         h.add(_shaft(xa + k * BAY, Y_AI, 0.0, AISLE_SPRING, 0.25))
     for i in range(n):
-        for m in kit.cross_vault(AISLE_W, BAY, AISLE_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
-            h.add(_tag(translate(m, xa + i * BAY, AISLE_MID, AISLE_SPRING), "rib-vault"))
+        a, b = _inside_arm(xa + i * BAY, xa + (i + 1) * BAY)
+        for m in kit.cross_vault(AISLE_W, b - a, AISLE_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
+            h.add(_tag(translate(m, a, AISLE_MID, AISLE_SPRING), "rib-vault"))
 
 
 def _flyers(h):
@@ -910,9 +921,9 @@ def _arm(h):
     """The north transept arm: an arch into the aisle, blind triforium, tall windows; the end wall with its
     portal (shut), a row of lancets and a rose; two vault bays, shafts, buttresses, roof."""
     end = ARM_END + ARM_END_T
-    length = end - Y_NW
-    for x, deg, y0, tag in ((XT, 90, Y_NW, "w"), (XC, -90, end, "e")):
-        u = (lambda y: y - Y_NW) if deg == 90 else (lambda y: end - y)
+    length = ARM_END - Y_NW  # the end wall makes the corners
+    for x, deg, y0, tag in ((XT, 90, Y_NW, "w"), (XC, -90, ARM_END, "e")):
+        u = (lambda y: y - Y_NW) if deg == 90 else (lambda y: ARM_END - y)
         s = 1 if deg == 90 else -1  # the way into the arm
         origin = (x, y0, 0.0)
         w, spring, rise = AISLE_ARCH
@@ -960,7 +971,7 @@ def _arm(h):
     h.add(m, collide=False)
     h.colliders.append((XT - WALL_T, XC + WALL_T, ARM_END, end))  # the portal is shut
     h.add(extrude([(XM - mid, NAVE_WALL_TOP), (XM + mid, NAVE_WALL_TOP), (XM, NAVE_RIDGE - ROOF_T + TUCK)], "y", ARM_END, end, STONE), collide=False)
-    roof = kit.gable_roof(4.0, end - OVERHANG, -mid, mid, NAVE_EAVE, NAVE_RIDGE, OVERHANG, LEAD, thickness=ROOF_T)
+    roof = kit.gable_roof(4.0, end - OVERHANG + 0.05, -mid, mid, NAVE_EAVE, NAVE_RIDGE, OVERHANG, LEAD, thickness=ROOF_T)
     h.add(translate(rotate_z(roof, 90), XM, 0, 0), collide=False)
 
     # its outer face, made for the west face x = -1 and turned to the north

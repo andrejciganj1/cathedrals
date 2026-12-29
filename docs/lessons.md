@@ -5,7 +5,7 @@ geometry, materials or a bake; the second before trusting a browser check. Add a
 cost a rebuild or a wrong conclusion. Moved out of `AGENTS.md` on 2026-12-22.
 
 ## Builds
-- Coplanar overlapping faces bake black, and a face that runs on inside another solid bakes a dark seam: added geometry reaches 5 cm (`gothic_relief.EMBED`) into what it stands on, never flush; stacked stages start on the previous stage's top; bands meeting at a corner are offset by 1 cm in height; a band stops 5 cm inside a buttress instead of running through it.
+- Coplanar overlapping faces bake black, and a face that runs on inside another solid bakes a dark seam: added geometry reaches 5 cm (`gothic_relief.EMBED`) into what it stands on, never flush; stacked stages start on the previous stage's top; bands meeting at a corner are offset by 1 cm in height; a band stops 5 cm inside a buttress instead of running through it. A wall or vault that runs up to a crossing wall stops inside it, never at its far face: the Gothic aisles ended flush with the transept's inner wall, baked metre-wide black strips there, and cost a second full bake because no test bake picture looked at those walls (2026-12-29). Take a picture of every new wall from inside.
 - Colliders of relief pieces stop at the wall face (tests check the west wall's colliders).
 - Fine carved detail needs lightmap texels: it has its own material (`stone_gothic_carved`, ~20 texels/m vs 6.5 for `stone_gothic`); a new material needs a `textures.py` recipe and an entry in `test_gothic.py` `MATERIALS`.
 - Changing `textures.py`, `scanload.py`, `weather.py` or the CC0 lock makes every church stale (`test_models_fresh.py`): rebuild all eleven with `--full-light`.

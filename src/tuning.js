@@ -379,6 +379,8 @@ export const TUNING = {
   // the Gothic nave under WebGPU, 2026-12-10); they fade over
   // shaftFadeLength metres from the glass, are at most shaftMaxLength long, are inset by shaftInset of
   // the window rectangle toward its centre, and stop shaftBoxMargin metres outside the interior boxes.
+  // Windows narrower than shaftMinWidth (metres, per church) cast none: in the Gothic's small slanted chapels (1.3 m windows) the
+  // interior boxes cut the beams into hard-edged sheets.
   // shaftNearFade, dustNearFade: shafts and dust fade in between these distances from the eye
   // (metres); the shafts' wide range keeps a beam you stand in, or a row of beams beside you, from
   // hazing the view. Shafts also thin out with distance d as exp(-d / shaftFarFade).
@@ -392,7 +394,7 @@ export const TUNING = {
     paneGlow: 0.03, paneSunGlow: 0.03, outsideGlow: 0.003, outsideSunGlow: 0.006,
     skyReflect: [0.06, 0.08, 0.11], groundReflect: [0.012, 0.011, 0.009], reflectF0: 0.06,
     shaftSlabShare: 0.4, shaftSlabNeutral: 0.8, // windows of slab glass (modern): share of the beam, and how far to grey
-    shaftIntensity: 0.015, shaftFadeLength: 45, shaftFarFade: 25, shaftMaxLength: 120, shaftInset: 0.12, shaftBoxMargin: 0.05,
+    shaftIntensity: 0.015, shaftMinWidth: { gothic: 1.4 }, shaftFadeLength: 45, shaftFarFade: 25, shaftMaxLength: 120, shaftInset: 0.12, shaftBoxMargin: 0.05,
     shaftNearFade: [1, 10], dustNearFade: [0.3, 2],
     dustCount: 400, dustPerShaft: 30, dustReach: 40, dustSize: 0.012, dustMinPx: 1.5, dustDrift: 0.3, dustIntensity: 0.08,
     casterMargin: 0.15, patchLift: 0.03,

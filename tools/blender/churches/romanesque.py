@@ -659,14 +659,22 @@ def _arm(h, seed):
     for m in (rr.lombard_band(-o + 0.6, o - 0.6, 15, NAVE_WALL_TOP - 0.5, -end, PIER),
               rr.gable_lombard_band(o, NAVE_WALL_TOP - 0.1, NAVE_PITCH, 7, -end, PIER),
               *(rr.pilaster_strip(a, b, 0, top, -end, PIER) for a, b, top in
-                ((-o, -o + 0.8, NAVE_WALL_TOP - 0.4), (o - 0.8, o, NAVE_WALL_TOP - 0.4),
+                ((-o + 0.01, -o + 0.8, NAVE_WALL_TOP - 0.4), (o - 0.8, o - 0.01, NAVE_WALL_TOP - 0.4),
                  (-1.9, -1.2, NAVE_WALL_TOP - 1), (1.2, 1.9, NAVE_WALL_TOP - 1)))):
         h.add(translate(rotate_z(m, -90), XM, 0, 0), collide=False)
     # chapel: round wall, half dome, half-cone roof, floor
     cx = XE - 0.05
-    seed = _round_wall(h, seed, _round_plan(cx, CHAPEL_Y, CHAPEL_R, CHAPEL_FACETS), CHAPEL_T, CHAPEL_TOP,
+    # (above the springing the wall steps back behind the dome, as in the apse: facets cutting into it bake dark notches;
+    # the dome starts on the wall's face, not 5 cm inside it, or its small first facets bake dark)
+    seed = _round_wall(h, seed, _round_plan(cx, CHAPEL_Y, CHAPEL_R, CHAPEL_FACETS), CHAPEL_T, CHAPEL_SPRING + 0.02,
                        {CHAPEL_FACETS // 2: ("chapel-n-0", CHAPEL_WIN)})
-    h.add(translate(kit.half_dome(CHAPEL_R + 0.3, STONE, n=18, thickness=0.3), cx, CHAPEL_Y, CHAPEL_SPRING), collide=False)
+    apothem = math.cos(math.pi / (2 * CHAPEL_FACETS))
+    back = CHAPEL_R + 0.32 - CHAPEL_R * apothem
+    upper = _Half()
+    _round_wall(upper, 0, _round_plan(cx, CHAPEL_Y, (CHAPEL_R + 0.32) / apothem, CHAPEL_FACETS), CHAPEL_T - back, CHAPEL_TOP - CHAPEL_SPRING - 0.02, {})
+    for m, _ in upper.meshes:
+        h.add(translate(m, 0, 0, CHAPEL_SPRING + 0.02), collide=False)
+    h.add(translate(kit.half_dome(CHAPEL_R + 0.3, STONE, n=18, thickness=0.3), XE, CHAPEL_Y, CHAPEL_SPRING), collide=False)
     h.add(half_lathe([(0, 7.0), (3.2, 5.4), (3.2, 5.7), (0, 7.3)], 18, "roof_tile", center=(cx, CHAPEL_Y)), collide=False)
     h.add(extrude([(cx + 2.05 * math.cos(a), CHAPEL_Y + 2.05 * math.sin(a))
                    for a in (math.pi * (i / 18 - 0.5) for i in range(19))], "z", -0.3, FLOOR_TOP, "floor_flag"), collide=False)
@@ -709,7 +717,7 @@ def _crossing(c):
     for deg, x, y, n in ((0, XM - o, -o, 2 * o), (0, XM - o, o - t, 2 * o), (90, XM - o + t, -o + t, 2 * (o - t)), (90, XM + o, -o + t, 2 * (o - t))):
         c.add(placed_wall(n, h, t, arches(n), STONE, deg, (x, y, CTOWER_SOLID))[0], collide=False)
     for m in (rr.lombard_band(-o + 0.5, o - 0.5, 15, CTOWER_SOLID - 0.1, -o, PIER), rr.lombard_band(-o + 0.5, o - 0.5, 15, CTOWER_TOP - 0.1, -o, PIER),
-              rr.pilaster_strip(-o, -o + 0.7, NAVE_RIDGE + 0.1, CTOWER_TOP, -o, PIER), rr.pilaster_strip(o - 0.7, o, NAVE_RIDGE + 0.1, CTOWER_TOP, -o, PIER)):
+              rr.pilaster_strip(-o + 0.01, -o + 0.7, NAVE_RIDGE + 0.1, CTOWER_TOP, -o, PIER), rr.pilaster_strip(o - 0.7, o - 0.01, NAVE_RIDGE + 0.1, CTOWER_TOP, -o, PIER)):
         for deg in (0, 90, 180, 270):
             c.add(translate(rotate_z(m, deg), XM, 0, 0), collide=False)
     cap = kit.spire(o + 0.3, CTOWER_CAP - CTOWER_TOP, "roof_tile", sides=4)
@@ -784,6 +792,12 @@ def _crypt(c, seed):
         for j in range(CRYPT_BAYS):
             shell = kit.cross_vault(aisle, bay, CRYPT_RISE, "round", STONE, n=10)[0]
             c.add(translate(shell, XE + i * bay, -NAVE_HALF + (j + 0.5) * aisle, CRYPT_SPRING), collide=False)
+    # each way in opens under an arch: between the vault's edge and the passage's flat ceiling one saw into the dark
+    # (one wall with one opening: loose strips over the arch bake in stripes)
+    m, _ = placed_wall(aisle + 0.2, CRYPT_CEIL + 0.05, 0.24, [Opening(0.1, aisle - 0.05, 0, CRYPT_SPRING - 0.03, "round", rise=CRYPT_RISE)],
+                       STONE, 90, (XE + 0.12, NAVE_HALF - aisle - 0.1, 0.0), n=20)
+    c.add(m, collide=False)
+    c.add(mirror_y(m), collide=False)
     for x, y in crypt_columns():
         c.add(kit.lathe([(0, 0), (0.36, 0), (0.36, 0.2), (0.2, 0.3), (0.2, 0.95), (0, 0.95)], 14, PIER, center=(x, y)), collide=False)
         c.add(_cushion(x, y, 0.2, 0.3, 0.3, 0.93, 1.3), collide=False)

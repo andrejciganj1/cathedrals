@@ -1180,6 +1180,21 @@ class GothicTest(unittest.TestCase):
             self.assertEqual(closed_bad_edges(m)[:3], [], (m.material, m.tag, geom.bounds(m)))
             self.assertGreater(geom.signed_volume(m), 0, (m.material, m.tag))
 
+    def test_nothing_ends_in_the_plane_of_the_arms_side_walls(self):
+        # an aisle's wall or vault ending flush with the arm's wall face baked black strips (2026-12-29)
+        for plane, facing in ((G.XT, 1), (G.XC, -1)):
+            for side in (1, -1):
+                found = set()
+                for i, m in enumerate(self.raw.meshes):
+                    for f in m.faces:
+                        pts = [m.verts[j] for j in f]
+                        if all(abs(p[0] - plane) < 1e-3 and side * p[1] >= G.Y_NW - 1e-6 for p in pts):
+                            _, y0, z0 = pts[0]
+                            area = sum((b[1] - y0) * (c[2] - z0) - (c[1] - y0) * (b[2] - z0) for b, c in zip(pts[1:], pts[2:])) / 2
+                            if area * facing > 0.01:
+                                found.add(i)
+                self.assertEqual(len(found), 1, (plane, side, [geom.bounds(self.raw.meshes[i]) for i in found]))
+
     def test_no_mesh_problems_and_uvs(self):
         for m in self.c.meshes:
             self.assertEqual(geom.mesh_problems(m), [], (m.material, m.tag))

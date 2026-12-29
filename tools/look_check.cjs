@@ -154,9 +154,13 @@ const VIEWS = [
   ...[9, 13, 17].map((h) => [`got_nave_h${h}`, `${local(G, 5, EYE, 0, 56, 12, 0)}&hour=${h}`]),
   ["got_apse", `${local(G, 82, EYE, 0, 98, 5, 0)}&hour=13`],
   ["got_transept", `${local(G, 61.5, EYE, 14, 61.5, 14, -22)}&hour=13`],
+  ["got_transept_w", `${local(G, 64, EYE, -13, 54, 9, -13)}&hour=13`],
+  ["got_transept_e", `${local(G, 59, EYE, 13, 69, 9, 13)}&hour=13`],
   ["got_ambulatory", `${local(G, 90, EYE, -11.4, 102, 5, -7)}&hour=13`],
   ["rom_transept", `${local(R, 47.7, EYE, 12, 47.7, 6, -18)}&hour=13`],
   ["rom_choir_stair", `${local(R, 42, EYE, 0, 64, 6, 0)}&hour=13`],
+  ["rom_crypt_in", `${local(R, 50, EYE, 3.9, 58, 2.2, 3.9)}&hour=13`],
+  ["rom_transept_chapel", `${local(R, 50.5, EYE, -12.4, 57, 3.6, -12.4)}&hour=13`],
   ["rom_crypt", `${local(R, 55.5, EYE, 3.5, 65, 1.2, -1)}&hour=13`],
   // The Early Christian: from the south-west beyond the atrium, inside the court looking at the
   // front, the nave, the apse, from the sanctuary floor (0.43 m up) looking west and from the ambo
@@ -179,7 +183,7 @@ const VIEWS = [
   ["pre_throne", `${local(P, 10.2, 8.9 + EYE, 0, 40, 6, 0)}&hour=13`],
   ["pre_west_block", `${local(P, -14, EYE, -6, 0, 9, 0)}&hour=13`],
   ["rom_apse_candles", `${local(R, 57, 3.3 + EYE, 0, 66, 5.5, 0)}&hour=13`],
-  ["got_flyers", `${local(G, 40, 10, 45, 40, 22, 0)}&hour=13`],
+  ["got_flyers", `${local(G, 26, 24, 50, 42, 22, 0)}&hour=13`],
   // Gothic upper levels (church-local, three.js z = -Blender y; floor heights from gothic.py): the
   // west wall and its lancets from the nave, along the west gallery (16.6), the north triforium, the
   // north bridge from outside and from on it, down the turret stairwell from its top landing (36),
@@ -193,7 +197,7 @@ const VIEWS = [
   ["got_loft_stair", `${local(G, 62, EYE, -11.5, 64.5, 3, -5.5)}&hour=13`],
   ["panel_open", `${local(G, -17, EYE, -9, 10, 6, 0)}&hour=13&panel=gothic`],
   ["menu_open", `${fromStart(GOT_PERIOD)}&hour=13&timeline`],
-  ["quiz_open", `${local(G, 40, 10, 45, 40, 22, 0)}&hour=13&quiz=gothic.flying-buttress`],
+  ["quiz_open", `${local(G, 26, 24, 50, 42, 22, 0)}&hour=13&quiz=gothic.flying-buttress`],
 ];
 // Doorway sequences: eye height on the door axis, looking down the nave, at hours 13 and 17 (the
 // late sun shines in through the west door).

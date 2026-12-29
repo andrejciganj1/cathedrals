@@ -323,7 +323,7 @@ export function createGlassLight(scene) {
       caster.receiveShadow = false;
 
       group.add(patch, shaft, caster);
-      windows.push({ w, pane, thickness, colour, patch, shaft, caster, passing: 0, sunSide: 0 });
+      windows.push({ w, width, pane, thickness, colour, patch, shaft, caster, passing: 0, sunSide: 0 });
     }
 
     // Dust: positions written when the sun moves; per-mote seeds fixed.
@@ -413,7 +413,7 @@ export function createGlassLight(scene) {
       const open = projectWindow(w.corners, w.inward, sunDir, floorY, g.minSunY);
       const through = open && windowPatch(w.corners, w.inward, sunDir, floorY, g.minSunY, thickness);
       win.passing = through ? Math.abs(polygonArea(through)) / Math.abs(polygonArea(open)) : 0;
-      shaft.visible = win.passing > 0;
+      shaft.visible = win.passing > 0 && win.width >= (g.shaftMinWidth[church.id] ?? 0);
       win.sunSide = Math.max(0, -(sunDir[0] * w.inward[0] + sunDir[1] * w.inward[1] + sunDir[2] * w.inward[2]));
       if (shaft.visible) {
         const c = w.corners;
