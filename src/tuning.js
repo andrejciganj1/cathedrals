@@ -459,7 +459,7 @@ export const TUNING = {
   people: {
     spots: {
       gothic: [
-        { id: "kneeling-man", at: [50.35, -2.75], yaw: -1.6, kneels: true },
+        { id: "kneeling-man", at: [65.35, -2.75], yaw: -1.6, kneels: true },
         { id: "old-man", at: [45.6, 2.5], yaw: -1.5 },
         { id: "craftsman", at: [43.6, -2.4], yaw: -1.68 },
         { id: "widow", at: [37.2, -3.1], yaw: -1.62 },
