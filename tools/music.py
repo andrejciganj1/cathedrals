@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Prepare a period music file for the web (see research/topics/music.md).
 
-  python3 -I tools/music.py <source> <audio/name.m4a>
+  python3 -I tools/music.py <source> <audio/name.m4a> [<end s>]
 
 Decodes the source (FLAC, WAV and MP3 with macOS afconvert; Ogg Vorbis/Opus with Blender's
 `aud`), mixes to mono at 44.1 kHz, removes DC, trims silence at the ends to 0.6 s, normalises to a
 gated loudness of -20 dB RMS (less gain when that would need more than 6 dB of limiting on the highest peak), limits
 peaks at -1 dBFS (5 ms look-ahead, 150 ms release), fades 0.4 s at both ends, and encodes mono
-AAC-LC 48 kbps with afconvert. Then record the file in audio/LOCK.json (tests/music.test.mjs).
-Needs numpy, macOS afconvert and, for Ogg sources, Blender on PATH.
+AAC-LC 48 kbps with afconvert. <end s> drops what follows it in the source, such as a spoken announcement.
+Without afconvert (not a Mac) ffmpeg decodes any source and encodes at 64 kbps, as its encoder is weaker. Then record the file in audio/LOCK.json (tests/music.test.mjs).
+Needs numpy and either ffmpeg or macOS afconvert with, for Ogg sources, Blender on PATH.
 """
-import os, subprocess, sys, tempfile, wave
+import os, shutil, subprocess, sys, tempfile, wave
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
@@ -25,7 +26,9 @@ w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 """
 
 def decode(src, dst):
-    if src.lower().endswith((".ogg", ".oga", ".opus", ".webm")):
+    if not shutil.which("afconvert"):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", dst], check=True)
+    elif src.lower().endswith((".ogg", ".oga", ".opus", ".webm")):
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
             f.write(DECODE_OGG)
         subprocess.run(["blender", "-b", "--factory-startup", "--python-exit-code", "1", "--python", f.name,
@@ -73,16 +76,24 @@ def process(x):
           f"max limiting {-20 * np.log10(env.min()):.1f} dB")
     return x
 
-def main(src, out):
+def encode(src, dst):
+    if shutil.which("afconvert"):
+        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", str(BITRATE), "-s", "2", "-q", "127",
+                        "-c", "1", src, dst], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-c:a", "aac", "-b:a", str(BITRATE * 4 // 3), "-map_metadata", "-1",
+                        "-fflags", "+bitexact", "-flags:a", "+bitexact", "-movflags", "+faststart", dst], check=True)
+
+def main(src, out, end=None):
     with tempfile.TemporaryDirectory() as tmp:
         raw, proc = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "proc.wav")
         decode(src, raw)
-        save(proc, process(load(raw)))
-        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", str(BITRATE), "-s", "2", "-q", "127",
-                        "-c", "1", proc, out], check=True)
+        x = load(raw)
+        save(proc, process(x[: int(float(end) * SR)] if end else x))
+        encode(proc, out)
     print(out, os.path.getsize(out), "bytes")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main(*sys.argv[1:])
