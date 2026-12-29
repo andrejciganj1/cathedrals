@@ -237,26 +237,14 @@
     ],
     "russian_orthodox": [
       {
-        "file": "russian_orthodox_bortniansky_cherubic_hymn_7.m4a",
-        "title": "Cherubic Hymn No. 7 (Dmitry Bortniansky)",
-        "performer": "Choir of A. A. Arkhangelsky, Zvukopis record, St Petersburg, 1911 to 1913",
-        "license": "Public domain",
-        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B6%D0%B5_%D0%A5%D0%B5%D1%80%D1%83%D0%B2%D0%B8%D0%BC%D1%8B,_%E2%84%967._%D0%91%D0%BE%D1%80%D1%82%D0%BD%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D0%B3%D0%BE.ogg",
-        "pd_basis": "Composition: Dmitry Bortniansky died in 1825. Recording: made and published in the Russian Empire between 1911 and 1913 (Commons PD-RusEmpire); a sound recording published before 1963 is out of related rights in the EU (term of 50 years from publication, not revived by Directive 2011/77/EU). Source of the record: russian-records.com image 34590.",
-        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
-        "sha256": "4455c83002a594d6b51d977d063d380542a2ab59d63848ed11faca88c202816d"
-      },
-      {
-        "file": "russian_orthodox_arkhangelsky_hear_my_prayer.m4a",
-        "title": "Lord, hear my prayer (Alexander Arkhangelsky)",
-        "performer": "A. Grigorovitch and the Choir of the Russian Metropolitan Church, Paris, directed by Nicholas P. Afonsky (HMV, recorded 1931)",
-        "license": "Public domain",
-        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_A._Grigorovitch_and_the_Choir_of_the_Russian_Metropolitan_Church,_Paris_-_Nicholas_P._Afonsky_-_Lord,_hear_my_prayer_-_Alexander_Arkhangelsky_-_Hmv-c2206-32-2043.flac",
-        "pd_basis": "Composition: Alexander Arkhangelsky died in 1924 (Commons PD-old-70). Recording: HMV C2206, recorded 4 February 1931, first released 1932, transferred by the Public Domain Project (Commons Pdproject, pool.publicdomainproject.org Hmv-c2206-32-2043); its EU related rights (50 years from publication) ended in 1982, before Directive 2011/77/EU.",
-        "conversion": "Trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 48 kbps with tools/music.py",
-        "sha256": "3167415b172abf71ec636353d294964258a2309a9440ab236dc9dca455ec4f24"
+        "file": "russian_orthodox_tchaikovsky_in_church.m4a",
+        "title": "In der Kirche, In Church (Pyotr Ilyich Tchaikovsky, arranged by Wanja Hlibka)",
+        "performer": "Don Kosaken Chor Wanja Hlibka, recorded 2000, OnClassical (www.onclassical.com)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://archive.org/details/AOC19S",
+        "conversion": "Spoken announcement after the music removed, trimmed, loudness-matched (-20 dB gated RMS, peak-limited at -1 dBFS) and converted to mono AAC-LC 64 kbps with tools/music.py",
+        "sha256": "8aecf85f2917adf718ff7264602f95ebfccfd7bfe1405ae6c2f78dc4e7952328"
       }
     ],
     "modern": [
