@@ -563,7 +563,7 @@ export const TEXT = {
         },
         {
           text: "Abtei- und Kathedralkirchen folgen im Allgemeinen dem Grundriss des lateinischen Kreuzes. Das Querhaus kreuzt das Mittelschiff, oft öffnen sich daran kleine Apsiden, und über der Vierung stand oft ein Turm. Nach Thomas Poole wurden Krypten, zuerst für Reliquien angelegt, vom 11. bis 13. Jahrhundert zu großen Unterkirchen, und eine solche Krypta bedeutete einen erhöhten Chor, zu dem Stufen hinaufführen.",
-          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
         },
       ],
       examples: [
@@ -2177,7 +2177,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Tonnengewölbe",
-      gloss: "Ein durchgehender Steintunnel über dem Mittelschiff. Er braucht massige Mauern als Stütze, darum sind die Fenster klein und wenige.",
+      gloss: "Ein durchgehender Steintunnel. Er braucht massige Mauern als Stütze, darum sind die Fenster klein und wenige.",
       question: "Das ist ein Tonnengewölbe: eine einzige gewölbte Fläche, die sich von einer Seitenwand zur anderen spannt und über die ganze Länge des Raums verläuft. Was brauchte es in der Regel als Stütze?",
       options: ["Massive Mauern oder Mauern mit nur sehr kleinen Fenstern", "Große Fenster hoch in den Seitenwänden", "Dünne, leichte Mauern"],
       answer: 0,
@@ -3393,7 +3393,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Behänge im Chor",
-      gloss: "Solche Tücher hingen wahrscheinlich in den Bögen des Chors, um Zugluft vom Klerus fernzuhalten: Die großen Kirchen waren nicht beheizt.",
+      gloss: "Solche Tücher hingen wahrscheinlich in den Bögen des Chors, um Zugluft vom Klerus fernzuhalten: Die großen Kirchen waren nicht beheizt. Ihr Platz hier ist eine Wahl des Spiels.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3433,7 +3433,7 @@ export const TEXT = {
     },
     "romanesque.raised-choir": {
       label: "Erhöhter Chor",
-      gloss: "Eine nur teilweise eingetiefte Krypta hebt den Chor über sich an, daher führen Stufen zum Altar hinauf. Solche Stufen haben Rochester, Canterbury und San Miniato in Florenz.",
+      gloss: "Eine große Krypta bedeutete einen erhöhten Chor darüber, daher führen Stufen zum Altar hinauf. Solche Stufen haben Rochester, Canterbury und San Miniato in Florenz.",
       source: [`${ROM}#F45`],
     },
     "gothic.transept": {
@@ -3448,7 +3448,7 @@ export const TEXT = {
     },
     "gothic.radiating-chapel": {
       label: "Kranzkapelle",
-      gloss: "Solche Kapellen öffnen sich zum Chorumgang, und jede hat ihren eigenen Altar. Am häufigsten sind sie in französischen und gotischen Kirchen, in England sehr selten.",
+      gloss: "Solche Kapellen öffnen sich zum Chorumgang und konnten eigene Altäre aufnehmen. Am häufigsten sind sie in französischen und gotischen Kirchen, in England sehr selten.",
       source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },

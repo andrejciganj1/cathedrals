@@ -190,12 +190,13 @@ export function exposureZones(churches, E = null) {
 }
 
 // The church's inside exposure at eye p, blended into that of a room it opens into (zone.rooms). A room
-// counts only below its own ceiling: the choir above a crypt keeps the church's exposure.
-export function roomTarget(p, zone, blend, approach = 0) {
+// counts only below its own ceiling: the choir above a crypt keeps the church's exposure. No approach outside its
+// openings: they lie beside the choir stair, and the eye climbing it would brighten and darken again.
+export function roomTarget(p, zone, blend) {
   let v = zone.inside;
   for (const r of zone.rooms || []) {
     if (p[1] > Math.max(...r.interiors.map((b) => b.max[1]))) continue;
-    v = exposureTarget(p, r.interiors, v, r.inside, blend, r.openings, approach);
+    v = exposureTarget(p, r.interiors, v, r.inside, blend, r.openings);
   }
   return v;
 }
@@ -206,7 +207,7 @@ export function roomTarget(p, zone, blend, approach = 0) {
 export function zonesTarget(p, zones, outside, blend, approach = 0, shape = null) {
   let best = outside;
   for (const z of zones) {
-    const v = exposureTarget(p, z.interiors, outside, roomTarget(p, z, blend, approach), blend, z.openings, approach, shape);
+    const v = exposureTarget(p, z.interiors, outside, roomTarget(p, z, blend), blend, z.openings, approach, shape);
     if (Math.abs(Math.log(v / outside)) > Math.abs(Math.log(best / outside))) best = v;
   }
   return best;

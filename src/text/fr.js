@@ -563,8 +563,8 @@ export const TEXT = {
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
         {
-          text: "Les églises abbatiales et les cathédrales suivent en général un plan en croix latine. Le transept croise la nef, de petites absides s'y ouvrent souvent, et une tour s'élevait souvent sur la croisée. Selon Thomas Poole, les cryptes, d'abord faites pour abriter des reliques, devinrent de grandes églises basses du XIe au XIIIe siècle, et une crypte de ce type supposait un chœur surélevé, précédé de marches.",
-          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+          text: "Les églises abbatiales et les cathédrales suivent en général un plan en croix latine. Le transept croise la nef, de petites absides s'y ouvrent souvent, et une tour s'élevait souvent sur la croisée. Selon Thomas Poole, les cryptes, d'abord faites pour abriter des reliques, devinrent de grandes églises basses du XIe au XIIIe siècle, et une crypte de ce type supposait un chœur surélevé, auquel mènent des marches.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
         },
       ],
       examples: [
@@ -2174,7 +2174,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Voûte en berceau",
-      gloss: "Un tunnel de pierre continu au-dessus de la nef. Il lui faut des murs massifs pour le porter, si bien que les fenêtres sont rares et petites.",
+      gloss: "Un tunnel de pierre continu. Il lui faut des murs massifs pour le porter, si bien que les fenêtres sont rares et petites.",
       question: "Voici une voûte en berceau : une seule surface cintrée qui va d'un mur latéral à l'autre et court sur toute la longueur de l'espace. De quoi avait-elle en général besoin pour être soutenue ?",
       options: ["De murs pleins, ou de murs n'ayant que de très petites fenêtres", "De grandes fenêtres en haut des murs latéraux", "De murs minces et légers"],
       answer: 0,
@@ -3390,7 +3390,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Tentures du chœur",
-      gloss: "De telles étoffes pendaient sans doute dans les arcs du chœur pour protéger le clergé des courants d'air : les grandes églises n'étaient pas chauffées.",
+      gloss: "De telles étoffes pendaient sans doute dans les arcs du chœur pour protéger le clergé des courants d'air : les grandes églises n'étaient pas chauffées. Leur place ici est un choix du jeu.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3430,7 +3430,7 @@ export const TEXT = {
     },
     "romanesque.raised-choir": {
       label: "Chœur surélevé",
-      gloss: "Une crypte en partie seulement enterrée soulève le chœur au-dessus d'elle : des marches montent donc vers l'autel. Rochester, Cantorbéry et San Miniato à Florence en ont.",
+      gloss: "Une grande crypte supposait un chœur surélevé au-dessus d'elle : des marches montent donc vers l'autel. Rochester, Cantorbéry et San Miniato à Florence en ont.",
       source: [`${ROM}#F45`],
     },
     "gothic.transept": {
@@ -3445,7 +3445,7 @@ export const TEXT = {
     },
     "gothic.radiating-chapel": {
       label: "Chapelle rayonnante",
-      gloss: "Des chapelles comme celle-ci s'ouvrent sur le déambulatoire, et chacune a son autel. Elles sont surtout fréquentes dans les églises françaises et gothiques, et très rares en Angleterre.",
+      gloss: "Des chapelles comme celle-ci s'ouvrent sur le déambulatoire et pouvaient abriter leurs propres autels. Elles sont surtout fréquentes dans les églises françaises et gothiques, et très rares en Angleterre.",
       source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },

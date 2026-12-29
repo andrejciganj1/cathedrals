@@ -2010,6 +2010,8 @@ def build(cid, out_dir, quick, allow_cpu=False, preview=False, glass_cache=None,
                                                                   apron, full_info, weather_context(c), night,
                                                                   c.rooms)
     else:
+        if c.light_zone:
+            raise SystemExit("a church with light zones bakes only with --full-light")
         lightmaps, bake_stats, lit, ambient = bake_lightmaps(lit, out_dir, quick, sun, hidden, c.interiors)
     log(f"lightmaps total {time.time() - t_bake:.0f} s")
     for name, st in bake_stats.items():

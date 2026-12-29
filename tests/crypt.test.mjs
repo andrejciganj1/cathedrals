@@ -69,6 +69,11 @@ test("the eye adapts to the crypt below its ceiling only", () => {
   assert.equal(at([60, 1.65, 0]), z.rooms[0].inside);
   assert.equal(at([60, CHOIR + 1.65, 0]), z.inside);
   assert.equal(at([30, 1.65, 0]), z.inside);
+  // climbing the choir stair, looking east past the ways into the crypt: no change on the way up
+  const E = TUNING.exposure;
+  for (let x = 40; x <= 52.6; x += 0.5) {
+    assert.equal(zonesTarget([x, 1.65 + Math.max(0, x - 48.2) * 0.73, 0], zones, E.outside, E.blendDistance, E.approachDistance), z.inside, `x ${x}`);
+  }
 });
 
 test("nothing round either church stands in it", () => {

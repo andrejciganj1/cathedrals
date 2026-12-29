@@ -967,7 +967,7 @@ def _arm(h):
     f, rects = _Half(), []
     _portal_surround(f, 0.0, dw + 2.0, dh + 3.4, 0.8, collide_list=rects, door_w=dw, door_h=dh, orders=3, finial=0.3, pinnacles=(0.22, 1.0, 1.4))
     parts = [m for m, _ in f.meshes]
-    parts += [_rose_tracery(ROSE_D, ARM_ROSE_Z, 0.0, -0.5, ROSE_TRACERY_DEPTH), gr.ring(*ROSE_RING, 0.0, ARM_ROSE_Z, -1.0, CARVED, proud=0.25)]
+    parts += [_tag(_rose_tracery(ROSE_D, ARM_ROSE_Z, 0.0, -0.5, ROSE_TRACERY_DEPTH), "rose-window"), gr.ring(*ROSE_RING, 0.0, ARM_ROSE_Z, -1.0, CARVED, proud=0.25)]
     parts += [gr.string_course(-6.2, 6.2, z, -1.0, CARVED) for z in (14.6, 20.45, 33.0)]
     lw, lh, sill = ARM_LANCET
     parts += [gr.hood(lw, sill + lh - kit.default_rise("pointed", lw), (i - 2) * 2.5, -1.0, CARVED) for i in range(5)]

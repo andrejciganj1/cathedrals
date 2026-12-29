@@ -557,7 +557,7 @@ export const TEXT = {
         },
         {
           text: "Opatijske i katedralne crkve uglavnom imaju tlocrt latinskog križa. Transept siječe glavni brod, iz njega se često otvaraju male apside, a nad križištem je često stajao toranj. Prema Thomasu Pooleu, kripte, isprva građene za čuvanje relikvija, od 11. do 13. stoljeća prerasle su u velike donje crkve, a takva je kripta značila povišeni kor do kojega vode stube.",
-          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
         },
       ],
       examples: [
@@ -2167,7 +2167,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Bačvasti svod",
-      gloss: "Neprekinuti kameni tunel nad glavnim brodom. Drže ga masivni zidovi, pa su prozori malobrojni i mali.",
+      gloss: "Neprekinuti kameni tunel. Drže ga masivni zidovi, pa su prozori malobrojni i mali.",
       question: "Ovo je bačvasti svod: jedna zakrivljena ploha koja se pruža od jednog bočnog zida do drugog i proteže se duž cijelog prostora. Što mu je u pravilu trebalo kao oslonac?",
       options: ["Puni zidovi ili zidovi sa samo vrlo malim prozorima", "Veliki prozori visoko u bočnim zidovima", "Tanki, lagani zidovi"],
       answer: 0,
@@ -3383,7 +3383,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Zastori u koru",
-      gloss: "Ovakve su tkanine vjerojatno visjele u lukovima kora i štitile kler od propuha: velike crkve nisu se grijale.",
+      gloss: "Ovakve su tkanine vjerojatno visjele u lukovima kora i štitile kler od propuha: velike crkve nisu se grijale. Njihovo je mjesto ovdje izbor igre.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3423,7 +3423,7 @@ export const TEXT = {
     },
     "romanesque.raised-choir": {
       label: "Povišeni kor",
-      gloss: "Kripta koja je samo djelomično ukopana podiže kor iznad sebe, pa do oltara vode stube. Takve stube imaju Rochester, Canterbury i San Miniato u Firenci.",
+      gloss: "Velika kripta značila je povišeni kor nad njom, pa do oltara vode stube. Takve stube imaju Rochester, Canterbury i San Miniato u Firenci.",
       source: [`${ROM}#F45`],
     },
     "gothic.transept": {
@@ -3438,7 +3438,7 @@ export const TEXT = {
     },
     "gothic.radiating-chapel": {
       label: "Zrakasta kapela",
-      gloss: "Ovakve se kapele otvaraju iz ophoda oko kora i svaka ima svoj oltar. Najčešće su u francuskim i gotičkim crkvama, a u Engleskoj su vrlo rijetke.",
+      gloss: "Ovakve se kapele otvaraju iz ophoda oko kora i mogle su imati vlastite oltare. Najčešće su u francuskim i gotičkim crkvama, a u Engleskoj su vrlo rijetke.",
       source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },

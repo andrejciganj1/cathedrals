@@ -460,7 +460,7 @@ export const TEXT = {
         },
         {
           text: "Abbey and cathedral churches generally follow a Latin cross plan. The transept crosses the nave, small apses often open off it, and a tower often stood over the crossing. According to Thomas Poole, crypts, first made to house relics, grew into large lower churches from the 11th to the 13th century, and a crypt of this kind meant a raised choir with steps up to it.",
-          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
         },
       ],
       examples: [
@@ -2074,7 +2074,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Barrel Vault",
-      gloss: "A continuous stone tunnel over the nave. It needs massive walls to hold it up, so the windows are few and small.",
+      gloss: "A continuous stone tunnel. It needs massive walls to hold it up, so the windows are few and small.",
       question: "This is a barrel vault: a single arched surface that spans from one side wall to the other and runs along the length of the space. What did it generally need to support it?",
       options: ["Solid walls, or walls with only very small windows", "Large windows high in the side walls", "Thin, light walls"],
       answer: 0,
@@ -3290,7 +3290,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Choir Hangings",
-      gloss: "Cloths like these probably hung in the arches of the choir to keep draughts off the clergy: the great churches were not heated.",
+      gloss: "Cloths like these probably hung in the arches of the choir to keep draughts off the clergy: the great churches were not heated. Their place here is the game's choice.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3330,7 +3330,7 @@ export const TEXT = {
     },
     "romanesque.raised-choir": {
       label: "Raised Choir",
-      gloss: "A crypt that is only partly sunk lifts the choir above it, so steps lead up to the altar. Rochester, Canterbury and San Miniato in Florence have such steps.",
+      gloss: "A large crypt meant a raised choir above it, so steps lead up to the altar. Rochester, Canterbury and San Miniato in Florence have such steps.",
       source: [`${ROM}#F45`],
     },
     "gothic.transept": {
@@ -3345,7 +3345,7 @@ export const TEXT = {
     },
     "gothic.radiating-chapel": {
       label: "Radiating Chapel",
-      gloss: "Chapels like this open off the walkway round the choir, and each has its own altar. They are most frequent in French and Gothic churches and very rare in England.",
+      gloss: "Chapels like this open off the walkway round the choir and could hold altars of their own. They are most frequent in French and Gothic churches and very rare in England.",
       source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },

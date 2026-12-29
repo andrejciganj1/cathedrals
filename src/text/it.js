@@ -562,7 +562,7 @@ export const TEXT = {
         },
         {
           text: "Le chiese abbaziali e le cattedrali seguono in genere una pianta a croce latina. Il transetto incrocia la navata centrale, spesso vi si aprono piccole absidi, e sulla crociera sorgeva spesso una torre. Secondo Thomas Poole le cripte, nate per custodire reliquie, divennero grandi chiese inferiori dall'XI al XIII secolo, e una cripta di questo tipo comportava un coro rialzato, raggiunto da gradini.",
-          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
         },
       ],
       examples: [
@@ -649,7 +649,7 @@ export const TEXT = {
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
         },
         {
-          text: "Dietro il coro un passaggio, il deambulatorio, girava spesso intorno all'abside fino a una corona di cappelle, come a Saint-Denis, Chartres e Amiens. I pellegrini potevano così raggiungere gli altari delle cappelle. Secondo Thomas Poole questa pianta è più frequente nelle chiese francesi e gotiche e molto rara in Inghilterra; Amiens, Beauvais e Colonia hanno sette cappelle di questo tipo, questa chiesa ne ha cinque.",
+          text: "Dietro il coro un passaggio, il deambulatorio, girava spesso intorno all'abside fino a una corona di cappelle, come a Saint-Denis, Chartres e Amiens. I pellegrini potevano così raggiungere gli altari delle cappelle. Secondo Thomas Poole questa pianta è frequente soprattutto nelle chiese francesi e gotiche e molto rara in Inghilterra; Amiens, Beauvais e Colonia hanno sette cappelle di questo tipo, questa chiesa ne ha cinque.",
           source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
@@ -2176,7 +2176,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Volta a botte",
-      gloss: "Una galleria di pietra continua sopra la navata. Per reggerla servono muri massicci, perciò le finestre sono poche e piccole.",
+      gloss: "Una galleria di pietra continua. Per reggerla servono muri massicci, perciò le finestre sono poche e piccole.",
       question: "Questa è una volta a botte: un'unica superficie arcuata che va da un muro laterale all'altro e corre per tutta la lunghezza dello spazio. Che cosa richiedeva in genere per reggersi?",
       options: ["Muri pieni, o muri con finestre molto piccole", "Grandi finestre in alto nei muri laterali", "Muri sottili e leggeri"],
       answer: 0,
@@ -3392,7 +3392,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Tende del coro",
-      gloss: "Drappi come questi pendevano probabilmente negli archi del coro per riparare il clero dalle correnti: le grandi chiese non erano riscaldate.",
+      gloss: "Drappi come questi pendevano probabilmente negli archi del coro per riparare il clero dalle correnti: le grandi chiese non erano riscaldate. La loro posizione qui è una scelta del gioco.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3432,7 +3432,7 @@ export const TEXT = {
     },
     "romanesque.raised-choir": {
       label: "Coro rialzato",
-      gloss: "Una cripta interrata solo in parte solleva il coro che la sovrasta, perciò si sale all'altare per gradini. Li hanno Rochester, Canterbury e San Miniato a Firenze.",
+      gloss: "Una grande cripta comportava un coro rialzato sopra di sé, perciò si sale all'altare per gradini. Li hanno Rochester, Canterbury e San Miniato a Firenze.",
       source: [`${ROM}#F45`],
     },
     "gothic.transept": {
@@ -3447,7 +3447,7 @@ export const TEXT = {
     },
     "gothic.radiating-chapel": {
       label: "Cappella radiale",
-      gloss: "Cappelle come questa si aprono sul deambulatorio, e ognuna ha il suo altare. Sono più frequenti nelle chiese francesi e gotiche e molto rare in Inghilterra.",
+      gloss: "Cappelle come questa si aprono sul deambulatorio e potevano ospitare altari propri. Sono frequenti soprattutto nelle chiese francesi e gotiche e molto rare in Inghilterra.",
       source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
