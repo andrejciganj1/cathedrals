@@ -1380,7 +1380,7 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
     bg.inputs["Strength"].default_value = sky_strength
     nb = bake_night(objs, images, target, apron, quick, sun, night, timings, (s_ind, s_dir, s_sun)) if night else None
     if nb:
-        night["sets"] = {fulllight.night_set(look): {"look": look, "lightmaps": {}, "ambient": []} for look in fulllight.NIGHT_LOOKS}
+        night["sets"] = {fulllight.night_set(look): {"look": look, "lightmaps": {}, "ambient": [], "roomSamples": {name: [] for name, _, _ in rooms}} for look in fulllight.NIGHT_LOOKS}
         stats[nb["apron"].name] = {"size": list(nb["px"])}
 
     for ob in objs:
@@ -1416,8 +1416,10 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
             for look in fulllight.NIGHT_LOOKS:
                 n = night_irradiance(nb, ob.name, look)
                 if measures:
-                    night["sets"][fulllight.night_set(look)]["ambient"].extend(
-                        interior_face_samples(ob, n, covered, hidden[ob.name], interiors))
+                    st = night["sets"][fulllight.night_set(look)]
+                    st["ambient"].extend(interior_face_samples(ob, n, covered, hidden[ob.name], interiors, room_boxes))
+                    for name, boxes, _ in rooms:
+                        st["roomSamples"][name].extend(interior_face_samples(ob, n, covered, hidden[ob.name], boxes))
                 nirr[look] = n
             del nb["moon"][ob.name], nb["fire"][ob.name]
         stats[ob.name]["coverage"] = round(float(covered.mean()), 3)
@@ -1534,7 +1536,9 @@ def bake_lightmaps_full(objs, out_dir, quick, sun, bg, hidden, interiors, apron,
         for name, st in night["sets"].items():
             samples = st.pop("ambient")
             st["interiorAmbient"] = float(f"{geom.weighted_median([v for v, _ in samples], [a for _, a in samples]):.6g}")
-            log(f"{name}: interior ambient {st['interiorAmbient']}")
+            st["rooms"] = {room: float(f"{geom.weighted_median([v for v, _ in rs], [a for _, a in rs]):.6g}")
+                           for room, rs in st.pop("roomSamples").items() if rs}
+            log(f"{name}: interior ambient {st['interiorAmbient']}, rooms {st['rooms']}")
 
     for name, t_ in timings.items():
         if name.startswith("_"):
@@ -1766,6 +1770,7 @@ def night_record(cid, night):
         sky, open_rgb = fulllight.night_sky(look), fulllight.night_open_ground(look)
         out[name] = {
             "look": look, "lightmaps": st["lightmaps"], "interiorAmbient": st["interiorAmbient"],
+            **({"rooms": st["rooms"]} if st.get("rooms") else {}),  # each room's own night ambient
             "apron": {"mesh": night["apron"]["mesh"], "min": [round(x0, 4), round(-y1, 4)], "max": [round(x1, 4), round(-y0, 4)],
                       "y": 0.0, "band": APRON_BAND, "open": [float(f"{v:.6g}") for v in open_rgb],
                       "shadowFloor": round(fulllight.luminance(sky) / fulllight.luminance(open_rgb), 6)},

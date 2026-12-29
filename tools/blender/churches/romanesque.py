@@ -114,7 +114,7 @@ CRYPT_CEIL = 2.75  # underside of the slab over the two ways into the crypt
 CRYPT_SPRING, CRYPT_RISE = 1.45, 1.35  # its groin vaults
 CRYPT_BAYS = 3  # each way; the eastern row reaches 0.6 m into the apse
 CRYPT_X1 = XA + 0.6
-CRYPT_WIN = (0.6, 0.9, 1.4)
+CRYPT_WIN = (0.9, 1.15, 1.35)
 CRYPT_ALTAR = (XA + 2.2, XA + 3.1, -0.8, 0.8, 1.0)
 CRYPT_LIGHTS = ((XA + 2.0, 1.3), (XA + 2.0, -1.3))
 CHOIR_WIN = (1.1, 2.6, 9.8)
@@ -691,7 +691,8 @@ def _crossing(c):
                              deg, (x, -o if deg == 90 else o, 0.0), n=24)
         c.add(m, collide=False)
         c.colliders.extend(fps)
-    side, _ = placed_wall(CROSS + 0.2, CTOWER_SOLID - 0.02, WALL_T, [Opening(0.1, CROSS, 0, VAULT_SPRING, "round")], STONE,
+    # (its jambs stand 2 cm proud of the walls it runs into: two faces in one plane bake black)
+    side, _ = placed_wall(CROSS + 0.2, CTOWER_SOLID - 0.02, WALL_T, [Opening(0.12, CROSS - 0.04, 0, VAULT_SPRING, "round")], STONE,
                           0, (XC0 - 0.1, NAVE_HALF, 0.0), n=24)
     c.add(side, collide=False)
     c.add(mirror_y(side), collide=False)
@@ -760,8 +761,8 @@ def _choir(c, seed):
     m.verts = [(x, y, min(z, nave_roof_underside(abs(y)) + TUCK)) for x, y, z in m.verts]
     c.add(m, collide=False)
     c.colliders.extend(fps)
-    gable = [(-Y_NW, NAVE_WALL_TOP), (Y_NW, NAVE_WALL_TOP), (0.0, NAVE_RIDGE - ROOF_T + TUCK)]
-    c.add(extrude(gable, "x", X2, XA, STONE), collide=False)
+    top = NAVE_RIDGE - ROOF_T + TUCK  # only over the wall: lower down it would hang into the apse's arch
+    c.add(extrude([(-(top - 18.35) / NAVE_PITCH, 18.35), ((top - 18.35) / NAVE_PITCH, 18.35), (0.0, top)], "x", X2 + 0.02, XA - 0.02, STONE), collide=False)
     return seed
 
 
@@ -788,6 +789,20 @@ def _crypt(c, seed):
         c.add(_cushion(x, y, 0.2, 0.3, 0.3, 0.93, 1.3), collide=False)
         c.add(kit.box(x - 0.36, x + 0.36, y - 0.36, y + 0.36, 1.28, CRYPT_SPRING + 0.02, PIER), collide=False)
         c.colliders.append((x - 0.36, x + 0.36, y - 0.36, y + 0.36, CRYPT_CEIL))
+    # transverse arches from column to column, on flat responds where they meet the walls
+    def arch(span, at, deg):
+        m = kit.barrel_vault(span, 0.44, 0.25, "round", PIER, n=12)
+        m.verts = [(p, q, z * (CRYPT_RISE - 0.07) / (span / 2)) for p, q, z in m.verts]
+        m = translate(m, -0.22, 0, 0)
+        c.add(translate(rotate_z(m, deg), *at, CRYPT_SPRING), collide=False)
+    for i in range(1, CRYPT_BAYS + 1):
+        x = XE + i * bay
+        for j in range(CRYPT_BAYS):
+            arch(aisle - 0.4, (x, -NAVE_HALF + (j + 0.5) * aisle), 0)
+        for s in (1, -1):
+            arch(bay - 0.4, (x - bay / 2, s * aisle / 2), 90)
+            if x < XA:
+                c.add(kit.box(x - 0.3, x + 0.3, *sorted((s * (NAVE_HALF - 0.16), s * (NAVE_HALF + 0.05))), 0, CRYPT_SPRING + 0.02, PIER), collide=False)
     V, _ = _apse_plan()
     x = CRYPT_X1 - 0.05
     half = math.sqrt(APSE_R ** 2 - (x - XA) ** 2) - 0.02

@@ -85,6 +85,7 @@ export const TUNING = {
     outside: 6.0, inside: 130, blendDistance: 2.5, approachDistance: 8.0, holdDistance: 12.0, approachEase: 3, approachLead: 1.0,
     approachFacing: [0, 0.5], tau: 1.2,
     refAmbient: 0.00102568, refAmbientFull: 0.00171279, ambientK: 0.65, insideMin: 20, insideMax: 200,
+    roomMax: 420, // a room of its own (the crypt) may open the eye wider than a nave
   },
   // Sky: scale for the Sky addon's output; groundIrradiance is the bake's skylight on a level open
   // surface relative to the sun (about 9/123, Task 6 probe) divided by the tint's luminance (0.9).

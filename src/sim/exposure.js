@@ -179,7 +179,7 @@ export function exposureZones(churches, E = null) {
         id: r.id,
         interiors: r.interiors.map((b) => aabbToWorld(c.placement, b)),
         openings: r.openings.map((o) => ({ ...aabbToWorld(c.placement, o), inward: o.inward })),
-        inside: insideExposure(r.ambient, E, c.manifest.lighting === "full"),
+        inside: insideExposure(r.ambient, { ...E, insideMax: Math.max(E.insideMax, E.roomMax ?? 0) }, c.manifest.lighting === "full"),
       }));
     }
     interiors.push(...zone.interiors);
