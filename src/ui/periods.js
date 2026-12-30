@@ -14,7 +14,43 @@
 // Returns the node and the button to focus first (the current period, else the first). Arrow keys
 // move through the stops in menu order (trunk, West, East; ui/overlay.js), Enter chooses.
 import { el } from "./overlay.js";
-import { timelineGrid } from "../sim/period.js";
+import { timelineGrid, nameFit } from "../sim/period.js";
+import { TUNING } from "../tuning.js";
+
+// Sizes the names to their columns (sim/period.js nameFit), or turns the bar into a list (index.html
+// .tree.stacked) when it is too narrow for them; the width of the words depends on the language and on
+// the period's typeface, so they are measured.
+function fit(tree) {
+  tree.classList.remove("stacked");
+  tree.style.removeProperty("--fit");
+  tree.classList.add("measure");
+  const width = (n) => n.getBoundingClientRect().width;
+  const labels = [...tree.querySelectorAll(".stop")].map((stop) => {
+    const [name, ...rest] = stop.querySelector(".label").children;
+    return { name: width(name), other: Math.max(0, ...rest.map(width)), room: width(stop) };
+  });
+  const first = tree.querySelector(".stop .name");
+  const size = first ? parseFloat(getComputedStyle(first).fontSize) : 0;
+  tree.classList.remove("measure");
+  const f = nameFit(labels, { size, min: TUNING.timeline.minName, gap: TUNING.timeline.gap });
+  if (f === null) tree.classList.add("stacked");
+  else tree.style.setProperty("--fit", f.toFixed(3));
+}
+
+// Fits the tree when it is first laid out, when its width changes and when a typeface has loaded.
+function keepFitted(tree) {
+  let last = 0;
+  new ResizeObserver(() => {
+    const w = tree.clientWidth;
+    if (w && w !== last) fit(tree);
+    last = w;
+  }).observe(tree);
+  const onFonts = () => {
+    if (tree.isConnected) fit(tree);
+    else if (last) document.fonts.removeEventListener("loadingdone", onFonts);
+  };
+  document.fonts.addEventListener("loadingdone", onFonts);
+}
 
 export function periodMenu(list, ui, { title, hint, timeline = {}, closable = true, light = null, onPick, onChurch }) {
   const root = el("div", "periods");
@@ -48,6 +84,7 @@ export function periodMenu(list, ui, { title, hint, timeline = {}, closable = tr
     const b = el("button", cls.filter(Boolean).join(" "));
     b.type = "button";
     b.style.gridColumn = `${col + 1} / span ${span}`;
+    b.style.order = 2 * row + 2; // the list's order (stacked): the trunk, then each stream under its name
     b.style.gridRow = row < 0 ? (branched ? `1 / span ${n}` : "1") : `${row + 1}`;
     const inner = el("span", "label");
     inner.appendChild(el("span", "name", e.name));
@@ -79,10 +116,12 @@ export function periodMenu(list, ui, { title, hint, timeline = {}, closable = tr
       const label = el("span", "stream", timeline.streams?.[s] ?? s);
       label.style.gridColumn = `${g.trunk + 1} / -1`;
       label.style.gridRow = `${r + 1}`;
+      label.style.order = 2 * r + 1;
       tree.appendChild(label);
     });
   }
   root.appendChild(tree);
+  keepFitted(tree);
   if (branched && timeline.branch?.text) root.appendChild(el("p", "branch", timeline.branch.text));
   const here = list.find((e) => e.current && e.churches.length);
   if (here) {
