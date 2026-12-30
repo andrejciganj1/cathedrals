@@ -214,7 +214,9 @@ export const TUNING = {
   // approach: metres west of a church door that the period menu (T) walks you to. showPlanned: list the
   // periods still being built (planned in src/world/periods.json) greyed as "in preparation", or hide
   // them (?debug&planned=0|1 overrides it).
-  timeline: { approach: 12, showPlanned: true },
+  // Period menu labels (sim/period.js nameFit), px: names shrink to keep `gap` between them, but not
+  // below minName; when that is not enough the menu becomes a list.
+  timeline: { approach: 12, showPlanned: true, minName: 14, gap: 6 },
   // The start screen's backdrop camera (no period loaded yet): yaw and pitch in radians, at the origin.
   startScreen: { yaw: -0.8, pitch: 0.12 },
   stream: { loadRadius: 250, keepRadius: 400 },
