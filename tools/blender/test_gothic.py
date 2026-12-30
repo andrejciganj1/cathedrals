@@ -1195,6 +1195,21 @@ class GothicTest(unittest.TestCase):
                                 found.add(i)
                 self.assertEqual(len(found), 1, (plane, side, [geom.bounds(self.raw.meshes[i]) for i in found]))
 
+    def test_walls_between_aisles_and_arms_are_painted(self):
+        # faces running from the aisle up past its vault stayed bare stone (2026-12-30)
+        seen = {}
+        for m in self.c.meshes:
+            for i, f in enumerate(m.faces):
+                pts = [m.verts[j] for j in f]
+                x, y, z = (sum(p[k] for p in pts) / len(pts) for k in range(3))
+                for plane in (G.XT - G.WALL_T, G.XC + G.WALL_T):
+                    if m.material in (G.STONE, G.COAT) and all(abs(p[0] - plane) < 1e-3 for p in pts) and G.Y_NW < abs(y) < G.Y_AI and min(p[2] for p in pts) < G.AISLE_CROWN - 0.1:
+                        self.assertLess(max(p[2] for p in pts), G.AISLE_CROWN + 0.01)
+                        seen.setdefault((plane, y > 0), set()).add(m.material)
+        self.assertEqual(len(seen), 4)
+        for materials in seen.values():
+            self.assertEqual(materials, {G.COAT})
+
     def test_no_mesh_problems_and_uvs(self):
         for m in self.c.meshes:
             self.assertEqual(geom.mesh_problems(m), [], (m.material, m.tag))

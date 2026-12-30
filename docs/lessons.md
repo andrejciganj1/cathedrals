@@ -27,6 +27,7 @@ cost a rebuild or a wrong conclusion. Moved out of `AGENTS.md` on 2026-12-22.
 - "Deterministic" holds for geometry (the glb is byte-identical across rebuilds), not for GPU-baked lightmaps: two full-light Early Christian bakes on the same Blender differ in 14 of 33 maps at noise level (1.8% of texels more than one 8-bit step, no bias), and 5.3.0 vs 5.3.1 looked the same (2026-12-15). So a rebuild rewrites most lightmap files in git even with unchanged geometry, and `compare_lightmaps.py` against a committed build must be read against a second run of the same Blender (bias and median near 0 = fine). A Blender patch upgrade needs no rebake; the stained-glass cache (`.cache/glass`) is keyed on the Blender version, so each church redraws its glass once on its first build.
 
 - A window with splayed reveals needs a wall facet wider than its outer opening: narrow facets of a small apse give twisted, black reveals. Use fewer facets (five on the 2 m chapels) and a narrower window (2026-12-28).
+- Painted or bare is decided per face, by its centre: a wall face that runs from an aisle up past its vault has its centre outside and shows as a bare strip from the aisle. Divide it at the vault and at the outer wall with `geom.cut` (2026-12-30).
 - When a church grows, the old numbers live on outside its script: `sim/labels.js`, `sim/surroundings.js` (`KEEP_OUT`, walls), `TUNING` lectern and cleric spots, `MAX_BOXES` in `fx/glasslight.js` and `world/preview.js` (2026-12-28).
 
 ## Browser checks

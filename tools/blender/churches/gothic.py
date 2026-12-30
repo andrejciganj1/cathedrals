@@ -28,7 +28,7 @@ import kit
 import statuary
 from church import (Church, _fix_orientation, extrude, half_lathe, mirror_footprint, mirror_window,
                     opening_outline, opening_window, place, place_point, placed_wall, repaint)
-from geom import bounds as geom_bounds, box_uv, merge, mirror_y, rotate_z, translate
+from geom import bounds as geom_bounds, box_uv, cut, merge, mirror_y, rotate_z, translate
 from kit import Opening
 
 # --- plan ---
@@ -931,7 +931,8 @@ def _arm(h):
         ops += [h.window(f"arm-{tag}-n-{i}", CLERESTORY, 0.0, u(y), WALL_T, deg, origin) for i, y in enumerate((AISLE_MID, ARM_MID))]
         ops.append(h.window(f"arm-{tag}-low-n-0", AISLE_WIN, 0.0, u(ARM_MID), WALL_T, deg, origin))
         m, fps = placed_wall(length, NAVE_WALL_TOP, WALL_T, ops, STONE, deg, origin)
-        h.add(m, collide=False)
+        # divided where the aisle ends, so that the part seen from the aisle is painted and the outside is not
+        h.add(cut(cut(m, 2, AISLE_CROWN), 1, Y_AI), collide=False)
         h.colliders.extend(fps)
         a, b = sorted((x, x + s * 0.15))
         for z in TRIFORIUM:  # string courses

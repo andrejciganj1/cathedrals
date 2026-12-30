@@ -49,6 +49,39 @@ def rotate_z(m, deg, origin=(0, 0, 0)):
     return _copy(m, verts=verts)
 
 
+def cut(m, axis, d, tol=1e-6):
+    """The mesh with every face that crosses the plane axis = d (0 x, 1 y, 2 z) divided along it: same surface,
+    still closed. For convex faces without uvs, so that each side can take its own paint."""
+    if m.uvs is not None:
+        raise ValueError("cut: the mesh already has uvs")
+    verts, faces, new = list(m.verts), [], {}
+
+    def on_edge(i, j):
+        key = (min(i, j), max(i, j))
+        if key not in new:
+            p, q = verts[key[0]], verts[key[1]]
+            t = (d - p[axis]) / (q[axis] - p[axis])
+            new[key] = len(verts)
+            verts.append(tuple(d if k == axis else p[k] + t * (q[k] - p[k]) for k in range(3)))
+        return new[key]
+
+    for f in m.faces:
+        side = [0 if abs(m.verts[i][axis] - d) <= tol else 1 if m.verts[i][axis] > d else -1 for i in f]
+        if not (1 in side and -1 in side):
+            faces.append(tuple(f))
+            continue
+        for keep in (1, -1):
+            part = []
+            for k, i in enumerate(f):
+                j, si, sj = f[(k + 1) % len(f)], side[k], side[(k + 1) % len(f)]
+                if si in (0, keep):
+                    part.append(i)
+                if si * sj < 0:
+                    part.append(on_edge(i, j))
+            faces.append(tuple(part))
+    return Mesh(verts, faces, m.material, m.tag, None)
+
+
 def mirror_y(m):
     """Mirror across the plane y=0. Face winding (and per-corner uvs) are reversed so faces stay outward."""
     uvs = None if m.uvs is None else [list(reversed(f)) for f in m.uvs]

@@ -19,7 +19,7 @@ import romanesque_paint as rp
 import romanesque_relief as rr
 from church import (Church, _fix_orientation, extrude, half_lathe, interior_split, repaint, mirror_footprint, mirror_window,
                     opening_window, place, place_point, placed_wall)
-from geom import Mesh, box_uv, mirror_y, rotate_z, translate
+from geom import Mesh, box_uv, cut, mirror_y, rotate_z, translate
 from kit import Opening
 
 # --- plan ---
@@ -634,14 +634,17 @@ def _arm(h, seed):
     # west wall: the aisle's arch, a window over the aisle roof and two beyond the aisle
     w, spring = AISLE_ARCH
     arch = Opening(AISLE_MID - Y_NW - w / 2, w, 0, spring, "round")
-    fps, seed = _window_wall(h.add, h.windows, seed, length, NAVE_WALL_TOP, WALL_T, 90, (XC0, Y_NW, 0.0),
+    # (both side walls are divided where the aisle and the chapel end: what is seen from those is painted, the outside is not)
+    west = lambda m, **k: h.add(cut(cut(m, 2, AISLE_CROWN), 1, Y_AI), **k)  # noqa: E731
+    east = lambda m, **k: h.add(cut(cut(cut(m, 2, CHAPEL_SPRING + CHAPEL_R), 1, CHAPEL_Y - CHAPEL_R), 1, CHAPEL_Y + CHAPEL_R), **k)  # noqa: E731
+    fps, seed = _window_wall(west, h.windows, seed, length, NAVE_WALL_TOP, WALL_T, 90, (XC0, Y_NW, 0.0),
                              [("arm-w-n-0", ARM_WIN_W, AISLE_MID - Y_NW + 0.3), ("arm-w-n-1", ARM_WIN_W, 15.7 - Y_NW),
                               ("arm-w-n-2", (1.0, 2.2, 4.4), 15.7 - Y_NW)], [arch])
     h.colliders.extend(fps)
     # east wall (it runs south from its north end): the chapel's arch, two windows above
     u = lambda y: end - y  # noqa: E731
     arch = Opening(u(CHAPEL_Y) - 1.8, 3.6, 0, CHAPEL_SPRING, "round")
-    fps, seed = _window_wall(h.add, h.windows, seed, length, NAVE_WALL_TOP, WALL_T, -90, (XC1, end, 0.0),
+    fps, seed = _window_wall(east, h.windows, seed, length, NAVE_WALL_TOP, WALL_T, -90, (XC1, end, 0.0),
                              [("arm-e-n-0", ARM_WIN_E, u(CHAPEL_Y - 2.6)), ("arm-e-n-1", ARM_WIN_E, u(CHAPEL_Y + 2.6))], [arch])
     h.colliders.extend(fps)
     # end wall: three windows below and three above, a gable

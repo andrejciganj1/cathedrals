@@ -69,6 +69,24 @@ class RomanesqueTest(unittest.TestCase):
 
     # --- brief ---
 
+    def test_arm_walls_are_painted_where_the_aisle_and_the_chapel_end(self):
+        # faces running from the aisle up past its vault stayed bare stone (2026-12-30)
+        seen = {}
+        for m in self.c.meshes:
+            if m.tag or m.material not in (R.STONE, R.PLASTER):  # (tagged: the vaults, whose shell edges are hidden)
+                continue
+            for f in m.faces:
+                pts = [m.verts[j] for j in f]
+                x, y, z = (sum(p[k] for p in pts) / len(pts) for k in range(3))
+                for plane, y0, y1, top in ((R.X1, R.Y_NW, R.Y_AI, R.AISLE_CROWN),
+                                           (R.XE, R.CHAPEL_Y - R.CHAPEL_R, R.CHAPEL_Y + R.CHAPEL_R, R.CHAPEL_SPRING + R.CHAPEL_R)):
+                    if all(abs(p[0] - plane) < 1e-3 for p in pts) and y0 < abs(y) < y1 and min(p[2] for p in pts) < top - 0.1:
+                        self.assertLess(max(p[2] for p in pts), top + 0.01)
+                        seen.setdefault((plane, y > 0), set()).add(m.material)
+        self.assertEqual(len(seen), 4)
+        for materials in seen.values():
+            self.assertEqual(materials, {R.PLASTER})
+
     def test_identity(self):
         self.assertEqual(self.c.id, "romanesque")
         self.assertEqual(self.c.era, 3)
