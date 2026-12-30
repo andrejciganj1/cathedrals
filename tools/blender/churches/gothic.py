@@ -28,7 +28,7 @@ import kit
 import statuary
 from church import (Church, _fix_orientation, extrude, half_lathe, mirror_footprint, mirror_window,
                     opening_outline, opening_window, place, place_point, placed_wall, repaint)
-from geom import bounds as geom_bounds, box_uv, cut, merge, mirror_y, rotate_z, translate
+from geom import bounds as geom_bounds, box_uv, clip, cut, merge, mirror_y, rotate_z, translate
 from kit import Opening
 
 # --- plan ---
@@ -174,6 +174,7 @@ ARM_END = 22.9  # inner face of the arms' end walls: one bay of 8 m beyond the a
 ARM_END_T = 1.0
 IN_ARM = 0.3  # the aisles' walls and vaults and the triforium stop this deep inside the arms' side walls: an end
 # face in the plane of the arm's own wall bakes black
+RIB_IN_WALL = 0.05  # the aisle vaults' ribs go this deep into those walls
 ARM_MID = (Y_AI + ARM_END) / 2  # 18.9
 AISLE_ARCH = (5.6, 8.0, 5.4)  # from the aisles into the arms: width, springing, rise (its soffit stays 14 cm clear
 # under the aisle vault's first rib: at 5.6 the two met in one plane and baked black)
@@ -569,8 +570,15 @@ def _aisle(h, xa=XB, n=BAYS, part=""):
         h.add(_shaft(xa + k * BAY, Y_AI, 0.0, AISLE_SPRING, 0.25))
     for i in range(n):
         a, b = _inside_arm(xa + i * BAY, xa + (i + 1) * BAY)
-        for m in kit.cross_vault(AISLE_W, b - a, AISLE_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER)):
-            h.add(_tag(translate(m, a, AISLE_MID, AISLE_SPRING), "rib-vault"))
+        web, ribs = kit.cross_vault(AISLE_W, b - a, AISLE_RISE, "pointed", STONE, n=VAULT_N, rib=(*RIB, PIER))
+        ribs = translate(ribs, a, AISLE_MID, AISLE_SPRING)
+        # the ribs end just behind the arm wall's face: a piece mostly inside the wall bakes black where it comes out
+        if b == XT - IN_ARM:
+            ribs = clip(ribs, 0, XT - WALL_T + RIB_IN_WALL, -1)
+        if a == XC + IN_ARM:
+            ribs = clip(ribs, 0, XC + WALL_T - RIB_IN_WALL, 1)
+        h.add(_tag(translate(web, a, AISLE_MID, AISLE_SPRING), "rib-vault"))
+        h.add(_tag(ribs, "rib-vault"))
 
 
 def _flyers(h):

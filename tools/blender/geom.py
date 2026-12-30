@@ -82,6 +82,23 @@ def cut(m, axis, d, tol=1e-6):
     return Mesh(verts, faces, m.material, m.tag, None)
 
 
+def clip(m, axis, d, keep):
+    """The part of a closed mesh on one side of the plane axis = d (keep: 1 above, -1 below), closed again with a flat
+    face where it was cut. No uvs (see cut)."""
+    m = cut(m, axis, d)
+    faces = [f for f in m.faces if keep * sum(m.verts[i][axis] - d for i in f) / len(f) > 1e-6]
+    edges = {(f[k], f[(k + 1) % len(f)]) for f in faces for k in range(len(f))}
+    after = {b: a for a, b in edges if (b, a) not in edges}  # open edges, turned round: the outlines of the cut
+    while after:
+        loop = [next(iter(after))]
+        while after[loop[-1]] != loop[0]:
+            loop.append(after.pop(loop[-1]))
+        del after[loop[-1]]
+        faces.append(tuple(loop))
+    used = {i: n for n, i in enumerate(sorted({i for f in faces for i in f}))}
+    return Mesh([m.verts[i] for i in used], [tuple(used[i] for i in f) for f in faces], m.material, m.tag, None)
+
+
 def mirror_y(m):
     """Mirror across the plane y=0. Face winding (and per-corner uvs) are reversed so faces stay outward."""
     uvs = None if m.uvs is None else [list(reversed(f)) for f in m.uvs]

@@ -1195,6 +1195,21 @@ class GothicTest(unittest.TestCase):
                                 found.add(i)
                 self.assertEqual(len(found), 1, (plane, side, [geom.bounds(self.raw.meshes[i]) for i in found]))
 
+    def test_aisle_ribs_end_just_inside_the_arm_walls(self):
+        # their lowest pieces, mostly inside the wall, baked black where they came out (2026-12-30)
+        faces = (G.XT - G.WALL_T, G.XC + G.WALL_T)
+        met = set()
+        for m in self.raw.meshes:
+            lo, hi = geom.bounds(m)
+            if m.tag == "rib-vault" and m.material == G.PIER and hi[2] < G.AISLE_CROWN + 1 and min(abs(lo[1]), abs(hi[1])) > G.NAVE_HALF:
+                if lo[0] < faces[0] < hi[0]:
+                    self.assertAlmostEqual(hi[0], faces[0] + G.RIB_IN_WALL)
+                    met.add((0, lo[1] > 0))
+                if lo[0] < faces[1] < hi[0]:
+                    self.assertAlmostEqual(lo[0], faces[1] - G.RIB_IN_WALL)
+                    met.add((1, lo[1] > 0))
+        self.assertEqual(len(met), 4)
+
     def test_walls_between_aisles_and_arms_are_painted(self):
         # faces running from the aisle up past its vault stayed bare stone (2026-12-30)
         seen = {}
