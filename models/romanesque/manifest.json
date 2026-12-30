@@ -1646,24 +1646,24 @@
    "min": [
     52.7,
     0.0,
-    -14.2
+    -14.4
    ],
    "max": [
     56.5,
-    5.6,
-    -10.6
+    5.7,
+    -10.4
    ]
   },
   {
    "min": [
     52.7,
     0.0,
-    10.6
+    10.4
    ],
    "max": [
     56.5,
-    5.6,
-    14.2
+    5.7,
+    14.4
    ]
   },
   {
@@ -5656,7 +5656,7 @@
      ]
     }
    ],
-   "ambient": 0.000276808
+   "ambient": 0.000281954
   }
  ],
  "lamps": [
@@ -5761,7 +5761,7 @@
   }
  },
  "model": "romanesque.glb",
- "source": "e8fb94cb75259292f57d2bf3637330a501194faebb16206acde9100892cdbbd2",
+ "source": "f177b36c6201cae0763c03c7cef94d44a4ca6b9681a9adb057134894764fe8f9",
  "inputs": {
   "textures.py": "4168ec4ec5e4e502b04760b102bf70a38eae15e75574aa2735010235804883b4",
   "scanload.py": "fabeb9f04480deea2cf857bc3b7b7a17d2d61f16993b06c6d9a6c162a10dea5a",
@@ -5772,28 +5772,28 @@
  "lightmaps": {
   "romanesque_altar": {
    "file": "lightmaps/romanesque_altar.webp",
-   "intensity": 0.00975929,
-   "stops": 13.697,
+   "intensity": 0.00981695,
+   "stops": 13.696,
    "material": "altar",
    "part": "bright"
   },
   "romanesque_altar_dim": {
    "file": "lightmaps/romanesque_altar_dim.webp",
-   "intensity": 0.000458295,
-   "stops": 9.284,
+   "intensity": 0.000461613,
+   "stops": 9.285,
    "material": "altar",
    "part": "dim"
   },
   "romanesque_apse_band_east": {
    "file": "lightmaps/romanesque_apse_band_east.webp",
-   "intensity": 0.00360256,
-   "stops": 11.345,
+   "intensity": 0.00346948,
+   "stops": 11.316,
    "material": "apse_band",
    "part": "all"
   },
   "romanesque_apse_painting_east": {
    "file": "lightmaps/romanesque_apse_painting_east.webp",
-   "intensity": 0.00249597,
+   "intensity": 0.00249603,
    "stops": 8.839,
    "material": "apse_painting",
    "part": "bright"
@@ -5807,28 +5807,28 @@
   },
   "romanesque_floor_flag": {
    "file": "lightmaps/romanesque_floor_flag.webp",
-   "intensity": 0.551222,
-   "stops": 13.146,
+   "intensity": 0.551225,
+   "stops": 13.147,
    "material": "floor_flag",
    "part": "all"
   },
   "romanesque_floor_flag_east": {
    "file": "lightmaps/romanesque_floor_flag_east.webp",
-   "intensity": 0.639386,
-   "stops": 13.558,
+   "intensity": 0.639384,
+   "stops": 13.561,
    "material": "floor_flag",
    "part": "bright"
   },
   "romanesque_floor_flag_east_dim": {
    "file": "lightmaps/romanesque_floor_flag_east_dim.webp",
-   "intensity": 0.00105926,
+   "intensity": 0.00105558,
    "stops": 6.0,
    "material": "floor_flag",
    "part": "dim"
   },
   "romanesque_floor_sectile_east": {
    "file": "lightmaps/romanesque_floor_sectile_east.webp",
-   "intensity": 0.00236978,
+   "intensity": 0.00236997,
    "stops": 12.48,
    "material": "floor_sectile",
    "part": "bright"
@@ -5842,42 +5842,42 @@
   },
   "romanesque_frontal_romanesque_east": {
    "file": "lightmaps/romanesque_frontal_romanesque_east.webp",
-   "intensity": 0.00875687,
-   "stops": 8.422,
+   "intensity": 0.00876474,
+   "stops": 8.425,
    "material": "frontal_romanesque",
    "part": "all"
   },
   "romanesque_limewash": {
    "file": "lightmaps/romanesque_limewash.webp",
-   "intensity": 0.00979237,
+   "intensity": 0.00979242,
    "stops": 13.021,
    "material": "limewash",
    "part": "bright"
   },
   "romanesque_limewash_dim": {
    "file": "lightmaps/romanesque_limewash_dim.webp",
-   "intensity": 0.000791368,
-   "stops": 9.392,
+   "intensity": 0.000790478,
+   "stops": 9.39,
    "material": "limewash",
    "part": "dim"
   },
   "romanesque_limewash_east": {
    "file": "lightmaps/romanesque_limewash_east.webp",
-   "intensity": 0.0236303,
-   "stops": 13.554,
+   "intensity": 0.0236164,
+   "stops": 13.557,
    "material": "limewash",
    "part": "bright"
   },
   "romanesque_limewash_east_dim": {
    "file": "lightmaps/romanesque_limewash_east_dim.webp",
-   "intensity": 0.00135617,
-   "stops": 9.431,
+   "intensity": 0.00135553,
+   "stops": 9.434,
    "material": "limewash",
    "part": "dim"
   },
   "romanesque_limewash_red": {
    "file": "lightmaps/romanesque_limewash_red.webp",
-   "intensity": 0.0150806,
+   "intensity": 0.0150807,
    "stops": 6.0,
    "material": "limewash_red",
    "part": "bright"
@@ -5899,7 +5899,7 @@
   "romanesque_paint_romanesque": {
    "file": "lightmaps/romanesque_paint_romanesque.webp",
    "intensity": 0.00581167,
-   "stops": 7.32,
+   "stops": 7.325,
    "material": "paint_romanesque",
    "part": "bright"
   },
@@ -5912,127 +5912,127 @@
   },
   "romanesque_paint_romanesque_east": {
    "file": "lightmaps/romanesque_paint_romanesque_east.webp",
-   "intensity": 0.0175017,
-   "stops": 11.152,
+   "intensity": 0.0175488,
+   "stops": 11.156,
    "material": "paint_romanesque",
    "part": "all"
   },
   "romanesque_plaster_romanesque": {
    "file": "lightmaps/romanesque_plaster_romanesque.webp",
-   "intensity": 0.749171,
-   "stops": 13.796,
+   "intensity": 0.616626,
+   "stops": 13.774,
    "material": "plaster_romanesque",
    "part": "bright"
   },
   "romanesque_plaster_romanesque_dim": {
    "file": "lightmaps/romanesque_plaster_romanesque_dim.webp",
-   "intensity": 0.000629496,
+   "intensity": 0.000614104,
    "stops": 6.0,
    "material": "plaster_romanesque",
    "part": "dim"
   },
   "romanesque_plaster_romanesque_east": {
    "file": "lightmaps/romanesque_plaster_romanesque_east.webp",
-   "intensity": 0.785788,
-   "stops": 13.781,
+   "intensity": 0.784886,
+   "stops": 13.803,
    "material": "plaster_romanesque",
    "part": "bright"
   },
   "romanesque_plaster_romanesque_east_dim": {
    "file": "lightmaps/romanesque_plaster_romanesque_east_dim.webp",
-   "intensity": 0.0016957,
+   "intensity": 0.00168921,
    "stops": 6.0,
    "material": "plaster_romanesque",
    "part": "dim"
   },
   "romanesque_rood_panel_east": {
    "file": "lightmaps/romanesque_rood_panel_east.webp",
-   "intensity": 0.0102031,
+   "intensity": 0.0102063,
    "stops": 10.588,
    "material": "rood_panel",
    "part": "all"
   },
   "romanesque_roof_tile": {
    "file": "lightmaps/romanesque_roof_tile.webp",
-   "intensity": 0.971147,
-   "stops": 13.214,
+   "intensity": 0.958603,
+   "stops": 13.215,
    "material": "roof_tile",
    "part": "bright"
   },
   "romanesque_roof_tile_dim": {
    "file": "lightmaps/romanesque_roof_tile_dim.webp",
    "intensity": 0.0861464,
-   "stops": 9.719,
+   "stops": 9.739,
    "material": "roof_tile",
    "part": "dim"
   },
   "romanesque_roof_tile_east": {
    "file": "lightmaps/romanesque_roof_tile_east.webp",
    "intensity": 0.933755,
-   "stops": 13.344,
+   "stops": 13.332,
    "material": "roof_tile",
    "part": "bright"
   },
   "romanesque_roof_tile_east_dim": {
    "file": "lightmaps/romanesque_roof_tile_east_dim.webp",
-   "intensity": 0.10543,
-   "stops": 10.198,
+   "intensity": 0.105424,
+   "stops": 10.185,
    "material": "roof_tile",
    "part": "dim"
   },
   "romanesque_stone_romanesque": {
    "file": "lightmaps/romanesque_stone_romanesque.webp",
-   "intensity": 0.915587,
-   "stops": 13.046,
+   "intensity": 0.842279,
+   "stops": 12.872,
    "material": "stone_romanesque",
    "part": "bright"
   },
   "romanesque_stone_romanesque_dim": {
    "file": "lightmaps/romanesque_stone_romanesque_dim.webp",
-   "intensity": 0.0837893,
-   "stops": 9.596,
+   "intensity": 0.0840081,
+   "stops": 9.547,
    "material": "stone_romanesque",
    "part": "dim"
   },
   "romanesque_stone_romanesque_east": {
    "file": "lightmaps/romanesque_stone_romanesque_east.webp",
-   "intensity": 0.8175,
-   "stops": 13.617,
+   "intensity": 0.805528,
+   "stops": 13.555,
    "material": "stone_romanesque",
    "part": "bright"
   },
   "romanesque_stone_romanesque_east_dim": {
    "file": "lightmaps/romanesque_stone_romanesque_east_dim.webp",
-   "intensity": 0.0804726,
-   "stops": 10.272,
+   "intensity": 0.0804923,
+   "stops": 10.232,
    "material": "stone_romanesque",
    "part": "dim"
   },
   "romanesque_stone_romanesque_pier": {
    "file": "lightmaps/romanesque_stone_romanesque_pier.webp",
-   "intensity": 1.08996,
-   "stops": 11.471,
+   "intensity": 1.09107,
+   "stops": 11.441,
    "material": "stone_romanesque_pier",
    "part": "bright"
   },
   "romanesque_stone_romanesque_pier_dim": {
    "file": "lightmaps/romanesque_stone_romanesque_pier_dim.webp",
-   "intensity": 0.0886874,
-   "stops": 7.852,
+   "intensity": 0.0885541,
+   "stops": 7.817,
    "material": "stone_romanesque_pier",
    "part": "dim"
   },
   "romanesque_stone_romanesque_pier_east": {
    "file": "lightmaps/romanesque_stone_romanesque_pier_east.webp",
-   "intensity": 0.911969,
-   "stops": 12.642,
+   "intensity": 0.915882,
+   "stops": 12.727,
    "material": "stone_romanesque_pier",
    "part": "bright"
   },
   "romanesque_stone_romanesque_pier_east_dim": {
    "file": "lightmaps/romanesque_stone_romanesque_pier_east_dim.webp",
-   "intensity": 0.0869893,
-   "stops": 9.252,
+   "intensity": 0.0871096,
+   "stops": 9.333,
    "material": "stone_romanesque_pier",
    "part": "dim"
   },
@@ -6045,27 +6045,27 @@
   },
   "romanesque_wood_furniture_east": {
    "file": "lightmaps/romanesque_wood_furniture_east.webp",
-   "intensity": 0.0105473,
+   "intensity": 0.0105467,
    "stops": 13.698,
    "material": "wood_furniture",
    "part": "bright"
   },
   "romanesque_wood_furniture_east_dim": {
    "file": "lightmaps/romanesque_wood_furniture_east_dim.webp",
-   "intensity": 0.00083071,
-   "stops": 10.031,
+   "intensity": 0.000830708,
+   "stops": 10.032,
    "material": "wood_furniture",
    "part": "dim"
   },
   "romanesque_apron": {
    "file": "lightmaps/romanesque_apron.webp",
-   "intensity": 0.827122,
+   "intensity": 0.82717,
    "stops": 6.0,
    "material": "ground_apron",
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00178713,
+ "interiorAmbient": 0.00179117,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -6134,28 +6134,28 @@
    "lightmaps": {
     "romanesque_altar": {
      "file": "lightmaps/night_moonlit/romanesque_altar.webp",
-     "intensity": 0.00123677,
-     "stops": 13.844,
+     "intensity": 0.00124038,
+     "stops": 13.84,
      "material": "altar",
      "part": "bright"
     },
     "romanesque_altar_dim": {
      "file": "lightmaps/night_moonlit/romanesque_altar_dim.webp",
-     "intensity": 0.000507241,
-     "stops": 12.558,
+     "intensity": 0.000507233,
+     "stops": 12.55,
      "material": "altar",
      "part": "dim"
     },
     "romanesque_apse_band_east": {
      "file": "lightmaps/night_moonlit/romanesque_apse_band_east.webp",
-     "intensity": 0.000768816,
-     "stops": 10.179,
+     "intensity": 0.000768826,
+     "stops": 10.18,
      "material": "apse_band",
      "part": "all"
     },
     "romanesque_apse_painting_east": {
      "file": "lightmaps/night_moonlit/romanesque_apse_painting_east.webp",
-     "intensity": 0.000244001,
+     "intensity": 0.000243997,
      "stops": 10.408,
      "material": "apse_painting",
      "part": "bright"
@@ -6176,21 +6176,21 @@
     },
     "romanesque_floor_flag_east": {
      "file": "lightmaps/night_moonlit/romanesque_floor_flag_east.webp",
-     "intensity": 0.00257611,
-     "stops": 13.277,
+     "intensity": 0.00257612,
+     "stops": 13.243,
      "material": "floor_flag",
      "part": "bright"
     },
     "romanesque_floor_flag_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_floor_flag_east_dim.webp",
-     "intensity": 0.0020052,
-     "stops": 12.915,
+     "intensity": 0.00200531,
+     "stops": 12.882,
      "material": "floor_flag",
      "part": "dim"
     },
     "romanesque_floor_sectile_east": {
      "file": "lightmaps/night_moonlit/romanesque_floor_sectile_east.webp",
-     "intensity": 0.00195463,
+     "intensity": 0.00195467,
      "stops": 13.383,
      "material": "floor_sectile",
      "part": "bright"
@@ -6205,35 +6205,35 @@
     "romanesque_frontal_romanesque_east": {
      "file": "lightmaps/night_moonlit/romanesque_frontal_romanesque_east.webp",
      "intensity": 0.00249706,
-     "stops": 13.406,
+     "stops": 13.375,
      "material": "frontal_romanesque",
      "part": "all"
     },
     "romanesque_limewash": {
      "file": "lightmaps/night_moonlit/romanesque_limewash.webp",
-     "intensity": 0.00136118,
+     "intensity": 0.0013612,
      "stops": 13.445,
      "material": "limewash",
      "part": "bright"
     },
     "romanesque_limewash_dim": {
      "file": "lightmaps/night_moonlit/romanesque_limewash_dim.webp",
-     "intensity": 7.67559e-05,
-     "stops": 9.297,
+     "intensity": 7.6756e-05,
+     "stops": 9.296,
      "material": "limewash",
      "part": "dim"
     },
     "romanesque_limewash_east": {
      "file": "lightmaps/night_moonlit/romanesque_limewash_east.webp",
-     "intensity": 0.00508047,
-     "stops": 13.722,
+     "intensity": 0.00508048,
+     "stops": 13.724,
      "material": "limewash",
      "part": "bright"
     },
     "romanesque_limewash_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_limewash_east_dim.webp",
-     "intensity": 0.0028479,
-     "stops": 12.887,
+     "intensity": 0.00284791,
+     "stops": 12.889,
      "material": "limewash",
      "part": "dim"
     },
@@ -6253,7 +6253,7 @@
     },
     "romanesque_metal_brass_east": {
      "file": "lightmaps/night_moonlit/romanesque_metal_brass_east.webp",
-     "intensity": 0.0699823,
+     "intensity": 0.0699825,
      "stops": 11.98,
      "material": "metal_brass",
      "part": "all"
@@ -6261,14 +6261,14 @@
     "romanesque_paint_romanesque": {
      "file": "lightmaps/night_moonlit/romanesque_paint_romanesque.webp",
      "intensity": 0.0012603,
-     "stops": 13.086,
+     "stops": 13.087,
      "material": "paint_romanesque",
      "part": "bright"
     },
     "romanesque_paint_romanesque_dim": {
      "file": "lightmaps/night_moonlit/romanesque_paint_romanesque_dim.webp",
      "intensity": 0.000160383,
-     "stops": 10.112,
+     "stops": 10.113,
      "material": "paint_romanesque",
      "part": "dim"
     },
@@ -6281,29 +6281,29 @@
     },
     "romanesque_plaster_romanesque": {
      "file": "lightmaps/night_moonlit/romanesque_plaster_romanesque.webp",
-     "intensity": 0.00130905,
-     "stops": 13.712,
+     "intensity": 0.00181873,
+     "stops": 13.746,
      "material": "plaster_romanesque",
      "part": "bright"
     },
     "romanesque_plaster_romanesque_dim": {
      "file": "lightmaps/night_moonlit/romanesque_plaster_romanesque_dim.webp",
-     "intensity": 0.00015714,
-     "stops": 10.654,
+     "intensity": 0.000179714,
+     "stops": 10.407,
      "material": "plaster_romanesque",
      "part": "dim"
     },
     "romanesque_plaster_romanesque_east": {
      "file": "lightmaps/night_moonlit/romanesque_plaster_romanesque_east.webp",
-     "intensity": 0.00275817,
-     "stops": 13.648,
+     "intensity": 0.00257865,
+     "stops": 13.647,
      "material": "plaster_romanesque",
      "part": "bright"
     },
     "romanesque_plaster_romanesque_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_plaster_romanesque_east_dim.webp",
-     "intensity": 0.00236488,
-     "stops": 13.426,
+     "intensity": 0.0016616,
+     "stops": 13.013,
      "material": "plaster_romanesque",
      "part": "dim"
     },
@@ -6317,84 +6317,84 @@
     "romanesque_roof_tile": {
      "file": "lightmaps/night_moonlit/romanesque_roof_tile.webp",
      "intensity": 0.00142357,
-     "stops": 13.219,
+     "stops": 13.222,
      "material": "roof_tile",
      "part": "bright"
     },
     "romanesque_roof_tile_dim": {
      "file": "lightmaps/night_moonlit/romanesque_roof_tile_dim.webp",
      "intensity": 0.000118282,
-     "stops": 9.63,
+     "stops": 9.633,
      "material": "roof_tile",
      "part": "dim"
     },
     "romanesque_roof_tile_east": {
      "file": "lightmaps/night_moonlit/romanesque_roof_tile_east.webp",
      "intensity": 0.00137111,
-     "stops": 13.382,
+     "stops": 13.371,
      "material": "roof_tile",
      "part": "bright"
     },
     "romanesque_roof_tile_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_roof_tile_east_dim.webp",
-     "intensity": 0.000810967,
-     "stops": 12.625,
+     "intensity": 0.000862189,
+     "stops": 12.702,
      "material": "roof_tile",
      "part": "dim"
     },
     "romanesque_stone_romanesque": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque.webp",
-     "intensity": 0.0124055,
-     "stops": 13.413,
+     "intensity": 0.0125343,
+     "stops": 13.406,
      "material": "stone_romanesque",
      "part": "bright"
     },
     "romanesque_stone_romanesque_dim": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_dim.webp",
-     "intensity": 0.0124055,
-     "stops": 13.413,
+     "intensity": 0.0125343,
+     "stops": 13.406,
      "material": "stone_romanesque",
      "part": "dim"
     },
     "romanesque_stone_romanesque_east": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_east.webp",
-     "intensity": 0.00131335,
-     "stops": 13.612,
+     "intensity": 0.00131128,
+     "stops": 13.585,
      "material": "stone_romanesque",
      "part": "bright"
     },
     "romanesque_stone_romanesque_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_east_dim.webp",
-     "intensity": 0.00119722,
-     "stops": 13.478,
+     "intensity": 0.00119258,
+     "stops": 13.448,
      "material": "stone_romanesque",
      "part": "dim"
     },
     "romanesque_stone_romanesque_pier": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_pier.webp",
-     "intensity": 0.0192422,
-     "stops": 13.251,
+     "intensity": 0.0195661,
+     "stops": 13.237,
      "material": "stone_romanesque_pier",
      "part": "bright"
     },
     "romanesque_stone_romanesque_pier_dim": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_pier_dim.webp",
-     "intensity": 0.0192422,
-     "stops": 13.251,
+     "intensity": 0.0195661,
+     "stops": 13.237,
      "material": "stone_romanesque_pier",
      "part": "dim"
     },
     "romanesque_stone_romanesque_pier_east": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_pier_east.webp",
-     "intensity": 0.0013861,
-     "stops": 12.59,
+     "intensity": 0.00138863,
+     "stops": 12.643,
      "material": "stone_romanesque_pier",
      "part": "bright"
     },
     "romanesque_stone_romanesque_pier_east_dim": {
      "file": "lightmaps/night_moonlit/romanesque_stone_romanesque_pier_east_dim.webp",
-     "intensity": 0.000686932,
-     "stops": 11.577,
+     "intensity": 0.00067864,
+     "stops": 11.61,
      "material": "stone_romanesque_pier",
      "part": "dim"
     },
@@ -6407,7 +6407,7 @@
     },
     "romanesque_wood_furniture_east": {
      "file": "lightmaps/night_moonlit/romanesque_wood_furniture_east.webp",
-     "intensity": 0.00333534,
+     "intensity": 0.00333484,
      "stops": 13.935,
      "material": "wood_furniture",
      "part": "bright"
@@ -6427,9 +6427,9 @@
      "part": "apron"
     }
    },
-   "interiorAmbient": 1.21289e-05,
+   "interiorAmbient": 1.20706e-05,
    "rooms": {
-    "crypt": 2.50346e-05
+    "crypt": 2.36022e-05
    },
    "apron": {
     "mesh": "romanesque_apron_night",
