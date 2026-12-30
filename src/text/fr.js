@@ -106,6 +106,7 @@ const DURHAM = `${C}durham-cathedral.md`;
 const DENIS = `${C}basilica-of-saint-denis.md`;
 const CHARTRES = `${C}chartres-cathedral.md`;
 const FUR = "research/topics/furnishings.md";
+const LAY = "research/topics/lay-people.md";
 const PXC = "research/topics/painted-crosses.md";
 const ALT = "research/topics/altarpieces.md";
 const RAL = "research/topics/renaissance-altarpieces.md";
@@ -3399,6 +3400,31 @@ export const TEXT = {
       label: "Croix peinte",
       gloss: "C'est la croix de Cimabue à San Domenico d'Arezzo, vers 1260 à 1270 (date discutée). Le Christ est mort ; les croix peintes italiennes plus anciennes le montrent surtout vivant. Elles pouvaient pendre du jubé.",
       source: [`${PXC}#F4`, `${PXC}#F8`, `${PXC}#F9`, `${PXC}#F11`, `${PXC}#F12`],
+    },
+    "gothic.kneeling-man": {
+      label: "Homme priant à genoux",
+      gloss: "Il n'y a pas de bancs dans la nef : les gens du peuple restaient debout ou à genoux sur le sol. Saint François les exhortait à s'agenouiller à l'élévation de l'hostie.",
+      source: [`${FUR}#F155`, `${LAY}#F12`],
+    },
+    "gothic.old-man": {
+      label: "Vieil homme au bâton",
+      gloss: "Son bonnet blanc noué sous le menton est une cale. Pour les jambes fatiguées, des bancs de pierre longent les murs des bas-côtés, comme dans certaines églises françaises.",
+      source: [`${LAY}#F2`, `${FUR}#F156`],
+    },
+    "gothic.craftsman": {
+      label: "Artisan",
+      gloss: "Il porte une tunique ceinturée, des chausses et un chaperon rabattu sur les épaules. Un auteur du XIIIe siècle plaçait à l'église les hommes au sud et les femmes au nord ; d'autres voulaient les hommes devant.",
+      source: [`${LAY}#F1`, `${LAY}#F3`, `${LAY}#F9`],
+    },
+    "gothic.widow": {
+      label: "Veuve au chapelet",
+      gloss: "Le voile et la guimpe étaient alors portés surtout par les femmes âgées et les veuves. En 1260, trois métiers parisiens distincts fabriquaient des patenôtres.",
+      source: [`${LAY}#F5`, `${LAY}#F13`],
+    },
+    "gothic.kneeling-woman": {
+      label: "Femme priant à genoux",
+      gloss: "Sa tunique, portée sur une chemise, descend aux chevilles. Au XIIIe siècle, des cloches commencèrent à signaler l'élévation ; s'agenouiller à ce moment de la messe se répandait depuis longtemps.",
+      source: [`${LAY}#F4`, `${LAY}#F8`, `${LAY}#F11`],
     },
     "romanesque.rood-beam": {
       label: "Croix triomphale",

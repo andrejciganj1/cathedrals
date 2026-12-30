@@ -6,7 +6,7 @@
 // plus offline.json and the build stamped into sw.js (tools/pwa.mjs), so nothing local or uncommitted ships.
 // Try it locally first: `python3 -I tools/serve.py 8201 dist`, then the page check on port 8201.
 // With --deploy: also uploads dist/ with Cloudflare's wrangler (`wrangler deploy`, wrangler.jsonc) as
-// the Worker "cathedrals" (--project <name> for another), served at cathedrals.andrejc.workers.dev.
+// the Worker "cathedrals" (--project <name> for another), served at the addresses in wrangler.jsonc.
 // The first run needs `npx wrangler@<WRANGLER> login`.
 //
 // Gates: the shipped paths have no uncommitted changes; `content_check.mjs --publish` prints OK

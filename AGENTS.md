@@ -1,6 +1,6 @@
 # Cathedrals
 
-A walkable 3D history of European church architecture in the browser: eleven periods, one idealised church each, by day or by night, with sourced text in five languages. `three@0.187.0` (`WebGPURenderer`, node materials; WebGL2 fallback built in) from an import map, plain ES modules, no bundler. Live at https://cathedrals.andrejc.workers.dev.
+A walkable 3D history of European church architecture in the browser: eleven periods, one idealised church each, by day or by night, with sourced text in five languages. `three@0.187.0` (`WebGPURenderer`, node materials; WebGL2 fallback built in) from an import map, plain ES modules, no bundler. Live at https://cathedrals.gubitakvremena.com and https://cathedrals.andrejc.workers.dev.
 
 This file is loaded into every session (`CLAUDE.md` imports it): keep it short, and put detail in the file it belongs to.
 

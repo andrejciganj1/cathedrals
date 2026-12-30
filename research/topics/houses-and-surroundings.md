@@ -15,6 +15,12 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F5: In the via d'Azeglio area of Ravenna, a street and its buildings were given up for a large cemetery between the end of the 6th and the beginning of the 7th century. [S3]
 - F6: The late antique house shown as the Domus of the Stone Carpets in Ravenna, of the 5th to 6th century, has 14 rooms paved with mosaic and marble. [S4, S36]
 
+### Baptistery and bishop's palace, 5th and 6th centuries
+- F72: The Baptistery of Neon at Ravenna is an eight-sided brick building beside the cathedral; its bare brick walls are straight and apsed by turns, with round-arched windows at the top. [S43, S44]
+- F73: The upper walls of the Baptistery of Neon are divided by blind arcades and flat strips (pilasters). [S45]
+- F74: The bishop's palace at Poreč lies north of the atrium of the Euphrasian Basilica. [S46, S47]
+- F75: The bishop's palace at Poreč is described as a two-storey building with semicircular apses, its main hall on the upper floor with a triple arch. [S47]
+
 ### Byzantine monastery, about 1000
 - F7: On Mount Athos the monasteries are typically a square, rectangular or trapezoidal wall flanked by towers, with the main church alone in the centre of the court. [S5]
 - F8: At Daphni near Athens the older enclosure measured about 97 m square, and its north wall was originally about 8 m high. [S6]
@@ -84,6 +90,15 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - F56: Tests in the Cortile della Pigna of the Vatican found an original limewash in the colour of ivory or travertine over walls and mouldings alike; yellow ochre came only in the 19th century. [S29]
 - F57: Small stone setts are documented in Rome under Pope Pius V (1566 to 1572) and replaced brick paving over the next two centuries. [S30]
 
+### House of a religious order, Rome, about 1600
+- F76: The Casa Professa of the Jesuits in Rome was built from 1599 to 1623 to designs by Girolamo Rainaldi, on the city block south of the church of Il Gesù. [S48, S49]
+- F77: The Casa Professa has four brick fronts with rusticated corners, a string course above the ground floor and a mezzanine of small square windows; one of its upper floors was added in the 19th century. [S48]
+- F78: The Casa Professa has a rectangular cloister with arches on its south side. [S49]
+
+### Priest's house beside a modern church
+- F79: At St. Hedwig in Bremen, the parish buildings west of the church include a two-storey "Pfarr- und Gemeindehaus" (priest's or parish house and community house) of 1964. [S50]
+- F80: According to Historic England, writing on Roman Catholic churches of the 19th and 20th centuries in England, a presbytery (priest's house) is usually attached to its church or near it. [S51]
+
 ### Rus' monastery, 16th century
 - F58: At the Trinity Lavra of St Sergius, stone walls about 1.5 km long with 12 towers replaced a wooden palisade between 1540 and 1560. [S31]
 - F59: At the Trinity Lavra, two-storey stone cells were built against the walls in the 16th and 17th centuries. [S31]
@@ -137,6 +152,15 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - S40: the same catalogue, record ICCD5106483, portal frame, San Lorenzo, Florence, https://sigecweb.beniculturali.it/sigec/item/print/ICCD5106483, accessed 2026-12-28
 - S41: Visit Florence, Church of San Lorenzo, https://visitflorence.com/florence-churches/san-lorenzo.html, accessed 2026-12-28
 - S42: the same catalogue as S39, record ICCD5105843, Ionic capitals, San Lorenzo, Florence, https://sigecweb.beniculturali.it/sigec/item/print/ICCD5105843, accessed 2026-12-28
+- S43: Wikipedia, Baptistery of Neon, https://en.wikipedia.org/wiki/Baptistery_of_Neon, accessed 2026-12-28
+- S44: Ravenna Tourism, Neonian Baptistery, https://www.turismo.ra.it/en/culture-and-history/religious-buildings/neonian-baptistery/, accessed 2026-12-28
+- S45: Web Gallery of Art, Baptistery of Neon, exterior, https://www.wga.hu/html/zzzarchi/05c/3/1neonia1.html, accessed 2026-12-28
+- S46: Expo Aus, The Euphrasian Basilica in Poreč, https://expoaus.org/the-euphrasian-basilica-in-porec-uso3, accessed 2026-12-28
+- S47: Qantara, Mediterranean Heritage, the episcopal complex at Poreč, https://www.qantara-med.org/public/show_document.php?do_id=1429&lang=en, accessed 2026-12-28
+- S48: Roma Segreta, Casa Professa dei Gesuiti, https://www.romasegreta.it/pigna/casa-professa-dei-gesuiti.html, accessed 2026-12-28
+- S49: Churches of Rome Wiki, Il Gesù, https://romanchurches.fandom.com/wiki/Il_Gesù, accessed 2026-12-28
+- S50: Wikipedia (German), St. Hedwig (Bremen), https://de.wikipedia.org/wiki/St._Hedwig_(Bremen), accessed 2026-12-28
+- S51: Historic England, 19th- and 20th-Century Roman Catholic Churches: Introductions to Heritage Assets (HEAG159), September 2017, pp. 2 and 19, https://historicengland.org.uk/images-books/publications/iha-19th-20th-century-roman-catholic-churches/heag159-roman-catholic-churches-iha/, accessed 2026-12-28
 
 ## Open questions
 - Weak sources: F14 to F18, F29, F50 and F57 rest on Wikipedia, F6 and F11 on a specialist website. Replace them with the works those pages cite before any of these facts is shown to players.
@@ -157,12 +181,18 @@ What stood round a church in each of the eight periods: house types, storeys, wa
 - Rus' log houses: carved window frames are dated to the 18th and 19th centuries in search results only. F64 is a 19th-century observation, and F65 is not dated to the 16th century. S34 places houses well apart against fire, also from later observation.
 - Canons' houses at Chartres: S38 does not say what the walls are made of; stone in the game follows F35 and F42, and two storeys are our reading of F67. The wall and gates of the close (F68) are some 75 years later than the game's date.
 - San Lorenzo, cloister: a picture site (buffaloah.com) gives it to Brunelleschi, from about 1420, against F69. F71's form rests on a tourism site; no source opened mentions a low wall under the arches, gives the size of the cloister or its arches, or says what the rooms round it looked like.
+- Baptistery of Neon: no source opened gives its size. Today's ground is about 3 m above the first floor, so the game's height, its door toward the atrium and its low apse roofs are ours. The dates given for it differ: S45 has about 400 to 450, S43 the end of the 4th or the early 5th century.
+- Bishop's palace at Poreč: S46 calls it one-storey with a hall on the first floor, against F75. It puts the apses on the north side, the middle one larger, and small windows in a row just under the ceiling, as in the game. Little of the first building remains; its brick, its sizes and the use of the wings in the game are ours.
+- Casa Professa: the game leaves out the floor added in the 19th century. The number of storeys before that, the place of the main door, the sizes and the well in the court are ours.
+- Priest's house (Modern): S50 does not say that a priest lived in the house of F79 (the German word allows it), nor give the material or roof of the house at Bremen. Brick, the flat roof and the balcony follow the game's parish hall and are ours.
+- Weak sources: F72, F76, F78 and F79 rest partly or wholly on Wikipedia, a wiki or a local website.
 
 ## Review log
 | Date | Reviewer | Result | Changes |
 |------|----------|--------|---------|
 | 2026-12-22 | Claude Sonnet 5.6 (independent review) | reviewed, with corrections | 64 of 65 facts checked against their sources (F51 checked afterwards by Claude Opus 5.6 in the library copy). Corrected F2, F6, F9, F27, F28, F34, F37, F46, F52, F64 and the notes that leaned on them; S36 and S37 added; disputes recorded under Open questions. |
 | 2026-12-28 | Claude Sonnet 5.6 (independent review of F66 to F71) | reviewed, with corrections | Sources read as web extracts, not in full. Corrected F66 (which timber is dated), F67 (the count of storeys is ambiguous) and F70 (one door frame); two Open questions made narrower. |
+| 2026-12-28 | Claude Sonnet 5.6 (independent review of F72 to F80) | reviewed, with corrections | Sources read as web extracts, not in full. Corrected F76 (the block south of the church), F79 (what the house is called) and F80 (England, its churches of the 19th and 20th centuries); S51 completed. |
 
 ## Notes for the model
 All of this is runtime code (`src/sim/surroundings.js`, `src/sim/houses.js`, `src/world/houses.js`, `src/world/surroundings.js`). None of it needs a bake, so all of it could be done now. Moving a building or wall also moves its collider, so the Node tests need updating. "Attested" means attested somewhere in the period, not everywhere.
