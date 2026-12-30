@@ -37,18 +37,25 @@ function fit(tree) {
   else tree.style.setProperty("--fit", f.toFixed(3));
 }
 
-// Fits the tree when it is first laid out, when its width changes and when a typeface has loaded.
+// Fits the tree when it is first laid out, when its width changes and when a typeface has loaded, until
+// it leaves the page. The list is taller than the bar, so it opens scrolled to the current period, which
+// has the focus.
 function keepFitted(tree) {
   let last = 0;
-  new ResizeObserver(() => {
+  const onFonts = () => tree.isConnected && fit(tree);
+  const sizes = new ResizeObserver(() => {
+    if (!tree.isConnected) {
+      sizes.disconnect();
+      document.fonts.removeEventListener("loadingdone", onFonts);
+      return;
+    }
     const w = tree.clientWidth;
-    if (w && w !== last) fit(tree);
+    if (!w || w === last) return;
+    fit(tree);
+    if (!last && tree.classList.contains("stacked")) tree.querySelector(".stop.current")?.scrollIntoView({ block: "nearest" });
     last = w;
-  }).observe(tree);
-  const onFonts = () => {
-    if (tree.isConnected) fit(tree);
-    else if (last) document.fonts.removeEventListener("loadingdone", onFonts);
-  };
+  });
+  sizes.observe(tree);
   document.fonts.addEventListener("loadingdone", onFonts);
 }
 
