@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { pickPeriod, menuEntries, periodSearch, startPose, builtPeriods, timelineGrid } from "../src/sim/period.js";
+import { pickPeriod, menuEntries, periodSearch, startPose, builtPeriods, timelineGrid, nameFit } from "../src/sim/period.js";
 import { LANGS } from "../src/text/index.js";
 
 const IDS = ["romanesque", "gothic"];
@@ -111,6 +111,14 @@ test("timelineGrid: a period of a side stream without `alongside` follows the pr
   const flat = timelineGrid([{ id: "a", stream: "common", alongside: [] }, { id: "b", stream: "common", alongside: [] }]);
   assert.deepEqual(flat.rows, []);
   assert.deepEqual(place(flat), { a: [-1, 0, 1], b: [-1, 1, 1] });
+});
+
+test("nameFit: full size when the names fit, smaller when they touch, a list when they would be too small", () => {
+  const o = { size: 21, min: 14, gap: 6 };
+  assert.equal(nameFit([{ name: 90, other: 60, room: 100 }], o), 1);
+  assert.equal(nameFit([{ name: 90, other: 60, room: 100 }, { name: 100, other: 60, room: 86 }], o), 0.8);
+  assert.equal(nameFit([{ name: 107, other: 60, room: 70 }], o), null);
+  assert.equal(nameFit([{ name: 40, other: 90, room: 90 }], o), null, "the dates do not shrink");
 });
 
 test("periodSearch sets the period, keeps flags bare, drops one-shot parameters", () => {

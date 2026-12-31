@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cathedrals</title>
-<meta name="description" content="Walk through a history of European church architecture in the browser: eight periods from Early Christian to Baroque, by day or by night.">
+<meta name="description" content="Walk through a history of European church architecture in the browser: eleven periods from Early Christian to Modern, by day or by night.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cathedrals">
-<meta property="og:description" content="Walk through a history of European church architecture in the browser: eight periods from Early Christian to Baroque, by day or by night.">
+<meta property="og:description" content="Walk through a history of European church architecture in the browser: eleven periods from Early Christian to Modern, by day or by night.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#26231f">
 <link rel="icon" href="icons/icon-192.png">
@@ -76,7 +76,7 @@
   #overlay .nav:focus-visible { outline: 2px solid #d9b66a; outline-offset: -2px; }
   #overlay .stop.current { border-top-color: #d9b66a; }
   #overlay .stop.current::before { background: #d9b66a; }
-  #overlay .stop .name { font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(21px * var(--display-scale, 1)); line-height: 1.15; letter-spacing: var(--display-tracking, 0); }
+  #overlay .stop .name { font-family: var(--display-font, Georgia, "Times New Roman", serif); font-size: calc(21px * var(--display-scale, 1) * var(--fit, 1)); line-height: 1.15; letter-spacing: var(--display-tracking, 0); }
   #overlay .stop.current .name { color: #e8c97d; }
   #overlay .stop .dates { margin: 0; font: 14px system-ui, sans-serif; color: #c9b88f; }
   #overlay .stop .here { font: 600 12px system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #d9b66a; }
@@ -144,6 +144,8 @@
   html[data-lettering] #overlay h1, html[data-lettering] #overlay .example h3 { font-weight: 400; }
   html[data-lettering] #overlay h2.section { font: 400 calc(17px * var(--display-scale, 1)) var(--display-font, Georgia, "Times New Roman", serif); letter-spacing: var(--display-tracking, 0); text-transform: none; color: #c9b88f; }
   #overlay .hint:empty { display: none; }
+  /* ui/periods.js fit(): while measuring, every label is as narrow as its longest word */
+  #overlay .tree.measure .stop .label > * { width: min-content; }
   /* phones: a narrower card, one column of examples, smaller headings */
   @media (max-width: 640px), (max-height: 500px) {
     /* the settings button and the close button sit in the strip above the card */
@@ -154,10 +156,25 @@
     #overlay .stop { padding: 22px 2px 10px; }
     #overlay .tree.branched .stop { padding-bottom: 28px; }
     #overlay .stop.trunk .label { left: 2px; right: 2px; top: calc(var(--trunk) + 20px); }
-    #overlay .stop .name { font-size: calc(16px * var(--display-scale, 1)); }
+    #overlay .stop .name { font-size: calc(16px * var(--display-scale, 1) * var(--fit, 1)); }
     #overlay .stop .dates { font-size: 12px; }
     #overlay .quiz h1 { font-size: calc(21px * var(--body-scale, 1)); }
     #prompt { bottom: 18%; font-size: 18px; }
+  }
+  /* too narrow for the names side by side (ui/periods.js fit()): a list, the track down its left side */
+  #overlay .tree.stacked { display: flex; flex-direction: column; padding-top: 0; }
+  #overlay .tree.stacked .fork { display: none; }
+  #overlay .tree.stacked .stream { align-self: flex-start; margin: 12px 0 4px; }
+  #overlay .tree.stacked .stop { align-items: flex-start; padding: 4px 8px 4px 24px; margin-left: 8px; border-top: none; border-left: 4px solid #5a5247; text-align: left; }
+  #overlay .tree.stacked .stop::before { top: 7px; left: -11px; }
+  #overlay .tree.stacked .stop.trunk::after { display: none; }
+  #overlay .tree.stacked .stop .label, #overlay .tree.stacked .stop.trunk .label { position: static; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  #overlay .tree.stacked .stop.current { border-left-color: #d9b66a; }
+  #overlay .card.book .tree.stacked .stop { border-left-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  #overlay .card.book .tree.stacked .stop.current { border-left-color: var(--rubric); }
+  @media (max-width: 640px), (max-height: 500px) {
+    #overlay .tree.stacked .stop { padding-top: 8px; padding-bottom: 8px; }
+    #overlay .tree.stacked .stop::before { top: 8px; }
   }
   #score { position: absolute; top: 12px; left: 16px; font: 600 16px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; opacity: 0.85; }
   #overlay button.action { padding: 8px 18px; font: 600 15px system-ui, sans-serif; color: #26231f; background: #d9b66a; border: none; border-radius: 4px; cursor: pointer; }
