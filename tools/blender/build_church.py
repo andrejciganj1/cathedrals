@@ -111,6 +111,7 @@ HIDDEN_MAX_STEPS = 8  # at most this many per corner (spread evenly on a longer 
 #                       HIDDEN_RAYS casts per point
 BAKE_MARGIN = 4  # px each island is extended by
 QUICK_BAKE_MARGIN = 1  # quick maps are small: 4 px margins would squeeze ~600-island objects to points
+CORNER = math.cos(math.radians(75))  # faces meeting at a sharper corner get lightmap islands of their own
 PERCENTILE = 99.0
 TARGET = 0.9  # the 99th-percentile texel is stored at this (linear) value
 WEBP_QUALITY = 85
@@ -731,6 +732,33 @@ def _fan_uvs(me, hidden):
     return out, undercut
 
 
+def _part_at_corners(me):
+    """smart_project may put both sides of a corner in one island (each within its angle limit of the view between
+    them), with no gap: the light of one side then shows on the other (a Gothic choir arch, 2026-12-31). Moves the
+    faces beyond a corner away, so that the packer takes them for an island of their own."""
+    from bpy_extras import bmesh_utils
+    bm = bmesh.from_edit_mesh(me)
+    layer = bm.loops.layers.uv["Lightmap"]
+    for island in bmesh_utils.bmesh_linked_uv_islands(bm, layer):
+        left, n = {f for f in island if not f.hide}, 0
+        while left:
+            part, todo = [], [left.pop()]
+            while todo:
+                f = todo.pop()
+                part.append(f)
+                for e in f.edges:
+                    for g in e.link_faces:
+                        if g in left and f.normal.dot(g.normal) > CORNER:
+                            left.discard(g)
+                            todo.append(g)
+            if n:
+                for f in part:
+                    for lp in f.loops:
+                        lp[layer].uv.x += 1.5 * n
+            n += 1
+    bmesh.update_edit_mesh(me)
+
+
 def unwrap_lightmap(ob, size, hidden, bake_margin):
     """Lightmap uvs: smart_project, then pack_islands, over the visible faces only; hidden faces get
     a zero-area uv point (no texels, so they cost no bake time). Both would follow the aspect of the
@@ -765,6 +793,7 @@ def unwrap_lightmap(ob, size, hidden, bake_margin):
     else:
         bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=margin, margin_method="FRACTION",
                                  area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+        _part_at_corners(me)
     # smart_project alone left ~11% of the map covered; repacking (any rotation, bounding boxes) reaches ~50-70%
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.pack_islands(rotate=True, rotate_method="ANY", scale=True, margin_method="FRACTION",
