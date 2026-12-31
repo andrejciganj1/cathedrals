@@ -59,6 +59,19 @@ export function menuEntries(periods, text, current = null, layout = null, church
     });
 }
 
+// How far the period names must shrink so that none touches its neighbour: a factor of at most 1, or
+// null when the names would end up under `min` px or the smaller labels (which keep their size) do not
+// fit: then the menu is a list. labels: [{ name, other, room }] in px, the longest word of the name and
+// of the lines under it, and the column's width; size: the names' full font size.
+export function nameFit(labels, { size, min, gap }) {
+  let fit = 1;
+  for (const { name, other, room } of labels) {
+    if (other > room - gap) return null;
+    if (name > 0) fit = Math.min(fit, (room - gap) / name);
+  }
+  return size * fit < min ? null : fit;
+}
+
 // Where each menu entry sits on the branched bar: a grid of `cols` columns and one row per stream
 // (`rows`, in menu order). Shared periods take one column each and span every row (the trunk); the
 // first stream ("west") takes the next columns, one per period. A period of another stream sits under

@@ -5,5 +5,9 @@
   "name": "cathedrals",
   "compatibility_date": "2026-11-16",
   "main": "worker/index.js",
+  // Both addresses serve the game. workers_dev is explicit: with routes set, wrangler would otherwise turn
+  // the workers.dev address off, and visitors' settings and installed apps belong to it.
+  "workers_dev": true,
+  "routes": [{ "pattern": "cathedrals.gubitakvremena.com", "custom_domain": true }],
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/models/*"] }
 }
