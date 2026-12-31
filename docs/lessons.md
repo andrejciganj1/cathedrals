@@ -29,6 +29,7 @@ cost a rebuild or a wrong conclusion. Moved out of `AGENTS.md` on 2026-12-22.
 - A window with splayed reveals needs a wall facet wider than its outer opening: narrow facets of a small apse give twisted, black reveals. Use fewer facets (five on the 2 m chapels) and a narrower window (2026-12-28).
 - Painted or bare is decided per face, by its centre: a wall face that runs from an aisle up past its vault has its centre outside and shows as a bare strip from the aisle. Divide it at the vault and at the outer wall with `geom.cut` (2026-12-30).
 - A thin piece mostly buried in a wall bakes dark where it comes out (few texels, one tone): end it about 5 cm behind the wall's face with `geom.clip` (Gothic aisle ribs, 2026-12-30).
+- `smart_project` can lay both sides of a sharp corner in one lightmap island with no gap, and light then leaks round the corner (a bright patch under a Gothic choir arch that an earlier bake of nearly the same church did not have). `build_church._part_at_corners` gives them islands of their own; other churches get it at their next bake (2026-12-31).
 - When a church grows, the old numbers live on outside its script: `sim/labels.js`, `sim/surroundings.js` (`KEEP_OUT`, walls), `TUNING` lectern and cleric spots, `MAX_BOXES` in `fx/glasslight.js` and `world/preview.js` (2026-12-28).
 
 ## Browser checks
