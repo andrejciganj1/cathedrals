@@ -220,6 +220,33 @@ class RussianOrthodoxTest(unittest.TestCase):
         self.assertEqual(json.dumps(manifest(R.build())), json.dumps(manifest(self.c)))
 
 
+    def test_facade_beside_the_porch_is_whitewashed(self):
+        """The west wall's outer face takes the inside plaster only within the porch (2026-12-28)."""
+        found = {R.WALL: 0, R.WALL_IN: 0}
+        for m in self.c.meshes:
+            if m.material in found:
+                for i, f in enumerate(m.faces):
+                    ps = [m.verts[k] for k in f]
+                    if all(abs(p[0] - R.X_W) < 1e-6 for p in ps) and geom.face_normal(m, i)[0] < -0.9:
+                        ys, zs = [abs(p[1]) for p in ps], [p[2] for p in ps]
+                        inside = max(ys) < R.PORCH_HALF_OUT and max(zs) < R.PORCH_CROWN + 0.01
+                        self.assertEqual(m.material, R.WALL_IN if inside else R.WALL, (ys, zs))
+                        found[m.material] += 1
+        self.assertTrue(all(found.values()))
+
+    def test_apse_walls_stay_behind_the_half_domes(self):
+        """Over the springing no wall of an apse comes inside its half dome (it showed as a zigzag)."""
+        for ym, r, spring in ((0.0, R.APSE_R, R.APSE_SPRING), (R.SIDE_APSE_Y, R.SIDE_APSE_R, R.SIDE_APSE_SPRING),
+                              (-R.SIDE_APSE_Y, R.SIDE_APSE_R, R.SIDE_APSE_SPRING)):
+            for m in self.c.meshes:
+                if m.material not in (R.WALL, R.WALL_IN, R.F.MATERIAL):
+                    continue
+                for i, f in enumerate(m.faces):
+                    ps = [m.verts[k] for k in f]
+                    c = [sum(p[k] for p in ps) / len(ps) for k in range(3)]
+                    if c[0] > R.XA + 0.02 and spring + 0.01 < c[2] and abs(geom.face_normal(m, i)[2]) < 0.01:
+                        self.assertGreater(math.dist((c[0], c[1]), (R.XA, ym)), r - 0.02, (m.material, c))
+
     def test_walkable_rooms_are_indoors(self):
         # eye points the exposure must count as inside (src/sim/exposure.js reads the interiors; a
         # spot in no box is lit as out of doors, 2026-12-13); the glass light uses 24 boxes at most

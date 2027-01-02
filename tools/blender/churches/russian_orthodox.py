@@ -25,7 +25,7 @@ import furnish
 import iconostasis as I
 import kit
 import rus_frescoes as F
-from church import Church, _fix_orientation, extrude, half_lathe, interior_split, opening_window, placed_wall
+from church import Church, _fix_orientation, cut, extrude, half_lathe, interior_split, opening_window, placed_wall
 from churches.byzantine import _dome_shell, _drum_plinth, _pendentives, chain, pieces
 from geom import Mesh, box_uv, merge, mirror_y, rotate_z, translate
 from kit import Opening
@@ -121,6 +121,7 @@ SIDE_APSE_FACETS = 5
 SIDE_APSE_SPRING = 4.0
 SIDE_APSE_TOP = 6.0
 SIDE_APSE_T = 0.9
+APSE_DOME_T = 0.35  # the half domes' shells
 APSE_BOX = ((X_E, -APSE_R, 0.0), (XA + APSE_R, APSE_R, APSE_SPRING + APSE_R))
 DRUM_BOX = ((CX - (R_DRUM - 0.15), -(R_DRUM - 0.15), VAULT_CROWN - 0.5),
             (CX + (R_DRUM - 0.15), R_DRUM - 0.15, DOME_TOP))
@@ -420,6 +421,11 @@ def _walls(c, seed):
         c.windows.append(win)
         c.add(pane, collide=False)
     m, fps = placed_wall(span, WALL_TOP, WALL_T, ops, WALL, 90, (X_N0, -Y_OUT, 0.0))
+    # its outer face is the porch's back wall and the facade beside it and over it: divided where the
+    # porch's side walls and vault meet it, or the facade there takes the porch's inside plaster
+    for s in (1, -1):
+        m = cut(m, 1, s * (PORCH_HALF_IN + PORCH_HALF_OUT) / 2)
+    m = cut(m, 2, PORCH_CROWN)
     c.add(m, collide=False)
     c.colliders.extend(fps)
     # north and south walls: lower and upper windows in each bay
@@ -632,6 +638,7 @@ def _apse(c, x_chord, y_mid, r_in, wall_t, facets, win_facets, win_size, z_sprin
 
     def out(p, nn):
         return (p[0] + wall_t * nn[0], p[1] + wall_t * nn[1])
+    setback = r_in + APSE_DOME_T + 0.02 - r_in * math.cos(math.pi / (2 * facets))
     wn = 0
     for i, nrm in enumerate(normals):
         (ax, ay), (bx, by) = V[i + 1], V[i]
@@ -646,15 +653,20 @@ def _apse(c, x_chord, y_mid, r_in, wall_t, facets, win_facets, win_size, z_sprin
             ops.append(op)
             c.windows.append(win)
             c.add(pane, collide=False)
-        facet, _ = placed_wall(ln, z_wall_top, wall_t, ops, WALL, deg, (ax, ay, 0.0))
+        facet, _ = placed_wall(ln, z_spring, wall_t, ops, WALL, deg, (ax, ay, 0.0))
         c.add(facet, collide=False)
+        # over the springing the wall stands behind the half dome: the flat facets run inside its circle,
+        # and their upper parts came through the dome in a zigzag
+        upper, _ = placed_wall(ln, z_wall_top - z_spring, wall_t - setback, [], WALL, deg,
+                               (ax + setback * nrm[0], ay + setback * nrm[1], z_spring))
+        c.add(upper, collide=False)
         c.colliders.extend(pieces((ax, ay), (bx, by), wall_t, nrm))
     wedges = [[V[i], out(V[i], normals[i - 1]), out(V[i], normals[i])] for i in range(1, facets)]
     for v, nn in ((V[0], normals[0]), (V[-1], normals[-1])):
         q = out(v, nn)
         wedges.append([v, q, (x_chord, q[1])])
     for v, qa, qb in wedges:
-        c.add(extrude([v, qa, qb], "z", 0.0, z_wall_top, WALL), collide=False)
+        c.add(extrude([v, qa, qb], "z", 0.0, z_spring, WALL), collide=False)
         ex, ey = qb[0] - qa[0], qb[1] - qa[1]
         el = math.hypot(ex, ey)
         if el > 1e-9:
@@ -663,7 +675,14 @@ def _apse(c, x_chord, y_mid, r_in, wall_t, facets, win_facets, win_size, z_sprin
             if (v[0] - mx) * nx + (v[1] - my) * ny < 0:
                 nx, ny = -nx, -ny
             c.colliders.extend(pieces(qa, qb, 0.2, (nx, ny), step=0.1))
-    dome = translate(kit.half_dome(r_in + 0.35, WALL, n=2 * facets, thickness=0.35), x_chord, y_mid, z_spring)
+    for i in range(1, facets):
+        a, b = normals[i], normals[i - 1]
+        c.add(extrude([(V[i][0] + setback * a[0], V[i][1] + setback * a[1]), out(V[i], a), out(V[i], b),
+                       (V[i][0] + setback * b[0], V[i][1] + setback * b[1])], "z", z_spring, z_wall_top, WALL), collide=False)
+    for v, nn in ((V[0], normals[0]), (V[-1], normals[-1])):
+        q, s0 = out(v, nn), (v[0] + setback * nn[0], v[1] + setback * nn[1])
+        c.add(extrude([(x_chord, s0[1]), s0, q, (x_chord, q[1])], "z", z_spring, z_wall_top, WALL), collide=False)
+    dome = translate(kit.half_dome(r_in + APSE_DOME_T, WALL, n=2 * facets, thickness=APSE_DOME_T), x_chord, y_mid, z_spring)
     c.add(dome, collide=False)
     r_o = r_in + wall_t + OVERHANG
     z_eave = z_wall_top + 0.35

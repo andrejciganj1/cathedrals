@@ -25,10 +25,9 @@ Ideas: `docs/superpowers/2026-12-12-realism-tsl-sky-learnings.md`, `2026-12-13-t
 Done and live since 2026-12-24: all eleven churches fully baked with day and night (the older eight took five hours),
 the interiors, clergy, facade stone and the three new periods (Protestant, Neoclassical, Modern). Bake rarely:
 collect changes first, speed-ups before the run. [The next bake; Lectern book]
-Seen after the bake, older than it, for the next one: Early Christian atrium, dark notches between the arches' crowns and
-the eaves; Rus', a strip of bare stone beside the porch on the plastered west wall, and the side apses' half domes end in
-a zigzag where they meet the wall. Neoclassical, the far ends of the passages from
-the stairs to the gallery are almost black.
+Fixed in the source on 2026-12-28, live only once these three are baked again: Early Christian (black notches over the
+atrium's arches), Rus' (stone strip beside the porch, zigzag in the side apses), Neoclassical (dark passages from the
+stairs to the gallery).
 
 ## 3. Cathedral versions, one period at a time (owner, 2026-12-23)
 Idea: replace the period churches with cathedral versions, not keep both. A cathedral is the bishop's church,
