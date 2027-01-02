@@ -81,16 +81,17 @@ for (const [id, spot] of Object.entries(C.spots)) {
     const layout = JSON.parse(readFileSync(`src/world/periods/${id}.json`, "utf8"));
     const placement = { pos: layout.churches.find((c) => c.id === id).pos };
     const colliders = m.colliders.map((b) => boxToWorld(placement, b));
+    const maxFloor = spot.maxFloor ?? C.maxFloor; // a high choir's spot names its own
     const p = clericPlacement(spot, placement, colliders, C);
     const [x, y, z] = p.pos;
-    assert.ok(!blocked(x, z, C.radius, colliders, C.maxFloor, C.aimHeight), `${id}: the cleric overlaps a wall or furnishing`);
+    assert.ok(!blocked(x, z, C.radius, colliders, maxFloor, C.aimHeight), `${id}: the cleric overlaps a wall or furnishing`);
     const inside = m.interiors.some((b) => x - placement.pos[0] >= b.min[0] && x - placement.pos[0] <= b.max[0] &&
       z - placement.pos[1] >= b.min[2] && z - placement.pos[1] <= b.max[2]);
     assert.ok(inside, `${id}: the spot is not in an interior box`);
-    assert.ok(y >= 0 && y <= C.maxFloor);
+    assert.ok(y >= 0 && y <= maxFloor);
     // a player (radius TUNING.player.radius) fits past him on at least one side (north or south)
     const pass = C.radius + 2 * TUNING.player.radius + 0.05;
-    assert.ok(!blocked(x, z - pass, TUNING.player.radius, colliders, C.maxFloor, C.aimHeight) ||
-      !blocked(x, z + pass, TUNING.player.radius, colliders, C.maxFloor, C.aimHeight), `${id}: no way past the cleric`);
+    assert.ok(!blocked(x, z - pass, TUNING.player.radius, colliders, maxFloor, C.aimHeight) ||
+      !blocked(x, z + pass, TUNING.player.radius, colliders, maxFloor, C.aimHeight), `${id}: no way past the cleric`);
   });
 }

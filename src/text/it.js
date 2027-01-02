@@ -561,6 +561,10 @@ export const TEXT = {
           text: "Nelle chiese abbaziali e nelle cattedrali il coro era riservato al clero, che sedeva in stalli di legno, mentre la maggior parte dei laici stava in piedi: gli storici vedono i posti fissi per i laici iniziare solo timidamente nel tardo Medioevo. Secondo Viollet-le-Duc, alcune chiese francesi avevano panche fisse di pietra lungo i muri delle navate laterali e delle cappelle, talvolta su un gradino, come nella cattedrale di Poitiers alla fine del XII secolo. Un altare della Santa Croce davanti al coro serviva spesso i laici, e una trave all'ingresso del coro poteva reggere una grande croce con luci. Questa croce era un crocifisso; quella mostrata qui è una croce dipinta italiana. Gli altari contenevano in genere reliquie; secondo lo storico dell'altare Joseph Braun, all'inizio vi stavano solo i vasi sacri della messa e l'evangeliario, e i reliquiari vennero dopo.",
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
+        {
+          text: "Le chiese abbaziali e le cattedrali seguono in genere una pianta a croce latina. Il transetto incrocia la navata centrale, spesso vi si aprono piccole absidi, e sulla crociera sorgeva spesso una torre. Secondo Thomas Poole le cripte, nate per custodire reliquie, divennero grandi chiese inferiori dall'XI al XIII secolo, e una cripta di questo tipo comportava un coro rialzato, raggiunto da gradini.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+        },
       ],
       examples: [
         {
@@ -644,6 +648,10 @@ export const TEXT = {
         {
           text: "Un tramezzo con una tribuna sopraelevata, detto pulpitum, jubé o Lettner, divideva la navata dal coro del clero; secondo lo storico dell'altare Joseph Braun, tramezzi di questo tipo furono molto comuni nelle grandi chiese di Francia, Inghilterra, Paesi Bassi e Germania dal XIII secolo. In Inghilterra e in Francia l'Epistola e il Vangelo erano talvolta letti o cantati dalla tribuna, e vi stava la croce trionfale: un grande crocifisso. Spesso gli altari stavano contro il lato ovest del tramezzo e dei pilastri. Il clero sedeva negli stalli del coro, mentre in molte chiese parrocchiali inglesi e, secondo Viollet-le-Duc, in Francia, i semplici laici stavano in piedi o in ginocchio nella navata.",
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
+        },
+        {
+          text: "Dietro il coro un passaggio, il deambulatorio, girava spesso intorno all'abside fino a una corona di cappelle, come a Saint-Denis, Chartres e Amiens. I pellegrini potevano così raggiungere gli altari delle cappelle. Secondo Thomas Poole questa pianta è frequente soprattutto nelle chiese francesi e gotiche e molto rara in Inghilterra; Amiens, Beauvais e Colonia hanno sette cappelle di questo tipo, questa chiesa ne ha cinque.",
+          source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
       examples: [
@@ -2169,7 +2177,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Volta a botte",
-      gloss: "Una galleria di pietra continua sopra la navata. Per reggerla servono muri massicci, perciò le finestre sono poche e piccole.",
+      gloss: "Una galleria di pietra continua. Per reggerla servono muri massicci, perciò le finestre sono poche e piccole.",
       question: "Questa è una volta a botte: un'unica superficie arcuata che va da un muro laterale all'altro e corre per tutta la lunghezza dello spazio. Che cosa richiedeva in genere per reggersi?",
       options: ["Muri pieni, o muri con finestre molto piccole", "Grandi finestre in alto nei muri laterali", "Muri sottili e leggeri"],
       answer: 0,
@@ -3385,7 +3393,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Tende del coro",
-      gloss: "Drappi come questi pendevano probabilmente negli archi del coro per riparare il clero dalle correnti: le grandi chiese non erano riscaldate.",
+      gloss: "Drappi come questi pendevano probabilmente negli archi del coro per riparare il clero dalle correnti: le grandi chiese non erano riscaldate. La loro posizione qui è una scelta del gioco.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3432,6 +3440,41 @@ export const TEXT = {
       label: "Croce trionfale",
       gloss: "Dal XII secolo una grande croce poteva stare su una trave all'ingresso del coro. Questa, forse di un pittore pisano del XII secolo, mostra Cristo vivo, con gli occhi aperti.",
       source: [`${FUR}#F135`, `${PXC}#F1`, `${PXC}#F2`, `${PXC}#F4`],
+    },
+    "romanesque.transept": {
+      label: "Transetto",
+      gloss: "Il transetto incrocia la navata centrale e dà alla chiesa la forma di una croce. Nelle chiese romaniche vi si aprivano spesso piccole absidi ai due lati del coro.",
+      source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F48`],
+    },
+    "romanesque.crossing-tower": {
+      label: "Torre della crociera",
+      gloss: "Questa torre sorge dove si incontrano navata centrale, transetto e coro. Grandi torri di pietra sulla crociera erano comuni nelle cattedrali romaniche.",
+      source: [`${ROM}#F48`, `${ROM}#F49`, `${ROM}#F41`],
+    },
+    "romanesque.crypt": {
+      label: "Cripta",
+      gloss: "Una chiesa sotto la chiesa. Le cripte custodivano in origine reliquie; dall'XI al XIII secolo divennero grandi chiese inferiori. Una cripta a sala come questa è un unico spazio diviso da colonne.",
+      source: [`${ROM}#F43`, `${ROM}#F46`, `${ROM}#F44`],
+    },
+    "romanesque.raised-choir": {
+      label: "Coro rialzato",
+      gloss: "Una grande cripta comportava un coro rialzato sopra di sé, perciò si sale all'altare per gradini. Li hanno Rochester, Canterbury e San Miniato a Firenze.",
+      source: [`${ROM}#F45`],
+    },
+    "gothic.transept": {
+      label: "Transetto gotico",
+      gloss: "Il transetto incrocia la navata centrale e dà alla chiesa la forma di una croce. Le sue pareti di fondo avevano comunemente un rosone.",
+      source: [`${GOT}#F72`, `${GOT}#F6`],
+    },
+    "gothic.ambulatory": {
+      label: "Deambulatorio",
+      gloss: "Questo passaggio gira intorno all'abside, dietro l'altare maggiore. Portava i pellegrini agli altari delle cappelle. Ad Amiens recinzioni e tombe lasciavano solo intravedere l'altare principale.",
+      source: [`${GOT}#F65`, `${GOT}#F70`, `${GOT}#F71`],
+    },
+    "gothic.radiating-chapel": {
+      label: "Cappella radiale",
+      gloss: "Cappelle come questa si aprono sul deambulatorio e potevano ospitare altari propri. Sono frequenti soprattutto nelle chiese francesi e gotiche e molto rare in Inghilterra.",
+      source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
 };

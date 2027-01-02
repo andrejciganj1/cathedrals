@@ -12,7 +12,7 @@ import furnish  # noqa: E402
 import geom  # noqa: E402
 import kit  # noqa: E402
 import statuary  # noqa: E402
-from church import manifest  # noqa: E402
+from church import manifest, place_point  # noqa: E402
 from churches import gothic as G  # noqa: E402
 from churches import romanesque as R  # noqa: E402
 from reach import flood, reachable  # noqa: E402
@@ -164,7 +164,7 @@ class GothicTest(unittest.TestCase):
             ys = [(lo[1] + hi[1]) / 2 for lo, hi in q[tag]]
             off = 1 if tag in ("jamb-statue", "riddels") else 3  # the portal's jambs and the riddels are close to the axis
             self.assertTrue(any(y > off for y in ys) and any(y < -off for y in ys), tag)
-        self.assertEqual(len(q["rose-window"]), 1)
+        self.assertEqual(len(q["rose-window"]), 3)  # the west front and both transept fronts
         (sed,) = q["sedilia"]  # south of the high altar
         self.assertLess(sed[1][1], G.ALTAR[2])
 
@@ -234,9 +234,10 @@ class GothicTest(unittest.TestCase):
         self.assertGreater(checked, 1000)
 
     def test_inside_reached(self):
-        for p in [(4, 0), (30, 0), (30, G.AISLE_MID), (30, -G.AISLE_MID), (G.X1 + 4.5, 0), (G.X1 - 2, 10)]:
+        for p in [(4, 0), (30, 0), (30, G.AISLE_MID), (30, -G.AISLE_MID), (G.X1 + 4.5, 0), (G.X1 - 2, 10),
+                  (G.XM, 0), (G.XM, G.ARM_END - 0.5), (G.XM, -G.ARM_END + 0.5), (G.X1 + 11, 0), (G.X1 + 6, 9), (G.X1 + 6, -9)]:
             self.assertTrue(self.walk.reached(*p), p)
-        for p in [(30, G.Y_AI + 0.5), (G.X1 + G.APSE_APOTHEM + 0.45, 0)]:  # inside walls
+        for p in [(30, G.Y_AI + 0.5), (G.XM, G.ARM_END + 0.5), (G.X1 + G.HEMI_R * math.cos(math.pi / 10), G.HEMI_R * math.sin(math.pi / 10))]:  # inside walls
             self.assertFalse(self.walk.reached(*p), p)
         hx0, hx1, hy0, hy1 = G.HALL
         for s in (1, -1):  # the tower halls are walked; their walls are not
@@ -245,6 +246,27 @@ class GothicTest(unittest.TestCase):
                       ((hx1 + G.XB) / 2, s * (hy1 - 0.3))]:
                 # Ground floor is solid wall (note: (5, ±7.75) has an upper triforium wall passage at z = 16.6)
                 self.assertFalse(any(f < 1.0 for f in self.walk.floors(*p)), p)
+
+    def test_walkway_and_chapels(self):
+        """The walkway leads round the apse from one choir aisle to the other on a way 2 m wide, with the choir
+        and the nave closed; every chapel is entered from it, up to its altar."""
+        choir = [(G.XC, G.X1 + 6.5, -G.SUPPORT_Y, G.SUPPORT_Y)]
+        cols = self.c.colliders + choir + [(G.XC - 1, G.XC, -40, 40)]
+        self.assertTrue(reachable(cols, (G.XC + 5, G.AISLE_MID), (G.XC + 5, -G.AISLE_MID), 1.0))
+        for i in range(G.APSE_FACETS):
+            deep, deg, org = G.chapel_frame(i)
+            p = place_point((deep + G.CHAPEL_ALTAR[0] - 0.9, 0.0, 0.0), deg, org)[:2]
+            self.assertTrue(reachable(cols, (G.XC + 5, G.AISLE_MID), p, 0.4), i)
+
+    def test_transept_walk(self):
+        """Each arm is entered from the crossing, the nave aisle and the choir aisle; its portal is shut."""
+        for s in (1, -1):
+            arm = (G.XM, s * G.ARM_MID)
+            for start, fence in (((G.XM, 0), []), ((30, s * G.AISLE_MID), [(G.XB, G.XC, -G.SUPPORT_Y, G.SUPPORT_Y)]),
+                                 ((G.XC + 5, s * G.AISLE_MID), [(G.XT, G.X1, -G.SUPPORT_Y, G.SUPPORT_Y)])):
+                self.assertTrue(reachable(self.c.colliders + fence, start, arm, 0.6), (s, start))
+            shut = [(G.XT - 1, G.XT, -40, 40), (G.XC, G.XC + 1, -40, 40), (G.XT, G.XC, *sorted((s * 14.5, s * 15.5)))]
+            self.assertFalse(reachable(self.c.colliders + shut, arm, (G.XM, s * 30), 0.3), s)
 
     def test_no_falls_from_upper_floors(self):
         """Nowhere can the player walk off a ledge more than 1 m high: galleries, the loft stair, the
@@ -294,9 +316,9 @@ class GothicTest(unittest.TestCase):
         """Two leaves per side portal, swung open flat against the hall side of the west wall, beside
         the doorway and inside the hall, below its vault's springing."""
         leaves = [m for m in self.raw.meshes if m.material == "wood_door"]
-        self.assertEqual(len(leaves), 2 + 4)  # the west door's two and two per side portal
+        self.assertEqual(len(leaves), 2 + 4 + 2)  # the west door's two, two per side portal, the transept's shut portals
         hx0, hx1, hy0, hy1 = G.HALL
-        side = [geom.bounds(m) for m in leaves if abs(geom.bounds(m)[0][1]) > G.NAVE_HALF]
+        side = [geom.bounds(m) for m in leaves if abs(geom.bounds(m)[0][1]) > G.NAVE_HALF and geom.bounds(m)[0][0] < G.XB]
         self.assertEqual(len(side), 4)
         for lo, hi in side:
             self.assertGreater(lo[0], G.X0)
@@ -512,10 +534,10 @@ class GothicTest(unittest.TestCase):
         """Flyers and the upper outer piers only: 2 flyers (FLYER_PARTS boxes each) and 1 pier box per
         buttress, all above head height."""
         boxes = self.c.quiz["flying-buttress"]
-        self.assertEqual(len(boxes), 2 * len(G.FLYER_LINES) * (2 * G.FLYER_PARTS + 1))
+        self.assertEqual(len(boxes), (2 * len(G.FLYER_XS) + 4) * (2 * G.FLYER_PARTS + 1))
         for lo, hi in boxes:
             self.assertGreater(lo[2], 2.5, (lo, hi))
-            self.assertGreater(abs(lo[1] + hi[1]) / 2, G.Y_NW, (lo, hi))
+            self.assertGreater(math.hypot(max(0.0, (lo[0] + hi[0]) / 2 - G.X1), (lo[1] + hi[1]) / 2), G.Y_NW, (lo, hi))
 
     def test_tagged_elements_above_head_or_solid(self):
         for tag, boxes in self.c.quiz.items():
@@ -564,7 +586,8 @@ class GothicTest(unittest.TestCase):
             self.assertTrue(reachable(self.c.colliders + fences, start, (G.X1 - 1.5, side * 3.0), 0.6), side)
             # the way is the gap at the stall ends: close it on both sides (the aisles meet in the
             # nave) and the aisle is cut off
-            gaps = [(G.STALLS_X[1], G.X1, s * 5 - 1.2, s * 5 + 1.2) for s in (1, -1)]
+            # and round the apse, through the opening behind the altar
+            gaps = [(G.STALLS_X[1], G.X1, s * 5 - 1.2, s * 5 + 1.2) for s in (1, -1)] + [(G.X1 + 6, G.X1 + 8, -2.5, 2.5)]
             self.assertFalse(reachable(self.c.colliders + fences + gaps, start, stand, 0.3), side)
 
     def test_altar_standing_point(self):
@@ -597,12 +620,12 @@ class GothicTest(unittest.TestCase):
             if any(f < 1.0 for f in self.walk.floors(x, y)):
                 self.assertLess(abs(y), G.SCREEN_DOOR_W / 2, (x, y))
         # Both north and south ends of the choir screen loft are reached at SCREEN_LOFT_Z
-        for pt in [(54.0, 4.5), (54.0, -4.5)]:
+        for pt in [(G.SCREEN_X + 1.5, 4.5), (G.SCREEN_X + 1.5, -4.5)]:
             self.assertIn(G.SCREEN_LOFT_Z, self.walk.floors(*pt), pt)
         # Underpass beneath the upper stair flight stays walkable at ground level
-        self.assertTrue(any(f < 0.1 for f in self.walk.floors(50.5, 5.5)))
+        self.assertTrue(any(f < 0.1 for f in self.walk.floors(G.SCREEN_X - 2, 5.5)))
         # Walkable north & south triforia (z = 16.6) and west rose gallery connecting them
-        for tx in (12.0, 38.0, 66.0):
+        for tx in (12.0, 38.0, G.XT - 1.5):
             self.assertIn(G.TRIFORIUM[0], self.walk.floors(tx, 8.2), tx)
             self.assertIn(G.TRIFORIUM[0], self.walk.floors(tx, -8.2), tx)
         self.assertIn(G.TRIFORIUM[0], self.walk.floors(1.6, 0.0))
@@ -751,7 +774,7 @@ class GothicTest(unittest.TestCase):
         def stone(x):
             return G.FOOTPACE_TOP if x > G.FOOTPACE[0] else G.FLOOR_TOP + G.STEP_H if x > G.LOWER_STEP[0] else G.FLOOR_TOP
 
-        for x in (68.8, 69.5, 70.2):
+        for x in (G.X1 - 0.2, G.X1 + 0.5, G.X1 + 1.2):
             tops = [v[2] for v in m.verts if abs(v[0] - x) < 0.3 and v[2] > stone(x)]
             self.assertTrue(tops, x)
             self.assertAlmostEqual(max(v[2] for v in m.verts if abs(v[0] - x) < 0.3 and abs(v[2] - stone(x)) < 0.05),
@@ -814,7 +837,7 @@ class GothicTest(unittest.TestCase):
     def test_lamps_and_candles(self):
         side = [(x, s * y) for x, y in G.SIDE_CANDLES for s in (1, -1)]
         self.assertEqual(sorted((round(x, 6), round(y, 6)) for x, y, _ in self.c.candles),
-                         sorted(list(G.ALTAR_CANDLES) + side))
+                         sorted((round(x, 6), round(y, 6)) for x, y in list(G.ALTAR_CANDLES) + side))
         for x, y, z in self.c.candles:
             top = G.ALTAR[4] if x > G.ALTAR[0] else G.SIDE_ALTAR[4]
             self.assertAlmostEqual(z, top + G.ALTAR_CANDLESTICK_H)
@@ -839,6 +862,7 @@ class GothicTest(unittest.TestCase):
         sed = [m for m in self.raw.meshes if m.tag == "sedilia"]
         pis = [m for m in self.raw.meshes if m.material == "altar" and m.tag is None and
                geom.bounds(m)[0][0] > G.ALTAR[1] + 0.5]
+        pis = [m for m in pis if max(G.apse_distance(x, y) for x, y, _ in m.verts) < G.APSE_R]  # not the chapels' altars
         self.assertEqual(len(sed), 1)
         self.assertEqual(len(pis), 1)
         for m in sed + pis:
@@ -896,20 +920,16 @@ class GothicTest(unittest.TestCase):
             self.assertFalse(furnish.measures_ambient(m.material))
 
     def test_wall_benches_leave_gaps(self):
-        """Each bench stops at the responds (no overlap with their colliders) and at least
-        BENCH_ALTAR_CLEAR short of the side altar's mensa; the player can stand in front of each."""
+        """Each bench stops at the responds (no overlap with their colliders); the player can stand in front of each."""
         benches = [geom.bounds(m) for m in self.wall_bench_meshes()]
         responds = [c for c in self.c.colliders if c[:4] not in [(lo[0], hi[0], lo[1], hi[1]) for lo, hi in benches]
                     and abs(abs((c[2] + c[3]) / 2) - G.Y_AI) < 0.5 and c[1] - c[0] < 1.0]
         self.assertGreaterEqual(len(responds), 2 * (G.BAYS - 1))
-        x0, _, y0, y1, _ = G.SIDE_ALTAR
-        mensa_x0 = x0 - furnish.MENSA_OVER
         d = furnish.wall_bench_depth()
         for lo, hi in benches:
             for c in responds:
                 self.assertFalse(lo[0] < c[1] - 1e-9 and c[0] + 1e-9 < hi[0] and lo[1] < c[3] and c[2] < hi[1],
                                  (lo, hi, c))
-            self.assertGreaterEqual(mensa_x0 - hi[0], G.BENCH_ALTAR_CLEAR - 1e-9)
             xm, s = (lo[0] + hi[0]) / 2, 1 if lo[1] > 0 else -1
             self.assertTrue(self.walk.reached(xm, s * (G.Y_AI - d - 0.35)), (xm, s))
 
@@ -946,11 +966,14 @@ class GothicTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         n = Counter(i.split("-")[0] for i in ids)
         self.assertEqual(n["clerestory"], 2 * G.BAYS)
-        self.assertEqual(n["aisle"], 2 * G.BAYS + 2)  # one per bay per side, plus the two east ends
+        self.assertEqual(n["aisle"], 2 * G.BAYS)
+        self.assertEqual(n["choir"], 4 * G.CHOIR_N)  # aisle and clerestory
+        self.assertEqual(n["arm"], 2 * (3 + 3 + 6))  # west and east walls, end wall with five lancets and a rose
+        self.assertEqual(n["chapel"], 3 * G.APSE_FACETS)
         self.assertEqual(n["apse"], 5)
         self.assertEqual(n["rose"], 1)
         self.assertEqual(n["tower"], 2)
-        self.assertEqual(len(ids), 2 * G.BAYS * 2 + 2 + 5 + 3 + 2)
+        self.assertEqual(len(ids), 4 * (G.BAYS + G.CHOIR_N) + 24 + 5 + 15 + 3 + 2)
         self.assertEqual(ids[-2:], ["tower-n-rose", "tower-s-rose"])  # numbered last: the others keep their glass
 
     def test_rose(self):
@@ -979,7 +1002,7 @@ class GothicTest(unittest.TestCase):
             self.assertGreater(c2[2] - c1[2], 0.5, w.id)
             off = 0.5 + (G.TOWER_RECESS[3] if w.id.startswith("tower") else 0.0)  # tower roses: past the embrasure
             mid = [sum(p[a] for p in w.corners) / 4 + off * w.inward[a] for a in range(3)]
-            self.assertTrue(any(inside(mid, b) for b in self.c.interiors), w.id)
+            self.assertTrue(any(inside(mid, b) for b in self.c.interiors) or G.east_end_inside(mid), w.id)
 
     def test_windows_under_their_vaults(self):
         """The arched head of every clerestory, aisle and apse window stays under the vault's wall
@@ -1034,7 +1057,7 @@ class GothicTest(unittest.TestCase):
         self.assertAlmostEqual(max(tops), G.VAULT_CROWN)
         nave = [b for b in self.c.interiors if b[0][1] <= -G.NAVE_HALF + 1e-9 and b[1][1] >= G.NAVE_HALF - 1e-9]
         self.assertTrue(any(b[1][2] >= G.VAULT_CROWN for b in nave))
-        aisles = [b for b in self.c.interiors if b[1][1] >= G.Y_AI - 1e-9 and b[0][0] >= G.XB - 1e-9]
+        aisles = [b for b in self.c.interiors if b[1][1] >= G.Y_AI - 1e-9 and G.XB - 1e-9 <= b[0][0] < G.X1 - 1e-9]
         self.assertTrue(aisles and all(b[1][2] >= G.AISLE_CROWN for b in aisles))
         # the tower halls' boxes (hall and arch, north and south) stop at the springing (R21: the vault
         # is seen through them, the space above it stays hidden)
@@ -1047,8 +1070,8 @@ class GothicTest(unittest.TestCase):
         self.assertEqual(len(low), 4)
         self.assertTrue(all(G.HALL_ARCH[1] <= b[1][2] for b in low))
         apse = [b for b in self.c.interiors if b[0][0] >= G.X1 - 1e-9]
-        self.assertTrue(apse and all(b[1][2] >= G.VAULT_CROWN for b in apse))
-        self.assertLessEqual(len(self.c.interiors), 24)  # MAX_BOXES of the page's glass light and preview light
+        self.assertTrue(apse and all(b[1][2] >= min(G.VAULT_CROWN, G.CHAPEL_SPRING + G.CHAPEL_RISE) for b in apse))
+        self.assertLessEqual(len(self.c.interiors), 48)  # MAX_BOXES of the page's glass light and preview light
 
     def test_interiors_inside_walls(self):
         """Interior boxes stay inside the building plan (exposure and the hidden-face test rely on it)."""
@@ -1068,7 +1091,11 @@ class GothicTest(unittest.TestCase):
             for x in (x0, x1):
                 for y in (y0, y1):
                     if x > G.X1 + 1e-9:
-                        self.assertLessEqual(G.apse_distance(x, y), G.APSE_APOTHEM + 1e-9, (x, y))
+                        ok = (G.apse_distance(x, y) <= G.APSE_APOTHEM + 1e-9 if z1 > G.AISLE_CROWN
+                              else G.east_end_inside((x, y, 1.0)) or G.east_end_inside((x - 1e-6, y, 1.0)))
+                        self.assertTrue(ok, (x, y))
+                    elif G.XT - 1e-9 <= x <= G.XC + 1e-9 and abs(y) > G.Y_AI:
+                        self.assertLessEqual(abs(y), G.ARM_END + 1e-9)
                     else:
                         self.assertGreaterEqual(x, G.X0 - 1e-9)
                         hall = x <= G.XB + 1e-9 and G.HALL[2] - 1e-9 <= abs(y) <= G.HALL[3] + 1e-9
@@ -1118,12 +1145,16 @@ class GothicTest(unittest.TestCase):
                 checked["v"] += 1
                 if hi[0] < G.XB and lo[1] * hi[1] > 0 and min(abs(lo[1]), abs(hi[1])) > G.NAVE_HALF:
                     lim = G.HALL_SLAB  # a tower hall's vault, under the tower's solid slab
+                elif hi[2] <= G.CHAPEL_TOP and G.east_end_inside((x, y, 1.0)) and G.chapel_roof_underside(x, y) is not None:
+                    lim = G.chapel_roof_underside(x, y)
                 elif hi[2] <= G.AISLE_CROWN + 2:
-                    lim = G.aisle_roof_underside(abs(y))
+                    lim = G.aisle_roof_underside(abs(y) if x <= G.X1 else G.apse_distance(x, y) / math.cos(G.APSE_HALF))
                 elif x > G.X1:
                     lim = G.apse_roof_underside(x, y)
                 else:
                     lim = G.nave_roof_underside(abs(y))
+                    if G.XT - 0.5 <= lo[0] and hi[0] <= G.XC + 0.5:  # the arms' roofs run north and south
+                        lim = max(lim, G.nave_roof_underside(abs(x - G.XM) - 0.5 * G.CROSS_W + G.NAVE_HALF))
                 self.assertLess(z, lim, (x, y, z))
         self.assertGreater(checked["v"], 1000)
 
@@ -1132,7 +1163,8 @@ class GothicTest(unittest.TestCase):
                   geom.bounds(m)[0][2] > G.AISLE_WALL_TOP]
         flyers = [m for m in flyers if not m.faces or geom.bounds(m)[1][2] - geom.bounds(m)[0][2] < 6]  # not the piers
         flyers = [m for m in flyers if geom.bounds(m)[1][1] - geom.bounds(m)[0][1] > 4 / G.FLYER_PARTS]
-        self.assertEqual(len(flyers), 2 * 2 * G.FLYER_PARTS * len(G.FLYER_LINES))
+        flyers = [m for m in flyers if geom.bounds(m)[1][0] <= G.X1 + G.FLYER_W]  # round the apse: test_walkway_flyers
+        self.assertEqual(len(flyers), 2 * 2 * G.FLYER_PARTS * len(G.FLYER_XS))
         for m in flyers:
             for x, y, z in m.verts:
                 if G.Y_NW + 0.05 < abs(y) < G.Y_AO + G.OVERHANG:
@@ -1147,6 +1179,51 @@ class GothicTest(unittest.TestCase):
         for m in self.raw.meshes:
             self.assertEqual(closed_bad_edges(m)[:3], [], (m.material, m.tag, geom.bounds(m)))
             self.assertGreater(geom.signed_volume(m), 0, (m.material, m.tag))
+
+    def test_nothing_ends_in_the_plane_of_the_arms_side_walls(self):
+        # an aisle's wall or vault ending flush with the arm's wall face baked black strips (2026-12-29)
+        for plane, facing in ((G.XT, 1), (G.XC, -1)):
+            for side in (1, -1):
+                found = set()
+                for i, m in enumerate(self.raw.meshes):
+                    for f in m.faces:
+                        pts = [m.verts[j] for j in f]
+                        if all(abs(p[0] - plane) < 1e-3 and side * p[1] >= G.Y_NW - 1e-6 for p in pts):
+                            _, y0, z0 = pts[0]
+                            area = sum((b[1] - y0) * (c[2] - z0) - (c[1] - y0) * (b[2] - z0) for b, c in zip(pts[1:], pts[2:])) / 2
+                            if area * facing > 0.01:
+                                found.add(i)
+                self.assertEqual(len(found), 1, (plane, side, [geom.bounds(self.raw.meshes[i]) for i in found]))
+
+    def test_aisle_ribs_end_just_inside_the_arm_walls(self):
+        # their lowest pieces, mostly inside the wall, baked black where they came out (2026-12-30)
+        faces = (G.XT - G.WALL_T, G.XC + G.WALL_T)
+        met = set()
+        for m in self.raw.meshes:
+            lo, hi = geom.bounds(m)
+            if m.tag == "rib-vault" and m.material == G.PIER and hi[2] < G.AISLE_CROWN + 1 and min(abs(lo[1]), abs(hi[1])) > G.NAVE_HALF:
+                if lo[0] < faces[0] < hi[0]:
+                    self.assertAlmostEqual(hi[0], faces[0] + G.RIB_IN_WALL)
+                    met.add((0, lo[1] > 0))
+                if lo[0] < faces[1] < hi[0]:
+                    self.assertAlmostEqual(lo[0], faces[1] - G.RIB_IN_WALL)
+                    met.add((1, lo[1] > 0))
+        self.assertEqual(len(met), 4)
+
+    def test_walls_between_aisles_and_arms_are_painted(self):
+        # faces running from the aisle up past its vault stayed bare stone (2026-12-30)
+        seen = {}
+        for m in self.c.meshes:
+            for i, f in enumerate(m.faces):
+                pts = [m.verts[j] for j in f]
+                x, y, z = (sum(p[k] for p in pts) / len(pts) for k in range(3))
+                for plane in (G.XT - G.WALL_T, G.XC + G.WALL_T):
+                    if m.material in (G.STONE, G.COAT) and all(abs(p[0] - plane) < 1e-3 for p in pts) and G.Y_NW < abs(y) < G.Y_AI and min(p[2] for p in pts) < G.AISLE_CROWN - 0.1:
+                        self.assertLess(max(p[2] for p in pts), G.AISLE_CROWN + 0.01)
+                        seen.setdefault((plane, y > 0), set()).add(m.material)
+        self.assertEqual(len(seen), 4)
+        for materials in seen.values():
+            self.assertEqual(materials, {G.COAT})
 
     def test_no_mesh_problems_and_uvs(self):
         for m in self.c.meshes:

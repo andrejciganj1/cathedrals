@@ -556,6 +556,10 @@ export const TEXT = {
           text: "U opatijskim i katedralnim crkvama kor (istočni dio crkve) bio je rezerviran za svećenstvo, koje je sjedilo u drvenim korskim sjedalima, dok je većina laika stajala: povjesničari smatraju da su se stalna sjedala za laike tek stidljivo počela javljati u kasnom srednjem vijeku. Prema Viollet-le-Ducu, neke su francuske crkve imale stalne kamene klupe uz zidove bočnih brodova i kapela, katkad postavljene na stepenicu, kao u katedrali u Poitiersu krajem 12. stoljeća. Oltar Svetog Križa ispred kora često je služio laicima, a greda na ulazu u kor mogla je nositi veliki križ sa svjetlima. Takav je križ bio raspelo; ovdje je prikazan oslikani križ iz Italije. Oltari su u pravilu sadržavali relikvije; prema povjesničaru oltara Josephu Braunu, isprva su na njima stajali samo misno posuđe i knjiga evanđelja, a relikvijari su došli kasnije.",
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
+        {
+          text: "Opatijske i katedralne crkve uglavnom imaju tlocrt latinskog križa. Transept siječe glavni brod, iz njega se često otvaraju male apside, a nad križištem je često stajao toranj. Prema Thomasu Pooleu, kripte, isprva građene za čuvanje relikvija, od 11. do 13. stoljeća prerasle su u velike donje crkve, a takva je kripta značila povišeni kor do kojega vode stube.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+        },
       ],
       examples: [
         {
@@ -638,6 +642,10 @@ export const TEXT = {
         {
           text: "Korska pregrada s galerijom, zvana pulpitum, jubé ili Lettner, dijelila je glavni brod od kora (istočnog dijela crkve) namijenjenog svećenstvu; prema povjesničaru oltara Josephu Braunu, takve su pregrade od 13. stoljeća bile vrlo česte u velikim crkvama Francuske, Engleske, Niskih zemalja i Njemačke. U Engleskoj i Francuskoj s galerije su se katkad čitali ili pjevali poslanica i evanđelje, a na njoj je stajao trijumfalni križ: veliko raspelo. Oltari su često stajali uz zapadnu stranu pregrade i stupova. Svećenstvo je sjedilo u korskim sjedalima, dok su u mnogim engleskim župnim crkvama i, prema Viollet-le-Ducu, u Francuskoj obični laici stajali ili klečali u glavnom brodu.",
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
+        },
+        {
+          text: "Iza kora je ophod, deambulatorij, često vodio oko apside do vijenca kapela, kao u Saint-Denisu, Chartresu i Amiensu. Hodočasnici su njime mogli obići oltare u kapelama. Prema Thomasu Pooleu, takav je tlocrt najčešći u francuskim i gotičkim crkvama, a u Engleskoj je vrlo rijedak; Amiens, Beauvais i Köln imaju sedam takvih kapela, a ova crkva pet.",
+          source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
       examples: [
@@ -2160,7 +2168,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Bačvasti svod",
-      gloss: "Neprekinuti kameni tunel nad glavnim brodom. Drže ga masivni zidovi, pa su prozori malobrojni i mali.",
+      gloss: "Neprekinuti kameni tunel. Drže ga masivni zidovi, pa su prozori malobrojni i mali.",
       question: "Ovo je bačvasti svod: jedna zakrivljena ploha koja se pruža od jednog bočnog zida do drugog i proteže se duž cijelog prostora. Što mu je u pravilu trebalo kao oslonac?",
       options: ["Puni zidovi ili zidovi sa samo vrlo malim prozorima", "Veliki prozori visoko u bočnim zidovima", "Tanki, lagani zidovi"],
       answer: 0,
@@ -3376,7 +3384,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Zastori u koru",
-      gloss: "Ovakve su tkanine vjerojatno visjele u lukovima kora i štitile kler od propuha: velike crkve nisu se grijale.",
+      gloss: "Ovakve su tkanine vjerojatno visjele u lukovima kora i štitile kler od propuha: velike crkve nisu se grijale. Njihovo je mjesto ovdje izbor igre.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3423,6 +3431,41 @@ export const TEXT = {
       label: "Trijumfalni križ",
       gloss: "Od 12. stoljeća na ulazu u kor mogao je na gredi stajati veliki križ. Ovaj, možda djelo pizanskog slikara iz 12. stoljeća, prikazuje živog Krista otvorenih očiju.",
       source: [`${FUR}#F135`, `${PXC}#F1`, `${PXC}#F2`, `${PXC}#F4`],
+    },
+    "romanesque.transept": {
+      label: "Transept",
+      gloss: "Transept (poprečni brod) siječe glavni brod i daje crkvi oblik križa. U romaničkim su se crkvama iz njega često otvarale male apside s obje strane kora.",
+      source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F48`],
+    },
+    "romanesque.crossing-tower": {
+      label: "Toranj nad križištem",
+      gloss: "Ovaj toranj stoji ondje gdje se sastaju glavni brod, transept i kor. Veliki kameni tornjevi nad križištem bili su česti u romaničkim katedralama.",
+      source: [`${ROM}#F48`, `${ROM}#F49`, `${ROM}#F41`],
+    },
+    "romanesque.crypt": {
+      label: "Kripta",
+      gloss: "Crkva ispod crkve. Kripte su isprva čuvale relikvije, a od 11. do 13. stoljeća prerasle su u velike donje crkve. Dvoranska kripta poput ove jedinstven je prostor podijeljen stupovima.",
+      source: [`${ROM}#F43`, `${ROM}#F46`, `${ROM}#F44`],
+    },
+    "romanesque.raised-choir": {
+      label: "Povišeni kor",
+      gloss: "Velika kripta značila je povišeni kor nad njom, pa do oltara vode stube. Takve stube imaju Rochester, Canterbury i San Miniato u Firenci.",
+      source: [`${ROM}#F45`],
+    },
+    "gothic.transept": {
+      label: "Gotički transept",
+      gloss: "Transept (poprečni brod) siječe glavni brod i daje crkvi oblik križa. Na njegovim je završnim zidovima često bila rozeta.",
+      source: [`${GOT}#F72`, `${GOT}#F6`],
+    },
+    "gothic.ambulatory": {
+      label: "Deambulatorij",
+      gloss: "Ovaj ophod vodi oko apside, iza glavnog oltara. Njime su hodočasnici dolazili do oltara u kapelama. U Amiensu su pregrade i grobnice dopuštale tek djelomičan pogled na glavni oltar.",
+      source: [`${GOT}#F65`, `${GOT}#F70`, `${GOT}#F71`],
+    },
+    "gothic.radiating-chapel": {
+      label: "Zrakasta kapela",
+      gloss: "Ovakve se kapele otvaraju iz ophoda oko kora i mogle su imati vlastite oltare. Najčešće su u francuskim i gotičkim crkvama, a u Engleskoj su vrlo rijetke.",
+      source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
 };

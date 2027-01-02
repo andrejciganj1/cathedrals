@@ -173,11 +173,32 @@ export function exposureZones(churches, E = null) {
       openings: ds.map((d) => aabbToWorld(c.placement, d.threshold)),
       inside: E ? insideExposure(c.ambient, E, c.manifest.lighting === "full") : undefined,
     };
+    // Parts with a brightness of their own (a crypt; manifest.rooms), each measured by the build.
+    if (c.manifest.rooms && E) {
+      zone.rooms = c.manifest.rooms.map((r) => ({
+        id: r.id,
+        interiors: r.interiors.map((b) => aabbToWorld(c.placement, b)),
+        openings: r.openings.map((o) => ({ ...aabbToWorld(c.placement, o), inward: o.inward })),
+        inside: insideExposure(r.ambient, { ...E, insideMax: Math.max(E.insideMax, E.roomMax ?? 0) }, c.manifest.lighting === "full"),
+      }));
+    }
     interiors.push(...zone.interiors);
     openings.push(...zone.openings);
     zones.push(zone);
   }
   return { key: zonesKey(churches), interiors, openings, zones };
+}
+
+// The church's inside exposure at eye p, blended into that of a room it opens into (zone.rooms). A room
+// counts only below its own ceiling: the choir above a crypt keeps the church's exposure. No approach outside its
+// openings: they lie beside the choir stair, and the eye climbing it would brighten and darken again.
+export function roomTarget(p, zone, blend) {
+  let v = zone.inside;
+  for (const r of zone.rooms || []) {
+    if (p[1] > Math.max(...r.interiors.map((b) => b.max[1]))) continue;
+    v = exposureTarget(p, r.interiors, v, r.inside, blend, r.openings);
+  }
+  return v;
 }
 
 // Exposure target over every church zone: the eye is in at most one church (they stand far apart),
@@ -186,7 +207,7 @@ export function exposureZones(churches, E = null) {
 export function zonesTarget(p, zones, outside, blend, approach = 0, shape = null) {
   let best = outside;
   for (const z of zones) {
-    const v = exposureTarget(p, z.interiors, outside, z.inside, blend, z.openings, approach, shape);
+    const v = exposureTarget(p, z.interiors, outside, roomTarget(p, z, blend), blend, z.openings, approach, shape);
     if (Math.abs(Math.log(v / outside)) > Math.abs(Math.log(best / outside))) best = v;
   }
   return best;

@@ -8,7 +8,7 @@ import { TUNING } from "../tuning.js";
 import { applySkyLight } from "./ground.js";
 import { Fn, Loop, clamp, float, materialLightMap, max, min, mix, normalWorld, positionWorld, uniform, uniformArray } from "three/tsl";
 
-const MAX_BOXES = 24; // headroom: the Gothic has 12 (nave, aisles, 4 apse boxes, 3 per tower hall: hall, arch, rose strip)
+const MAX_BOXES = 48; // headroom: the Gothic has 37 (vessel, aisles, transept, apse, walkway, 3 per chapel, tower halls, triforia)
 
 // Share of the open-ground sky light a surface gets. A surface faces into a church when a point
 // `offset` in front of it lies inside an interior box; it fades in over `fade` metres past the box

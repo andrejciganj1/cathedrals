@@ -85,6 +85,7 @@ export const TUNING = {
     outside: 6.0, inside: 130, blendDistance: 2.5, approachDistance: 8.0, holdDistance: 12.0, approachEase: 3, approachLead: 1.0,
     approachFacing: [0, 0.5], tau: 1.2,
     refAmbient: 0.00102568, refAmbientFull: 0.00171279, ambientK: 0.65, insideMin: 20, insideMax: 200,
+    roomMax: 420, // a room of its own (the crypt) may open the eye wider than a nave
   },
   // Sky: scale for the Sky addon's output; groundIrradiance is the bake's skylight on a level open
   // surface relative to the sun (about 9/123, Task 6 probe) divided by the tint's luminance (0.9).
@@ -258,8 +259,8 @@ export const TUNING = {
       early_christian: { at: [38.5, 3.6], yaw: 0 },
       byzantine: { at: [18.8, 3.2], yaw: 0 },
       pre_romanesque: { at: [29.6, 2.0], yaw: 0 },
-      romanesque: { at: [35.0, 0], yaw: 0 },
-      gothic: { at: [57.6, 0], yaw: 0 },
+      romanesque: { at: [44.0, 0], yaw: 0 },
+      gothic: { at: [72.6, 0], yaw: 0 },
       renaissance: { at: [36.0, 0], yaw: 0 },
       baroque: { at: [47.0, 2.8], yaw: 0 },
       neoclassical: { at: [29.4, 2.6], yaw: 0 },
@@ -380,6 +381,8 @@ export const TUNING = {
   // the Gothic nave under WebGPU, 2026-12-10); they fade over
   // shaftFadeLength metres from the glass, are at most shaftMaxLength long, are inset by shaftInset of
   // the window rectangle toward its centre, and stop shaftBoxMargin metres outside the interior boxes.
+  // Windows narrower than shaftMinWidth (metres, per church) cast none: in the Gothic's small slanted chapels (1.3 m windows) the
+  // interior boxes cut the beams into hard-edged sheets.
   // shaftNearFade, dustNearFade: shafts and dust fade in between these distances from the eye
   // (metres); the shafts' wide range keeps a beam you stand in, or a row of beams beside you, from
   // hazing the view. Shafts also thin out with distance d as exp(-d / shaftFarFade).
@@ -393,7 +396,7 @@ export const TUNING = {
     paneGlow: 0.03, paneSunGlow: 0.03, outsideGlow: 0.003, outsideSunGlow: 0.006,
     skyReflect: [0.06, 0.08, 0.11], groundReflect: [0.012, 0.011, 0.009], reflectF0: 0.06,
     shaftSlabShare: 0.4, shaftSlabNeutral: 0.8, // windows of slab glass (modern): share of the beam, and how far to grey
-    shaftIntensity: 0.015, shaftFadeLength: 45, shaftFarFade: 25, shaftMaxLength: 120, shaftInset: 0.12, shaftBoxMargin: 0.05,
+    shaftIntensity: 0.015, shaftMinWidth: { gothic: 1.4 }, shaftFadeLength: 45, shaftFarFade: 25, shaftMaxLength: 120, shaftInset: 0.12, shaftBoxMargin: 0.05,
     shaftNearFade: [1, 10], dustNearFade: [0.3, 2],
     dustCount: 400, dustPerShaft: 30, dustReach: 40, dustSize: 0.012, dustMinPx: 1.5, dustDrift: 0.3, dustIntensity: 0.08,
     casterMargin: 0.15, patchLift: 0.03,
@@ -424,13 +427,14 @@ export const TUNING = {
   // breathPeriod seconds, breathDepth (chest scale), weight shift every swayPeriod seconds by swayAngle
   // radians and swayShift metres (swaySettle: how long the weight rests on one leg), head turning by
   // headYaw and nodding by headPitch radians over headPeriods seconds.
+  // floorDepth: how far his collider reaches into an upper floor he stands on.
   clergy: {
     spots: {
       early_christian: { at: [46.6, -2.3], yaw: Math.PI / 2 },
       byzantine: { at: [23.5, -0.95], yaw: Math.PI / 2 },
       pre_romanesque: { at: [31.6, -1.75], yaw: Math.PI / 2 },
-      romanesque: { at: [43.4, -1.9], yaw: Math.PI / 2 },
-      gothic: { at: [69.2, -2.1], yaw: Math.PI / 2 },
+      romanesque: { at: [63.6, -1.9], yaw: Math.PI / 2, maxFloor: 3.5 }, // in the choir over the crypt
+      gothic: { at: [91.7, -2.1], yaw: Math.PI / 2 },
       renaissance: { at: [44.1, -3.0], yaw: Math.PI / 2 },
       baroque: { at: [48.6, -2.0], yaw: Math.PI / 2 },
       russian_orthodox: { at: [16.5, -2.75], yaw: Math.PI / 2 },
@@ -446,7 +450,7 @@ export const TUNING = {
       russian_orthodox: "models/clergy/russian_orthodox.glb", protestant: "models/clergy/protestant.glb",
       modern: "models/clergy/modern.glb", neoclassical: "models/clergy/neoclassical.glb",
     },
-    maxFloor: 0.8, radius: 0.32, aimHalfWidth: 0.36, aimHeight: 1.9,
+    maxFloor: 0.8, radius: 0.32, aimHalfWidth: 0.36, aimHeight: 1.9, floorDepth: 0.2,
     envSize: 32, envHeight: 1.2,
     idle: {
       breathPeriod: 4.8, breathDepth: 0.012,
@@ -460,7 +464,7 @@ export const TUNING = {
   people: {
     spots: {
       gothic: [
-        { id: "kneeling-man", at: [50.35, -2.75], yaw: -1.6, kneels: true },
+        { id: "kneeling-man", at: [65.35, -2.75], yaw: -1.6, kneels: true },
         { id: "old-man", at: [45.6, 2.5], yaw: -1.5 },
         { id: "craftsman", at: [43.6, -2.4], yaw: -1.68 },
         { id: "widow", at: [37.2, -3.1], yaw: -1.62 },
@@ -468,7 +472,7 @@ export const TUNING = {
       ],
     },
     folder: "models/people",
-    maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8,
+    maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8, floorDepth: 0.2,
     light: 1.5, // on the captured light: dyed wool and faces turned from the windows read too dark without it
     kneelBack: 0.4, kneelHeight: 1.35,
     paving: 0.02, // the flags lie this far above the floor the colliders know

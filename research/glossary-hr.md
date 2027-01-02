@@ -675,3 +675,6 @@ Written by Gemini (2026-12-03, dated 2026-12-04); corrected by Claude Opus 5.5 o
 - **Norman zigzag / chevron**: **unsourced.** No HE headword; "cik-cak ornament" or "ševron" is offered as usage without a source (`hr.js` uses "cik-cak ornament", already listed as unsourced in its header).
 - **Nave tie beams**: **unsourced.** No HE headword for *zatega*; "drvene zatege" (timber ties against the outward thrust of arches and vaults) is offered as structural and conservation usage without a source (`hr.js` uses "zatege", already listed as unsourced in its header).
 - **Lancet window**: **unsourced.** No HE headword; "lancetni prozor" or "uski šiljastolučni prozor" is offered as usage without a source (`hr.js` uses "šiljastolučni", already listed as unsourced in its header).
+
+### Transept, crypt and ambulatory labels (2026-12-28)
+Used in `hr.js`, from general usage; except where an entry is named, no source was opened for them, so confidence is medium: toranj nad križištem (crossing tower), povišeni kor (raised choir), zrakasta kapela (radiating chapel; HE "romanika" has "zrakastim kapelama"), dvoranska kripta (hall crypt), deambulatorij (ambulatory; HE "romanika").

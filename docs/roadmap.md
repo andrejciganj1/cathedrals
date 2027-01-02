@@ -34,7 +34,7 @@ singers' places in Renaissance, Baroque, Neoclassical, Rus' and Modern (`docs/ar
 ## 3. Cathedral versions, one period at a time (owner, 2026-12-23)
 Idea: replace the period churches with cathedral versions, not keep both. A cathedral is the bishop's church,
 not just a bigger one. First a pilot, **the Romanesque, next now that item 2 is live**:
-1. Research: what a Romanesque cathedral had that ours lacks (bishop's seat, choir for the chapter, crypt,
+1. Research: what a Romanesque cathedral had that ours lacks (bishop's seat, choir for the chapter,
    size, towers) and what goes or needs a new reason (it stands in an abbey with a cloister now).
 2. A design with size, frame time and download estimates (25 MB per file at the host), shown to the owner.
 3. A quick build beside the present church, no full bake. The owner decides: replace it, and go on, or not.

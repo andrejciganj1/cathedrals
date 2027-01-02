@@ -48,6 +48,13 @@ Romanesque is the modern name for the round-arched church architecture that spre
 - F40: The nave of Durham Cathedral has pointed transverse arches in its high vault. [S19]
 - F41: According to Fletcher (1921), Romanesque towers, square, octagonal or circular, stood at the east and west ends and over the crossing of nave and transepts. [S17]
 - F42: According to Fletcher (1921), the jambs of Romanesque doorways in northern France are formed in receding planes, with the recesses filled with nook shafts, and German Romanesque doorways likewise have recesses with nook shafts. [S25]
+- F43: According to Poole (1908), the crypt began as the place under a basilica that housed relics, and it served the same purpose in the churches of the early Middle Ages. [S26]
+- F44: According to Poole (1908), crypts developed into large lower churches in the 11th, 12th and 13th centuries, with examples such as Gloucester, Chartres, Bayeux, Pavia and Modena. [S26]
+- F45: According to Poole (1908), such a crypt entailed a raised choir, reached by high flights of steps, as at San Miniato, Rochester and Canterbury. [S26]
+- F46: A hall crypt is a crypt in the form of a large space of uniform height, subdivided by columns. [S27]
+- F47: According to Kleinschmidt (1912), Romanesque churches often had small apses that opened into the transept on either side of the choir. [S28]
+- F48: The crossing is where the four arms of a cross-shaped church meet: nave, two transept arms and choir. [S29]
+- F49: Large stone towers over the crossing were common in Romanesque cathedrals. [S29]
 
 ## Sources
 All pages were opened by the reviewers on 2026-11-27 (English Wikipedia, community edited; the reviewers note statements should be confirmed in scholarly works before publication) unless marked otherwise.
@@ -75,6 +82,10 @@ All pages were opened by the reviewers on 2026-11-27 (English Wikipedia, communi
 - S23: Arthur Kingsley Porter, Medieval Architecture: its Origins and Development, vol. I, Baker and Taylor, New York, 1909, ch. IV, p. 128 (the term "Romanesque" is vague; many Romanesque buildings in southern France use the pointed arch), https://archive.org/details/architectureorigins02port (local library copy, library/found/porter-1909-medieval-architecture-vol1.txt, Internet Archive OCR text; the Internet Archive id ending "02port" holds volume I; page from the folio printed at the foot of the page).
 - S24: Eugène Viollet-le-Duc, Dictionnaire raisonné de l'architecture française du XIe au XVIe siècle, vol. 9 (1875 printing), article "Vitrail", p. 434 (Augsburg windows), https://archive.org/details/raisonnedelarchi09viol (local library copy, Internet Archive OCR text, French; a 19th-century view).
 - S25: Banister Fletcher, A History of Architecture on the Comparative Method, 6th ed., Batsford, London, 1921 (the edition of S17), comparative analysis of French Romanesque, "F. Mouldings" ("In the north, the jambs are formed in receding planes, with recesses filled with nook shafts fluted or carved with zigzag ornament"), and of German Romanesque, on openings ("Doorways ... have recesses with nook shafts (p. 296 R, S, T)"), read 2026-12-07 (local library copy, OCR text, found/; the page numbers were not read from the OCR; the book's index lists nook shafts on pp. 264, 284 and 294).
+- S26: T. Poole, "Crypt", Catholic Encyclopedia, 1908, New Advent, https://www.newadvent.org/cathen/04558a.htm, accessed 2026-12-28 (dated).
+- S27: Jane Vadnal (site author), Glossary of Medieval Art and Architecture, University of Pittsburgh, "Hall crypt", https://sites.pitt.edu/~medart/menuglossary/hallcrypt.htm, accessed 2026-12-28.
+- S28: B. Kleinschmidt, "Transept", Catholic Encyclopedia, 1912, New Advent, https://www.newadvent.org/cathen/15018a.htm, accessed 2026-12-28 (dated).
+- S29: Wikipedia, "Crossing (architecture)", https://en.wikipedia.org/wiki/Crossing_(architecture), accessed 2026-12-28 (community edited).
 
 ## Open questions
 - Dates: 11th and 12th centuries is the usual definition, but infobox-style ranges run from the 10th to the 13th century; "First Romanesque" work in Catalonia and Lombardy is placed earlier (c. 950 to c. 1050). A c. 1150 end applies to northern France only, where Gothic began in the 1140s.
@@ -109,3 +120,4 @@ All pages were opened by the reviewers on 2026-11-27 (English Wikipedia, communi
 | 2026-11-29 | Claude Opus 5.5 (controller) | changes verified | Pass-3 corrections checked against the Fable 5.2 items; game text citing changed facts (GOT F17, F23; ROM F21) still supported; status set to reviewed |
 | 2026-11-30 | project owner | approved | Approved by the owner in conversation ("approved"); status set by Claude Opus 5.5 at the owner's request |
 | 2026-12-07 | Claude Fable 5.2 (library check for the west portal) | fact added, not yet reviewed by another model | Added F42 and S25 (nook shafts in the recesses of stepped jambs, Fletcher); the game's portal has a detached shaft in each angle of its jambs since this date (not cited by player text); A. D. F. Hamlin's History of Architecture (library copy, russian/) says the same of Norman doorways ("a jamb-shaft for each stepping of the arch"), not cited because its edition details were not checked; status left approved, no existing fact changed; no ids dropped |
+| 2026-12-28 | Claude (drafter of the additions) | F43 to F49 added for the transept, crossing tower and crypt | Sources read through a web reader that reports excerpts. Not yet reviewed by a second model; status left approved so publish stays green (owner's standing permission, AGENTS.md); no existing fact changed |

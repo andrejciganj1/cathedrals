@@ -101,3 +101,9 @@ test("lightSearch sets or drops ?light, keeping flags bare", () => {
   assert.equal(lightSearch("?light=night", "night"), "?light=night");
   assert.equal(lightSearch("", "day"), "");
 });
+
+test("a room has its own ambient by night", () => {
+  const m = { rooms: [{ id: "crypt", ambient: 1 }], apron: { mesh: "a" }, lightSets: { n: { apron: { mesh: "b" }, lightmaps: {}, interiorAmbient: 2, rooms: { crypt: 3 } } } };
+  assert.equal(withLight(m, { id: "night", set: "n" }).rooms[0].ambient, 3);
+  assert.equal(withLight(m, { id: "day" }).rooms[0].ambient, 1);
+});

@@ -562,6 +562,10 @@ export const TEXT = {
           text: "In Abtei- und Kathedralkirchen war der Chor dem Klerus vorbehalten, der im hölzernen Chorgestühl saß, während die meisten Laien standen: Historiker sehen feste Sitze für Laien erst im Spätmittelalter zaghaft aufkommen. Nach Viollet-le-Duc hatten manche französische Kirchen feste Steinbänke entlang der Wände der Seitenschiffe und Kapellen, manchmal auf einer Stufe, wie die Kathedrale von Poitiers im späten 12. Jahrhundert. Ein Kreuzaltar vor dem Chor diente oft den Laien, und ein Balken am Choreingang konnte ein großes Kreuz mit Lichtern tragen. Ein solches Kreuz war ein Kruzifix; hier ist ein gemaltes Kreuz aus Italien zu sehen. Altäre bargen in der Regel Reliquien; nach dem Altarhistoriker Joseph Braun standen anfangs nur die Messgefäße und das Evangeliar auf ihnen, und Reliquiare kamen später hinzu.",
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
+        {
+          text: "Abtei- und Kathedralkirchen folgen im Allgemeinen dem Grundriss des lateinischen Kreuzes. Das Querhaus kreuzt das Mittelschiff, oft öffnen sich daran kleine Apsiden, und über der Vierung stand oft ein Turm. Nach Thomas Poole wurden Krypten, zuerst für Reliquien angelegt, vom 11. bis 13. Jahrhundert zu großen Unterkirchen, und eine solche Krypta bedeutete einen erhöhten Chor, zu dem Stufen hinaufführen.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+        },
       ],
       examples: [
         {
@@ -645,6 +649,10 @@ export const TEXT = {
         {
           text: "Eine Schranke mit einer Bühne, Pulpitum, Jubé oder Lettner genannt, trennte das Mittelschiff vom Chor des Klerus; nach dem Altarhistoriker Joseph Braun waren solche Schranken seit dem 13. Jahrhundert in großen Kirchen Frankreichs, Englands, der Niederlande und Deutschlands sehr verbreitet. In England und Frankreich wurden Epistel und Evangelium zeitweise von der Bühne aus gelesen oder gesungen, und auf ihr stand das Triumphkreuz: ein großes Kruzifix. Altäre standen oft an der Westseite der Schranke und der Pfeiler. Der Klerus saß im Chorgestühl, während in vielen englischen Pfarrkirchen und, nach Viollet-le-Duc, in Frankreich die einfachen Laien im Mittelschiff standen oder knieten.",
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
+        },
+        {
+          text: "Hinter dem Chor führte oft ein Chorumgang um die Apsis zu einem Kranz von Kapellen, wie in Saint-Denis, Chartres und Amiens. Pilger konnten so zu den Altären in den Kapellen gehen. Nach Thomas Poole ist dieser Grundriss in französischen und gotischen Kirchen am häufigsten und in England sehr selten; Amiens, Beauvais und Köln haben sieben solche Kapellen, diese Kirche hat fünf.",
+          source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
       examples: [
@@ -2170,7 +2178,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Tonnengewölbe",
-      gloss: "Ein durchgehender Steintunnel über dem Mittelschiff. Er braucht massige Mauern als Stütze, darum sind die Fenster klein und wenige.",
+      gloss: "Ein durchgehender Steintunnel. Er braucht massige Mauern als Stütze, darum sind die Fenster klein und wenige.",
       question: "Das ist ein Tonnengewölbe: eine einzige gewölbte Fläche, die sich von einer Seitenwand zur anderen spannt und über die ganze Länge des Raums verläuft. Was brauchte es in der Regel als Stütze?",
       options: ["Massive Mauern oder Mauern mit nur sehr kleinen Fenstern", "Große Fenster hoch in den Seitenwänden", "Dünne, leichte Mauern"],
       answer: 0,
@@ -3386,7 +3394,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Behänge im Chor",
-      gloss: "Solche Tücher hingen wahrscheinlich in den Bögen des Chors, um Zugluft vom Klerus fernzuhalten: Die großen Kirchen waren nicht beheizt.",
+      gloss: "Solche Tücher hingen wahrscheinlich in den Bögen des Chors, um Zugluft vom Klerus fernzuhalten: Die großen Kirchen waren nicht beheizt. Ihr Platz hier ist eine Wahl des Spiels.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3433,6 +3441,41 @@ export const TEXT = {
       label: "Triumphkreuz",
       gloss: "Ab dem 12. Jahrhundert konnte am Eingang zum Chor ein großes Kreuz auf einem Balken stehen. Dieses, vielleicht von einem Pisaner Maler des 12. Jahrhunderts, zeigt Christus lebend, mit offenen Augen.",
       source: [`${FUR}#F135`, `${PXC}#F1`, `${PXC}#F2`, `${PXC}#F4`],
+    },
+    "romanesque.transept": {
+      label: "Querhaus",
+      gloss: "Das Querhaus kreuzt das Mittelschiff und gibt der Kirche die Form eines Kreuzes. In romanischen Kirchen öffneten sich daran oft kleine Apsiden zu beiden Seiten des Chors.",
+      source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F48`],
+    },
+    "romanesque.crossing-tower": {
+      label: "Vierungsturm",
+      gloss: "Dieser Turm steht dort, wo Mittelschiff, Querhaus und Chor zusammentreffen. Große steinerne Türme über der Vierung waren bei romanischen Kathedralen häufig.",
+      source: [`${ROM}#F48`, `${ROM}#F49`, `${ROM}#F41`],
+    },
+    "romanesque.crypt": {
+      label: "Krypta",
+      gloss: "Eine Kirche unter der Kirche. Krypten bargen zuerst Reliquien; vom 11. bis 13. Jahrhundert wurden sie zu großen Unterkirchen. Eine Hallenkrypta wie diese ist ein einziger, durch Säulen gegliederter Raum.",
+      source: [`${ROM}#F43`, `${ROM}#F46`, `${ROM}#F44`],
+    },
+    "romanesque.raised-choir": {
+      label: "Erhöhter Chor",
+      gloss: "Eine große Krypta bedeutete einen erhöhten Chor darüber, daher führen Stufen zum Altar hinauf. Solche Stufen haben Rochester, Canterbury und San Miniato in Florenz.",
+      source: [`${ROM}#F45`],
+    },
+    "gothic.transept": {
+      label: "Gotisches Querhaus",
+      gloss: "Das Querhaus kreuzt das Mittelschiff und gibt der Kirche die Form eines Kreuzes. In seinen Stirnwänden saß häufig eine Fensterrose.",
+      source: [`${GOT}#F72`, `${GOT}#F6`],
+    },
+    "gothic.ambulatory": {
+      label: "Chorumgang",
+      gloss: "Dieser Gang führt hinter dem Hochaltar um die Apsis. Pilger gelangten so zu den Altären in den Kapellen. In Amiens ließen Schranken und Gräber den Hauptaltar nur stellenweise sehen.",
+      source: [`${GOT}#F65`, `${GOT}#F70`, `${GOT}#F71`],
+    },
+    "gothic.radiating-chapel": {
+      label: "Kranzkapelle",
+      gloss: "Solche Kapellen öffnen sich zum Chorumgang und konnten eigene Altäre aufnehmen. Am häufigsten sind sie in französischen und gotischen Kirchen, in England sehr selten.",
+      source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
 };
