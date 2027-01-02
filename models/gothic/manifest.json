@@ -70,7 +70,7 @@
   },
   {
    "x0": 9.0,
-   "x1": 54.0,
+   "x1": 53.7,
    "z0": -15.9,
    "z1": -14.9,
    "top": 14.95
@@ -139,7 +139,7 @@
    "top": 8.0
   },
   {
-   "x0": 69.0,
+   "x0": 69.3,
    "x1": 91.5,
    "z0": -15.9,
    "z1": -14.9,
@@ -357,7 +357,7 @@
   },
   {
    "x0": 9.0,
-   "x1": 54.0,
+   "x1": 53.7,
    "z0": 14.9,
    "z1": 15.9,
    "top": 14.95
@@ -426,7 +426,7 @@
    "top": 8.0
   },
   {
-   "x0": 69.0,
+   "x0": 69.3,
    "x1": 91.5,
    "z0": 14.9,
    "z1": 15.9,
@@ -602,13 +602,13 @@
   {
    "x0": 53.1,
    "x1": 54.0,
-   "z0": -23.9,
+   "z0": -22.9,
    "z1": -14.2
   },
   {
    "x0": 69.0,
    "x1": 69.9,
-   "z0": -23.9,
+   "z0": -22.9,
    "z1": -14.2
   },
   {
@@ -812,13 +812,13 @@
    "x0": 53.1,
    "x1": 54.0,
    "z0": 14.2,
-   "z1": 23.9
+   "z1": 22.9
   },
   {
    "x0": 69.0,
    "x1": 69.9,
    "z0": 14.2,
-   "z1": 23.9
+   "z1": 22.9
   },
   {
    "x0": 69.0,
@@ -12841,7 +12841,7 @@
     -14.9
    ],
    "max": [
-    54.0,
+    53.7,
     14.4,
     -7.9
    ]
@@ -12854,7 +12854,7 @@
     -14.9
    ],
    "max": [
-    54.0,
+    53.7,
     14.4,
     -7.9
    ]
@@ -12862,20 +12862,20 @@
   {
    "id": "rib-vault",
    "min": [
-    46.2356,
-    7.9486,
-    -15.1633
+    46.2358,
+    7.9497,
+    -15.1638
    ],
    "max": [
-    54.2644,
+    53.15,
     14.2,
-    -7.6367
+    -7.6362
    ]
   },
   {
    "id": "rib-vault",
    "min": [
-    69.0,
+    69.3,
     8.0,
     -14.9
    ],
@@ -12888,7 +12888,7 @@
   {
    "id": "rib-vault",
    "min": [
-    69.0,
+    69.3,
     8.4,
     -14.9
    ],
@@ -12901,14 +12901,14 @@
   {
    "id": "rib-vault",
    "min": [
-    68.7356,
-    7.9486,
-    -15.1633
+    69.85,
+    7.9497,
+    -15.1638
    ],
    "max": [
-    76.7644,
+    76.7642,
     14.2,
-    -7.6367
+    -7.6362
    ]
   },
   {
@@ -13361,7 +13361,7 @@
     7.9
    ],
    "max": [
-    54.0,
+    53.7,
     14.4,
     14.9
    ]
@@ -13374,7 +13374,7 @@
     7.9
    ],
    "max": [
-    54.0,
+    53.7,
     14.4,
     14.9
    ]
@@ -13382,20 +13382,20 @@
   {
    "id": "rib-vault",
    "min": [
-    46.2356,
-    7.9486,
-    7.6367
+    46.2358,
+    7.9497,
+    7.6362
    ],
    "max": [
-    54.2644,
+    53.15,
     14.2,
-    15.1633
+    15.1638
    ]
   },
   {
    "id": "rib-vault",
    "min": [
-    69.0,
+    69.3,
     8.0,
     7.9
    ],
@@ -13408,7 +13408,7 @@
   {
    "id": "rib-vault",
    "min": [
-    69.0,
+    69.3,
     8.4,
     7.9
    ],
@@ -13421,14 +13421,14 @@
   {
    "id": "rib-vault",
    "min": [
-    68.7356,
-    7.9486,
-    7.6367
+    69.85,
+    7.9497,
+    7.6362
    ],
    "max": [
-    76.7644,
+    76.7642,
     14.2,
-    15.1633
+    15.1638
    ]
   },
   {
@@ -15533,7 +15533,7 @@
   }
  ],
  "model": "gothic.glb",
- "source": "30794558de8ec96663347230688dd727e5a91bc57d1441d6237179f7308f2e30",
+ "source": "e0ff762b7a4a831f0d5870201de1e65f758b9b695b01b23e998d10c6e28549f3",
  "inputs": {
   "textures.py": "4168ec4ec5e4e502b04760b102bf70a38eae15e75574aa2735010235804883b4",
   "scanload.py": "fabeb9f04480deea2cf857bc3b7b7a17d2d61f16993b06c6d9a6c162a10dea5a",
@@ -15544,8 +15544,8 @@
  "lightmaps": {
   "gothic_altar": {
    "file": "lightmaps/gothic_altar.webp",
-   "intensity": 0.0196379,
-   "stops": 13.806,
+   "intensity": 0.0196476,
+   "stops": 13.807,
    "material": "altar",
    "part": "bright"
   },
@@ -15558,99 +15558,99 @@
   },
   "gothic_altar_east": {
    "file": "lightmaps/gothic_altar_east.webp",
-   "intensity": 0.245517,
+   "intensity": 0.245514,
    "stops": 13.627,
    "material": "altar",
    "part": "bright"
   },
   "gothic_altar_east_dim": {
    "file": "lightmaps/gothic_altar_east_dim.webp",
-   "intensity": 0.00618859,
-   "stops": 8.317,
+   "intensity": 0.00619528,
+   "stops": 8.319,
    "material": "altar",
    "part": "dim"
   },
   "gothic_altarpieces_east": {
    "file": "lightmaps/gothic_altarpieces_east.webp",
-   "intensity": 0.190082,
-   "stops": 13.293,
+   "intensity": 0.190066,
+   "stops": 13.278,
    "material": "altarpieces",
    "part": "all"
   },
   "gothic_coat_gothic": {
    "file": "lightmaps/gothic_coat_gothic.webp",
-   "intensity": 0.654086,
-   "stops": 13.75,
+   "intensity": 0.670508,
+   "stops": 13.743,
    "material": "coat_gothic",
    "part": "bright"
   },
   "gothic_coat_gothic_dim": {
    "file": "lightmaps/gothic_coat_gothic_dim.webp",
-   "intensity": 0.00511811,
-   "stops": 6.752,
+   "intensity": 0.00532593,
+   "stops": 6.767,
    "material": "coat_gothic",
    "part": "dim"
   },
   "gothic_coat_gothic_east": {
    "file": "lightmaps/gothic_coat_gothic_east.webp",
-   "intensity": 0.753904,
-   "stops": 13.827,
+   "intensity": 0.539174,
+   "stops": 13.782,
    "material": "coat_gothic",
    "part": "bright"
   },
   "gothic_coat_gothic_east_dim": {
    "file": "lightmaps/gothic_coat_gothic_east_dim.webp",
-   "intensity": 0.00990969,
-   "stops": 7.578,
+   "intensity": 0.00818579,
+   "stops": 7.741,
    "material": "coat_gothic",
    "part": "dim"
   },
   "gothic_coat_gothic_web": {
    "file": "lightmaps/gothic_coat_gothic_web.webp",
-   "intensity": 0.115591,
-   "stops": 13.175,
+   "intensity": 0.116533,
+   "stops": 13.179,
    "material": "coat_gothic_web",
    "part": "bright"
   },
   "gothic_coat_gothic_web_dim": {
    "file": "lightmaps/gothic_coat_gothic_web_dim.webp",
-   "intensity": 0.00139398,
-   "stops": 6.801,
+   "intensity": 0.00138939,
+   "stops": 6.789,
    "material": "coat_gothic_web",
    "part": "dim"
   },
   "gothic_coat_gothic_web_east": {
    "file": "lightmaps/gothic_coat_gothic_web_east.webp",
-   "intensity": 0.177708,
-   "stops": 13.746,
+   "intensity": 0.176308,
+   "stops": 13.736,
    "material": "coat_gothic_web",
    "part": "bright"
   },
   "gothic_coat_gothic_web_east_dim": {
    "file": "lightmaps/gothic_coat_gothic_web_east_dim.webp",
-   "intensity": 0.00161765,
-   "stops": 6.966,
+   "intensity": 0.00162155,
+   "stops": 6.971,
    "material": "coat_gothic_web",
    "part": "dim"
   },
   "gothic_floor_flag": {
    "file": "lightmaps/gothic_floor_flag.webp",
    "intensity": 0.759979,
-   "stops": 13.403,
+   "stops": 13.4,
    "material": "floor_flag",
    "part": "bright"
   },
   "gothic_floor_flag_dim": {
    "file": "lightmaps/gothic_floor_flag_dim.webp",
    "intensity": 0.012136,
-   "stops": 7.434,
+   "stops": 7.432,
    "material": "floor_flag",
    "part": "dim"
   },
   "gothic_floor_flag_east": {
    "file": "lightmaps/gothic_floor_flag_east.webp",
    "intensity": 0.733766,
-   "stops": 13.543,
+   "stops": 13.544,
    "material": "floor_flag",
    "part": "bright"
   },
@@ -15663,84 +15663,84 @@
   },
   "gothic_frontal_gothic_east": {
    "file": "lightmaps/gothic_frontal_gothic_east.webp",
-   "intensity": 0.014364,
-   "stops": 10.288,
+   "intensity": 0.0143126,
+   "stops": 10.232,
    "material": "frontal_gothic",
    "part": "all"
   },
   "gothic_frontal_romanesque_east": {
    "file": "lightmaps/gothic_frontal_romanesque_east.webp",
-   "intensity": 0.00811099,
-   "stops": 7.84,
+   "intensity": 0.00824814,
+   "stops": 7.864,
    "material": "frontal_romanesque",
    "part": "all"
   },
   "gothic_limewash": {
    "file": "lightmaps/gothic_limewash.webp",
-   "intensity": 0.388672,
-   "stops": 13.394,
+   "intensity": 0.390838,
+   "stops": 13.419,
    "material": "limewash",
    "part": "bright"
   },
   "gothic_limewash_dim": {
    "file": "lightmaps/gothic_limewash_dim.webp",
-   "intensity": 0.00203925,
+   "intensity": 0.00206584,
    "stops": 6.0,
    "material": "limewash",
    "part": "dim"
   },
   "gothic_limewash_east": {
    "file": "lightmaps/gothic_limewash_east.webp",
-   "intensity": 0.670014,
-   "stops": 13.776,
+   "intensity": 0.747219,
+   "stops": 13.778,
    "material": "limewash",
    "part": "bright"
   },
   "gothic_limewash_east_dim": {
    "file": "lightmaps/gothic_limewash_east_dim.webp",
-   "intensity": 0.00410655,
-   "stops": 6.426,
+   "intensity": 0.00356554,
+   "stops": 6.067,
    "material": "limewash",
    "part": "dim"
   },
   "gothic_metal_brass_east": {
    "file": "lightmaps/gothic_metal_brass_east.webp",
-   "intensity": 0.512453,
-   "stops": 13.834,
+   "intensity": 0.51245,
+   "stops": 13.831,
    "material": "metal_brass",
    "part": "all"
   },
   "gothic_rood_panel_east": {
    "file": "lightmaps/gothic_rood_panel_east.webp",
-   "intensity": 0.187616,
-   "stops": 10.958,
+   "intensity": 0.187893,
+   "stops": 10.959,
    "material": "rood_panel",
    "part": "all"
   },
   "gothic_roof_lead": {
    "file": "lightmaps/gothic_roof_lead.webp",
-   "intensity": 1.00326,
-   "stops": 13.001,
+   "intensity": 0.974758,
+   "stops": 12.98,
    "material": "roof_lead",
    "part": "bright"
   },
   "gothic_roof_lead_dim": {
    "file": "lightmaps/gothic_roof_lead_dim.webp",
-   "intensity": 0.0818663,
-   "stops": 9.385,
+   "intensity": 0.0821455,
+   "stops": 9.411,
    "material": "roof_lead",
    "part": "dim"
   },
   "gothic_roof_lead_east": {
    "file": "lightmaps/gothic_roof_lead_east.webp",
-   "intensity": 0.979809,
-   "stops": 13.8,
+   "intensity": 0.983928,
+   "stops": 13.794,
    "material": "roof_lead",
    "part": "bright"
   },
   "gothic_roof_lead_east_dim": {
    "file": "lightmaps/gothic_roof_lead_east_dim.webp",
-   "intensity": 0.0996998,
+   "intensity": 0.100547,
    "stops": 10.503,
    "material": "roof_lead",
    "part": "dim"
@@ -15748,35 +15748,35 @@
   "gothic_sculpture": {
    "file": "lightmaps/gothic_sculpture.webp",
    "intensity": 0.967933,
-   "stops": 12.183,
+   "stops": 12.2,
    "material": "sculpture",
    "part": "all"
   },
   "gothic_stone_gothic": {
    "file": "lightmaps/gothic_stone_gothic.webp",
-   "intensity": 1.00831,
-   "stops": 13.495,
+   "intensity": 0.997719,
+   "stops": 13.428,
    "material": "stone_gothic",
    "part": "bright"
   },
   "gothic_stone_gothic_dim": {
    "file": "lightmaps/gothic_stone_gothic_dim.webp",
-   "intensity": 0.0840091,
-   "stops": 9.909,
+   "intensity": 0.0837732,
+   "stops": 9.854,
    "material": "stone_gothic",
    "part": "dim"
   },
   "gothic_stone_gothic_east": {
    "file": "lightmaps/gothic_stone_gothic_east.webp",
-   "intensity": 0.930593,
-   "stops": 13.809,
+   "intensity": 0.917594,
+   "stops": 13.678,
    "material": "stone_gothic",
    "part": "bright"
   },
   "gothic_stone_gothic_east_dim": {
    "file": "lightmaps/gothic_stone_gothic_east_dim.webp",
-   "intensity": 0.083152,
-   "stops": 10.325,
+   "intensity": 0.0831917,
+   "stops": 10.215,
    "material": "stone_gothic",
    "part": "dim"
   },
@@ -15789,85 +15789,85 @@
   },
   "gothic_stone_gothic_carved_dim": {
    "file": "lightmaps/gothic_stone_gothic_carved_dim.webp",
-   "intensity": 0.10131,
-   "stops": 8.596,
+   "intensity": 0.101295,
+   "stops": 8.595,
    "material": "stone_gothic_carved",
    "part": "dim"
   },
   "gothic_stone_gothic_carved_east": {
    "file": "lightmaps/gothic_stone_gothic_carved_east.webp",
    "intensity": 1.01736,
-   "stops": 12.798,
+   "stops": 12.797,
    "material": "stone_gothic_carved",
    "part": "bright"
   },
   "gothic_stone_gothic_carved_east_dim": {
    "file": "lightmaps/gothic_stone_gothic_carved_east_dim.webp",
-   "intensity": 0.0926284,
-   "stops": 9.341,
+   "intensity": 0.0931667,
+   "stops": 9.348,
    "material": "stone_gothic_carved",
    "part": "dim"
   },
   "gothic_stone_gothic_pier": {
    "file": "lightmaps/gothic_stone_gothic_pier.webp",
    "intensity": 0.922127,
-   "stops": 12.41,
+   "stops": 12.409,
    "material": "stone_gothic_pier",
    "part": "bright"
   },
   "gothic_stone_gothic_pier_dim": {
    "file": "lightmaps/gothic_stone_gothic_pier_dim.webp",
    "intensity": 0.0748468,
-   "stops": 8.787,
+   "stops": 8.786,
    "material": "stone_gothic_pier",
    "part": "dim"
   },
   "gothic_stone_gothic_pier_east": {
    "file": "lightmaps/gothic_stone_gothic_pier_east.webp",
-   "intensity": 0.985989,
-   "stops": 12.615,
+   "intensity": 0.986015,
+   "stops": 12.611,
    "material": "stone_gothic_pier",
    "part": "bright"
   },
   "gothic_stone_gothic_pier_east_dim": {
    "file": "lightmaps/gothic_stone_gothic_pier_east_dim.webp",
-   "intensity": 0.0810462,
-   "stops": 9.011,
+   "intensity": 0.0811206,
+   "stops": 9.007,
    "material": "stone_gothic_pier",
    "part": "dim"
   },
   "gothic_wood_door": {
    "file": "lightmaps/gothic_wood_door.webp",
    "intensity": 0.673469,
-   "stops": 13.88,
+   "stops": 13.883,
    "material": "wood_door",
    "part": "all"
   },
   "gothic_wood_door_east": {
    "file": "lightmaps/gothic_wood_door_east.webp",
    "intensity": 0.736767,
-   "stops": 12.095,
+   "stops": 12.07,
    "material": "wood_door",
    "part": "bright"
   },
   "gothic_wood_door_east_dim": {
    "file": "lightmaps/gothic_wood_door_east_dim.webp",
-   "intensity": 0.0511511,
-   "stops": 8.246,
+   "intensity": 0.0511507,
+   "stops": 8.222,
    "material": "wood_door",
    "part": "dim"
   },
   "gothic_wood_furniture_east": {
    "file": "lightmaps/gothic_wood_furniture_east.webp",
-   "intensity": 0.222937,
+   "intensity": 0.223011,
    "stops": 13.912,
    "material": "wood_furniture",
    "part": "bright"
   },
   "gothic_wood_furniture_east_dim": {
    "file": "lightmaps/gothic_wood_furniture_east_dim.webp",
-   "intensity": 0.00332325,
-   "stops": 7.844,
+   "intensity": 0.00334126,
+   "stops": 7.851,
    "material": "wood_furniture",
    "part": "dim"
   },
@@ -15879,7 +15879,7 @@
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00239063,
+ "interiorAmbient": 0.00253469,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -15901,7 +15901,7 @@
   "strength": 0.917442,
   "strengthNote": "sim/sun.js sunStrength(elevationDeg): relative to a sun at 50 degrees",
   "includesDirect": true,
-  "skyStrength": 0.00849611,
+  "skyStrength": 0.0084961,
   "skyProbe": [
    0.057597,
    0.072777,
@@ -15948,92 +15948,92 @@
    "lightmaps": {
     "gothic_altar": {
      "file": "lightmaps/night_moonlit/gothic_altar.webp",
-     "intensity": 6.49859e-05,
-     "stops": 13.812,
+     "intensity": 6.50545e-05,
+     "stops": 13.809,
      "material": "altar",
      "part": "bright"
     },
     "gothic_altar_dim": {
      "file": "lightmaps/night_moonlit/gothic_altar_dim.webp",
      "intensity": 2.4901e-06,
-     "stops": 9.106,
+     "stops": 9.102,
      "material": "altar",
      "part": "dim"
     },
     "gothic_altar_east": {
      "file": "lightmaps/night_moonlit/gothic_altar_east.webp",
-     "intensity": 0.00385067,
+     "intensity": 0.00390717,
      "stops": 13.759,
      "material": "altar",
      "part": "bright"
     },
     "gothic_altar_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_altar_east_dim.webp",
-     "intensity": 0.00385067,
+     "intensity": 0.00390717,
      "stops": 13.759,
      "material": "altar",
      "part": "dim"
     },
     "gothic_altarpieces_east": {
      "file": "lightmaps/night_moonlit/gothic_altarpieces_east.webp",
-     "intensity": 0.0502205,
-     "stops": 13.791,
+     "intensity": 0.0502222,
+     "stops": 13.739,
      "material": "altarpieces",
      "part": "all"
     },
     "gothic_coat_gothic": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic.webp",
-     "intensity": 0.000926347,
-     "stops": 13.738,
+     "intensity": 0.000984767,
+     "stops": 13.741,
      "material": "coat_gothic",
      "part": "bright"
     },
     "gothic_coat_gothic_dim": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_dim.webp",
-     "intensity": 0.000325987,
-     "stops": 12.231,
+     "intensity": 0.000359154,
+     "stops": 12.286,
      "material": "coat_gothic",
      "part": "dim"
     },
     "gothic_coat_gothic_east": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_east.webp",
-     "intensity": 0.00368887,
-     "stops": 13.819,
+     "intensity": 0.00407899,
+     "stops": 13.814,
      "material": "coat_gothic",
      "part": "bright"
     },
     "gothic_coat_gothic_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_east_dim.webp",
-     "intensity": 0.00368887,
-     "stops": 13.819,
+     "intensity": 0.00407899,
+     "stops": 13.814,
      "material": "coat_gothic",
      "part": "dim"
     },
     "gothic_coat_gothic_web": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_web.webp",
-     "intensity": 0.000193032,
-     "stops": 13.165,
+     "intensity": 0.000113344,
+     "stops": 13.014,
      "material": "coat_gothic_web",
      "part": "bright"
     },
     "gothic_coat_gothic_web_dim": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_web_dim.webp",
-     "intensity": 2.18729e-05,
-     "stops": 10.024,
+     "intensity": 3.53846e-05,
+     "stops": 11.335,
      "material": "coat_gothic_web",
      "part": "dim"
     },
     "gothic_coat_gothic_web_east": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_web_east.webp",
-     "intensity": 0.000231745,
-     "stops": 13.545,
+     "intensity": 0.000330867,
+     "stops": 13.538,
      "material": "coat_gothic_web",
      "part": "bright"
     },
     "gothic_coat_gothic_web_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_coat_gothic_web_east_dim.webp",
-     "intensity": 0.000100886,
-     "stops": 12.345,
+     "intensity": 0.000247953,
+     "stops": 13.122,
      "material": "coat_gothic_web",
      "part": "dim"
     },
@@ -16053,169 +16053,169 @@
     },
     "gothic_floor_flag_east": {
      "file": "lightmaps/night_moonlit/gothic_floor_flag_east.webp",
-     "intensity": 0.0016099,
-     "stops": 13.419,
+     "intensity": 0.00161157,
+     "stops": 13.418,
      "material": "floor_flag",
      "part": "bright"
     },
     "gothic_floor_flag_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_floor_flag_east_dim.webp",
-     "intensity": 0.000465945,
-     "stops": 11.631,
+     "intensity": 0.000466053,
+     "stops": 11.628,
      "material": "floor_flag",
      "part": "dim"
     },
     "gothic_frontal_gothic_east": {
      "file": "lightmaps/night_moonlit/gothic_frontal_gothic_east.webp",
-     "intensity": 0.00554308,
-     "stops": 13.725,
+     "intensity": 0.00561032,
+     "stops": 13.729,
      "material": "frontal_gothic",
      "part": "all"
     },
     "gothic_frontal_romanesque_east": {
      "file": "lightmaps/night_moonlit/gothic_frontal_romanesque_east.webp",
-     "intensity": 0.000567731,
-     "stops": 9.268,
+     "intensity": 0.000567928,
+     "stops": 9.244,
      "material": "frontal_romanesque",
      "part": "all"
     },
     "gothic_limewash": {
      "file": "lightmaps/night_moonlit/gothic_limewash.webp",
-     "intensity": 0.000686066,
-     "stops": 13.406,
+     "intensity": 0.000725145,
+     "stops": 13.45,
      "material": "limewash",
      "part": "bright"
     },
     "gothic_limewash_dim": {
      "file": "lightmaps/night_moonlit/gothic_limewash_dim.webp",
-     "intensity": 4.85259e-05,
-     "stops": 9.584,
+     "intensity": 3.77034e-05,
+     "stops": 9.185,
      "material": "limewash",
      "part": "dim"
     },
     "gothic_limewash_east": {
      "file": "lightmaps/night_moonlit/gothic_limewash_east.webp",
-     "intensity": 0.000892818,
-     "stops": 12.883,
+     "intensity": 0.000856509,
+     "stops": 12.596,
      "material": "limewash",
      "part": "bright"
     },
     "gothic_limewash_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_limewash_east_dim.webp",
-     "intensity": 0.0013686,
-     "stops": 13.499,
+     "intensity": 0.00156236,
+     "stops": 13.463,
      "material": "limewash",
      "part": "dim"
     },
     "gothic_metal_brass_east": {
      "file": "lightmaps/night_moonlit/gothic_metal_brass_east.webp",
-     "intensity": 0.00322035,
-     "stops": 13.891,
+     "intensity": 0.00343173,
+     "stops": 13.89,
      "material": "metal_brass",
      "part": "all"
     },
     "gothic_rood_panel_east": {
      "file": "lightmaps/night_moonlit/gothic_rood_panel_east.webp",
-     "intensity": 0.00166141,
-     "stops": 11.261,
+     "intensity": 0.00166282,
+     "stops": 11.254,
      "material": "rood_panel",
      "part": "all"
     },
     "gothic_roof_lead": {
      "file": "lightmaps/night_moonlit/gothic_roof_lead.webp",
-     "intensity": 0.00142876,
-     "stops": 13.492,
+     "intensity": 0.00142877,
+     "stops": 13.491,
      "material": "roof_lead",
      "part": "bright"
     },
     "gothic_roof_lead_dim": {
      "file": "lightmaps/night_moonlit/gothic_roof_lead_dim.webp",
-     "intensity": 9.82171e-05,
-     "stops": 9.629,
+     "intensity": 9.82072e-05,
+     "stops": 9.628,
      "material": "roof_lead",
      "part": "dim"
     },
     "gothic_roof_lead_east": {
      "file": "lightmaps/night_moonlit/gothic_roof_lead_east.webp",
-     "intensity": 0.001356,
-     "stops": 13.922,
+     "intensity": 0.001366,
+     "stops": 13.928,
      "material": "roof_lead",
      "part": "bright"
     },
     "gothic_roof_lead_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_roof_lead_east_dim.webp",
-     "intensity": 0.00103221,
-     "stops": 13.529,
+     "intensity": 0.00103198,
+     "stops": 13.523,
      "material": "roof_lead",
      "part": "dim"
     },
     "gothic_sculpture": {
      "file": "lightmaps/night_moonlit/gothic_sculpture.webp",
-     "intensity": 0.00149274,
-     "stops": 11.877,
+     "intensity": 0.00149275,
+     "stops": 11.887,
      "material": "sculpture",
      "part": "all"
     },
     "gothic_stone_gothic": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic.webp",
-     "intensity": 0.00922174,
-     "stops": 13.75,
+     "intensity": 0.00945507,
+     "stops": 13.759,
      "material": "stone_gothic",
      "part": "bright"
     },
     "gothic_stone_gothic_dim": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_dim.webp",
-     "intensity": 0.00165152,
-     "stops": 11.268,
+     "intensity": 0.0016461,
+     "stops": 11.237,
      "material": "stone_gothic",
      "part": "dim"
     },
     "gothic_stone_gothic_east": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_east.webp",
-     "intensity": 0.00141952,
-     "stops": 13.845,
+     "intensity": 0.00141529,
+     "stops": 13.834,
      "material": "stone_gothic",
      "part": "bright"
     },
     "gothic_stone_gothic_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_east_dim.webp",
-     "intensity": 0.00126074,
-     "stops": 13.674,
+     "intensity": 0.00124387,
+     "stops": 13.648,
      "material": "stone_gothic",
      "part": "dim"
     },
     "gothic_stone_gothic_carved": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_carved.webp",
      "intensity": 0.0111376,
-     "stops": 13.43,
+     "stops": 13.429,
      "material": "stone_gothic_carved",
      "part": "bright"
     },
     "gothic_stone_gothic_carved_dim": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_carved_dim.webp",
      "intensity": 0.0014113,
-     "stops": 10.45,
+     "stops": 10.448,
      "material": "stone_gothic_carved",
      "part": "dim"
     },
     "gothic_stone_gothic_carved_east": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_carved_east.webp",
      "intensity": 0.00146997,
-     "stops": 12.376,
+     "stops": 12.373,
      "material": "stone_gothic_carved",
      "part": "bright"
     },
     "gothic_stone_gothic_carved_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_carved_east_dim.webp",
-     "intensity": 0.00118165,
-     "stops": 12.061,
+     "intensity": 0.00113648,
+     "stops": 12.002,
      "material": "stone_gothic_carved",
      "part": "dim"
     },
     "gothic_stone_gothic_pier": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_pier.webp",
      "intensity": 0.00141817,
-     "stops": 12.859,
+     "stops": 12.858,
      "material": "stone_gothic_pier",
      "part": "bright"
     },
@@ -16229,49 +16229,49 @@
     "gothic_stone_gothic_pier_east": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_pier_east.webp",
      "intensity": 0.00150939,
-     "stops": 13.465,
+     "stops": 12.063,
      "material": "stone_gothic_pier",
      "part": "bright"
     },
     "gothic_stone_gothic_pier_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_stone_gothic_pier_east_dim.webp",
-     "intensity": 0.000451772,
-     "stops": 11.724,
+     "intensity": 0.000452748,
+     "stops": 10.326,
      "material": "stone_gothic_pier",
      "part": "dim"
     },
     "gothic_wood_door": {
      "file": "lightmaps/night_moonlit/gothic_wood_door.webp",
-     "intensity": 7.67423e-05,
+     "intensity": 7.67522e-05,
      "stops": 13.821,
      "material": "wood_door",
      "part": "all"
     },
     "gothic_wood_door_east": {
      "file": "lightmaps/night_moonlit/gothic_wood_door_east.webp",
-     "intensity": 0.0012644,
-     "stops": 10.457,
+     "intensity": 0.00126442,
+     "stops": 10.411,
      "material": "wood_door",
      "part": "bright"
     },
     "gothic_wood_door_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_wood_door_east_dim.webp",
-     "intensity": 0.000200167,
-     "stops": 7.798,
+     "intensity": 0.000204698,
+     "stops": 7.784,
      "material": "wood_door",
      "part": "dim"
     },
     "gothic_wood_furniture_east": {
      "file": "lightmaps/night_moonlit/gothic_wood_furniture_east.webp",
-     "intensity": 0.0018936,
-     "stops": 13.907,
+     "intensity": 0.00190422,
+     "stops": 13.908,
      "material": "wood_furniture",
      "part": "bright"
     },
     "gothic_wood_furniture_east_dim": {
      "file": "lightmaps/night_moonlit/gothic_wood_furniture_east_dim.webp",
-     "intensity": 7.50142e-05,
-     "stops": 9.249,
+     "intensity": 7.58647e-05,
+     "stops": 9.259,
      "material": "wood_furniture",
      "part": "dim"
     },
@@ -16283,7 +16283,7 @@
      "part": "apron"
     }
    },
-   "interiorAmbient": 8.49703e-06,
+   "interiorAmbient": 8.80364e-06,
    "apron": {
     "mesh": "gothic_apron_night",
     "min": [
