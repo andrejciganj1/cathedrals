@@ -5354,6 +5354,90 @@
    "top": 1.66
   },
   {
+   "x0": 11.45,
+   "x1": 14.05,
+   "z0": -4.96,
+   "z1": -3.64,
+   "top": 0.17
+  },
+  {
+   "x0": 11.45,
+   "x1": 14.1,
+   "z0": -3.74,
+   "z1": -3.59,
+   "top": 1.23
+  },
+  {
+   "x0": 13.94,
+   "x1": 14.1,
+   "z0": -5.01,
+   "z1": -3.59,
+   "top": 1.23
+  },
+  {
+   "x0": 11.45,
+   "x1": 12.12,
+   "z0": -5.01,
+   "z1": -4.86,
+   "top": 1.23
+  },
+  {
+   "x0": 11.45,
+   "x1": 11.81,
+   "z0": -4.96,
+   "z1": -3.64,
+   "top": 0.63
+  },
+  {
+   "x0": 13.38,
+   "x1": 13.87,
+   "z0": -4.6,
+   "z1": -4.0,
+   "top": 1.4
+  },
+  {
+   "x0": 11.45,
+   "x1": 14.05,
+   "z0": 3.64,
+   "z1": 4.96,
+   "top": 0.17
+  },
+  {
+   "x0": 11.45,
+   "x1": 14.1,
+   "z0": 3.59,
+   "z1": 3.74,
+   "top": 1.23
+  },
+  {
+   "x0": 13.94,
+   "x1": 14.1,
+   "z0": 3.59,
+   "z1": 5.01,
+   "top": 1.23
+  },
+  {
+   "x0": 11.45,
+   "x1": 12.12,
+   "z0": 4.86,
+   "z1": 5.01,
+   "top": 1.23
+  },
+  {
+   "x0": 11.45,
+   "x1": 11.81,
+   "z0": 3.64,
+   "z1": 4.96,
+   "top": 0.63
+  },
+  {
+   "x0": 13.38,
+   "x1": 13.87,
+   "z0": 4.0,
+   "z1": 4.6,
+   "top": 1.4
+  },
+  {
    "x0": -1.7,
    "x1": 4.7,
    "z0": -20.7,
@@ -8747,7 +8831,7 @@
   }
  },
  "model": "russian_orthodox.glb",
- "source": "1439bb55b4148c67318db87c400c3655054c9e55cc9ac9c9cad398fc2c0068c3",
+ "source": "beeec5e8d87fe3f0d562dd710f86997b57555a8d5ad43054b186d4fce450fbce",
  "inputs": {
   "textures.py": "4168ec4ec5e4e502b04760b102bf70a38eae15e75574aa2735010235804883b4",
   "scanload.py": "fabeb9f04480deea2cf857bc3b7b7a17d2d61f16993b06c6d9a6c162a10dea5a",
@@ -8758,49 +8842,49 @@
  "lightmaps": {
   "russian_orthodox_cloth_linen": {
    "file": "lightmaps/russian_orthodox_cloth_linen.webp",
-   "intensity": 0.0046939,
-   "stops": 12.167,
+   "intensity": 0.00471222,
+   "stops": 12.165,
    "material": "cloth_linen",
    "part": "all"
   },
   "russian_orthodox_floor_flag": {
    "file": "lightmaps/russian_orthodox_floor_flag.webp",
-   "intensity": 0.748048,
-   "stops": 13.621,
+   "intensity": 0.748027,
+   "stops": 13.645,
    "material": "floor_flag",
    "part": "bright"
   },
   "russian_orthodox_floor_flag_dim": {
    "file": "lightmaps/russian_orthodox_floor_flag_dim.webp",
-   "intensity": 0.00376921,
+   "intensity": 0.00369957,
    "stops": 6.0,
    "material": "floor_flag",
    "part": "dim"
   },
   "russian_orthodox_frescoes": {
    "file": "lightmaps/russian_orthodox_frescoes.webp",
-   "intensity": 0.752401,
-   "stops": 13.815,
+   "intensity": 0.752157,
+   "stops": 13.8,
    "material": "frescoes",
    "part": "bright"
   },
   "russian_orthodox_frescoes_dim": {
    "file": "lightmaps/russian_orthodox_frescoes_dim.webp",
-   "intensity": 0.00215695,
+   "intensity": 0.00216063,
    "stops": 6.0,
    "material": "frescoes",
    "part": "dim"
   },
   "russian_orthodox_icons": {
    "file": "lightmaps/russian_orthodox_icons.webp",
-   "intensity": 0.483887,
-   "stops": 13.735,
+   "intensity": 0.483828,
+   "stops": 13.738,
    "material": "icons",
    "part": "bright"
   },
   "russian_orthodox_icons_dim": {
    "file": "lightmaps/russian_orthodox_icons_dim.webp",
-   "intensity": 0.00106521,
+   "intensity": 0.00104664,
    "stops": 6.0,
    "material": "icons",
    "part": "dim"
@@ -8808,103 +8892,103 @@
   "russian_orthodox_metal_brass": {
    "file": "lightmaps/russian_orthodox_metal_brass.webp",
    "intensity": 1.0082,
-   "stops": 13.01,
+   "stops": 13.015,
    "material": "metal_brass",
    "part": "bright"
   },
   "russian_orthodox_metal_brass_dim": {
    "file": "lightmaps/russian_orthodox_metal_brass_dim.webp",
    "intensity": 0.116526,
-   "stops": 9.897,
+   "stops": 9.902,
    "material": "metal_brass",
    "part": "dim"
   },
   "russian_orthodox_plaster_early_christian": {
    "file": "lightmaps/russian_orthodox_plaster_early_christian.webp",
-   "intensity": 0.931662,
-   "stops": 13.753,
+   "intensity": 0.957642,
+   "stops": 13.772,
    "material": "plaster_early_christian",
    "part": "bright"
   },
   "russian_orthodox_plaster_early_christian_dim": {
    "file": "lightmaps/russian_orthodox_plaster_early_christian_dim.webp",
-   "intensity": 0.0841085,
-   "stops": 10.283,
+   "intensity": 0.0843945,
+   "stops": 10.267,
    "material": "plaster_early_christian",
    "part": "dim"
   },
   "russian_orthodox_plaster_romanesque": {
    "file": "lightmaps/russian_orthodox_plaster_romanesque.webp",
-   "intensity": 0.84096,
-   "stops": 13.846,
+   "intensity": 0.616001,
+   "stops": 13.879,
    "material": "plaster_romanesque",
    "part": "bright"
   },
   "russian_orthodox_plaster_romanesque_dim": {
    "file": "lightmaps/russian_orthodox_plaster_romanesque_dim.webp",
-   "intensity": 0.0463572,
-   "stops": 9.665,
+   "intensity": 0.00346221,
+   "stops": 6.404,
    "material": "plaster_romanesque",
    "part": "dim"
   },
   "russian_orthodox_roof_lead": {
    "file": "lightmaps/russian_orthodox_roof_lead.webp",
-   "intensity": 1.0094,
-   "stops": 13.827,
+   "intensity": 1.01063,
+   "stops": 13.838,
    "material": "roof_lead",
    "part": "bright"
   },
   "russian_orthodox_roof_lead_dim": {
    "file": "lightmaps/russian_orthodox_roof_lead_dim.webp",
-   "intensity": 0.109432,
-   "stops": 10.621,
+   "intensity": 0.110262,
+   "stops": 10.641,
    "material": "roof_lead",
    "part": "dim"
   },
   "russian_orthodox_stone_gothic": {
    "file": "lightmaps/russian_orthodox_stone_gothic.webp",
-   "intensity": 0.940805,
-   "stops": 13.507,
+   "intensity": 0.952486,
+   "stops": 13.501,
    "material": "stone_gothic",
    "part": "bright"
   },
   "russian_orthodox_stone_gothic_dim": {
    "file": "lightmaps/russian_orthodox_stone_gothic_dim.webp",
-   "intensity": 0.0877047,
-   "stops": 10.084,
+   "intensity": 0.0879204,
+   "stops": 10.063,
    "material": "stone_gothic",
    "part": "dim"
   },
   "russian_orthodox_wood_door": {
    "file": "lightmaps/russian_orthodox_wood_door.webp",
-   "intensity": 0.763555,
-   "stops": 13.882,
+   "intensity": 0.763553,
+   "stops": 13.881,
    "material": "wood_door",
    "part": "all"
   },
   "russian_orthodox_wood_furniture": {
    "file": "lightmaps/russian_orthodox_wood_furniture.webp",
-   "intensity": 0.513437,
-   "stops": 13.866,
+   "intensity": 0.582535,
+   "stops": 13.875,
    "material": "wood_furniture",
    "part": "bright"
   },
   "russian_orthodox_wood_furniture_dim": {
    "file": "lightmaps/russian_orthodox_wood_furniture_dim.webp",
-   "intensity": 0.00158435,
+   "intensity": 0.00145004,
    "stops": 6.0,
    "material": "wood_furniture",
    "part": "dim"
   },
   "russian_orthodox_apron": {
    "file": "lightmaps/russian_orthodox_apron.webp",
-   "intensity": 1.0048,
+   "intensity": 1.01271,
    "stops": 6.0,
    "material": "ground_apron",
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00123873,
+ "interiorAmbient": 0.00129478,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -8926,7 +9010,7 @@
   "strength": 0.917442,
   "strengthNote": "sim/sun.js sunStrength(elevationDeg): relative to a sun at 50 degrees",
   "includesDirect": true,
-  "skyStrength": 0.0084961,
+  "skyStrength": 0.00849611,
   "skyProbe": [
    0.057597,
    0.072777,
@@ -8973,153 +9057,153 @@
    "lightmaps": {
     "russian_orthodox_cloth_linen": {
      "file": "lightmaps/night_moonlit/russian_orthodox_cloth_linen.webp",
-     "intensity": 0.00507981,
-     "stops": 12.685,
+     "intensity": 0.00507983,
+     "stops": 12.688,
      "material": "cloth_linen",
      "part": "all"
     },
     "russian_orthodox_floor_flag": {
      "file": "lightmaps/night_moonlit/russian_orthodox_floor_flag.webp",
-     "intensity": 0.00619735,
-     "stops": 13.606,
+     "intensity": 0.00619706,
+     "stops": 13.617,
      "material": "floor_flag",
      "part": "bright"
     },
     "russian_orthodox_floor_flag_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_floor_flag_dim.webp",
      "intensity": 0.00234327,
-     "stops": 12.203,
+     "stops": 12.214,
      "material": "floor_flag",
      "part": "dim"
     },
     "russian_orthodox_frescoes": {
      "file": "lightmaps/night_moonlit/russian_orthodox_frescoes.webp",
-     "intensity": 0.00861451,
-     "stops": 13.732,
+     "intensity": 0.00981248,
+     "stops": 13.705,
      "material": "frescoes",
      "part": "bright"
     },
     "russian_orthodox_frescoes_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_frescoes_dim.webp",
-     "intensity": 0.00546136,
-     "stops": 13.074,
+     "intensity": 0.00630882,
+     "stops": 13.068,
      "material": "frescoes",
      "part": "dim"
     },
     "russian_orthodox_icons": {
      "file": "lightmaps/night_moonlit/russian_orthodox_icons.webp",
-     "intensity": 0.00978253,
-     "stops": 12.781,
+     "intensity": 0.00976848,
+     "stops": 12.783,
      "material": "icons",
      "part": "bright"
     },
     "russian_orthodox_icons_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_icons_dim.webp",
-     "intensity": 0.00256837,
-     "stops": 10.852,
+     "intensity": 0.00194409,
+     "stops": 10.453,
      "material": "icons",
      "part": "dim"
     },
     "russian_orthodox_metal_brass": {
      "file": "lightmaps/night_moonlit/russian_orthodox_metal_brass.webp",
      "intensity": 0.00149793,
-     "stops": 8.738,
+     "stops": 8.743,
      "material": "metal_brass",
      "part": "bright"
     },
     "russian_orthodox_metal_brass_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_metal_brass_dim.webp",
-     "intensity": 0.0308003,
+     "intensity": 0.0307076,
      "stops": 13.1,
      "material": "metal_brass",
      "part": "dim"
     },
     "russian_orthodox_plaster_early_christian": {
      "file": "lightmaps/night_moonlit/russian_orthodox_plaster_early_christian.webp",
-     "intensity": 0.00914337,
-     "stops": 13.769,
+     "intensity": 0.00938524,
+     "stops": 13.796,
      "material": "plaster_early_christian",
      "part": "bright"
     },
     "russian_orthodox_plaster_early_christian_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_plaster_early_christian_dim.webp",
-     "intensity": 0.00179602,
-     "stops": 11.421,
+     "intensity": 0.00125686,
+     "stops": 10.896,
      "material": "plaster_early_christian",
      "part": "dim"
     },
     "russian_orthodox_plaster_romanesque": {
      "file": "lightmaps/night_moonlit/russian_orthodox_plaster_romanesque.webp",
-     "intensity": 0.000886742,
-     "stops": 13.854,
+     "intensity": 0.000475322,
+     "stops": 13.867,
      "material": "plaster_romanesque",
      "part": "bright"
     },
     "russian_orthodox_plaster_romanesque_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_plaster_romanesque_dim.webp",
-     "intensity": 0.000319269,
-     "stops": 12.38,
+     "intensity": 0.000152243,
+     "stops": 12.225,
      "material": "plaster_romanesque",
      "part": "dim"
     },
     "russian_orthodox_roof_lead": {
      "file": "lightmaps/night_moonlit/russian_orthodox_roof_lead.webp",
-     "intensity": 0.0041757,
-     "stops": 13.712,
+     "intensity": 0.00418628,
+     "stops": 13.749,
      "material": "roof_lead",
      "part": "bright"
     },
     "russian_orthodox_roof_lead_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_roof_lead_dim.webp",
-     "intensity": 0.00136897,
-     "stops": 12.103,
+     "intensity": 0.00136774,
+     "stops": 12.135,
      "material": "roof_lead",
      "part": "dim"
     },
     "russian_orthodox_stone_gothic": {
      "file": "lightmaps/night_moonlit/russian_orthodox_stone_gothic.webp",
-     "intensity": 0.00149734,
-     "stops": 13.368,
+     "intensity": 0.00149818,
+     "stops": 13.373,
      "material": "stone_gothic",
      "part": "bright"
     },
     "russian_orthodox_stone_gothic_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_stone_gothic_dim.webp",
-     "intensity": 0.0012757,
-     "stops": 13.137,
+     "intensity": 0.00128706,
+     "stops": 13.154,
      "material": "stone_gothic",
      "part": "dim"
     },
     "russian_orthodox_wood_door": {
      "file": "lightmaps/night_moonlit/russian_orthodox_wood_door.webp",
-     "intensity": 0.0013269,
-     "stops": 13.877,
+     "intensity": 0.00132678,
+     "stops": 13.876,
      "material": "wood_door",
      "part": "all"
     },
     "russian_orthodox_wood_furniture": {
      "file": "lightmaps/night_moonlit/russian_orthodox_wood_furniture.webp",
-     "intensity": 0.00617193,
-     "stops": 13.76,
+     "intensity": 0.00531858,
+     "stops": 13.69,
      "material": "wood_furniture",
      "part": "bright"
     },
     "russian_orthodox_wood_furniture_dim": {
      "file": "lightmaps/night_moonlit/russian_orthodox_wood_furniture_dim.webp",
-     "intensity": 0.0023396,
-     "stops": 12.36,
+     "intensity": 0.00546368,
+     "stops": 13.728,
      "material": "wood_furniture",
      "part": "dim"
     },
     "russian_orthodox_apron_night": {
      "file": "lightmaps/night_moonlit/russian_orthodox_apron_night.webp",
-     "intensity": 0.00963182,
+     "intensity": 0.00963183,
      "stops": 9.254,
      "material": "ground_apron.001",
      "part": "apron"
     }
    },
-   "interiorAmbient": 6.6581e-05,
+   "interiorAmbient": 6.89541e-05,
    "apron": {
     "mesh": "russian_orthodox_apron_night",
     "min": [
