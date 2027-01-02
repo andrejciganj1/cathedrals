@@ -4408,29 +4408,29 @@
  "lightmaps": {
   "early_christian_altar": {
    "file": "lightmaps/early_christian_altar.webp",
-   "intensity": 0.380171,
-   "stops": 13.38,
+   "intensity": 0.392441,
+   "stops": 13.394,
    "material": "altar",
    "part": "bright"
   },
   "early_christian_altar_dim": {
    "file": "lightmaps/early_christian_altar_dim.webp",
-   "intensity": 0.00188702,
+   "intensity": 0.00192277,
    "stops": 6.0,
    "material": "altar",
    "part": "dim"
   },
   "early_christian_brick_early_christian": {
    "file": "lightmaps/early_christian_brick_early_christian.webp",
-   "intensity": 0.770275,
-   "stops": 12.253,
+   "intensity": 0.772996,
+   "stops": 12.251,
    "material": "brick_early_christian",
    "part": "bright"
   },
   "early_christian_brick_early_christian_dim": {
    "file": "lightmaps/early_christian_brick_early_christian_dim.webp",
-   "intensity": 0.0838291,
-   "stops": 9.053,
+   "intensity": 0.0840722,
+   "stops": 9.051,
    "material": "brick_early_christian",
    "part": "dim"
   },
@@ -4458,7 +4458,7 @@
   "early_christian_floor_marble": {
    "file": "lightmaps/early_christian_floor_marble.webp",
    "intensity": 0.518345,
-   "stops": 11.979,
+   "stops": 11.978,
    "material": "floor_marble",
    "part": "bright"
   },
@@ -4485,15 +4485,15 @@
   },
   "early_christian_marble_column": {
    "file": "lightmaps/early_christian_marble_column.webp",
-   "intensity": 1.08645,
-   "stops": 13.54,
+   "intensity": 1.09046,
+   "stops": 13.528,
    "material": "marble_column",
    "part": "bright"
   },
   "early_christian_marble_column_dim": {
    "file": "lightmaps/early_christian_marble_column_dim.webp",
-   "intensity": 0.0806355,
-   "stops": 9.788,
+   "intensity": 0.0802881,
+   "stops": 9.764,
    "material": "marble_column",
    "part": "dim"
   },
@@ -4548,7 +4548,7 @@
   },
   "early_christian_mosaic_procession": {
    "file": "lightmaps/early_christian_mosaic_procession.webp",
-   "intensity": 0.00995326,
+   "intensity": 0.00995638,
    "stops": 6.107,
    "material": "mosaic_procession",
    "part": "bright"
@@ -4590,14 +4590,14 @@
   },
   "early_christian_roof_tile": {
    "file": "lightmaps/early_christian_roof_tile.webp",
-   "intensity": 0.8513,
-   "stops": 8.601,
+   "intensity": 0.852904,
+   "stops": 8.736,
    "material": "roof_tile",
    "part": "bright"
   },
   "early_christian_roof_tile_dim": {
    "file": "lightmaps/early_christian_roof_tile_dim.webp",
-   "intensity": 0.0961396,
+   "intensity": 0.0939826,
    "stops": 6.0,
    "material": "roof_tile",
    "part": "dim"
@@ -4611,15 +4611,15 @@
   },
   "early_christian_timber_early_christian": {
    "file": "lightmaps/early_christian_timber_early_christian.webp",
-   "intensity": 0.732485,
-   "stops": 13.707,
+   "intensity": 0.735158,
+   "stops": 13.688,
    "material": "timber_early_christian",
    "part": "bright"
   },
   "early_christian_timber_early_christian_dim": {
    "file": "lightmaps/early_christian_timber_early_christian_dim.webp",
-   "intensity": 0.0608083,
-   "stops": 10.117,
+   "intensity": 0.0625175,
+   "stops": 10.132,
    "material": "timber_early_christian",
    "part": "dim"
   },
@@ -4673,7 +4673,7 @@
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00242298,
+ "interiorAmbient": 0.00243608,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -4695,7 +4695,7 @@
   "strength": 0.917442,
   "strengthNote": "sim/sun.js sunStrength(elevationDeg): relative to a sun at 50 degrees",
   "includesDirect": true,
-  "skyStrength": 0.00849611,
+  "skyStrength": 0.0084961,
   "skyProbe": [
    0.057597,
    0.072777,
@@ -4742,43 +4742,43 @@
    "lightmaps": {
     "early_christian_altar": {
      "file": "lightmaps/night_moonlit/early_christian_altar.webp",
-     "intensity": 0.0031398,
-     "stops": 13.034,
+     "intensity": 0.00325946,
+     "stops": 13.085,
      "material": "altar",
      "part": "bright"
     },
     "early_christian_altar_dim": {
      "file": "lightmaps/night_moonlit/early_christian_altar_dim.webp",
-     "intensity": 0.00324474,
-     "stops": 13.081,
+     "intensity": 0.00312862,
+     "stops": 13.026,
      "material": "altar",
      "part": "dim"
     },
     "early_christian_brick_early_christian": {
      "file": "lightmaps/night_moonlit/early_christian_brick_early_christian.webp",
-     "intensity": 0.0155977,
-     "stops": 13.592,
+     "intensity": 0.0155475,
+     "stops": 13.621,
      "material": "brick_early_christian",
      "part": "bright"
     },
     "early_christian_brick_early_christian_dim": {
      "file": "lightmaps/night_moonlit/early_christian_brick_early_christian_dim.webp",
-     "intensity": 0.0155977,
-     "stops": 13.592,
+     "intensity": 0.0155475,
+     "stops": 13.621,
      "material": "brick_early_christian",
      "part": "dim"
     },
     "early_christian_cloth_linen": {
      "file": "lightmaps/night_moonlit/early_christian_cloth_linen.webp",
-     "intensity": 0.00126099,
-     "stops": 13.68,
+     "intensity": 0.00126119,
+     "stops": 13.675,
      "material": "cloth_linen",
      "part": "all"
     },
     "early_christian_floor_flag": {
      "file": "lightmaps/night_moonlit/early_christian_floor_flag.webp",
-     "intensity": 0.00841538,
-     "stops": 12.324,
+     "intensity": 0.00841534,
+     "stops": 12.323,
      "material": "floor_flag",
      "part": "bright"
     },
@@ -4791,50 +4791,50 @@
     },
     "early_christian_floor_marble": {
      "file": "lightmaps/night_moonlit/early_christian_floor_marble.webp",
-     "intensity": 0.00427366,
-     "stops": 12.252,
+     "intensity": 0.00427972,
+     "stops": 12.257,
      "material": "floor_marble",
      "part": "bright"
     },
     "early_christian_floor_marble_dim": {
      "file": "lightmaps/night_moonlit/early_christian_floor_marble_dim.webp",
-     "intensity": 0.00427366,
-     "stops": 12.252,
+     "intensity": 0.00427972,
+     "stops": 12.257,
      "material": "floor_marble",
      "part": "dim"
     },
     "early_christian_floor_sectile": {
      "file": "lightmaps/night_moonlit/early_christian_floor_sectile.webp",
-     "intensity": 0.000759256,
-     "stops": 13.279,
+     "intensity": 0.000760808,
+     "stops": 13.24,
      "material": "floor_sectile",
      "part": "bright"
     },
     "early_christian_floor_sectile_dim": {
      "file": "lightmaps/night_moonlit/early_christian_floor_sectile_dim.webp",
-     "intensity": 3.23536e-05,
-     "stops": 8.726,
+     "intensity": 3.31552e-05,
+     "stops": 8.72,
      "material": "floor_sectile",
      "part": "dim"
     },
     "early_christian_marble_column": {
      "file": "lightmaps/night_moonlit/early_christian_marble_column.webp",
-     "intensity": 0.00512002,
-     "stops": 13.47,
+     "intensity": 0.00514621,
+     "stops": 13.456,
      "material": "marble_column",
      "part": "bright"
     },
     "early_christian_marble_column_dim": {
      "file": "lightmaps/night_moonlit/early_christian_marble_column_dim.webp",
-     "intensity": 0.00534728,
-     "stops": 13.532,
+     "intensity": 0.00539968,
+     "stops": 13.526,
      "material": "marble_column",
      "part": "dim"
     },
     "early_christian_marble_revetment": {
      "file": "lightmaps/night_moonlit/early_christian_marble_revetment.webp",
-     "intensity": 0.000539296,
-     "stops": 8.21,
+     "intensity": 0.000538745,
+     "stops": 8.277,
      "material": "marble_revetment",
      "part": "bright"
     },
@@ -4847,57 +4847,57 @@
     },
     "early_christian_metal_brass": {
      "file": "lightmaps/night_moonlit/early_christian_metal_brass.webp",
-     "intensity": 0.00877655,
-     "stops": 13.212,
+     "intensity": 0.00877051,
+     "stops": 13.216,
      "material": "metal_brass",
      "part": "all"
     },
     "early_christian_mosaic_apse": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_apse.webp",
-     "intensity": 0.000698487,
-     "stops": 6.974,
+     "intensity": 0.000358556,
+     "stops": 6.085,
      "material": "mosaic_apse",
      "part": "bright"
     },
     "early_christian_mosaic_apse_dim": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_apse_dim.webp",
-     "intensity": 1.06397e-06,
+     "intensity": 9.64313e-07,
      "stops": 6.0,
      "material": "mosaic_apse",
      "part": "dim"
     },
     "early_christian_mosaic_gold": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_gold.webp",
-     "intensity": 0.000569297,
-     "stops": 8.576,
+     "intensity": 0.00031123,
+     "stops": 7.705,
      "material": "mosaic_gold",
      "part": "bright"
     },
     "early_christian_mosaic_gold_dim": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_gold_dim.webp",
-     "intensity": 0.000142474,
-     "stops": 6.578,
+     "intensity": 7.8354e-05,
+     "stops": 6.0,
      "material": "mosaic_gold",
      "part": "dim"
     },
     "early_christian_mosaic_procession": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_procession.webp",
-     "intensity": 0.00067937,
-     "stops": 10.489,
+     "intensity": 0.000865023,
+     "stops": 10.812,
      "material": "mosaic_procession",
      "part": "bright"
     },
     "early_christian_mosaic_procession_dim": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_procession_dim.webp",
-     "intensity": 1.4118e-09,
+     "intensity": 6.68355e-10,
      "stops": 6.0,
      "material": "mosaic_procession",
      "part": "dim"
     },
     "early_christian_mosaic_upper": {
      "file": "lightmaps/night_moonlit/early_christian_mosaic_upper.webp",
-     "intensity": 0.00119293,
-     "stops": 13.105,
+     "intensity": 0.00124772,
+     "stops": 13.121,
      "material": "mosaic_upper",
      "part": "bright"
     },
@@ -4910,92 +4910,92 @@
     },
     "early_christian_plaster_early_christian": {
      "file": "lightmaps/night_moonlit/early_christian_plaster_early_christian.webp",
-     "intensity": 0.00141763,
-     "stops": 12.192,
+     "intensity": 0.0014176,
+     "stops": 12.201,
      "material": "plaster_early_christian",
      "part": "bright"
     },
     "early_christian_plaster_early_christian_dim": {
      "file": "lightmaps/night_moonlit/early_christian_plaster_early_christian_dim.webp",
-     "intensity": 0.00361741,
-     "stops": 13.544,
+     "intensity": 0.0036029,
+     "stops": 13.547,
      "material": "plaster_early_christian",
      "part": "dim"
     },
     "early_christian_roof_tile": {
      "file": "lightmaps/night_moonlit/early_christian_roof_tile.webp",
-     "intensity": 0.0013783,
-     "stops": 8.803,
+     "intensity": 0.00143131,
+     "stops": 9.2,
      "material": "roof_tile",
      "part": "bright"
     },
     "early_christian_roof_tile_dim": {
      "file": "lightmaps/night_moonlit/early_christian_roof_tile_dim.webp",
-     "intensity": 0.000725929,
-     "stops": 7.878,
+     "intensity": 0.000746499,
+     "stops": 8.26,
      "material": "roof_tile",
      "part": "dim"
     },
     "early_christian_silk_purple": {
      "file": "lightmaps/night_moonlit/early_christian_silk_purple.webp",
-     "intensity": 0.0013046,
-     "stops": 13.762,
+     "intensity": 0.00130183,
+     "stops": 13.761,
      "material": "silk_purple",
      "part": "all"
     },
     "early_christian_timber_early_christian": {
      "file": "lightmaps/night_moonlit/early_christian_timber_early_christian.webp",
-     "intensity": 0.00471452,
-     "stops": 13.612,
+     "intensity": 0.0052836,
+     "stops": 13.667,
      "material": "timber_early_christian",
      "part": "bright"
     },
     "early_christian_timber_early_christian_dim": {
      "file": "lightmaps/night_moonlit/early_christian_timber_early_christian_dim.webp",
-     "intensity": 0.0021824,
-     "stops": 12.501,
+     "intensity": 0.000932883,
+     "stops": 11.166,
      "material": "timber_early_christian",
      "part": "dim"
     },
     "early_christian_transenna": {
      "file": "lightmaps/night_moonlit/early_christian_transenna.webp",
      "intensity": 0.00141641,
-     "stops": 13.086,
+     "stops": 13.087,
      "material": "transenna",
      "part": "bright"
     },
     "early_christian_transenna_dim": {
      "file": "lightmaps/night_moonlit/early_christian_transenna_dim.webp",
-     "intensity": 0.000626332,
-     "stops": 11.909,
+     "intensity": 0.000718997,
+     "stops": 12.109,
      "material": "transenna",
      "part": "dim"
     },
     "early_christian_vela_linen": {
      "file": "lightmaps/night_moonlit/early_christian_vela_linen.webp",
-     "intensity": 0.00177479,
-     "stops": 11.466,
+     "intensity": 0.00177487,
+     "stops": 11.473,
      "material": "vela_linen",
      "part": "bright"
     },
     "early_christian_vela_linen_dim": {
      "file": "lightmaps/night_moonlit/early_christian_vela_linen_dim.webp",
-     "intensity": 0.00132675,
-     "stops": 11.046,
+     "intensity": 0.00132613,
+     "stops": 11.052,
      "material": "vela_linen",
      "part": "dim"
     },
     "early_christian_wall_marble": {
      "file": "lightmaps/night_moonlit/early_christian_wall_marble.webp",
-     "intensity": 0.00074389,
-     "stops": 12.875,
+     "intensity": 0.000745225,
+     "stops": 12.869,
      "material": "wall_marble",
      "part": "all"
     },
     "early_christian_wood_door": {
      "file": "lightmaps/night_moonlit/early_christian_wood_door.webp",
-     "intensity": 0.00245485,
-     "stops": 13.88,
+     "intensity": 0.00244043,
+     "stops": 13.875,
      "material": "wood_door",
      "part": "all"
     },
@@ -5007,7 +5007,7 @@
      "part": "apron"
     }
    },
-   "interiorAmbient": 1.61502e-05,
+   "interiorAmbient": 1.61912e-05,
    "apron": {
     "mesh": "early_christian_apron_night",
     "min": [
