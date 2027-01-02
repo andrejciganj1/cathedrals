@@ -233,6 +233,57 @@ def _subset(m, idx, material):
     return Mesh(verts, faces, material, m.tag, uvs)
 
 
+def cut(m, axis, at):
+    """`m` with every face that crosses the plane axis = at (0 x, 1 y, 2 z) divided there, for a wall whose
+    faces belong to two rooms or to a room and the outside: interior_split decides face by face. Convex or
+    not, a face must cross the plane twice at most. The mesh stays closed (neighbours share the new points)."""
+    verts, faces, new = list(m.verts), [], {}
+    uvs = None if m.uvs is None else []
+
+    def crossing(i, j):
+        key = (min(i, j), max(i, j))
+        if key not in new:
+            p, q = verts[key[0]], verts[key[1]]
+            t = (at - p[axis]) / (q[axis] - p[axis])
+            r = [a + (b - a) * t for a, b in zip(p, q)]
+            r[axis] = at
+            new[key] = len(verts)
+            verts.append(tuple(r))
+        return new[key]
+
+    def add(corners):
+        faces.append(tuple(k for k, _ in corners))
+        if uvs is not None:
+            uvs.append([uv for _, uv in corners])
+
+    for i, f in enumerate(m.faces):
+        uv = [None] * len(f) if m.uvs is None else m.uvs[i]
+        side = [0 if abs(verts[k][axis] - at) < 1e-6 else (1 if verts[k][axis] > at else -1) for k in f]
+        if not (1 in side and -1 in side):
+            add(list(zip(f, uv)))
+            continue
+        low, high, crossed = [], [], 0
+        for n, k in enumerate(f):
+            n2 = (n + 1) % len(f)
+            k2, s, s2 = f[n2], side[n], side[n2]
+            if s <= 0:
+                low.append((k, uv[n]))
+            if s >= 0:
+                high.append((k, uv[n]))
+            crossed += s == 0
+            if s * s2 < 0:
+                t = (at - verts[k][axis]) / (verts[k2][axis] - verts[k][axis])
+                c = (crossing(k, k2), None if uvs is None else tuple(a + (b - a) * t for a, b in zip(uv[n], uv[n2])))
+                low.append(c)
+                high.append(c)
+                crossed += 1
+        if crossed != 2:
+            raise ValueError(f"cut: a face meets the plane at {crossed} points")
+        add(low)
+        add(high)
+    return Mesh(verts, faces, m.material, m.tag, uvs)
+
+
 def interior_split(meshes, interiors, mapping, tol=0.05, inside=None):
     """Faces whose centroid lies inside any interior box (expanded by `tol`) take
     mapping[mesh.material]; a mesh with faces on both sides is split into two meshes (outside

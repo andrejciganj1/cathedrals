@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 
+import belltower as BT
 import kit
 from church import PANE_INSET, PANE_T, Church, Window, extrude, interior_split, place, placed_wall
 from church import opening_window as _church_window
@@ -554,6 +555,44 @@ def _aisle(c, seed):
     for k in range(5):
         x = 8.2 + 1.35 * k
         c.add(_tag(translate(bench(2.6), x, 10.35, 0.0), None))
+    _confessionals(c)
+
+
+CONF_X, CONF_W, CONF_D, CONF_H = 5.2, 3.0, 1.05, 2.2  # under the aisle's first window, beside the side door
+
+
+def _confessionals(c):
+    """Two confessionals in one timber front against the aisle's outer wall, as such churches had panelled
+    confessional doors at the head of an aisle (added-furnishings.md F13, F14): the priest's door in the middle,
+    a penitent's on each side of it, closed. The form is ours."""
+    x0, x1, y0 = CONF_X - CONF_W / 2, CONF_X + CONF_W / 2, AY1 - CONF_D
+    c.add(_tag(kit.box(x0, x1, y0, AY1 + E, -0.05, CONF_H - 0.12, WOOD), None), collide=False)
+    c.colliders.append((x0 - 0.04, x1 + 0.04, y0 - 0.05, AY1))
+    c.add(_tag(kit.box(x0 - 0.04, x1 + 0.04, y0 - 0.05, AY1 + E - 0.01, CONF_H - 0.14, CONF_H, FINE), None), collide=False)
+    third = CONF_W / 3
+    for k in range(3):
+        a = x0 + third * k
+        for i in range(5):                                        # each door of five upright boards
+            b0 = a + 0.08 + (third - 0.16) * i / 5
+            c.add(kit.box(b0 + 0.006, b0 + (third - 0.16) / 5 - 0.006, y0 - 0.03, y0 + E, 0.06, CONF_H - 0.2, WOOD), collide=False)
+        xh = a + third - 0.17 if k != 2 else a + 0.17
+        c.add(kit.box(xh - 0.012, xh + 0.012, y0 - 0.05, y0, 0.95, 1.2, STEEL), collide=False)
+
+
+# Stations of the Cross (added-furnishings.md F1 to F3): the first eight along the north aisle's outer wall from the
+# tabernacle westwards, the others back along the south wall, three under each of the last two windows
+STATIONS_N = tuple(15.6 - 1.15 * k for k in range(8))
+STATIONS_S = tuple(x + d for x in (15.2, 20.2) for d in (-1.3, 0.0, 1.3))
+
+
+def _stations(c):
+    n = 0
+    for xs, y, deg in ((STATIONS_N, AY1, 0), (STATIONS_S, -Y_IN, 180)):
+        for x in xs:
+            n += 1
+            plate = kit.box(-0.17, 0.17, -0.025, E, 1.76, 2.27, FINE)  # pale, or the wood is lost on the brick
+            for m in (plate, *(translate(m, 0.0, -0.025, 0.0) for m in BT.station(n, 0.32, WOOD, STEEL, 1.92, 1.80, 0.08, proud=0.035))):
+                c.add(_tag(place(m, deg, (x, y, 0.0)), None), collide=False)
 
 
 WALL_A = "brick_aisle"  # placeholder: white inside, brick outside (build)
@@ -653,6 +692,7 @@ def compose():
     _sanctuary(c, 1150)
     _aisle(c, 1160)
     _furnish(c)
+    _stations(c)
     _tower(c)
     _sacristy(c)
     c.interiors = [

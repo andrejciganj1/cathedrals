@@ -14,13 +14,14 @@ import math
 from dataclasses import replace
 
 import altarpiece_layout
+import belltower as BT
 import church as ch
 import furnish
 import kit
 from churches import baroque as BAR
 from churches import pre_romanesque as PRE
 from churches import renaissance as REN
-from church import Church, Window, extrude, half_lathe, interior_split, opening_window, place, placed_wall
+from church import Church, Window, cut, extrude, half_lathe, interior_split, opening_window, place, placed_wall
 from geom import Mesh, box_uv, merge, mirror_y, polygon_area, rotate_z, signed_volume, translate
 from kit import Opening, box
 
@@ -106,6 +107,8 @@ ST_W = 1.25                           # flight width
 RISE = (GAL - FL) / 50
 
 AMB_DOORS = (150.0, 210.0)            # doors from the stairs to the gallery
+PASS_Y = 6.62                         # the passage from the stairs to the gallery ends beside its door
+PASS_TOP = EAVE - 0.5                 # inside the ceiling slab over the passages
 GDOOR = (1.1, 2.3)
 WIN_ANGLES = (30.0, 60.0, 90.0, 120.0, 240.0, 270.0, 300.0, 330.0)
 WIN = (3.6, FL + 10.5, FL + 11.0)     # semicircular windows: width, sill, springing
@@ -424,8 +427,9 @@ def _round_wall(c, seed):
     ops = through + list(wins.values()) + list(lows.values())
     inner = kit.wall(L, WALL_TOP, LAYER, ops + list(niches.values()), STONE)
     outer = translate(kit.wall(L, WALL_TOP, RT - LAYER + E, ops, STONE), 0.0, LAYER - E, 0.0)
-    for m in (inner, outer):
-        c.add(bend(m, a0), collide=False)
+    # the outer layer is the stair passages' wall up to their ceiling and the drum over the block's roof above it
+    for m in (bend(inner, a0), cut(bend(outer, a0), 2, PASS_TOP)):
+        c.add(m, collide=False)
     # over the chancel arch
     La = math.radians(2 * a1) * R
     half = math.radians(CH_A) * R
@@ -832,7 +836,8 @@ def _chancel(c, seed):
         ros.append(rosette(p, tuple(q[k] - p[k] for k in range(3)), (0.0, 0.0, 1.0), 0.24 * math.cos(math.radians(b)) + 0.03))
     c.add(merge(ros, material=GILT), collide=False)
     # east wall over the apse, roofs, cornices
-    Le = 2 * (CH + CH_T)
+    # its ends stop inside the side walls: flush with their outer faces they baked as a black strip beside the apse
+    Le = 2 * (CH + CH_T - E)
     c.add(place(kit.wall(Le, top, 0.6, [Opening(Le / 2 - CH - 0.1, 2 * CH + 0.2, 0.0, zs, "round")], STONE), 90, (AX + 0.4, -Le / 2, 0.0)), collide=False)
     W = CH + CH_T
     gz = top + 1.7
@@ -992,6 +997,55 @@ def _altars(c):
             c.candles.append(ch.place_point((x, -0.85, STEP + 1.0 + p[2]), deg, org))
 
 
+# --- Stations, pulpit, bells (research/topics/added-furnishings.md) ---
+
+# On the pilasters of the wall, two between the altar side and the door left out on each side; the first on the
+# north, the Gospel side, beside the altar, and round by the west to the south (F1, F3)
+STATION_ANGLES = tuple(a for a in COL_ANGLES if min(abs(a - x) for x in ALTAR_ANGLES) >= 8 and 30 < a < 330 and abs(a - 180) > 10)
+PULPIT_C = (CX + 6.45, 6.85)           # before a column on the north side, facing the middle of the room
+
+
+def _stations(c):
+    """The fourteen Stations of the Cross: wooden crosses with gilt numbers (F1 to F3)."""
+    assert len(STATION_ANGLES) == 14
+    for n, a in enumerate(STATION_ANGLES, 1):
+        for m in BT.station(n, 0.62, WOOD, GILT, FL + 1.80, FL + 1.52, 0.11):
+            c.add(place(m, a - 90, (*pol(R - 0.12, a), 0.0)), collide=False)
+
+
+def _pulpit(c):
+    """A wooden pulpit with its sounding board (F4), backed by a column of the ring, its steps to the west."""
+    px, py = PULPIT_C
+    stone, wood, cols = furnish.pulpit(px, py, height=1.65, radius=1.05, stone=WOOD, wood=WOOD)
+    # its foot and steps reach 5 cm into the floor
+    stone, wood = (Mesh([(x, y, -E if abs(z) < 1e-6 else z) for x, y, z in m.verts], m.faces, m.material) for m in (stone, wood))
+    for m in (stone, wood):                                       # built facing +y with its steps to +x: turned half round
+        c.add(_tag(place(translate(m, -px, -py, 0.0), 180, (px, py, FL)), None), collide=False)
+    for x0, x1, y0, y1, *z in cols:
+        c.colliders.append((2 * px - x1, 2 * px - x0, 2 * py - y1, 2 * py - y0, *(v + FL for v in z)))
+
+
+BELFRY_X, BELFRY_HALF = AX - 1.3, 1.1  # between the round room's top cornice and the apse
+
+
+def _belfry(c):
+    """A small belfry on the chancel's roof ridge, before the apse (F5); the form is ours."""
+    z0 = FL + 13.0
+    x, h = BELFRY_X, BELFRY_HALF
+    z1 = z0 + 3.0
+    for m in BT.shaft(x, 0.0, h, z0, z1, STONE, TRIM, pier=0.4):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, 0.0, h, z1, TRIM, steps=((0.10, 0.14), (0.22, 0.16)))
+    c.add(m, collide=False)
+    for m in BT.chamber(x, 0.0, h - 0.08, z - E, z + 3.2, STONE, TRIM, GILT, 1.0, 0.5, 1.9, t=0.35, pier=0.38, bell_r=0.42, beam=DOOR):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, 0.0, h - 0.08, z + 3.2, TRIM, steps=((0.11, 0.3), (0.24, 0.12), (0.34, 0.14)))
+    c.add(m, collide=False)
+    c.add(translate(kit.spire(h + 0.22, 0.95, ROOF, sides=4), x, 0.0, z - E), collide=False)
+    for m in BT.cross(x, 0.0, z + 0.8, 1.1, GILT):
+        c.add(m, collide=False)
+
+
 # --- Furnishings of the round room ---
 
 def candelabrum(h=2.1):
@@ -1111,7 +1165,7 @@ def _block(c, seed):
     # side walls with the stair windows, plinth, string course
     xs1 = 10.42
     wst = Opening(1.55 + 0.6, 1.7, FL + 3.9, FL + 6.7, "round")   # above the flight that passes it
-    wup = Opening(6.9 + 0.6, 1.1, GAL + 0.15, GAL + 0.70, "round")
+    wup = Opening(6.6 + 0.6, 1.7, GAL + 0.15, GAL + 0.38, "round")   # wide: the passage has no other window
     LS = xs1 + 0.6
     for s in (1, -1):
         org = (-0.6, IN, 0.0)
@@ -1210,9 +1264,11 @@ def _stairs(c):
     # above the last landing the shaft of the second flight is closed off by a thin wall
     shut = box(cx1 - 0.12, cx1 + 0.01, cy1 - 0.02, Y1 + 0.02, GAL - 0.45, EAVE - 0.4, WALL)
     psl = _strips(X1 + 0.33, Y0 - 0.02, Y1 + 0.02, 6, GAL - 0.35, GAL + 0.004, FLOOR)   # 4 mm over the door sill
+    # the passage stops beside the gallery door: run on to the vestibule's wall, it ended in a dark corner
+    stop = box(X1 + 0.33, _drum_x(PASS_Y - 0.12, RO) + 0.3, PASS_Y - 0.12, PASS_Y, GAL - 0.1, PASS_TOP, WALL)
     x0d = X1 + 0.35
     for s in (1, -1):
-        for m, tag in ((stair, None), (rail, None), (end, None), (lin, None), (fl, None), (side, None), (shut, None), (psl, None)):
+        for m, tag in ((stair, None), (rail, None), (end, None), (lin, None), (fl, None), (side, None), (shut, None), (psl, None), (stop, None)):
             c.add(_tag(m if s > 0 else mirror_y(m), tag), collide=False)
         flip = lambda y0, y1: (y0, y1) if s > 0 else (-y1, -y0)
         for a, b, y0, y1, z in treads:
@@ -1222,6 +1278,7 @@ def _stairs(c):
         c.colliders.append((cx1 - 0.12, cx1, *flip(cy1, Y1), EAVE, GAL - 0.45))
         c.colliders += [(X1, x0d, *flip(Y0, Y0 + cy1 - Y0 + 0.1)), (X1, x0d, *flip(Y1 - 0.1, Y1)),
                         (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL - 0.05), (X1, x0d, *flip(cy1 + 0.1, Y1 - 0.1), GAL + 6, GAL + 2.3)]
+        c.colliders.append((X1, _drum_x(PASS_Y - 0.12, RO) + 0.3, *flip(PASS_Y - 0.12, PASS_Y), EAVE, GAL - 0.05))  # not into the doorway
         for k in range(10):                                        # passage floor to the gallery door
             y0 = Y0 + (Y1 - Y0) * k / 10
             y1 = Y0 + (Y1 - Y0) * (k + 1) / 10
@@ -1354,6 +1411,9 @@ def compose():
     seed = _chancel(c, seed)
     _altars(c)
     _furnishings(c)
+    _stations(c)
+    _pulpit(c)
+    _belfry(c)
     _organ(c)
     seed = _block(c, seed)
     _portico(c)
@@ -1370,7 +1430,9 @@ def compose():
     c.interiors += _round_boxes(CH, FL, GAL + CH, cx=AX, half=True)
     for s in (1, -1):
         c.interiors.append(((0.0, *sorted((s * ST_Y[0], s * ST_Y[1]))[:1], FL), (ST_X[1] + 0.35, sorted((s * ST_Y[0], s * ST_Y[1]))[1], EAVE - 0.6)))
-        c.interiors.append(((ST_X[1], sorted((s * ST_Y[0], s * ST_Y[1]))[0], GAL), (_drum_x(ST_Y[1], R), sorted((s * ST_Y[0], s * ST_Y[1]))[1], EAVE - 0.6)))
+        c.interiors.append(((ST_X[1], min(s * PASS_Y, s * ST_Y[1]), GAL), (_drum_x(ST_Y[1], R), max(s * PASS_Y, s * ST_Y[1]), EAVE - 0.6)))
+        # the gallery beside that door, which the round room's boxes leave out
+        c.interiors.append(((8.6, min(s * ST_Y[0], s * PASS_Y), GAL), (_drum_x(ST_Y[1], R), max(s * ST_Y[0], s * PASS_Y), EAVE - 0.6)))
         c.interiors.append(((3.9, min(s * VEST, s * ST_Y[0]), FL), (5.45, max(s * VEST, s * ST_Y[0]), FL + 2.3)))
     return c
 

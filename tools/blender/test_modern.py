@@ -85,6 +85,19 @@ class ModernTest(unittest.TestCase):
                         for f in self.walk.floors(*p) if lo[2] <= f + 1.65 <= hi[2]]
                 self.assertEqual(hits[:3], [], (tag, lo, hi))
 
+    def test_stations_and_confessionals(self):
+        """Fourteen crosses above a walker's head and below the windows, eight on the north, six on the south; the
+        confessionals clear of the side door, and one passes before them."""
+        self.assertEqual((len(M.STATIONS_N), len(M.STATIONS_S)), (8, 6))
+        crosses = [geom.bounds(m) for m in self.raw.meshes if m.material == M.WOOD and abs(geom.bounds(m)[0][2] - 1.92) < 1e-6]
+        self.assertEqual(len(crosses), 14)
+        for x in M.STATIONS_S:  # under a high enough sill
+            self.assertGreater(M.SILLS[int((x - 2.7) // 5)] - 0.16, 2.27)
+        self.assertLess(max(hi[2] for _, hi in crosses), 2.27)
+        self.assertGreater(min(M.STATIONS_N), M.CONF_X + M.CONF_W / 2 + 0.3)
+        self.assertGreater(M.AY1 - M.CONF_D, M.SIDE_DOOR_Y + M.SIDE_DOOR_W / 2 + 0.05)
+        self.assertTrue(self.walk.reached(M.CONF_X, M.AY1 - M.CONF_D - 0.5))
+
     def test_raw_meshes_closed(self):
         for m in self.raw.meshes:
             c = Counter()

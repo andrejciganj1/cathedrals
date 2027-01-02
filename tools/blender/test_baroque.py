@@ -66,6 +66,12 @@ class BaroqueTest(unittest.TestCase):
             self.assertTrue(reachable(self.c.colliders, (-10, s * B.SIDE_DOOR_Y), (2.5, s * 11.0), 0.3), s)
         self.assertEqual(list(self.walk.drops(1.0))[:3], [])
 
+    def test_belfry_stands_on_the_solid_pier(self):
+        x, y = B.BELFRY
+        h = B.BELFRY_HALF + 0.08
+        self.assertTrue(B.X_CROSS1 < x - h and x + h < B.PIER_E1 and B.Y_WALL < y - h and y + h < B.CHAPEL_Y1)
+        self.assertGreater(math.hypot(x - h - B.CX, y - h), B.DRUM_R + B.DRUM_T + 1.5)
+
     def test_raw_meshes_closed(self):
         for m in self.raw.meshes:
             c = Counter()

@@ -86,7 +86,7 @@ tools/publish.mjs              publish gates, dist/ from HEAD (offline.json, sta
 tools/pwa.mjs                  service worker shell list, data hashes and stamping (pure)
 tools/precompress.mjs          brotli copies <file>.glb.br in dist/ for worker/index.js
 tools/blender/                 geom.py kit.py church.py churches/{early_christian,byzantine,pre_romanesque,romanesque,gothic,renaissance,baroque,protestant,neoclassical,russian_orthodox,modern}.py
-                               furnish.py glass_pattern.py slab_glass.py gothic_relief.py romanesque_relief.py romanesque_paint.py fulllight.py iconostasis.py statuary.py derive_sculpture.py
+                               furnish.py glass_pattern.py slab_glass.py gothic_relief.py romanesque_relief.py romanesque_paint.py fulllight.py iconostasis.py statuary.py derive_sculpture.py belltower.py
                                textures.py scanload.py weather.py smoothing.py inputs.py
                                build_cleric.py (clerics: MakeHuman body, cloth-draped vestments)
                                lecterns.py build_lectern.py (the lectern of each period)

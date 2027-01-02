@@ -106,6 +106,7 @@ ZONE_MIN_SIZE = 256  # smallest map of a church with light zones (Church.light_z
 ZONE_DENSITY = {}  # object name -> texels per metre, filled by build() for such a church
 HIDDEN_RAYS = 64  # hemisphere rays per face for the never-visible test
 HIDDEN_OFFSET = 0.02  # m: rays start this far off the face
+PAVED = 0.1  # m: an upward face this close to the ground is paving someone walks on, for the never-visible test
 GROUND_CELL = 0.25  # m: the never-visible test asks once per cell whether the ground there is open to the sky
 HIDDEN_STEP = 0.5  # m: spacing of the extra test points from a long face's centre toward its corners
 HIDDEN_MAX_STEPS = 8  # at most this many per corner (spread evenly on a longer face): a hidden face costs
@@ -606,7 +607,7 @@ def hidden_faces(objs, interiors, ground_z=0.0, tol=0.3):
         ground inside the church is covered by the interior boxes. Kept per GROUND_CELL."""
         key = (round(hit.x / GROUND_CELL), round(hit.y / GROUND_CELL))
         if key not in open_cells:
-            o = Vector((hit.x, hit.y, ground_z + HIDDEN_OFFSET))
+            o = Vector((hit.x, hit.y, max(hit.z, ground_z) + HIDDEN_OFFSET))
             open_cells[key] = any(bvh.ray_cast(o, d)[0] is None for d in dirs)
         return open_cells[key]
 
@@ -617,14 +618,16 @@ def hidden_faces(objs, interiors, ground_z=0.0, tol=0.3):
             return True
         a = (o.x, o.y, o.z)
         for d in dirs:
-            hit = bvh.ray_cast(o, q @ d)[0]
+            hit, up = bvh.ray_cast(o, q @ d)[:2]
             if hit is None:
                 return True
-            if abs(hit.z - ground_z) < 1e-4:
+            if abs(hit.z - ground_z) < 1e-4 or (up.z > 0.7 and abs(hit.z - ground_z) < PAVED):
                 # the ray reaches open ground: someone standing there looks up along it. Without this
                 # an underside whose rays all run down (an arch soffit at its crown, the bottom of an
                 # overhanging base or corbel, a pocket under a statue's arm) got no lightmap and drew
-                # black (for every material since 2026-12-07, before that for scanned figures only)
+                # black (for every material since 2026-12-07, before that for scanned figures only).
+                # Paving on the ground counts too: the Early Christian atrium is walled in and paved, and
+                # the crowns of its arches and the undersides of its capitals saw nothing else (2026-12-28)
                 if ground_open(hit):
                     return True
                 continue

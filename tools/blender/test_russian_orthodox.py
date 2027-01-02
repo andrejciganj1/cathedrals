@@ -66,6 +66,15 @@ class RussianOrthodoxTest(unittest.TestCase):
             self.assertFalse([c for c in self.c.colliders if c[0] <= xm <= c[1] and c[2] <= s * I.DEACON_Y <= c[3]
                               and (len(c) < 5 or c[4] > R.BEMA_Z + 0.4)], s)
 
+    def test_kliros(self):
+        """The singers' places stand against the western piers, open on the outer side: one walks in and stands there."""
+        self.assertEqual(R.KLIROS_X[0], R.X_P1)
+        self.assertLess(R.KLIROS_X[1] + 1.2, R.SOLEA_X[0])
+        for s in (1, -1):
+            y = s * sum(R.KLIROS_Y) / 2
+            floors = [f for p in self.walk.points_in(R.X_P1 + 0.7, R.KLIROS_X[1] - 0.7, min(y - 0.2, y + 0.2), max(y - 0.2, y + 0.2)) for f in self.walk.floors(*p)]
+            self.assertTrue(any(abs(f - R.KLIROS_FLOOR) < 1e-6 for f in floors), s)
+
     def test_no_falls(self):
         self.assertEqual(list(self.walk.drops(0.5))[:5], [])
 
@@ -219,6 +228,33 @@ class RussianOrthodoxTest(unittest.TestCase):
     def test_deterministic(self):
         self.assertEqual(json.dumps(manifest(R.build())), json.dumps(manifest(self.c)))
 
+
+    def test_facade_beside_the_porch_is_whitewashed(self):
+        """The west wall's outer face takes the inside plaster only within the porch (2026-12-28)."""
+        found = {R.WALL: 0, R.WALL_IN: 0}
+        for m in self.c.meshes:
+            if m.material in found:
+                for i, f in enumerate(m.faces):
+                    ps = [m.verts[k] for k in f]
+                    if all(abs(p[0] - R.X_W) < 1e-6 for p in ps) and geom.face_normal(m, i)[0] < -0.9:
+                        ys, zs = [abs(p[1]) for p in ps], [p[2] for p in ps]
+                        inside = max(ys) < R.PORCH_HALF_OUT and max(zs) < R.PORCH_CROWN + 0.01
+                        self.assertEqual(m.material, R.WALL_IN if inside else R.WALL, (ys, zs))
+                        found[m.material] += 1
+        self.assertTrue(all(found.values()))
+
+    def test_apse_walls_stay_behind_the_half_domes(self):
+        """Over the springing no wall of an apse comes inside its half dome (it showed as a zigzag)."""
+        for ym, r, spring in ((0.0, R.APSE_R, R.APSE_SPRING), (R.SIDE_APSE_Y, R.SIDE_APSE_R, R.SIDE_APSE_SPRING),
+                              (-R.SIDE_APSE_Y, R.SIDE_APSE_R, R.SIDE_APSE_SPRING)):
+            for m in self.c.meshes:
+                if m.material not in (R.WALL, R.WALL_IN, R.F.MATERIAL):
+                    continue
+                for i, f in enumerate(m.faces):
+                    ps = [m.verts[k] for k in f]
+                    c = [sum(p[k] for p in ps) / len(ps) for k in range(3)]
+                    if c[0] > R.XA + 0.02 and spring + 0.01 < c[2] and abs(geom.face_normal(m, i)[2]) < 0.01:
+                        self.assertGreater(math.dist((c[0], c[1]), (R.XA, ym)), r - 0.02, (m.material, c))
 
     def test_walkable_rooms_are_indoors(self):
         # eye points the exposure must count as inside (src/sim/exposure.js reads the interiors; a

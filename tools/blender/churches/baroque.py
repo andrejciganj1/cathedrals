@@ -16,6 +16,7 @@ import math
 from dataclasses import replace
 
 import altarpiece_layout
+import belltower as BT
 import baroque_vault as BV
 import church as ch
 import furnish
@@ -706,6 +707,30 @@ def _facade(c, seed):
     return seed
 
 
+BELFRY = (41.5, Y_WALL + 2.2)            # over the solid north-east crossing pier (x 40..43, y 9..13.5)
+BELFRY_HALF = 1.3
+
+
+def _belfry(c):
+    """A small bell tower rising from the pier behind the north transept: a minor addition, as in most
+    Baroque churches of Rome (added-furnishings.md F7). One closed stage, a bell chamber, a lead cupola; the form is ours."""
+    x, y = BELFRY
+    h = BELFRY_HALF
+    z1 = 30.4
+    for m in BT.shaft(x, y, h, EAVE - 1.0, z1, FACADE, FTRIM, pier=0.4):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, y, h, z1, FTRIM, steps=((0.12, 0.15), (0.26, 0.17)))
+    c.add(m, collide=False)
+    for m in BT.chamber(x, y, h - 0.1, z - EMBED, z + 3.6, FACADE, FTRIM, GILT, 1.0, 0.6, 2.2, t=0.35, pier=0.38, bell_r=0.42):
+        c.add(m, collide=False)
+    m, z = BT.cornice(x, y, h - 0.1, z + 3.6, FTRIM, steps=((0.12, 0.15), (0.28, 0.17)))
+    c.add(m, collide=False)
+    c.add(kit.lathe([(0.0, z - EMBED), (1.22, z - EMBED), (1.25, z + 0.25), (1.12, z + 0.7), (0.78, z + 1.1), (0.42, z + 1.35), (0.3, z + 1.65),
+                     (0.36, z + 1.8), (0.0, z + 2.25)], 16, DOME_ROOF, center=(x, y)), collide=False)
+    for m in BT.cross(x, y, z + 2.15, 1.1, GILT):
+        c.add(m, collide=False)
+
+
 def _flip_x_wall(m, x0, x1):
     """A wall placed with deg 90 runs along +y with its thickness toward -x from its origin; this
     is a no-op kept for readability (the frontispiece wall is placed to span x0..x1 already)."""
@@ -718,6 +743,13 @@ def _arch_frame_x(c, yc, zc, r_in, r_out, x_face, tag, n=12):
         q = [(yc + r_in * math.cos(a0), zc + r_in * math.sin(a0)), (yc + r_out * math.cos(a0), zc + r_out * math.sin(a0)),
              (yc + r_out * math.cos(a1), zc + r_out * math.sin(a1)), (yc + r_in * math.cos(a1), zc + r_in * math.sin(a1))]
         c.add(_tag(extrude(q, "x", x_face - 0.14, x_face + EMBED, FTRIM), tag), collide=False)
+
+
+def _roof(x0, x1, half):
+    """A tiled gable roof over walls whose outer faces are `half` from the ridge. Its edge stands 6 cm
+    before them: flush with the brick it baked as a black strip under the eaves."""
+    lip = 0.06
+    return kit.gable_roof(x0, x1, -half - lip, half + lip, EAVE - lip * (RIDGE - EAVE) / half, RIDGE, 0.0, ROOF, thickness=ROOF_T)
 
 
 def _nave(c, seed):
@@ -813,7 +845,7 @@ def _nave(c, seed):
         c.add(translate(m, 0.0, 0.0, SPRING), collide=False)
 
     # Nave roof (stops at the west crossing arch wall; the drum gables close it)
-    c.add(kit.gable_roof(-0.3, X_NAVE1 - ARCH_T - 0.05, -Y_WALL, Y_WALL, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T),
+    c.add(_roof(-0.3, X_NAVE1 - ARCH_T - 0.05, Y_WALL),
           collide=False)
     return seed
 
@@ -937,7 +969,7 @@ def _transepts(c, seed):
         # Transept roof, ridge along y from the drum to the end wall
         half_w = (PIER_E1 - (X_NAVE1 - 3.0)) / 2
         rl = OUT_Y + OVERHANG - (NAVE_HALF + ARCH_T + 0.05)
-        roof = kit.gable_roof(0.0, rl, -half_w, half_w, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T)
+        roof = _roof(0.0, rl, half_w)
         roof = rotate_z(roof, 90)
         if s > 0:
             c.add(translate(roof, (X_NAVE1 - 3.0 + PIER_E1) / 2, NAVE_HALF + ARCH_T + 0.05, 0.0), collide=False)
@@ -1105,7 +1137,7 @@ def _choir_and_apse(c, seed):
         _coupled(c, PIER_E1 + 1.2 - 0.5, s * NAVE_HALF, -s)
     cbv = kit.barrel_vault(CROSS, X_APSE - choir_x0, VAULT_T, "round", PLASTER, n=28)
     c.add(translate(cbv, choir_x0, 0.0, SPRING), collide=False)
-    c.add(kit.gable_roof(X_CROSS1 + ARCH_T + 0.05, X_APSE, -Y_WALL, Y_WALL, EAVE, RIDGE, 0.0, ROOF, thickness=ROOF_T),
+    c.add(_roof(X_CROSS1 + ARCH_T + 0.05, X_APSE, Y_WALL),
           collide=False)
 
     # Apse: polygon of facets as high as the choir walls, two windows, half dome, half-cone roof
@@ -1264,6 +1296,7 @@ def compose():
     seed = _transepts(c, seed)
     seed = _crossing(c, seed)
     seed = _choir_and_apse(c, seed)
+    _belfry(c)
     c.artwork = {CANVAS: AP.IMAGE, BV.VAULT.material: BV.VAULT.image}
     _floors_and_furnishings(c)
     c.interiors = [
