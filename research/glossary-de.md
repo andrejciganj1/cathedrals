@@ -569,3 +569,6 @@ Terms of the periods added on 2026-12-06 (Pre-Romanesque, Baroque) and of the Go
 - **Volutenkonsole**. RDK "Gesims": "liegenden Balken- oder Volutenkonsolen". Low for de.js's use: RDK means consoles under a cornice, de.js the large scrolls of the Il Gesù facade (Wölfflin: "Seitlich legen sich Voluten daran").
 
 Not found in any source opened (still open in the de.js header): Lampenkranz (RDK headwords "Radleuchter" and "Lichterkrone" exist without text), Gewändefigur, Fürstenportal, Bassgeigenkasel (RDK "Fenster" has only "Baßgeigen-F." as a window shape), Chorrock, Birett, and all Rus' terms (Sakomara, Kokoschnik, Zwiebelkuppel, Königstür, Deesis-Reihe, Moskowien): the library holds no German text on Rus' architecture.
+
+### Transept, crypt and ambulatory labels (2026-12-28)
+Used in `de.js`, from general usage; except where an entry is named, no source was opened for them, so confidence is medium: Vierungsturm (crossing tower), erhöhter Chor (raised choir), Kranzkapelle (radiating chapel), Hallenkrypta (hall crypt).

@@ -33,7 +33,7 @@ import { isFullLight } from "../sim/fulllight.js";
 import { disjointRects, patchPieces, windowPatch, projectWindow, polygonArea, shaftRays, backProject, windowUV } from "../sim/glass.js";
 
 const G = () => TUNING.glass;
-const MAX_BOXES = 24; // headroom: the Gothic has 12 (nave, aisles, 4 apse boxes, 3 per tower hall: hall, arch, rose strip)
+const MAX_BOXES = 48; // headroom: the Gothic has 37 (vessel, aisles, transept, apse, walkway, 3 per chapel, tower halls, triforia)
 
 // ---------- panes ----------
 
@@ -323,7 +323,7 @@ export function createGlassLight(scene) {
       caster.receiveShadow = false;
 
       group.add(patch, shaft, caster);
-      windows.push({ w, pane, thickness, colour, patch, shaft, caster, passing: 0, sunSide: 0 });
+      windows.push({ w, castsShaft: width >= (g.shaftMinWidth[church.id] ?? 0), pane, thickness, colour, patch, shaft, caster, passing: 0, sunSide: 0 });
     }
 
     // Dust: positions written when the sun moves; per-mote seeds fixed.
@@ -413,7 +413,7 @@ export function createGlassLight(scene) {
       const open = projectWindow(w.corners, w.inward, sunDir, floorY, g.minSunY);
       const through = open && windowPatch(w.corners, w.inward, sunDir, floorY, g.minSunY, thickness);
       win.passing = through ? Math.abs(polygonArea(through)) / Math.abs(polygonArea(open)) : 0;
-      shaft.visible = win.passing > 0;
+      shaft.visible = win.passing > 0 && win.castsShaft;
       win.sunSide = Math.max(0, -(sunDir[0] * w.inward[0] + sunDir[1] * w.inward[1] + sunDir[2] * w.inward[2]));
       if (shaft.visible) {
         const c = w.corners;

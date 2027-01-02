@@ -92,6 +92,29 @@ class TestTransforms(unittest.TestCase):
             self.assertEqual(t.material, "stone")
 
 
+class TestCut(unittest.TestCase):
+    def setUp(self):
+        import kit
+        self.box = kit.box(0, 2, 0, 1, 0, 1, "stone")
+
+    def test_cut_keeps_the_solid_and_divides_its_faces(self):
+        m = geom.cut(self.box, 0, 0.5)
+        self.assertEqual(geom.mesh_problems(m), [])
+        self.assertEqual(len(m.faces), 10)
+
+    def test_clip_keeps_one_side_closed(self):
+        for keep, x in ((-1, (0, 0.5)), (1, (0.5, 2))):
+            m = geom.clip(self.box, 0, 0.5, keep)
+            self.assertEqual(geom.mesh_problems(m), [])
+            self.assertEqual(len(m.faces), 6)
+            lo, hi = geom.bounds(m)
+            self.assertEqual((lo[0], hi[0]), x)
+
+    def test_clip_of_a_mesh_on_one_side(self):
+        self.assertEqual(len(geom.clip(self.box, 0, 3, -1).faces), 6)
+        self.assertEqual(len(geom.clip(self.box, 0, 3, 1).faces), 0)
+
+
 class TestMeasure(unittest.TestCase):
     def test_face_normal(self):
         m = unit_box(0, 1, 0, 1, 0, 1)

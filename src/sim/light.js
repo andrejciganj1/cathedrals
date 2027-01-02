@@ -59,7 +59,9 @@ export function withLight(manifest, light) {
   const mine = set ? set.apron.mesh : manifest?.apron?.mesh;
   const otherAprons = [...new Set(aprons.filter((n) => n !== mine))];
   if (!set) return otherAprons.length ? { ...manifest, otherAprons } : manifest;
-  return { ...manifest, lightmaps: set.lightmaps, apron: set.apron, interiorAmbient: set.interiorAmbient, lightSet: light.set, otherAprons };
+  // a room (a crypt) has a night ambient of its own; without one it is not measured (sim/exposure.js)
+  const rooms = manifest.rooms ? { rooms: manifest.rooms.map((r) => ({ ...r, ambient: set.rooms?.[r.id] })) } : {};
+  return { ...manifest, ...rooms, lightmaps: set.lightmaps, apron: set.apron, interiorAmbient: set.interiorAmbient, lightSet: light.set, otherAprons };
 }
 
 // TUNING.exposure for a night look: its own outside exposure and inside reference (sim/exposure.js

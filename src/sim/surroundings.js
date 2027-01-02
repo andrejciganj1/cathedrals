@@ -44,8 +44,8 @@ const KEEP_OUT = {
   early_christian: [-36, 62, -20, 20],
   pre_romanesque: [-16, 52, -19, 19],
   byzantine: [-14, 38, -17, 17],
-  romanesque: [-16, 56, -18, 18],
-  gothic: [-28, 86, -24, 24],
+  romanesque: [-16, 80, -23, 22],
+  gothic: [-28, 124, -27, 27],
   renaissance: [-18, 62, -22, 22],
   baroque: [-18, 64, -22, 22],
   protestant: [-12, 44, -20, 20],
@@ -505,9 +505,9 @@ function romanesque(layout) {
   addBuilding(buildings, { x: -57, z: 11, w: 7, d: 7, h: 7.2, roofH: 3.0, style: "abbey", kind: "gate" });
 
   // Abbey precinct boundary wall; the west wall stops at the gatehouse towers (z +-7.5..14.5)
-  addWall(walls, -58, 72, -46, -45, 2.8, "stone");
-  addWall(walls, -58, 72, 62, 63, 2.8, "stone");
-  addWall(walls, 71, 72, -46, 63, 2.8, "stone");
+  addWall(walls, -58, 97, -46, -45, 2.8, "stone");
+  addWall(walls, -58, 97, 62, 63, 2.8, "stone");
+  addWall(walls, 96, 97, -46, 63, 2.8, "stone");
   addWall(walls, -58, -57, -46, -14.5, 2.8, "stone");
   addWall(walls, -58, -57, 14.5, 63, 2.8, "stone");
   // The washing basin in the garth's grass (H#F28)
@@ -608,7 +608,7 @@ function gothic(layout) {
       if (idx % 4 === 3) cellar(buildings[buildings.length - 1]);
     }
     // Town blocks flanking the north and south sides of the cathedral
-    for (let x = -22; x <= 82; x += 10.5, idx++) {
+    for (let x = -22; x <= 119; x += 10.5, idx++) {
       const gableFront = idx % 2 === 1;
       const w = gableFront ? 10.0 + rand() * 2.5 : 8.2 + rand() * 2.0;
       const d = gableFront ? 7.8 + rand() * 1.8 : 9.8 + rand() * 2.8;
@@ -620,7 +620,7 @@ function gothic(layout) {
       if (idx % 6 === 1) cellar(buildings[buildings.length - 1]);
     }
     // Second outer ring of medieval town houses behind the first row
-    for (let x = -56; x <= 76; x += 14, idx++) {
+    for (let x = -56; x <= 118; x += 14, idx++) {
       const w = 9.5 + rand() * 3.0;
       const d = 10.5 + rand() * 3.5;
       const z = side * (48 + d / 2 + rand() * 5.0);
@@ -630,7 +630,7 @@ function gothic(layout) {
   // Houses east of the cathedral apse
   for (let z = -34; z <= 34; z += 11) {
     if (Math.abs(z) < 7) continue;
-    addBuilding(buildings, { x: 96 + rand() * 4, z, w: 9.5, d: 8.5, h: 7.5 + rand() * 3.5, roofH: 4.4, style: "timber", front: 3 });
+    addBuilding(buildings, { x: 132 + rand() * 4, z, w: 9.5, d: 8.5, h: 7.5 + rand() * 3.5, roofH: 4.4, style: "timber", front: 3 });
   }
 
   // The canons' close south of the cathedral takes the place of the houses that stood there
@@ -649,7 +649,7 @@ function gothic(layout) {
   // Town wall with round towers (H#F37) and a gate where the road comes in
   const towers = [], gates = [];
   addEnclosure({ walls, towers, gates }, {
-    x0: -90, x1: 110.5, z0: -66.5, z1: 66.5, t: 1.5, h: 6, style: "stone", at: { n: [-40, 10, 60], s: [-40, 10, 60], e: [0] },
+    x0: -90, x1: 147, z0: -66.5, z1: 66.5, t: 1.5, h: 6, style: "stone", at: { n: [-40, 10, 60, 105], s: [-40, 10, 60, 105], e: [0] },
     tower: { r: 4, sides: 14, h: 10, roofH: 5, out: 1 },
     gate: { half: 6.5, deep: 6, open: 2.8, spring: 2.8, h: 10, roofH: 4 },
   });

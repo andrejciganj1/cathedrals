@@ -459,6 +459,10 @@ export const TEXT = {
           text: "In abbey and cathedral churches the choir was reserved for the clergy, who sat in wooden stalls, while most lay people stood: historians see fixed seats for lay people as beginning only tentatively in the late Middle Ages. According to Viollet-le-Duc, some French churches had fixed stone benches along the walls of the aisles and chapels, sometimes on a step, as in Poitiers Cathedral in the late 12th century. A Holy Cross altar in front of the choir often served the lay people, and a beam at the choir entrance could carry a great cross with lights. Such a cross was a crucifix; the one shown here is a painted cross from Italy. Altars generally held relics; according to the altar historian Joseph Braun, at first only the Mass vessels and the Gospel book stood on them, and reliquaries came later.",
           source: [`${FUR}#F133`, `${FUR}#F13`, `${FUR}#F5`, `${FUR}#F8`, `${FUR}#F7`, `${FUR}#F156`, `${FUR}#F131`, `${FUR}#F135`, `${FUR}#F137`, `${FUR}#F28`, `${PXC}#F1`, `${PXC}#F2`, `${FUR}#F50`, `${FUR}#F56`, `${FUR}#F122`],
         },
+        {
+          text: "Abbey and cathedral churches generally follow a Latin cross plan. The transept crosses the nave, small apses often open off it, and a tower often stood over the crossing. According to Thomas Poole, crypts, first made to house relics, grew into large lower churches from the 11th to the 13th century, and a crypt of this kind meant a raised choir with steps up to it.",
+          source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F41`, `${ROM}#F49`, `${ROM}#F43`, `${ROM}#F44`, `${ROM}#F45`],
+        },
       ],
       examples: [
         {
@@ -542,6 +546,10 @@ export const TEXT = {
         {
           text: "A screen with a loft, called a pulpitum, jubé or Lettner, divided the nave from the clergy's choir; according to the altar historian Joseph Braun, such screens were very common in great churches of France, England, the Low Countries and Germany from the 13th century. In England and France the Epistle and Gospel were at times read or sung from the loft, and the rood stood on it: a large crucifix. Altars often stood against the west side of the screen and of the piers. The clergy sat in the choir stalls, while in many English parish churches and, according to Viollet-le-Duc, in France, ordinary lay people stood or knelt in the nave.",
           source: [`${FUR}#F25`, `${FUR}#F141`, `${FUR}#F27`, `${FUR}#F28`, `${FUR}#F29`, `${FUR}#F36`, `${FUR}#F75`, `${FUR}#F13`, `${FUR}#F2`, `${FUR}#F155`],
+        },
+        {
+          text: "Behind the choir a walkway, the ambulatory, often led round the apse to a ring of chapels, as at Saint-Denis, Chartres and Amiens. Pilgrims could walk round to the altars in the chapels. According to Thomas Poole, this plan is most frequent in French and Gothic churches and very rare in England; Amiens, Beauvais and Cologne have seven such chapels, and this church has five.",
+          source: [`${GOT}#F65`, `${GOT}#F69`, `${GOT}#F70`, `${GOT}#F66`, `${GOT}#F68`],
         },
       ],
       examples: [
@@ -2067,7 +2075,7 @@ export const TEXT = {
     },
     "romanesque.barrel-vault": {
       label: "Barrel Vault",
-      gloss: "A continuous stone tunnel over the nave. It needs massive walls to hold it up, so the windows are few and small.",
+      gloss: "A continuous stone tunnel. It needs massive walls to hold it up, so the windows are few and small.",
       question: "This is a barrel vault: a single arched surface that spans from one side wall to the other and runs along the length of the space. What did it generally need to support it?",
       options: ["Solid walls, or walls with only very small windows", "Large windows high in the side walls", "Thin, light walls"],
       answer: 0,
@@ -3283,7 +3291,7 @@ export const TEXT = {
     },
     "romanesque.choir-hangings": {
       label: "Choir Hangings",
-      gloss: "Cloths like these probably hung in the arches of the choir to keep draughts off the clergy: the great churches were not heated.",
+      gloss: "Cloths like these probably hung in the arches of the choir to keep draughts off the clergy: the great churches were not heated. Their place here is the game's choice.",
       source: [`${RUP}#F145`],
     },
     "romanesque.blind-arcade": {
@@ -3330,6 +3338,41 @@ export const TEXT = {
       label: "Triumphal Cross",
       gloss: "From the 12th century a great cross could stand on a beam at the entrance to the choir. This one, possibly painted in Pisa in the 12th century, shows Christ alive, with open eyes.",
       source: [`${FUR}#F135`, `${PXC}#F1`, `${PXC}#F2`, `${PXC}#F4`],
+    },
+    "romanesque.transept": {
+      label: "Transept",
+      gloss: "The transept crosses the nave and gives the church the shape of a cross. In Romanesque churches small apses often opened off it on either side of the choir.",
+      source: [`${ROM}#F12`, `${ROM}#F47`, `${ROM}#F48`],
+    },
+    "romanesque.crossing-tower": {
+      label: "Crossing Tower",
+      gloss: "This tower stands where nave, transept and choir meet. Large stone towers over the crossing were common in Romanesque cathedrals.",
+      source: [`${ROM}#F48`, `${ROM}#F49`, `${ROM}#F41`],
+    },
+    "romanesque.crypt": {
+      label: "Crypt",
+      gloss: "A church below the church. Crypts first housed relics; in the 11th to 13th centuries they grew into large lower churches. A hall crypt like this one is a single space divided by columns.",
+      source: [`${ROM}#F43`, `${ROM}#F46`, `${ROM}#F44`],
+    },
+    "romanesque.raised-choir": {
+      label: "Raised Choir",
+      gloss: "A large crypt meant a raised choir above it, so steps lead up to the altar. Rochester, Canterbury and San Miniato in Florence have such steps.",
+      source: [`${ROM}#F45`],
+    },
+    "gothic.transept": {
+      label: "Gothic Transept",
+      gloss: "The transept crosses the nave and gives the church the shape of a cross. Its end walls commonly held a rose window.",
+      source: [`${GOT}#F72`, `${GOT}#F6`],
+    },
+    "gothic.ambulatory": {
+      label: "Ambulatory",
+      gloss: "This walkway leads round the apse behind the high altar. It let pilgrims reach the altars in the chapels. At Amiens, screens and tombs left only glimpses of the main altar.",
+      source: [`${GOT}#F65`, `${GOT}#F70`, `${GOT}#F71`],
+    },
+    "gothic.radiating-chapel": {
+      label: "Radiating Chapel",
+      gloss: "Chapels like this open off the walkway round the choir and could hold altars of their own. They are most frequent in French and Gothic churches and very rare in England.",
+      source: [`${GOT}#F65`, `${GOT}#F67`, `${GOT}#F66`],
     },
   },
 };

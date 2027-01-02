@@ -1,9 +1,9 @@
 ---
-title: Real stained-glass panels in the Gothic church's apse
+title: Real stained-glass panels in the Gothic church's choir chapels
 status: reviewed
 ---
 ## Summary
-The Gothic church's five apse windows each hold a photo of a real 13th-century stained-glass panel
+The middle windows of the Gothic church's five choir chapels each hold a photo of a real 13th-century stained-glass panel
 from the Metropolitan Museum of Art, New York, set into the church's own ornamental glass. The photos
 were released by the museum under CC0 and are taken from Wikimedia Commons (`assets/cc0/LOCK.json`).
 Three panels are French, c. 1245; the Annunciation pair is German, c. 1290 to 1300, some decades later
