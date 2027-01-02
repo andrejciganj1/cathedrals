@@ -25,7 +25,7 @@ they do not say: how to tell where a running build is.
 | Stage | Line that ends it | Usual time |
 |---|---|---|
 | Geometry | `object <name>: ... tris` per material, then `zero-area triangles removed` | seconds |
-| Window glass textures | `window textures: N in S s` | Gothic (44 stained windows): minutes; the apse windows with painted panels take a minute or more each. Every build keeps them in `.cache/glass` (git-ignored, per worktree) and reuses them: about 22 minutes for the first Gothic build in a new worktree, a fraction of a second afterwards. `--no-glass-cache` draws them all again. The first preview build in a new worktree can pass `tools/preview.py`'s 600 s limit: run it again, the cache keeps what was drawn |
+| Window glass textures | `window textures: N in S s` | Gothic (85 stained windows): minutes; the chapel windows with painted panels take a minute or more each. Every build keeps them in `.cache/glass` (git-ignored, per worktree) and reuses them: about 22 minutes for the first Gothic build in a new worktree, a fraction of a second afterwards. `--no-glass-cache` draws them all again. The first preview build in a new worktree can pass `tools/preview.py`'s 600 s limit: run it again, the cache keeps what was drawn |
 | Bake panes, sky probe, apron | `bake-only stained panes`, `bake sky probe`, `full light`, `apron` | seconds |
 | Never-visible faces | `hidden-face test S s` (and one line per object) | about 10 s (Baroque) |
 | Lightmap unwrap | `lightmap <name>: <px>, visible ... hidden ...` per object | seconds each |

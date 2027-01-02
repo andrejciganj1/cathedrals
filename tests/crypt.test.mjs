@@ -52,6 +52,16 @@ test("up the stair to the high altar", () => {
   assert.deepEqual(walk(route).slice(-3), [CHOIR, CHOIR, CHOIR]);
 });
 
+test("no running jump clears the parapets of the choir and its stair", () => {
+  for (const [x, z, yaw, floor] of [[55, 4, Math.PI / 2, CHOIR], [55, -4, Math.PI / 2, CHOIR], [51, 1.5, Math.PI, null], [51, -1.5, 0, null]]) {
+    let p = { x, z, yaw, pitch: 0, floor: floor ?? 2 };
+    for (let n = 0; n < 240; n++) {
+      p = stepPlayer(p, new Set(["forward", "jump", "run"]), 1 / 60, boxes);
+      assert.ok(p.floor > 0.5, `fell to ${p.floor} at ${p.x.toFixed(2)}, ${p.z.toFixed(2)} from ${x}, ${z}`);
+    }
+  }
+});
+
 test("the priest stands in the choir and leaves the crypt under him free; the lectern stands between the stalls", () => {
   assert.equal(cleric.pos[1], CHOIR);
   assert.ok(cleric.collider.bottom > 3 && cleric.collider.top > 5);
@@ -80,7 +90,7 @@ test("nothing round either church stands in it", () => {
   for (const [id, m] of [["romanesque", manifest], ["gothic", built("gothic")]]) {
     const layout = JSON.parse(readFileSync(new URL(`../src/world/periods/${id}.json`, import.meta.url)));
     const s = surroundingsFor(id, layout);
-    const [ox, oz] = layout.churches?.[0]?.placement?.pos ?? [0, 0];
+    const [ox, oz] = layout.churches[0].pos;
     const b = m.bounds;
     const hit = [...s.buildings, ...s.walls].filter((o) => o.x0 - ox < b.max[0] && o.x1 - ox > b.min[0] && o.z0 - oz < b.max[2] && o.z1 - oz > b.min[2]);
     assert.deepEqual(hit, [], id);
@@ -88,6 +98,5 @@ test("nothing round either church stands in it", () => {
 });
 
 test("the label boxes lie inside the church they belong to", () => {
-  const b = manifest.bounds;
-  for (const q of LABEL_BOXES.romanesque) for (const k of [0, 1, 2]) assert.ok(q.min[k] >= b.min[k] && q.max[k] <= b.max[k], q.id);
+  for (const [id, { bounds: b }] of [["romanesque", manifest], ["gothic", built("gothic")]]) for (const q of LABEL_BOXES[id]) for (const k of [0, 1, 2]) assert.ok(q.min[k] >= b.min[k] && q.max[k] <= b.max[k], q.id);
 });

@@ -745,8 +745,11 @@ def _part_at_corners(me):
     layer = bm.loops.layers.uv["Lightmap"]
     for island in bmesh_utils.bmesh_linked_uv_islands(bm, layer):
         left, n = {f for f in island if not f.hide}, 0
-        while left:
-            part, todo = [], [left.pop()]
+        for first in sorted(left, key=lambda f: f.index):  # (in a fixed order: every build lays out the same map)
+            if first not in left:
+                continue
+            left.discard(first)
+            part, todo = [], [first]
             while todo:
                 f = todo.pop()
                 part.append(f)

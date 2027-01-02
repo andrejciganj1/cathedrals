@@ -26,10 +26,10 @@ export function blocked(x, z, r, colliders, maxFloor, headroom = Infinity) {
     x + r > b.x0 && x - r < b.x1 && z + r > b.z0 && z - r < b.z1);
 }
 
-// The `top` and `bottom` of a thing `height` tall standing at floor height y on an upper floor (its spot
+// The `top` and `bottom` of a thing `height` tall, its foot reaching `below` into the floor, standing at y on an upper floor (its spot
 // names its own maxFloor), so that people can walk under that floor; none on the ground floor (a wall).
-export function onUpperFloor(y, spot, height) {
-  return spot.maxFloor === undefined ? {} : { top: y + height, bottom: y - 0.2 };
+export function onUpperFloor(y, spot, { height, below }) {
+  return spot.maxFloor === undefined ? {} : { top: y + height, bottom: y - below };
 }
 
 // World placement of a church's cleric from its spot {at: [x, z] church-local, yaw, maxFloor?
@@ -44,7 +44,7 @@ export function clericPlacement(spot, placement, colliders, C) {
   return {
     pos: [x, y, z],
     yaw: spot.yaw,
-    collider: { x0: x - r, x1: x + r, z0: z - r, z1: z + r, ...onUpperFloor(y, spot, C.aimHeight) },
+    collider: { x0: x - r, x1: x + r, z0: z - r, z1: z + r, ...onUpperFloor(y, spot, { height: C.aimHeight, below: C.floorDepth }) },
     box: { min: [x - a, y, z - a], max: [x + a, y + C.aimHeight, z + a] },
   };
 }

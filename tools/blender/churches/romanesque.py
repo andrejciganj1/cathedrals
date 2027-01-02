@@ -110,6 +110,7 @@ CHOIR_Z = CHOIR_STEPS * CHOIR_RISE  # floor of the choir bay and the apse over t
 STAIR_HALF = 2.8  # the stair up to the choir is this wide each side of the axis
 STAIR_X0 = XC1 - CHOIR_STEPS * CHOIR_TREAD  # its foot (48.2)
 PARAPET_T, PARAPET_H = 0.25, 0.9
+PARAPET_STOP = 1.1  # the player is stopped this high: over the 0.9 m seen, a running jump cleared it and fell 3.3 m
 CRYPT_CEIL = 2.75  # underside of the slab over the two ways into the crypt
 CRYPT_SPRING, CRYPT_RISE = 1.45, 1.35  # its groin vaults
 CRYPT_BAYS = 3  # each way; the eastern row reaches 0.6 m into the apse
@@ -742,9 +743,9 @@ def _choir_half(h, seed):
     h.add(extrude(prof, "y", y0, y1, PIER), collide=False)
     for i in range(CHOIR_STEPS):
         x = STAIR_X0 + i * CHOIR_TREAD
-        h.colliders.append((x, x + CHOIR_TREAD, y0, y1, (i + 1) * CHOIR_RISE + PARAPET_H))
+        h.colliders.append((x, x + CHOIR_TREAD, y0, y1, (i + 1) * CHOIR_RISE + PARAPET_STOP))
     h.add(kit.box(XC1 - 0.02, XC1 + PARAPET_T, y1 - 0.01, NAVE_HALF, CRYPT_CEIL - 0.02, CHOIR_Z + PARAPET_H, PIER), collide=False)
-    h.colliders.append((XC1, XC1 + PARAPET_T, y0, NAVE_HALF, CHOIR_Z + PARAPET_H, CRYPT_CEIL))
+    h.colliders.append((XC1, XC1 + PARAPET_T, y0, NAVE_HALF, CHOIR_Z + PARAPET_STOP, CRYPT_CEIL))
     return seed
 
 

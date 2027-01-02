@@ -427,6 +427,7 @@ export const TUNING = {
   // breathPeriod seconds, breathDepth (chest scale), weight shift every swayPeriod seconds by swayAngle
   // radians and swayShift metres (swaySettle: how long the weight rests on one leg), head turning by
   // headYaw and nodding by headPitch radians over headPeriods seconds.
+  // floorDepth: how far his collider reaches into an upper floor he stands on.
   clergy: {
     spots: {
       early_christian: { at: [46.6, -2.3], yaw: Math.PI / 2 },
@@ -449,7 +450,7 @@ export const TUNING = {
       russian_orthodox: "models/clergy/russian_orthodox.glb", protestant: "models/clergy/protestant.glb",
       modern: "models/clergy/modern.glb", neoclassical: "models/clergy/neoclassical.glb",
     },
-    maxFloor: 0.8, radius: 0.32, aimHalfWidth: 0.36, aimHeight: 1.9,
+    maxFloor: 0.8, radius: 0.32, aimHalfWidth: 0.36, aimHeight: 1.9, floorDepth: 0.2,
     envSize: 32, envHeight: 1.2,
     idle: {
       breathPeriod: 4.8, breathDepth: 0.012,
@@ -471,7 +472,7 @@ export const TUNING = {
       ],
     },
     folder: "models/people",
-    maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8,
+    maxFloor: 0.8, radius: 0.3, aimHalfWidth: 0.34, aimHeight: 1.8, floorDepth: 0.2,
     light: 1.5, // on the captured light: dyed wool and faces turned from the windows read too dark without it
     kneelBack: 0.4, kneelHeight: 1.35,
     paving: 0.02, // the flags lie this far above the floor the colliders know
