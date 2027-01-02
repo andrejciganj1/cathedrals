@@ -6111,6 +6111,237 @@
    "top": 1.2
   },
   {
+   "x0": 26.72,
+   "x1": 28.58,
+   "z0": -7.78,
+   "z1": -5.92,
+   "top": 2.4
+  },
+  {
+   "x0": 26.6,
+   "x1": 28.7,
+   "z0": -6.0,
+   "z1": -5.8,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 28.5,
+   "x1": 28.7,
+   "z0": -7.9,
+   "z1": -5.8,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 26.6,
+   "x1": 28.7,
+   "z0": -7.9,
+   "z1": -7.7,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 26.6,
+   "x1": 27.2941,
+   "z0": -6.4941,
+   "z1": -5.8,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 26.6,
+   "x1": 27.2941,
+   "z0": -7.9,
+   "z1": -7.2059,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 28.0059,
+   "x1": 28.7,
+   "z0": -6.4941,
+   "z1": -5.8,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 28.0059,
+   "x1": 28.7,
+   "z0": -7.9,
+   "z1": -7.2059,
+   "top": 3.45,
+   "bottom": 2.4
+  },
+  {
+   "x0": 24.5999,
+   "x1": 24.8599,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 0.9563
+  },
+  {
+   "x0": 24.5999,
+   "x1": 24.8599,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 1.8062
+  },
+  {
+   "x0": 24.5999,
+   "x1": 24.8599,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 1.8062
+  },
+  {
+   "x0": 24.8599,
+   "x1": 25.1199,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 1.1625
+  },
+  {
+   "x0": 24.8599,
+   "x1": 25.1199,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 2.0125
+  },
+  {
+   "x0": 24.8599,
+   "x1": 25.1199,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 2.0125
+  },
+  {
+   "x0": 25.1199,
+   "x1": 25.3799,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 1.3687
+  },
+  {
+   "x0": 25.1199,
+   "x1": 25.3799,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 2.2188
+  },
+  {
+   "x0": 25.1199,
+   "x1": 25.3799,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 2.2188
+  },
+  {
+   "x0": 25.3799,
+   "x1": 25.6399,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 1.575
+  },
+  {
+   "x0": 25.3799,
+   "x1": 25.6399,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 2.425
+  },
+  {
+   "x0": 25.3799,
+   "x1": 25.6399,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 2.425
+  },
+  {
+   "x0": 25.6399,
+   "x1": 25.8999,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 1.7812
+  },
+  {
+   "x0": 25.6399,
+   "x1": 25.8999,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 2.6313
+  },
+  {
+   "x0": 25.6399,
+   "x1": 25.8999,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 2.6313
+  },
+  {
+   "x0": 25.8999,
+   "x1": 26.1599,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 1.9875
+  },
+  {
+   "x0": 25.8999,
+   "x1": 26.1599,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 2.8375
+  },
+  {
+   "x0": 25.8999,
+   "x1": 26.1599,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 2.8375
+  },
+  {
+   "x0": 26.1599,
+   "x1": 26.4199,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 2.1937
+  },
+  {
+   "x0": 26.1599,
+   "x1": 26.4199,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 3.0437
+  },
+  {
+   "x0": 26.1599,
+   "x1": 26.4199,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 3.0437
+  },
+  {
+   "x0": 26.4199,
+   "x1": 26.6799,
+   "z0": -7.21,
+   "z1": -6.49,
+   "top": 2.4
+  },
+  {
+   "x0": 26.4199,
+   "x1": 26.6799,
+   "z0": -6.49,
+   "z1": -6.37,
+   "top": 3.25
+  },
+  {
+   "x0": 26.4199,
+   "x1": 26.6799,
+   "z0": -7.33,
+   "z1": -7.21,
+   "top": 3.25
+  },
+  {
    "x0": 6.8,
    "x1": 7.75,
    "z0": -1.85,
@@ -6656,6 +6887,14 @@
   },
   {
    "x0": 5.45,
+   "x1": 7.7599,
+   "z0": -6.62,
+   "z1": -6.5,
+   "top": 13.35,
+   "bottom": 9.54
+  },
+  {
+   "x0": 5.45,
    "x1": 8.8044,
    "z0": -5.09,
    "z1": -4.6,
@@ -7181,6 +7420,14 @@
   },
   {
    "x0": 5.45,
+   "x1": 7.7599,
+   "z0": 6.5,
+   "z1": 6.62,
+   "top": 13.35,
+   "bottom": 9.54
+  },
+  {
+   "x0": 5.45,
    "x1": 8.8044,
    "z0": 4.6,
    "z1": 5.09,
@@ -7617,6 +7864,18 @@
    "max": [
     11.6083,
     12.75,
+    -6.62
+   ]
+  },
+  {
+   "min": [
+    8.6,
+    9.59,
+    -6.62
+   ],
+   "max": [
+    11.6083,
+    12.75,
     -4.6
    ]
   },
@@ -7648,12 +7907,24 @@
    "min": [
     5.45,
     9.59,
-    4.6
+    6.62
    ],
    "max": [
     11.6083,
     12.75,
     9.5
+   ]
+  },
+  {
+   "min": [
+    8.6,
+    9.59,
+    4.6
+   ],
+   "max": [
+    11.6083,
+    12.75,
+    6.62
    ]
   },
   {
@@ -8252,23 +8523,23 @@
    "id": "passage-n",
    "corners": [
     [
-     6.9,
+     6.6,
      9.74,
      -9.5
     ],
     [
-     8.0,
+     8.3,
      9.74,
      -9.5
     ],
     [
-     8.0,
-     10.84,
+     8.3,
+     10.82,
      -9.5
     ],
     [
-     6.9,
-     10.84,
+     6.6,
+     10.82,
      -9.5
     ]
    ],
@@ -8320,23 +8591,23 @@
    "id": "passage-s",
    "corners": [
     [
-     8.0,
+     8.3,
      9.74,
      9.5
     ],
     [
-     6.9,
+     6.6,
      9.74,
      9.5
     ],
     [
-     6.9,
-     10.84,
+     6.6,
+     10.82,
      9.5
     ],
     [
-     8.0,
-     10.84,
+     8.3,
+     10.82,
      9.5
     ]
    ],
@@ -8837,7 +9108,7 @@
   }
  },
  "model": "neoclassical.glb",
- "source": "f2c2deacd9c989abdfb5d9abe825c6d496cab3d9b570eab889b31cd32cb8da83",
+ "source": "4c929c25a156cebde5d71c30e55f4b7597fd2031be89bbf13c9c44cb77291fae",
  "inputs": {
   "textures.py": "4168ec4ec5e4e502b04760b102bf70a38eae15e75574aa2735010235804883b4",
   "scanload.py": "fabeb9f04480deea2cf857bc3b7b7a17d2d61f16993b06c6d9a6c162a10dea5a",
@@ -8848,14 +9119,14 @@
  "lightmaps": {
   "neoclassical_altar": {
    "file": "lightmaps/neoclassical_altar.webp",
-   "intensity": 0.59026,
-   "stops": 13.756,
+   "intensity": 0.590252,
+   "stops": 13.754,
    "material": "altar",
    "part": "bright"
   },
   "neoclassical_altar_dim": {
    "file": "lightmaps/neoclassical_altar_dim.webp",
-   "intensity": 0.00134888,
+   "intensity": 0.00135922,
    "stops": 6.0,
    "material": "altar",
    "part": "dim"
@@ -8863,112 +9134,112 @@
   "neoclassical_altarpieces": {
    "file": "lightmaps/neoclassical_altarpieces.webp",
    "intensity": 0.0276405,
-   "stops": 8.145,
+   "stops": 8.227,
    "material": "altarpieces",
    "part": "all"
   },
   "neoclassical_cloth_linen": {
    "file": "lightmaps/neoclassical_cloth_linen.webp",
-   "intensity": 0.649638,
-   "stops": 13.598,
+   "intensity": 0.64964,
+   "stops": 13.603,
    "material": "cloth_linen",
    "part": "all"
   },
   "neoclassical_floor_marble": {
    "file": "lightmaps/neoclassical_floor_marble.webp",
-   "intensity": 0.613803,
-   "stops": 13.514,
+   "intensity": 0.613965,
+   "stops": 13.598,
    "material": "floor_marble",
    "part": "bright"
   },
   "neoclassical_floor_marble_dim": {
    "file": "lightmaps/neoclassical_floor_marble_dim.webp",
-   "intensity": 0.00178889,
+   "intensity": 0.0016548,
    "stops": 6.0,
    "material": "floor_marble",
    "part": "dim"
   },
   "neoclassical_limewash": {
    "file": "lightmaps/neoclassical_limewash.webp",
-   "intensity": 0.815885,
-   "stops": 13.851,
+   "intensity": 0.799697,
+   "stops": 13.846,
    "material": "limewash",
    "part": "bright"
   },
   "neoclassical_limewash_dim": {
    "file": "lightmaps/neoclassical_limewash_dim.webp",
-   "intensity": 0.00411646,
-   "stops": 6.22,
+   "intensity": 0.00384071,
+   "stops": 6.145,
    "material": "limewash",
    "part": "dim"
   },
   "neoclassical_marble_column": {
    "file": "lightmaps/neoclassical_marble_column.webp",
-   "intensity": 0.824503,
+   "intensity": 0.824479,
    "stops": 13.671,
    "material": "marble_column",
    "part": "bright"
   },
   "neoclassical_marble_column_dim": {
    "file": "lightmaps/neoclassical_marble_column_dim.webp",
-   "intensity": 0.00218371,
+   "intensity": 0.00218416,
    "stops": 6.0,
    "material": "marble_column",
    "part": "dim"
   },
   "neoclassical_marble_red": {
    "file": "lightmaps/neoclassical_marble_red.webp",
-   "intensity": 0.526719,
-   "stops": 13.63,
+   "intensity": 0.505621,
+   "stops": 13.476,
    "material": "marble_red",
    "part": "bright"
   },
   "neoclassical_marble_red_dim": {
    "file": "lightmaps/neoclassical_marble_red_dim.webp",
-   "intensity": 0.00129353,
+   "intensity": 0.00124586,
    "stops": 6.0,
    "material": "marble_red",
    "part": "dim"
   },
   "neoclassical_marble_revetment": {
    "file": "lightmaps/neoclassical_marble_revetment.webp",
-   "intensity": 0.529933,
+   "intensity": 0.529935,
    "stops": 13.914,
    "material": "marble_revetment",
    "part": "bright"
   },
   "neoclassical_marble_revetment_dim": {
    "file": "lightmaps/neoclassical_marble_revetment_dim.webp",
-   "intensity": 0.00267704,
-   "stops": 6.285,
+   "intensity": 0.00267442,
+   "stops": 6.283,
    "material": "marble_revetment",
    "part": "dim"
   },
   "neoclassical_metal_brass": {
    "file": "lightmaps/neoclassical_metal_brass.webp",
-   "intensity": 1.02816,
-   "stops": 13.684,
+   "intensity": 1.05678,
+   "stops": 13.686,
    "material": "metal_brass",
    "part": "bright"
   },
   "neoclassical_metal_brass_dim": {
    "file": "lightmaps/neoclassical_metal_brass_dim.webp",
-   "intensity": 0.0103813,
-   "stops": 7.054,
+   "intensity": 0.0165232,
+   "stops": 7.687,
    "material": "metal_brass",
    "part": "dim"
   },
   "neoclassical_metal_tin": {
    "file": "lightmaps/neoclassical_metal_tin.webp",
-   "intensity": 0.0111314,
+   "intensity": 0.0110721,
    "stops": 6.0,
    "material": "metal_tin",
    "part": "all"
   },
   "neoclassical_pietra_serena": {
    "file": "lightmaps/neoclassical_pietra_serena.webp",
-   "intensity": 0.345639,
-   "stops": 13.712,
+   "intensity": 0.345529,
+   "stops": 13.706,
    "material": "pietra_serena",
    "part": "bright"
   },
@@ -8981,104 +9252,104 @@
   },
   "neoclassical_plaster_early_christian": {
    "file": "lightmaps/neoclassical_plaster_early_christian.webp",
-   "intensity": 0.813651,
-   "stops": 13.563,
+   "intensity": 0.81135,
+   "stops": 13.558,
    "material": "plaster_early_christian",
    "part": "bright"
   },
   "neoclassical_plaster_early_christian_dim": {
    "file": "lightmaps/neoclassical_plaster_early_christian_dim.webp",
-   "intensity": 0.00430486,
-   "stops": 6.0,
+   "intensity": 0.00441525,
+   "stops": 6.037,
    "material": "plaster_early_christian",
    "part": "dim"
   },
   "neoclassical_roof_lead": {
    "file": "lightmaps/neoclassical_roof_lead.webp",
-   "intensity": 0.981492,
-   "stops": 13.525,
+   "intensity": 0.971527,
+   "stops": 13.411,
    "material": "roof_lead",
    "part": "bright"
   },
   "neoclassical_roof_lead_dim": {
    "file": "lightmaps/neoclassical_roof_lead_dim.webp",
-   "intensity": 0.115758,
-   "stops": 10.441,
+   "intensity": 0.11486,
+   "stops": 10.33,
    "material": "roof_lead",
    "part": "dim"
   },
   "neoclassical_stone_gothic": {
    "file": "lightmaps/neoclassical_stone_gothic.webp",
-   "intensity": 1.0169,
-   "stops": 13.472,
+   "intensity": 0.984232,
+   "stops": 13.549,
    "material": "stone_gothic",
    "part": "bright"
   },
   "neoclassical_stone_gothic_dim": {
    "file": "lightmaps/neoclassical_stone_gothic_dim.webp",
-   "intensity": 0.089913,
-   "stops": 9.972,
+   "intensity": 0.0899127,
+   "stops": 10.096,
    "material": "stone_gothic",
    "part": "dim"
   },
   "neoclassical_stone_gothic_carved": {
    "file": "lightmaps/neoclassical_stone_gothic_carved.webp",
-   "intensity": 0.0214929,
-   "stops": 13.453,
+   "intensity": 0.0208626,
+   "stops": 13.435,
    "material": "stone_gothic_carved",
    "part": "bright"
   },
   "neoclassical_stone_gothic_carved_dim": {
    "file": "lightmaps/neoclassical_stone_gothic_carved_dim.webp",
-   "intensity": 0.00114005,
-   "stops": 9.216,
+   "intensity": 0.00113561,
+   "stops": 9.236,
    "material": "stone_gothic_carved",
    "part": "dim"
   },
   "neoclassical_stone_gothic_pier": {
    "file": "lightmaps/neoclassical_stone_gothic_pier.webp",
-   "intensity": 1.03015,
-   "stops": 13.522,
+   "intensity": 1.04098,
+   "stops": 13.499,
    "material": "stone_gothic_pier",
    "part": "bright"
   },
   "neoclassical_stone_gothic_pier_dim": {
    "file": "lightmaps/neoclassical_stone_gothic_pier_dim.webp",
-   "intensity": 0.0913053,
-   "stops": 10.026,
+   "intensity": 0.0909384,
+   "stops": 9.982,
    "material": "stone_gothic_pier",
    "part": "dim"
   },
   "neoclassical_wood_door": {
    "file": "lightmaps/neoclassical_wood_door.webp",
-   "intensity": 0.0491692,
-   "stops": 12.677,
+   "intensity": 0.102815,
+   "stops": 12.806,
    "material": "wood_door",
    "part": "all"
   },
   "neoclassical_wood_furniture": {
    "file": "lightmaps/neoclassical_wood_furniture.webp",
-   "intensity": 0.0159982,
-   "stops": 13.762,
+   "intensity": 0.0131295,
+   "stops": 13.574,
    "material": "wood_furniture",
    "part": "bright"
   },
   "neoclassical_wood_furniture_dim": {
    "file": "lightmaps/neoclassical_wood_furniture_dim.webp",
-   "intensity": 0.000788462,
-   "stops": 9.419,
+   "intensity": 0.000728709,
+   "stops": 9.403,
    "material": "wood_furniture",
    "part": "dim"
   },
   "neoclassical_apron": {
    "file": "lightmaps/neoclassical_apron.webp",
-   "intensity": 0.875559,
+   "intensity": 0.875531,
    "stops": 6.0,
    "material": "ground_apron",
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00124917,
+ "interiorAmbient": 0.00125879,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -9100,7 +9371,7 @@
   "strength": 0.917442,
   "strengthNote": "sim/sun.js sunStrength(elevationDeg): relative to a sun at 50 degrees",
   "includesDirect": true,
-  "skyStrength": 0.0084961,
+  "skyStrength": 0.00849611,
   "skyProbe": [
    0.057597,
    0.072777,
@@ -9115,7 +9386,7 @@
    -58.68
   ],
   "max": [
-   75.7425,
+   77.93,
    35.82
   ],
   "y": 0.0,
@@ -9147,237 +9418,237 @@
    "lightmaps": {
     "neoclassical_altar": {
      "file": "lightmaps/night_moonlit/neoclassical_altar.webp",
-     "intensity": 0.0256233,
-     "stops": 13.787,
+     "intensity": 0.0247901,
+     "stops": 13.801,
      "material": "altar",
      "part": "bright"
     },
     "neoclassical_altar_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_altar_dim.webp",
-     "intensity": 0.00109483,
-     "stops": 9.238,
+     "intensity": 0.00109432,
+     "stops": 9.3,
      "material": "altar",
      "part": "dim"
     },
     "neoclassical_altarpieces": {
      "file": "lightmaps/night_moonlit/neoclassical_altarpieces.webp",
-     "intensity": 0.0448048,
-     "stops": 12.4,
+     "intensity": 0.044804,
+     "stops": 12.412,
      "material": "altarpieces",
      "part": "all"
     },
     "neoclassical_cloth_linen": {
      "file": "lightmaps/night_moonlit/neoclassical_cloth_linen.webp",
-     "intensity": 0.00998643,
-     "stops": 13.426,
+     "intensity": 0.00998532,
+     "stops": 13.434,
      "material": "cloth_linen",
      "part": "all"
     },
     "neoclassical_floor_marble": {
      "file": "lightmaps/night_moonlit/neoclassical_floor_marble.webp",
-     "intensity": 0.00224672,
-     "stops": 13.618,
+     "intensity": 0.00226057,
+     "stops": 13.607,
      "material": "floor_marble",
      "part": "bright"
     },
     "neoclassical_floor_marble_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_floor_marble_dim.webp",
-     "intensity": 0.000313903,
-     "stops": 10.778,
+     "intensity": 0.000297768,
+     "stops": 10.683,
      "material": "floor_marble",
      "part": "dim"
     },
     "neoclassical_limewash": {
      "file": "lightmaps/night_moonlit/neoclassical_limewash.webp",
-     "intensity": 0.000768797,
-     "stops": 13.808,
+     "intensity": 0.000849223,
+     "stops": 13.785,
      "material": "limewash",
      "part": "bright"
     },
     "neoclassical_limewash_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_limewash_dim.webp",
-     "intensity": 0.000768797,
-     "stops": 13.808,
+     "intensity": 0.000849223,
+     "stops": 13.785,
      "material": "limewash",
      "part": "dim"
     },
     "neoclassical_marble_column": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_column.webp",
-     "intensity": 0.00492763,
-     "stops": 13.811,
+     "intensity": 0.00492753,
+     "stops": 13.805,
      "material": "marble_column",
      "part": "bright"
     },
     "neoclassical_marble_column_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_column_dim.webp",
-     "intensity": 0.00149787,
-     "stops": 12.093,
+     "intensity": 0.00149626,
+     "stops": 12.085,
      "material": "marble_column",
      "part": "dim"
     },
     "neoclassical_marble_red": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_red.webp",
-     "intensity": 0.0233831,
-     "stops": 13.475,
+     "intensity": 0.0241525,
+     "stops": 13.435,
      "material": "marble_red",
      "part": "bright"
     },
     "neoclassical_marble_red_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_red_dim.webp",
-     "intensity": 0.0147307,
-     "stops": 12.808,
+     "intensity": 0.00787826,
+     "stops": 11.819,
      "material": "marble_red",
      "part": "dim"
     },
     "neoclassical_marble_revetment": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_revetment.webp",
-     "intensity": 0.0164694,
-     "stops": 13.773,
+     "intensity": 0.0164689,
+     "stops": 13.772,
      "material": "marble_revetment",
      "part": "bright"
     },
     "neoclassical_marble_revetment_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_marble_revetment_dim.webp",
-     "intensity": 0.00111417,
-     "stops": 9.888,
+     "intensity": 0.00111353,
+     "stops": 9.886,
      "material": "marble_revetment",
      "part": "dim"
     },
     "neoclassical_metal_brass": {
      "file": "lightmaps/night_moonlit/neoclassical_metal_brass.webp",
-     "intensity": 0.00743113,
-     "stops": 13.813,
+     "intensity": 0.00758209,
+     "stops": 13.837,
      "material": "metal_brass",
      "part": "bright"
     },
     "neoclassical_metal_brass_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_metal_brass_dim.webp",
-     "intensity": 0.00743113,
-     "stops": 13.813,
+     "intensity": 0.00758209,
+     "stops": 13.837,
      "material": "metal_brass",
      "part": "dim"
     },
     "neoclassical_metal_tin": {
      "file": "lightmaps/night_moonlit/neoclassical_metal_tin.webp",
-     "intensity": 0.000973917,
-     "stops": 10.22,
+     "intensity": 0.00097305,
+     "stops": 10.224,
      "material": "metal_tin",
      "part": "all"
     },
     "neoclassical_pietra_serena": {
      "file": "lightmaps/night_moonlit/neoclassical_pietra_serena.webp",
-     "intensity": 0.000991346,
-     "stops": 13.802,
+     "intensity": 0.000988365,
+     "stops": 13.804,
      "material": "pietra_serena",
      "part": "bright"
     },
     "neoclassical_pietra_serena_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_pietra_serena_dim.webp",
-     "intensity": 2.47083e-05,
-     "stops": 8.476,
+     "intensity": 2.06824e-05,
+     "stops": 8.225,
      "material": "pietra_serena",
      "part": "dim"
     },
     "neoclassical_plaster_early_christian": {
      "file": "lightmaps/night_moonlit/neoclassical_plaster_early_christian.webp",
-     "intensity": 0.00390457,
-     "stops": 12.314,
+     "intensity": 0.00387184,
+     "stops": 12.29,
      "material": "plaster_early_christian",
      "part": "bright"
     },
     "neoclassical_plaster_early_christian_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_plaster_early_christian_dim.webp",
-     "intensity": 0.00938992,
-     "stops": 13.58,
+     "intensity": 0.00929349,
+     "stops": 13.553,
      "material": "plaster_early_christian",
      "part": "dim"
     },
     "neoclassical_roof_lead": {
      "file": "lightmaps/night_moonlit/neoclassical_roof_lead.webp",
-     "intensity": 0.00148327,
-     "stops": 13.343,
+     "intensity": 0.0014833,
+     "stops": 13.237,
      "material": "roof_lead",
      "part": "bright"
     },
     "neoclassical_roof_lead_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_roof_lead_dim.webp",
-     "intensity": 0.000465999,
-     "stops": 11.672,
+     "intensity": 0.000456026,
+     "stops": 11.535,
      "material": "roof_lead",
      "part": "dim"
     },
     "neoclassical_stone_gothic": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic.webp",
-     "intensity": 0.0133229,
+     "intensity": 0.0134426,
      "stops": 13.652,
      "material": "stone_gothic",
      "part": "bright"
     },
     "neoclassical_stone_gothic_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic_dim.webp",
-     "intensity": 0.00584611,
-     "stops": 12.464,
+     "intensity": 0.00584527,
+     "stops": 12.451,
      "material": "stone_gothic",
      "part": "dim"
     },
     "neoclassical_stone_gothic_carved": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic_carved.webp",
-     "intensity": 0.00269701,
-     "stops": 13.84,
+     "intensity": 0.00181519,
+     "stops": 13.792,
      "material": "stone_gothic_carved",
      "part": "bright"
     },
     "neoclassical_stone_gothic_carved_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic_carved_dim.webp",
-     "intensity": 0.00131663,
-     "stops": 12.805,
+     "intensity": 0.000430174,
+     "stops": 11.715,
      "material": "stone_gothic_carved",
      "part": "dim"
     },
     "neoclassical_stone_gothic_pier": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic_pier.webp",
-     "intensity": 0.0161377,
+     "intensity": 0.0160131,
      "stops": 13.785,
      "material": "stone_gothic_pier",
      "part": "bright"
     },
     "neoclassical_stone_gothic_pier_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_stone_gothic_pier_dim.webp",
-     "intensity": 0.0161377,
+     "intensity": 0.0160131,
      "stops": 13.785,
      "material": "stone_gothic_pier",
      "part": "dim"
     },
     "neoclassical_wood_door": {
      "file": "lightmaps/night_moonlit/neoclassical_wood_door.webp",
-     "intensity": 0.000674279,
-     "stops": 12.833,
+     "intensity": 0.000671554,
+     "stops": 12.846,
      "material": "wood_door",
      "part": "all"
     },
     "neoclassical_wood_furniture": {
      "file": "lightmaps/night_moonlit/neoclassical_wood_furniture.webp",
-     "intensity": 0.00120836,
-     "stops": 13.858,
+     "intensity": 0.00122861,
+     "stops": 13.782,
      "material": "wood_furniture",
      "part": "bright"
     },
     "neoclassical_wood_furniture_dim": {
      "file": "lightmaps/night_moonlit/neoclassical_wood_furniture_dim.webp",
-     "intensity": 0.000291631,
-     "stops": 11.807,
+     "intensity": 0.00045196,
+     "stops": 12.339,
      "material": "wood_furniture",
      "part": "dim"
     },
     "neoclassical_apron_night": {
      "file": "lightmaps/night_moonlit/neoclassical_apron_night.webp",
-     "intensity": 0.00098127,
+     "intensity": 0.000981382,
      "stops": 6.0,
      "material": "ground_apron.001",
      "part": "apron"
     }
    },
-   "interiorAmbient": 1.35279e-05,
+   "interiorAmbient": 1.45133e-05,
    "apron": {
     "mesh": "neoclassical_apron_night",
     "min": [
@@ -9385,7 +9656,7 @@
      -87.305
     ],
     "max": [
-     74.805,
+     76.1175,
      35.82
     ],
     "y": 0.0,
