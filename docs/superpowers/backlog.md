@@ -533,6 +533,9 @@ the `sculpture` material. Left to do:
   (what stood where, and when), then free-licence scans (SMK's Royal Cast Collection was the source
   here) or procedural pieces, then text in five languages. Candidates: Romanesque portal tympanum and
   capitals, Baroque facade statues in niches and on the balustrade, Renaissance niche figures.
+- Gothic choir walkway: the committed bake has a bright blotchy patch on the underside of the north-east arch (page
+  97.0, 13.0, -4.3). The cause is fixed (`build_church._part_at_corners`), so the next Gothic bake removes it; no bake
+  for this alone (owner, 2027-01-02).
 - Gothic look, for the owner to judge: the round-topped Bamberg relief leaves the point of the
   tympanum plain apart from a ring (a second register or tracery would fill it); the gargoyles are
   blocky boxes (a scan or a better procedural beast); the inner jamb figures and their plinth overhang
