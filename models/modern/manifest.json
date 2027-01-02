@@ -760,6 +760,12 @@
    "top": 0.84
   },
   {
+   "x0": 3.66,
+   "x1": 6.74,
+   "z0": -13.6,
+   "z1": -12.5
+  },
+  {
    "x0": 9.6,
    "x1": 10.07,
    "z0": 1.1,
@@ -3816,7 +3822,7 @@
   }
  ],
  "model": "modern.glb",
- "source": "b6f17734c0f91abd8a16fd104c71ca9cf96221dec3888ceb0a7e55a3ffce313e",
+ "source": "5add94ab6643021dae5236e8300122f83e075d69f48117360246ada51583743b",
  "inputs": {
   "textures.py": "4168ec4ec5e4e502b04760b102bf70a38eae15e75574aa2735010235804883b4",
   "scanload.py": "fabeb9f04480deea2cf857bc3b7b7a17d2d61f16993b06c6d9a6c162a10dea5a",
@@ -3835,49 +3841,49 @@
   "modern_brick_modern": {
    "file": "lightmaps/modern_brick_modern.webp",
    "intensity": 0.756426,
-   "stops": 13.573,
+   "stops": 13.574,
    "material": "brick_modern",
    "part": "bright"
   },
   "modern_brick_modern_dim": {
    "file": "lightmaps/modern_brick_modern_dim.webp",
-   "intensity": 0.0819406,
-   "stops": 10.366,
+   "intensity": 0.0819399,
+   "stops": 10.368,
    "material": "brick_modern",
    "part": "dim"
   },
   "modern_cloth_linen": {
    "file": "lightmaps/modern_cloth_linen.webp",
-   "intensity": 0.61717,
-   "stops": 13.549,
+   "intensity": 0.617169,
+   "stops": 13.55,
    "material": "cloth_linen",
    "part": "all"
   },
   "modern_concrete_board": {
    "file": "lightmaps/modern_concrete_board.webp",
    "intensity": 0.760161,
-   "stops": 12.9,
+   "stops": 12.909,
    "material": "concrete_board",
    "part": "bright"
   },
   "modern_concrete_board_dim": {
    "file": "lightmaps/modern_concrete_board_dim.webp",
    "intensity": 0.0845424,
-   "stops": 9.732,
+   "stops": 9.741,
    "material": "concrete_board",
    "part": "dim"
   },
   "modern_concrete_fine": {
    "file": "lightmaps/modern_concrete_fine.webp",
-   "intensity": 0.745097,
-   "stops": 13.399,
+   "intensity": 0.743528,
+   "stops": 13.432,
    "material": "concrete_fine",
    "part": "bright"
   },
   "modern_concrete_fine_dim": {
    "file": "lightmaps/modern_concrete_fine_dim.webp",
-   "intensity": 0.0782805,
-   "stops": 10.149,
+   "intensity": 0.0781448,
+   "stops": 10.182,
    "material": "concrete_fine",
    "part": "dim"
   },
@@ -3898,28 +3904,28 @@
   "modern_floor_slate": {
    "file": "lightmaps/modern_floor_slate.webp",
    "intensity": 0.594645,
-   "stops": 13.338,
+   "stops": 13.351,
    "material": "floor_slate",
    "part": "bright"
   },
   "modern_floor_slate_dim": {
    "file": "lightmaps/modern_floor_slate_dim.webp",
    "intensity": 0.0127469,
-   "stops": 7.794,
+   "stops": 7.807,
    "material": "floor_slate",
    "part": "dim"
   },
   "modern_metal_brass": {
    "file": "lightmaps/modern_metal_brass.webp",
-   "intensity": 0.482723,
-   "stops": 13.109,
+   "intensity": 0.482724,
+   "stops": 13.114,
    "material": "metal_brass",
    "part": "all"
   },
   "modern_metal_dark": {
    "file": "lightmaps/modern_metal_dark.webp",
-   "intensity": 0.768398,
-   "stops": 13.049,
+   "intensity": 0.769457,
+   "stops": 13.258,
    "material": "metal_dark",
    "part": "all"
   },
@@ -3933,14 +3939,14 @@
   "modern_opal_glass": {
    "file": "lightmaps/modern_opal_glass.webp",
    "intensity": 0.665515,
-   "stops": 8.693,
+   "stops": 8.703,
    "material": "opal_glass",
    "part": "all"
   },
   "modern_plaster_white_modern": {
    "file": "lightmaps/modern_plaster_white_modern.webp",
-   "intensity": 0.0131316,
-   "stops": 12.134,
+   "intensity": 0.0130875,
+   "stops": 12.802,
    "material": "plaster_white_modern",
    "part": "all"
   },
@@ -3960,15 +3966,15 @@
   },
   "modern_wood_modern": {
    "file": "lightmaps/modern_wood_modern.webp",
-   "intensity": 0.700848,
-   "stops": 13.538,
+   "intensity": 0.699718,
+   "stops": 13.589,
    "material": "wood_modern",
    "part": "bright"
   },
   "modern_wood_modern_dim": {
    "file": "lightmaps/modern_wood_modern_dim.webp",
-   "intensity": 0.0212728,
-   "stops": 8.496,
+   "intensity": 0.0200345,
+   "stops": 8.463,
    "material": "wood_modern",
    "part": "dim"
   },
@@ -3980,7 +3986,7 @@
    "part": "apron"
   }
  },
- "interiorAmbient": 0.00262694,
+ "interiorAmbient": 0.00260046,
  "lighting": "full",
  "bakeSun": {
   "elevationDeg": 35.7009,
@@ -4049,120 +4055,120 @@
    "lightmaps": {
     "modern_altar": {
      "file": "lightmaps/night_moonlit/modern_altar.webp",
-     "intensity": 0.0077877,
+     "intensity": 0.00778806,
      "stops": 13.253,
      "material": "altar",
      "part": "all"
     },
     "modern_brick_modern": {
      "file": "lightmaps/night_moonlit/modern_brick_modern.webp",
-     "intensity": 0.0544774,
-     "stops": 13.761,
+     "intensity": 0.0541438,
+     "stops": 13.763,
      "material": "brick_modern",
      "part": "bright"
     },
     "modern_brick_modern_dim": {
      "file": "lightmaps/night_moonlit/modern_brick_modern_dim.webp",
-     "intensity": 0.0544774,
-     "stops": 13.761,
+     "intensity": 0.0541438,
+     "stops": 13.763,
      "material": "brick_modern",
      "part": "dim"
     },
     "modern_cloth_linen": {
      "file": "lightmaps/night_moonlit/modern_cloth_linen.webp",
-     "intensity": 0.0126261,
+     "intensity": 0.0126262,
      "stops": 13.395,
      "material": "cloth_linen",
      "part": "all"
     },
     "modern_concrete_board": {
      "file": "lightmaps/night_moonlit/modern_concrete_board.webp",
-     "intensity": 0.0116638,
-     "stops": 12.795,
+     "intensity": 0.0116642,
+     "stops": 12.804,
      "material": "concrete_board",
      "part": "bright"
     },
     "modern_concrete_board_dim": {
      "file": "lightmaps/night_moonlit/modern_concrete_board_dim.webp",
-     "intensity": 0.0118222,
-     "stops": 12.815,
+     "intensity": 0.0118219,
+     "stops": 12.823,
      "material": "concrete_board",
      "part": "dim"
     },
     "modern_concrete_fine": {
      "file": "lightmaps/night_moonlit/modern_concrete_fine.webp",
-     "intensity": 0.0141752,
-     "stops": 13.185,
+     "intensity": 0.0143034,
+     "stops": 13.228,
      "material": "concrete_fine",
      "part": "bright"
     },
     "modern_concrete_fine_dim": {
      "file": "lightmaps/night_moonlit/modern_concrete_fine_dim.webp",
-     "intensity": 0.0177774,
-     "stops": 13.511,
+     "intensity": 0.0178254,
+     "stops": 13.545,
      "material": "concrete_fine",
      "part": "dim"
     },
     "modern_concrete_pale": {
      "file": "lightmaps/night_moonlit/modern_concrete_pale.webp",
-     "intensity": 0.00321372,
+     "intensity": 0.00321409,
      "stops": 9.456,
      "material": "concrete_pale",
      "part": "bright"
     },
     "modern_concrete_pale_dim": {
      "file": "lightmaps/night_moonlit/modern_concrete_pale_dim.webp",
-     "intensity": 0.00368865,
+     "intensity": 0.00368968,
      "stops": 9.655,
      "material": "concrete_pale",
      "part": "dim"
     },
     "modern_floor_slate": {
      "file": "lightmaps/night_moonlit/modern_floor_slate.webp",
-     "intensity": 0.0083931,
-     "stops": 13.075,
+     "intensity": 0.00839327,
+     "stops": 13.095,
      "material": "floor_slate",
      "part": "bright"
     },
     "modern_floor_slate_dim": {
      "file": "lightmaps/night_moonlit/modern_floor_slate_dim.webp",
-     "intensity": 0.00591338,
-     "stops": 12.569,
+     "intensity": 0.00591343,
+     "stops": 12.59,
      "material": "floor_slate",
      "part": "dim"
     },
     "modern_metal_brass": {
      "file": "lightmaps/night_moonlit/modern_metal_brass.webp",
-     "intensity": 0.0141703,
-     "stops": 12.627,
+     "intensity": 0.0141656,
+     "stops": 12.641,
      "material": "metal_brass",
      "part": "all"
     },
     "modern_metal_dark": {
      "file": "lightmaps/night_moonlit/modern_metal_dark.webp",
-     "intensity": 0.0719474,
-     "stops": 13.733,
+     "intensity": 0.0701513,
+     "stops": 13.72,
      "material": "metal_dark",
      "part": "all"
     },
     "modern_metal_tin": {
      "file": "lightmaps/night_moonlit/modern_metal_tin.webp",
-     "intensity": 0.00603306,
+     "intensity": 0.00603294,
      "stops": 12.274,
      "material": "metal_tin",
      "part": "all"
     },
     "modern_opal_glass": {
      "file": "lightmaps/night_moonlit/modern_opal_glass.webp",
-     "intensity": 0.0114417,
+     "intensity": 0.0114405,
      "stops": 6.0,
      "material": "opal_glass",
      "part": "all"
     },
     "modern_plaster_white_modern": {
      "file": "lightmaps/night_moonlit/modern_plaster_white_modern.webp",
-     "intensity": 0.0124941,
-     "stops": 12.693,
+     "intensity": 0.0124868,
+     "stops": 13.128,
      "material": "plaster_white_modern",
      "part": "all"
     },
@@ -4182,15 +4188,15 @@
     },
     "modern_wood_modern": {
      "file": "lightmaps/night_moonlit/modern_wood_modern.webp",
-     "intensity": 0.0951985,
-     "stops": 13.491,
+     "intensity": 0.0948024,
+     "stops": 13.601,
      "material": "wood_modern",
      "part": "bright"
     },
     "modern_wood_modern_dim": {
      "file": "lightmaps/night_moonlit/modern_wood_modern_dim.webp",
-     "intensity": 0.0341695,
-     "stops": 12.013,
+     "intensity": 0.0337913,
+     "stops": 12.113,
      "material": "wood_modern",
      "part": "dim"
     },
@@ -4202,7 +4208,7 @@
      "part": "apron"
     }
    },
-   "interiorAmbient": 0.00040283,
+   "interiorAmbient": 0.000391394,
    "apron": {
     "mesh": "modern_apron_night",
     "min": [
